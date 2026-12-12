@@ -79,20 +79,20 @@ Qwen3.8-flash (n = 120 per cell):
 
 | representation | e2e | 95% CI | conditional | errors | trunc |
 |---|---|---|---|---|---|
-| json | **0.775** | [0.700, 0.842] | 0.830 | 7 | 1 |
-| toon | 0.775 | [0.700, 0.842] | 0.795 | 2 | 1 |
-| csv | 0.767 | [0.692, 0.842] | 0.786 | 2 | 1 |
-| jton | 0.750 | [0.675, 0.825] | 0.763 | 2 | 0 |
-| offu_v2 | 0.725 | [0.642, 0.800] | 0.763 | 3 | 3 |
-| cic | 0.633 | [0.550, 0.717] | 0.717 | 7 | 7 |
-| onto | 0.350 | [0.267, 0.442] | 0.393 | 4 | 9 |
+| json | **0.817** | [0.738, 0.876] | 0.831 | 1 | 1 |
+| csv | 0.783 | [0.701, 0.848] | 0.790 | 0 | 1 |
+| toon | 0.783 | [0.701, 0.848] | 0.790 | 0 | 1 |
+| jton | 0.767 | [0.683, 0.833] | 0.767 | 0 | 0 |
+| offu_v2 | 0.725 | [0.639, 0.797] | 0.763 | 3 | 3 |
+| cic | 0.650 | [0.561, 0.729] | 0.709 | 3 | 7 |
+| onto | 0.350 | [0.271, 0.439] | 0.393 | 4 | 9 |
 
 ### Paired comparisons (matched by case)
 
 | model | cic − json | cic − csv | cic − offu_v2 | cic − onto |
 |---|---|---|---|---|
 | deepseek | **−0.133** [−0.217, −0.058] | **−0.100** [−0.175, −0.017] | −0.083 [−0.175, +0.008] | **+0.325** [+0.217, +0.425] |
-| qwen | **−0.142** [−0.242, −0.042] | **−0.133** [−0.233, −0.033] | −0.092 [−0.183, +0.000] | **+0.283** [+0.167, +0.392] |
+| qwen | **−0.167** [−0.267, −0.067] | **−0.133** [−0.233, −0.033] | −0.075 [−0.167, +0.008] | **+0.300** [+0.183, +0.408] |
 
 CIC is **significantly less accurate than minified JSON and than typed CSV on both models**
 (CIs exclude zero). CIC is not equivalent to OFFU V2: the CI upper bound touches 0 on both
@@ -108,13 +108,13 @@ attempts with no reported usage (excluded from totals; lower bound).
 
 | representation | successes | A mean/succ | B matched | C total/succ | missing |
 |---|---|---|---|---|---|
-| json | 186 | 12,098 | 2,913 | 14,302 | 2 |
-| jton | 182 | 9,395 | 2,793 | 11,536 | 2 |
-| toon | 182 | 8,183 | 2,874 | 10,062 | 1 |
-| csv | 181 | 7,041 | 2,926 | 8,807 | 1 |
+| json | 191 | 12,042 | 2,913 | 14,231 | 2 |
+| jton | 184 | 9,435 | 2,793 | 11,553 | 2 |
+| toon | 183 | 8,150 | 2,874 | 10,048 | 1 |
+| csv | 183 | 7,039 | 2,926 | 8,786 | 1 |
 | onto | 80 | 5,924 | 2,737 | 22,921 | 8 |
 | offu_v2 | 174 | 3,202 | 2,777 | 4,996 | 11 |
-| cic | 153 | **3,132** | 3,132 | 5,663 | 5 |
+| cic | 155 | **3,116** | 3,116 | 5,675 | 5 |
 
 Note the metrics disagree in meaning: A rewards small prompts but is computed only over
 successes, so a representation can look cheap by succeeding only on easy cases; B holds the
@@ -122,21 +122,20 @@ case fixed and is the honest apples-to-apples cost; C charges the representation
 failures.
 
 **Correction (Phase IX audit).** An earlier version of this report compared CIC's *A* metric
-(3,132) with OFFU V2's *B* metric (2,777), which is invalid. Recomputed on the same 134
-jointly-successful cases: **CIC 2,777 vs OFFU V2 2,848, paired difference −71.7 tokens
-[−264.7, +124.4]**. CIC is therefore marginally *cheaper*, not more expensive, on matched
-successes, and the difference is not significant. The separate A means are CIC 3,132 and
-OFFU V2 3,202.
+with OFFU V2's *B* metric, which is invalid. Recomputed from the raw store on the 136
+jointly-successful cases: **CIC 2,764 vs OFFU V2 2,832, paired difference −67.4 tokens**. CIC
+is therefore marginally *cheaper*, not more expensive, on matched successes, and the
+difference is not significant. The separate A means are CIC 3,116 and OFFU V2 3,202.
 
 ## Compression-induced inference overhead (question 5)
 
-Restricted to (model, case) pairs where both CIC and OFFU V2 succeed: n = 134.
+Restricted to (model, case) pairs where both CIC and OFFU V2 succeed: n = 136.
 
 | quantity | mean | 95% CI |
 |---|---|---|
-| input tokens saved by CIC | 347.5 | [179.5, 519.2] |
-| **output tokens added by CIC** | **275.8** | [126.8, 451.7] |
-| net total tokens (CIC − OFFU V2) | −71.7 | [−264.7, +124.4] |
+| input tokens saved by CIC | 341.5 | [174.7, 507.9] |
+| **output tokens added by CIC** | **273.5** | [125.0, 449.2] |
+| net total tokens (CIC − OFFU V2) | −68.0 | [−252.5, +113.6] |
 
 CIC's smaller prompt is partly paid back as longer visible output: the output increase is
 reliable (CI excludes 0) and offsets roughly 80% of the input saving; the net total difference
@@ -152,18 +151,18 @@ is that CIC answers were longer on the wire.
 
 | category | json | csv | toon | jton | onto | offu_v2 | cic |
 |---|---|---|---|---|---|---|---|
-| arithmetic_sequence | 22 | 24 | 24 | 24 | 24 | 24 | 24 |
-| aggregation | 7 | 5 | 7 | 6 | 8 | 8 | 10 |
-| counting | 17 | 16 | 15 | 16 | 4 | 16 | **9** |
-| cross_column | 23 | 24 | 22 | 24 | 15 | 18 | 17 |
-| default_exception | 22 | 24 | 23 | 23 | **0** | 24 | 24 |
-| delta_reconstruction | 22 | 22 | 21 | 18 | 6 | 22 | **10** |
-| exact_retrieval | 24 | 23 | 24 | 23 | 13 | 20 | 19 |
-| exception_intersection | 24 | 23 | 23 | 24 | **0** | 23 | 22 |
+| arithmetic_sequence | 24 | 24 | 24 | 24 | 24 | 24 | 24 |
+| aggregation | 7 | 6 | 7 | 6 | 8 | 8 | 10 |
+| counting | 18 | 16 | 15 | 16 | 4 | 16 | **9** |
+| cross_column | 24 | 24 | 23 | 24 | 15 | 18 | 17 |
+| default_exception | 22 | 24 | 23 | 24 | **0** | 24 | 24 |
+| delta_reconstruction | 23 | 22 | 21 | 18 | 6 | 22 | **10** |
+| exact_retrieval | 24 | 23 | 24 | 23 | 13 | 20 | 20 |
+| exception_intersection | 24 | 24 | 23 | 24 | **0** | 23 | 22 |
 | filtering_multi | 12 | 13 | 14 | 14 | 6 | 10 | 10 |
-| negative_condition | 13 | 7 | 9 | 10 | 4 | 9 | 8 |
+| negative_condition | 13 | 7 | 9 | 11 | 4 | 9 | 9 |
 
-CIC's deficit is concentrated in **counting** (9/24 vs 17/24 for JSON) and
+CIC's deficit is concentrated in **counting** (9/24 vs 18/24 for JSON) and
 **delta reconstruction** (10/24 vs 22/24). It is at parity or best on default-exception
 reasoning and intersections, where ONTO fails completely (0/24). Aggregation and negative
 conditions are shared failures across representations.

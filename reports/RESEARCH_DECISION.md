@@ -17,28 +17,32 @@ token-priced per-column selection. No algorithmic novelty is claimed for any com
 
 **B. Practical end-to-end efficiency — PARTIALLY SUPPORTED.**
 Measured on billed tokens, not payload size:
-- Tokens per successful task (all attempts ÷ successes): CIC 5,663 vs JSON 14,302,
-  CSV 8,807, TOON 10,062, JTON 11,536, ONTO 22,921, OFFU V2 4,996.
-- But CIC succeeds less often (E2E 0.642/0.633 vs JSON 0.775/0.775; paired −0.133 and
-  −0.142, CIs exclude zero).
-- On cases where both succeed, CIC is marginally cheaper than OFFU V2 (2,777 vs 2,848, difference
-  −72 [−265,+124]) and
-  its prompt saving (347 tokens) is offset by longer outputs (+276 tokens, CI [127, 452]).
+- Tokens per successful task (all attempts ÷ successes): CIC 5,675 vs JSON 14,231,
+  CSV 8,786, TOON 10,048, JTON 11,553, ONTO 22,921, OFFU V2 4,996.
+- But CIC succeeds less often (E2E 0.642/0.650 vs JSON 0.775/0.817; paired −0.133 and
+  −0.167, CIs exclude zero).
+- On cases where both succeed, CIC is marginally cheaper than OFFU V2 (2,764 vs 2,832, difference
+  −68 [−253,+114]) and
+  its prompt saving (342 tokens) is offset by longer outputs (+274 tokens, CI [125, 449]).
 So the efficiency case for CIC is "cheaper per completion, but at a real accuracy cost and not
 cheaper than OFFU V2 at equal accuracy". It is not a drop-in improvement.
 - **Update from E23 (default-heavy tables).** On a fresh suite of tables with a dominant
-  default per column, CIC is at parity with JSON (cic−json +0.021 [−0.062,+0.104] deepseek;
-  −0.062 [−0.146,+0.000] qwen) and 5–6k tokens cheaper per matched success
-  (−6,294 [−7,664,−5,030]; −5,205 [−6,585,−3,877]). So the accuracy penalty in E20 is a
-  property of delta/RLE tables, not of CIC in general. The B verdict is unchanged:
-  *conditional on the table being default-exceptions, CIC is both cheaper and at parity; on
-  general tables it is not.*
+  default per column, CIC is **not established as accurate-equivalent**: cic−json is
+  +0.021 [−0.062,+0.104] (deepseek) and −0.062 [−0.146,+0.000] (qwen), and neither interval
+  supports non-inferiority at 1–3 pp. The token saving is large and unambiguous
+  (−6,294 [−7,664,−5,030]; −5,205 [−6,585,−3,877] per matched success). On the
+  negative-control families (no default column) qwen's CIC arm falls to 9/12 against JSON's
+  12/12. The B verdict is unchanged and sharpened: *on default-exceptions tables CIC is much
+  cheaper with a small, uncleared accuracy risk; on general tables it is cheaper at a
+  13–17 pp accuracy loss (E20).* The E20 figures here are recomputed from the raw trial
+  store `results/live/e20-main-v1.trials.jsonl` (1,680 trials, no duplicates; see
+  `reports/E20_RECONCILIATION.md`); the stale `e20-complete-summary.json` is not used.
 
 **C. Reproducible reasoning-task improvements — NOT SUPPORTED.**
 CIC is worse than JSON and CSV overall and significantly so; its deficits are concentrated in
-counting and delta reconstruction. It is at parity on default-exception reasoning, but so is
-every text format; the advantage over ONTO there is real but is ONTO's failure, not CIC's gain
-relative to the strong baselines.
+counting and delta reconstruction. On default-exception reasoning it is no worse than the
+strong baselines but also no better (non-inferiority not established at 1–3 pp; E23), so any
+advantage there is ONTO's failure, not CIC's gain relative to JSON/CSV.
 
 **D. Representation structure predicts reasoning performance — NOT SUPPORTED in the positive
 direction.**
@@ -93,8 +97,9 @@ requires, per the brief, a new frozen protocol. We do not implement it here.
 ## Honest summary
 
 - Publishable/usable today: the compression library, the benchmark (A), and a
-  *conditional* efficiency claim: on default-exceptions tables CIC is at parity with JSON and
-  5–6k tokens cheaper per matched success (E23).
+  *conditional* efficiency claim: on default-exceptions tables CIC is 5–6k tokens cheaper per
+  matched success with a small accuracy difference that is **not shown to be within a 1–3 pp
+  margin** (E23).
 - Not supported: that CIC improves comprehension or is a general efficiency upgrade (B is
   conditional; C/D/E are not supported as stated).
 - The scientifically interesting result is negative and specific: **implicit reconstruction

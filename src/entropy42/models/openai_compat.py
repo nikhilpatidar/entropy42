@@ -119,9 +119,17 @@ class OpenAIClient:
         usage = payload.get("usage") or {}
         if usage and not isinstance(usage, dict):
             raise SchemaError("bad usage")
+        details = usage.get("prompt_tokens_details")
+        cached = 0
+        if isinstance(details, dict) and isinstance(details.get("cached_tokens"), int):
+            cached = max(cached, details["cached_tokens"])
+        for k in ("cache_read_input_tokens", "cached_tokens"):
+            if isinstance(usage.get(k), int):
+                cached = max(cached, usage[k])
         return content, {
             "prompt_tokens": usage.get("prompt_tokens"),
             "completion_tokens": usage.get("completion_tokens"),
+            "cached_tokens": cached,
             "finish_reason": finish,
             "message_keys": sorted(msg.keys()),
             "reasoning_chars": len(str(msg.get("reasoning_content") or "")),
@@ -206,12 +214,15 @@ class OpenAIClient:
                 model=self.model, latency_ms=latency,
                 meta={"finish_reason": meta["finish_reason"], "protocol": "openai",
                       "usage_reported": meta["prompt_tokens"] is not None,
+                      "cached_input_tokens": meta["cached_tokens"],
+                      "cache_usage_reported": bool(meta["cached_tokens"]),
                       "truncated": meta["finish_reason"] in ("length", "max_tokens"),
                       "message_keys": meta.get("message_keys"),
                       "reasoning_chars": meta.get("reasoning_chars", 0)},
             )
             store_response(key, resp)
-            self.ledger.record_success(in_tok, out_tok, attempt_id=aid)
+            self.ledger.record_success(in_tok, out_tok, attempt_id=aid,
+                                       cached_tokens=int(meta["cached_tokens"] or 0))
             return resp
 
         raise RuntimeError(f"call failed after {MAX_ATTEMPTS} attempts ({last})")

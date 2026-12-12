@@ -310,3 +310,71 @@ def test_dedupe_keeps_first_copy_and_never_consults_correctness(tmp_path):
             kept[r["trial_id"]] = r
     assert kept["c1|json"]["correct"] is True
     assert len(dupes) == 1 and dupes[0]["correct"] is False
+
+
+# ---------------------------------------------------------------- cached prompt accounting
+def _client_with_meta(meta, text="ANSWER: 1", inp=100, out=10):
+    class C:
+        name = "c"
+
+        def complete(self, prompt, max_tokens=64, temperature=0.0):
+            return Response(text=text, input_tokens=inp, output_tokens=out, model="c",
+                            latency_ms=1.0, meta=meta)
+
+    return C()
+
+
+def test_cached_tokens_flow_into_trial_record(tmp_path):
+    """The evaluator must surface provider-reported cached tokens so cost can price them."""
+    from entropy42.datasets.synthetic import Dataset
+
+    class Q:
+        q = "q"
+        answer = "1"
+        kind = "numeric"
+
+    from entropy42.codecs.base import EncodeResult
+
+    t = run_single(_client_with_meta({"cached_input_tokens": 40}), Dataset("d", "", [], []),
+                   Condition("x", "x"), Q, get_counter("cl100k"),
+                   EncodeResult(payload="p", legend=""))
+    assert t.cached_input_tokens == 40
+
+
+def test_cached_tokens_missing_meta_defaults_to_zero(tmp_path):
+    from entropy42.datasets.synthetic import Dataset
+
+    class Q:
+        q = "q"
+        answer = "1"
+        kind = "numeric"
+
+    from entropy42.codecs.base import EncodeResult
+
+    t = run_single(_client_with_meta({}), Dataset("d", "", [], []), Condition("x", "x"), Q,
+                   get_counter("cl100k"), EncodeResult(payload="p", legend=""))
+    assert t.cached_input_tokens == 0
+
+
+def test_ledger_tracks_cached_tokens_separately(tmp_path):
+    led = Ledger(_budget(), usage=_usage(), ckpt=tmp_path / "c.json",
+                 attempt_log=AttemptLog(tmp_path / "a.jsonl"), exp_id="t")
+    aid = led.record_attempt("qwen3.8-flash", weight_of("qwen3.8-flash"))
+    led.record_success(1000, 50, attempt_id=aid, cached_tokens=600)
+    assert led.usage.input_tokens == 1000
+    assert led.usage.cached_input_tokens == 600
+    # Reconstruction from the attempt log must reproduce the same fields.
+    rebuilt = AttemptLog(tmp_path / "a.jsonl").reconstruct()
+    assert rebuilt.cached_input_tokens == 600
+    assert rebuilt.input_tokens == 1000
+
+
+def test_ledger_rejects_cached_exceeding_input(tmp_path):
+    led = Ledger(_budget(), usage=_usage(), ckpt=tmp_path / "c.json", exp_id="t")
+    with pytest.raises(LedgerIntegrityError):
+        led.record_success(100, 10, cached_tokens=101)
+
+
+def test_usage_validates_cached_tokens_type():
+    with pytest.raises(LedgerIntegrityError):
+        _usage(cached_input_tokens=None)

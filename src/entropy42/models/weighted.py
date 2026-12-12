@@ -79,7 +79,7 @@ def _require_nonneg_int(name: str, value: Any) -> int:
 
 def _validate_usage_dict(d: dict[str, Any]) -> None:
     ints = ("attempts", "successes", "failures", "retries", "weighted",
-            "input_tokens", "output_tokens")
+            "input_tokens", "output_tokens", "cached_input_tokens")
     for k in ints:
         if k in d:
             _require_nonneg_int(k, d[k])
@@ -167,6 +167,9 @@ class Usage:
     weighted: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
+    # Cached prompt tokens are a *subset* of input_tokens, priced at the cache rate. They are
+    # tracked separately so cost_per_correct can subtract them without double counting.
+    cached_input_tokens: int = 0
     by_model: dict[str, int] = field(default_factory=dict)
     day: str = field(default_factory=utc_day)
     history: list[dict[str, Any]] = field(default_factory=list)
@@ -254,7 +257,8 @@ class Ledger:
         return aid
 
     def record_outcome(self, attempt_id: str | None, *, ok: bool, input_tokens: int = 0,
-                       output_tokens: int = 0, error: str | None = None) -> None:
+                       output_tokens: int = 0, error: str | None = None,
+                       cached_tokens: int = 0) -> None:
         """Append the outcome of an attempt to the immutable attempt log, if one is attached.
 
         Kept separate from ``record_success``/``record_failure`` so the log records the
@@ -266,17 +270,24 @@ class Ledger:
         self.attempt_log.append({
             "kind": "outcome", "attempt_id": attempt_id, "ts": time.time(),
             "ok": bool(ok), "input_tokens": int(input_tokens),
-            "output_tokens": int(output_tokens), "error": error,
+            "output_tokens": int(output_tokens), "cached_input_tokens": int(cached_tokens),
+            "error": error,
         })
 
     def record_success(self, input_tokens: int, output_tokens: int,
-                       attempt_id: str | None = None) -> None:
+                       attempt_id: str | None = None, cached_tokens: int = 0) -> None:
         self.usage.successes += 1
         self.usage.input_tokens += input_tokens
         self.usage.output_tokens += output_tokens
+        if cached_tokens:
+            # A provider must never claim more cached tokens than it billed input for.
+            if cached_tokens > input_tokens:
+                raise LedgerIntegrityError(
+                    f"cached_tokens {cached_tokens} exceeds input_tokens {input_tokens}")
+            self.usage.cached_input_tokens += cached_tokens
         self.consecutive_failures = 0
         self.record_outcome(attempt_id, ok=True, input_tokens=input_tokens,
-                            output_tokens=output_tokens)
+                            output_tokens=output_tokens, cached_tokens=cached_tokens)
         self.save()
 
     def record_failure(self, attempt_id: str | None = None,
@@ -407,6 +418,7 @@ class AttemptLog:
                 u.successes += 1
                 u.input_tokens += int(o.get("input_tokens") or 0)
                 u.output_tokens += int(o.get("output_tokens") or 0)
+                u.cached_input_tokens += int(o.get("cached_input_tokens") or 0)
             else:
                 u.failures += 1
         return u

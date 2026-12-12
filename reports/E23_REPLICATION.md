@@ -49,11 +49,48 @@ representations × 2 models. No trial was re-run selectively; every scheduled tr
 | semantic | 0.917 | [0.833, 0.979] | 0.978 | 1 | 2 |
 | cic_explicit | **0.312** | [0.188, 0.438] | 0.938 | 19 | 13 |
 
-qwen **saturates** on this suite: four representations are at the ceiling, so qwen cannot
-discriminate between them and the paired CIs are correspondingly uninformative about
-magnitude. The suite is too easy for qwen at these sizes — a design limitation, not a result.
+qwen is at the ceiling on the **default-heavy** and **event_log** families, where four
+representations score 1.000; magnitude claims there are unidentified. It is **not** at the
+ceiling on the negative controls, and the family split below shows why pooling hid a real
+difference.
 
-### Paired comparisons (case-clustered bootstrap)
+### By dataset family — end-to-end successes / cases
+
+The suite mixes three families with different structure. Pooling them was a mistake: they
+answer different questions, so they are reported separately.
+
+**deepseek-v4.1-flash-1017**
+
+| family (cases) | json | csv | toon | offu_v2 | cic | semantic | cic_explicit |
+|---|---|---|---|---|---|---|---|
+| default-heavy, `users_defaults` (30) | 28 | 28 | 29 | 28 | **30** | **30** | 11 |
+| structured retrieval, `event_log` (6) | 6 | 6 | 6 | 6 | 4 | 6 | 2 |
+| negative control, `cat_lookup`+`numeric_grid` (12) | 2 | 2 | 4 | 3 | 3 | 1 | 3 |
+
+**qwen3.8-flash**
+
+| family (cases) | json | csv | toon | offu_v2 | cic | semantic | cic_explicit |
+|---|---|---|---|---|---|---|---|
+| default-heavy, `users_defaults` (30) | 30 | 30 | 30 | 30 | 30 | 30 | 2 |
+| structured retrieval, `event_log` (6) | 6 | 6 | 6 | 6 | 6 | 6 | 4 |
+| negative control, `cat_lookup`+`numeric_grid` (12) | 12 | 12 | 12 | 11 | 9 | 8 | 9 |
+
+Family-matched paired contrasts (case-clustered bootstrap):
+
+| family | contrast | deepseek | qwen |
+|---|---|---|---|
+| default-heavy | cic − json | +0.067 [+0.000,+0.167] | +0.000 [+0.000,+0.000] |
+| default-heavy | semantic − json | +0.067 [+0.000,+0.167] | +0.000 [+0.000,+0.000] |
+| default-heavy | cic_explicit − json | −0.567 [−0.733,−0.400] | −0.933 [−1.000,−0.833] |
+| event_log | cic − json | −0.333 [−0.667,+0.000] | +0.000 [+0.000,+0.000] |
+| negative control | cic − json | +0.083 [+0.000,+0.250] | **−0.250 [−0.500,+0.000]** |
+| negative control | semantic − json | −0.083 [−0.333,+0.167] | **−0.333 [−0.583,−0.083]** |
+
+The deepseek default-heavy +2/30 for CIC includes one JSON **rate-limit error**, which the
+E2E convention counts as a failure; representation-for-representation the arm is 30/30 vs
+29/30.
+
+### Paired comparisons (case-clustered bootstrap, all 48 cases pooled)
 
 | contrast | deepseek | qwen |
 |---|---|---|
@@ -65,19 +102,22 @@ magnitude. The suite is too easy for qwen at these sizes — a design limitation
 
 ## Findings
 
-**1. On default/exceptions tables, CIC is at parity with the strong baselines.**
-cic − json is +0.021 on deepseek and −0.062 on qwen; neither CI excludes zero
-meaningfully, and the qwen estimate is ceiling-capped. This does **not** contradict E20: E20's
-CIC deficit was concentrated in delta reconstruction and counting over large tables, and E23 is
-default-heavy by design. The two studies agree: CIC's cost is primitive-specific
-(delta/RLE), not a general penalty.
+**1. CIC's token savings are substantial; its accuracy non-inferiority is not established.**
+CIC − JSON on accuracy is **+2.1 pp [−6.2, +10.4]** (deepseek) and **−6.2 pp [−14.6, 0.0]**
+(qwen). Neither interval supports non-inferiority at the 1–3 pp margin that a deployment
+decision would require: the deepseek interval contains −6.2 pp, and the qwen point estimate is
+itself worse than −3 pp. What is supported is the cost side — CIC uses **6,294 fewer tokens
+per matched success than JSON (deepseek) and 5,205 fewer (qwen)**, with CIs excluding zero.
+So the defensible claim is "much cheaper, accuracy not shown to be comparable", not parity.
+This remains consistent with E20's direction (CIC behind JSON by 13–17 pp on general tables);
+E23 makes the penalty *far smaller* on default-heavy tables, not zero.
 
 **2. CIC-explicit is dramatically worse, and the mechanism is not token count.**
 CIC-explicit rewrites every column as `raw` literals. Prompts are *smaller* than JSON's
 (e.g. 2,730 vs 6,902 tokens at n = 300), yet E2E drops to 0.33 (deepseek) and 0.31 (qwen),
-with 13 and 32 trials respectively ending in an output-cap truncation (6 + 7 called-truncation
-errors on deepseek; 19 + 13 on qwen) — the models loop ("I'm continuing to count…") until
-they hit the 8,192-token output cap. Inspection shows why: `raw` columns are a bare
+with 25 and 20 trials respectively ending in an output-cap truncation-or-error (6 trunc + 7
+err on deepseek; 19 trunc + 13 err on qwen) — the models loop ("I'm continuing to count…")
+until they hit the 8,192-token output cap. Inspection shows why: `raw` columns are a bare
 space-separated value list **with no row boundaries and no cross-column alignment**, so the
 reader must reconstruct row positions from scratch and loses the thread. On several
 truncated trials the conditional answer was right (qwen conditional 0.938) but the response
@@ -91,10 +131,14 @@ favours it. On tokens per matched success it is **costlier**: semantic − offu_
 theoretically cleaner to parse but empirically indistinguishable from CIC/OFFU and more
 expensive per correct task. **No adoption.**
 
-**4. Negative-control families are where models, not representations, differ.**
-Deepseek scores 2–4/12 across representations on cat_lookup/numeric_grid; qwen scores 9–12/12.
-That is a model-capability difference on counting over 250–300 rows, not a
-representation effect — further evidence that E2E, not representation, drives these cells.
+**4. The negative-control families are not a ceiling, and they separate the representations.**
+On `cat_lookup`/`numeric_grid`, qwen scores 12/12 under JSON, CSV and TOON but 9/12 under
+CIC (−0.25, CI [−0.50, 0.00]) and 8/12 under semantic (−0.33, CI [−0.58, −0.08]). These are
+the families with **no dominant default column**, exactly where CIC's implicit primitives have
+to do the work and cannot amortise a default. The effect is small in absolute terms and the
+family has only 12 cases, but it is the only place qwen discriminates, and it points the same
+way as E20. Deepseek is near floor on this family under every representation (1–4/12), so its
+contrasts are uninformative; that is a model-capability limit, not a representation effect.
 
 ## Tokens per success (matched on joint success)
 
@@ -105,11 +149,12 @@ representation effect — further evidence that E2E, not representation, drives 
 | semantic − offu_v2 | +235 [+11, +490] | +517 [+9, +1,119] |
 | semantic − cic | −137 [−451, +215] | +167 [−315, +684] |
 
-CIC is ~5–6k tokens cheaper per success than JSON at equal accuracy on this suite, and
-indistinguishable from OFFU V2. Together with E21 (same conclusion on the default-exception
-counting family at 30–3,000 rows), this says CIC's token advantage is **not** paid for in
-accuracy *when every column really is default-plus-sparse-exceptions* — and is paid for on
-the general tables of E20.
+CIC is ~5–6k tokens cheaper per success than JSON on this suite, and indistinguishable from
+OFFU V2 on cost. The accuracy side does not establish equality (finding 1), so the honest
+summary is: **on default-heavy tables CIC buys a large token saving for a small, not-cleared
+accuracy risk; on general tables (E20) the same trade-off is a 13–17 pp accuracy loss.** The
+family split (above) locates the risk: default-heavy and event_log are where CIC pays; the
+negative controls are where it costs.
 
 ## Resource accounting (observed)
 
@@ -125,19 +170,41 @@ the general tables of E20.
 
 **Integrity events (all archived, none enter analysis):**
 - 119 duplicate trial records from two concurrent runners → `archive/e23-v1.trials.pre-dedupe-20261212.jsonl`.
+  The deduplication rule applied was **per `trial_id`, first write in file order wins**, with
+  every later copy preserved in `e23-v1.trials.dupes.jsonl`. The rule never inspects
+  `correct`; a rule that preferred correct copies would make accuracy a function of which
+  runner finished first. 65 duplicate pairs differed in `answer_text`/usage — independent
+  re-samplings of the same prompt, not corruption — and are quarantined, not merged.
 - 336 qwen records + 34 deepseek records written by a ledger-reconstruction bug
   (`weighted = None` → `TypeError` before any HTTP call) →
   `e23-v1.trials.qwen-ledger-bug.jsonl`, `e23-v1.trials.deepseek-ledger-bug.jsonl`.
   Those prompt–response pairs were never billed as observations and are excluded. The
-  weighted figure above counts surviving trials only; the provider also billed the 119
-  duplicated calls, so true billed usage is higher and must be read from the dashboard.
+  weighted figure above counts surviving trials only.
+- **The provider also billed the 119 duplicated calls and any retried requests.** E23 ran
+  before the immutable attempt log existed, so those attempts are not itemised on disk; the
+  weighted figure (1,680) is a **floor**, and the true billed total must be read from the
+  provider dashboard. That gap is exactly why Phase IX added `results/live/attempts/`.
+
+**Ledger repair.** The E23 checkpoint's 2026-12-11 history entry held `weighted: null`. It
+cannot be reconstructed (the duplicate calls predate the attempt log), so
+`scripts/reconstruct_ledger.py` replaced it with a flagged **lower bound** of 604
+(attempts × 2, the lightest relay weight) and recorded the change in `ledger_repairs`. The
+cumulative counters (672 attempts, 1,680 weighted) were already integers and are unchanged.
+The pre-repair file is preserved as `results/live/checkpoints/e23-v1.json.pre-repair`.
 
 ## Limitations
 
-- **qwen saturates** on four representations; magnitude claims for qwen are not identified.
-- Two relay endpoints with unverified model identity (same caveat as E20); a qwen probe
-  mentioned a "system message", so the serving prompt may not be identical across models.
-- 28 trials hit the 8,192-token output cap. All are CIC-explicit, the condition under test,
+- **No non-inferiority margin was pre-registered for E23.** The 1–3 pp margin used in
+  finding 1 is adopted retrospectively from the Phase IX brief; with 48 cases this study could
+  only detect a large difference, and its intervals are consistent with anywhere from a
+  6 pp gain to a 15 pp loss for CIC. E24 is powered for a specified margin.
+- **qwen is at the ceiling** on the default-heavy and event_log families (four
+  representations at 1.000), so magnitude claims there are unidentified.
+- Two relay endpoints with unverified model identity (same caveat as E20). A qwen probe
+  mentioned a "system message"; Phase IX §1 checks whether the relay injects one, but E23's
+  results were obtained without that check.
+- 45 CIC-explicit trials (25 truncated + 20 errored on `finish_reason='length'` with no
+  content) hit the 8,192-token output cap. All are the condition under test,
   and are retained as E2E failures rather than excluded — but they mean CIC-explicit's
   accuracy is bounded by a budget that its looping behaviour consumes.
 - Single instruction template; synthetic tables.

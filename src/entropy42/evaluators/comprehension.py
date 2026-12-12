@@ -79,6 +79,7 @@ class Trial:
     prompt_tokens: int
     input_tokens: int
     output_tokens: int
+    cached_input_tokens: int
     latency_ms: float
     tool_calls: int = 0
     truncated: bool = False
@@ -203,6 +204,8 @@ def run_single(
             kind=q.kind, answer_text=text[:4000], correct=s.correct,
             parse_failure=s.parse_failure, prompt_tokens=prompt_tokens,
             input_tokens=resp.input_tokens, output_tokens=resp.output_tokens,
+            cached_input_tokens=int((getattr(resp, "meta", {}) or {})
+                                    .get("cached_input_tokens", 0) or 0),
             latency_ms=round(latency, 2), tool_calls=tool_calls,
             truncated=bool(getattr(resp, "meta", {}).get("truncated", False)),
             meta=dict(getattr(resp, "meta", {}) or {}),
@@ -219,6 +222,7 @@ def run_single(
             dataset=ds.name, condition=cond.name, question=q.q, expected=q.answer,
             kind=q.kind, answer_text="", correct=False, parse_failure=True,
             prompt_tokens=prompt_tokens, input_tokens=0, output_tokens=0,
+            cached_input_tokens=0,
             latency_ms=round((time.perf_counter() - t0) * 1000, 2),
             tool_calls=tool_calls, error=f"{type(exc).__name__}: {exc}",
             meta={"exception": type(exc).__name__},
