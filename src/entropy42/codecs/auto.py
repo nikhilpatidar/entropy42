@@ -8,6 +8,7 @@ is counted in the cost, as it would be in a prompt.
 This is the "simple offline search" the brief asks for before any evolutionary or LLM-driven
 optimisation: a deterministic portfolio selector with an exact fidelity check.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -32,8 +33,7 @@ class AutoCodec(Codec):
     def __post_init__(self) -> None:
         if self.counter is None:
             self.counter = get_counter("cl100k")
-        bad = [k for k, c in self.candidates.items()
-               if c.fidelity != Fidelity.LOSSLESS]
+        bad = [k for k, c in self.candidates.items() if c.fidelity != Fidelity.LOSSLESS]
         if bad and not self.allow_lossy:
             raise ValueError(f"refusing non-lossless candidates without allow_lossy: {bad}")
         self.log = []
@@ -56,8 +56,10 @@ class AutoCodec(Codec):
             if codec.fidelity == Fidelity.LOSSLESS:
                 try:
                     ok = codec.decode(res.payload) == doc
-                except Exception as exc:  # noqa: BLE001 - a broken candidate is a finding
-                    self.log.append({"codec": name, "skipped": f"decode error: {type(exc).__name__}"})
+                except Exception as exc:
+                    self.log.append(
+                        {"codec": name, "skipped": f"decode error: {type(exc).__name__}"}
+                    )
                     continue
                 if not ok:
                     self.log.append({"codec": name, "skipped": "round-trip mismatch"})
@@ -73,8 +75,12 @@ class AutoCodec(Codec):
         return EncodeResult(
             payload=f"{MARK}{name}{NL}{res.payload}",
             legend=res.legend,
-            meta={"chosen": name, "tokens": cost, "candidates": [e["codec"] for e in self.log],
-                  "skipped": [e for e in self.log if "skipped" in e]},
+            meta={
+                "chosen": name,
+                "tokens": cost,
+                "candidates": [e["codec"] for e in self.log],
+                "skipped": [e for e in self.log if "skipped" in e],
+            },
         )
 
     _chosen_name: str = ""
@@ -83,7 +89,7 @@ class AutoCodec(Codec):
         first, _, rest = payload.partition(NL)
         if not first.startswith(MARK):
             raise ValueError("missing auto codec header")
-        name = first[len(MARK):]
+        name = first[len(MARK) :]
         if name not in self.candidates:
             raise ValueError(f"unknown codec {name!r}")
         return self.candidates[name].decode(rest)

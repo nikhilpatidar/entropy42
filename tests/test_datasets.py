@@ -4,6 +4,7 @@ Answers must be recomputable independently from the document; these tests
 recompute them with straightforward code so a bug in the generator's queryset is
 caught before it can contaminate a comprehension experiment.
 """
+
 from __future__ import annotations
 
 import pytest
@@ -70,8 +71,10 @@ def test_every_family_has_answerable_queries():
             assert q.answer != "" or q.kind == "set"
 
 
-@pytest.mark.parametrize("name", ["users_defaults", "event_log", "cat_lookup",
-                                  "numeric_grid", "agent_state", "incompressible"])
+@pytest.mark.parametrize(
+    "name",
+    ["users_defaults", "event_log", "cat_lookup", "numeric_grid", "agent_state", "incompressible"],
+)
 def test_flat_tables_are_flat(name):
     from entropy42.codecs.tabular import is_flat_table
 

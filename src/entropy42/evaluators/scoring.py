@@ -5,6 +5,7 @@ non-comparable output is counted as a *parse failure* separately from a wrong an
 format that makes models output unparseable text is distinguishable from one that makes them
 answer wrongly.
 """
+
 from __future__ import annotations
 
 import re
@@ -56,9 +57,13 @@ def score(kind: str, expected: str, text: str) -> Score:
             return Score(False, True, raw)
         return Score(abs(a - b) < 1e-9, False, raw)
     if kind == "set":
+
         def parts(s: str) -> list[str]:
             return [p for p in (_norm(x) for x in s.strip("[]{}").split(",")) if p]
-        return Score(parts(got) == parts(exp) or sorted(parts(got)) == sorted(parts(exp)), False, raw)
+
+        return Score(
+            parts(got) == parts(exp) or sorted(parts(got)) == sorted(parts(exp)), False, raw
+        )
     if kind == "exact":
         return Score(got == exp, False, raw)
     raise ValueError(f"unknown query kind {kind!r}")

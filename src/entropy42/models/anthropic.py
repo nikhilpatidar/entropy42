@@ -7,6 +7,7 @@ OpenAI-compatible `/v1/chat/completions` route, so both protocols are implemente
 Credential handling: values are read from the environment at call time, never stored on the
 instance, never logged, never included in exceptions or artefacts.
 """
+
 from __future__ import annotations
 
 import json
@@ -89,7 +90,7 @@ class AnthropicClient:
             req = urllib.request.Request(f"{self._base()}/v1/models", headers=self._headers())
             with urllib.request.urlopen(req, timeout=30) as fh:
                 models = json.loads(fh.read().decode()).get("data", [])
-        except Exception as exc:  # noqa: BLE001 - fall back to the documented API
+        except Exception as exc:
             self._protocol = "anthropic"
             self._model_checked = False
             self._model_error = type(exc).__name__
@@ -174,18 +175,20 @@ class AnthropicClient:
                 self.ledger.record_failure()
                 detail = ""
                 try:
-                    detail = json.loads(exc.read().decode()).get("error", {}).get("message", "")[:200]
-                except Exception:  # noqa: BLE001
+                    detail = (
+                        json.loads(exc.read().decode()).get("error", {}).get("message", "")[:200]
+                    )
+                except Exception:
                     pass
                 last_error = f"HTTP {exc.code}" + (f": {detail}" if detail else "")
                 if exc.code in (400, 401, 403, 404, 422):
                     raise RuntimeError(f"{last_error} (not retried)") from None
-                time.sleep(0.5 * (2 ** attempt))
+                time.sleep(0.5 * (2**attempt))
                 continue
             except (urllib.error.URLError, TimeoutError) as exc:
                 self.ledger.record_failure()
                 last_error = f"network error: {type(exc).__name__}"
-                time.sleep(0.5 * (2 ** attempt))
+                time.sleep(0.5 * (2**attempt))
                 continue
 
             latency = (time.perf_counter() - start) * 1000
@@ -203,8 +206,12 @@ class AnthropicClient:
                 output_tokens=int(usage["output_tokens"] or (max_tokens // 2)),
                 model=model,
                 latency_ms=latency,
-                meta={"stop_reason": usage["stop_reason"], "protocol": proto,
-                      "usage_estimated": estimated, "model_listed": self._model_checked},
+                meta={
+                    "stop_reason": usage["stop_reason"],
+                    "protocol": proto,
+                    "usage_estimated": estimated,
+                    "model_listed": self._model_checked,
+                },
             )
             store_response(key, resp)
             self.ledger.record(resp)

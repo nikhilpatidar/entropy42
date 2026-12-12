@@ -4,6 +4,7 @@ The generators deliberately include adversarial strings: delimiters, quotes,
 backslashes, newlines, leading/trailing spaces, unicode, and values that look like
 structural markers (``RUN 3 `` / ``EXC 1: `` / ``#1`` / ``id=1..2``).
 """
+
 from __future__ import annotations
 
 import math
@@ -18,8 +19,8 @@ from entropy42.codecs import (
     DictCodec,
     MinifiedJSON,
     OffuCodec,
-    RLECodec,
     RawJSON,
+    RLECodec,
     TypedCSV,
 )
 from entropy42.codecs.cic import CIC
@@ -65,7 +66,7 @@ def scalar_strategy(draw, allow_null=True):
     if kind == "str":
         return draw(NASTY_STRINGS)
     if kind == "int":
-        return draw(st.integers(min_value=-10**9, max_value=10**9))
+        return draw(st.integers(min_value=-(10**9), max_value=10**9))
     if kind == "float":
         return draw(
             st.floats(allow_nan=False, allow_infinity=False, width=64).filter(math.isfinite)
@@ -90,7 +91,7 @@ def flat_table(draw, n_rows=st.integers(min_value=0, max_value=25), with_id=True
         if kind == "str":
             return draw(NASTY_STRINGS)
         if kind == "int":
-            return draw(st.integers(min_value=-10**6, max_value=10**6))
+            return draw(st.integers(min_value=-(10**6), max_value=10**6))
         if kind == "float":
             return draw(st.floats(allow_nan=False, allow_infinity=False))
         if kind == "bool":
@@ -128,7 +129,9 @@ LOSSLESS_CODECS = [
 
 @settings(max_examples=300, deadline=None, suppress_health_check=[HealthCheck.too_slow])
 @given(flat_table())
-@pytest.mark.parametrize("codec", LOSSLESS_CODECS, ids=lambda c: f"{c.name}-{getattr(c, 'coverage', '')}")
+@pytest.mark.parametrize(
+    "codec", LOSSLESS_CODECS, ids=lambda c: f"{c.name}-{getattr(c, 'coverage', '')}"
+)
 def test_table_codec_roundtrip(codec, rows):
     if not rows:
         # every codec requires a non-empty table; skip empty tables
@@ -145,11 +148,17 @@ def test_table_codec_roundtrip(codec, rows):
 
 
 @settings(max_examples=200, deadline=None)
-@given(st.one_of(
-    st.dictionaries(NASTY_STRINGS, st.one_of(st.integers(), st.text(max_size=8), st.booleans(), st.none()), max_size=5),
-    st.lists(st.dictionaries(st.text(max_size=4), st.integers(), max_size=4), max_size=6),
-    st.lists(flat_table(n_rows=3, with_id=False), max_size=3),
-))
+@given(
+    st.one_of(
+        st.dictionaries(
+            NASTY_STRINGS,
+            st.one_of(st.integers(), st.text(max_size=8), st.booleans(), st.none()),
+            max_size=5,
+        ),
+        st.lists(st.dictionaries(st.text(max_size=4), st.integers(), max_size=4), max_size=6),
+        st.lists(flat_table(n_rows=3, with_id=False), max_size=3),
+    )
+)
 @pytest.mark.parametrize("codec", [RawJSON(), MinifiedJSON()])
 def test_json_codecs_roundtrip(codec, doc):
     enc = codec.encode(doc)

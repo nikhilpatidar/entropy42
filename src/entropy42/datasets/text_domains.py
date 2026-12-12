@@ -6,11 +6,10 @@ text (or nested JSON) so table codecs refuse and only text codecs apply.
 Source code is sampled from this repository's own MIT-licensed modules — real code, no
 licensing ambiguity. The other domains are generated deterministically.
 """
+
 from __future__ import annotations
 
-import json
 import random
-from dataclasses import dataclass
 from pathlib import Path
 
 from entropy42.datasets.synthetic import Dataset, Query
@@ -35,25 +34,33 @@ def source_code(limit: int = 3) -> Dataset:
     classes = sum(1 for ln in lines if ln.lstrip().startswith("class "))
     raises = sum(1 for ln in lines if "raise ValueError" in ln)
     q = [
-        Query("How many lines in the text start with a def statement (after indentation)?",
-              str(defs), "numeric"),
+        Query(
+            "How many lines in the text start with a def statement (after indentation)?",
+            str(defs),
+            "numeric",
+        ),
         Query("How many lines define a class?", str(classes), "numeric"),
         Query("How many lines contain 'raise ValueError'?", str(raises), "numeric"),
     ]
-    return Dataset("source_code", "Three Python modules concatenated in one text block.",
-                   text, q)
+    return Dataset("source_code", "Three Python modules concatenated in one text block.", text, q)
 
 
 def git_diff(n_hunks: int = 24, seed: int = 77) -> Dataset:
     rng = random.Random(seed)
-    out = ["diff --git a/src/module.py b/src/module.py", "--- a/src/module.py",
-           "+++ b/src/module.py"]
+    out = [
+        "diff --git a/src/module.py b/src/module.py",
+        "--- a/src/module.py",
+        "+++ b/src/module.py",
+    ]
     added = removed = 0
     for h in range(n_hunks):
         start = h * 20 + 1
         out.append(f"@@ -{start},7 +{start},8 @@ def handler_{h}(request):")
-        ctx = [f"    value_{h} = request.get('k{h}')", "    if value is None:",
-               "        return None"]
+        ctx = [
+            f"    value_{h} = request.get('k{h}')",
+            "    if value is None:",
+            "        return None",
+        ]
         out.extend(" " + c for c in ctx)
         out.append(f"-    log('old {h}')")
         removed += 1
@@ -64,10 +71,16 @@ def git_diff(n_hunks: int = 24, seed: int = 77) -> Dataset:
     text = NL.join(out)
     files_changed = 1
     q = [
-        Query("How many lines are added (start with '+', excluding the +++ header)?",
-              str(added), "numeric"),
-        Query("How many lines are removed (start with '-', excluding the --- header)?",
-              str(removed), "numeric"),
+        Query(
+            "How many lines are added (start with '+', excluding the +++ header)?",
+            str(added),
+            "numeric",
+        ),
+        Query(
+            "How many lines are removed (start with '-', excluding the --- header)?",
+            str(removed),
+            "numeric",
+        ),
         Query("How many hunks (lines starting with @@) are there?", str(n_hunks), "numeric"),
         Query("How many files are changed?", str(files_changed), "numeric"),
     ]
@@ -91,18 +104,21 @@ def ci_log(n_lines: int = 400, seed: int = 91) -> Dataset:
         elif level == "WARN":
             msg = rng.choice(["retrying in 1s", "slow query 1200ms"])
         else:
-            msg = rng.choice(["step completed", "cache hit", "artifact uploaded",
-                              "checkout ok"])
+            msg = rng.choice(["step completed", "cache hit", "artifact uploaded", "checkout ok"])
         lines.append(f"{t} {level} {msg} job=build-{i // 50} attempt={i % 3 + 1}")
     text = NL.join(lines)
     q = [
         Query("How many lines are at level ERROR?", str(errors), "numeric"),
         Query("What is the timestamp of the first ERROR line?", str(first_error_t), "numeric"),
-        Query("How many distinct job values (job=...) appear?",
-              str(len({ln.split("job=")[1].split()[0] for ln in lines})), "numeric"),
+        Query(
+            "How many distinct job values (job=...) appear?",
+            str(len({ln.split("job=")[1].split()[0] for ln in lines})),
+            "numeric",
+        ),
     ]
-    return Dataset("ci_log", f"A {n_lines}-line CI log with timestamps, levels and repeated messages.",
-                   text, q)
+    return Dataset(
+        "ci_log", f"A {n_lines}-line CI log with timestamps, levels and repeated messages.", text, q
+    )
 
 
 def ci_log_repetitive(n_lines: int = 400, seed: int = 97) -> Dataset:
@@ -134,12 +150,15 @@ def ci_log_repetitive(n_lines: int = 400, seed: int = 97) -> Dataset:
     q = [
         Query("How many lines are at level ERROR?", str(errors), "numeric"),
         Query("What is the timestamp of the first ERROR line?", str(first_error_t), "numeric"),
-        Query("How many distinct messages appear (ignoring the timestamp)?",
-              str(len({ln.split(" ", 2)[2] for ln in lines})), "numeric"),
+        Query(
+            "How many distinct messages appear (ignoring the timestamp)?",
+            str(len({ln.split(" ", 2)[2] for ln in lines})),
+            "numeric",
+        ),
     ]
-    return Dataset("ci_log_repetitive",
-                   f"A {n_lines}-line CI log with only five distinct messages.",
-                   text, q)
+    return Dataset(
+        "ci_log_repetitive", f"A {n_lines}-line CI log with only five distinct messages.", text, q
+    )
 
 
 def nested_api(n: int = 60, seed: int = 113) -> Dataset:
@@ -148,18 +167,23 @@ def nested_api(n: int = 60, seed: int = 113) -> Dataset:
     orders = []
     for i in range(1, n + 1):
         items = [
-            {"sku": f"SKU-{rng.randint(100, 999)}", "qty": rng.randint(1, 5),
-             "price": round(rng.uniform(3, 90), 2)}
+            {
+                "sku": f"SKU-{rng.randint(100, 999)}",
+                "qty": rng.randint(1, 5),
+                "price": round(rng.uniform(3, 90), 2),
+            }
             for _ in range(rng.randint(1, 3))
         ]
-        orders.append({
-            "order_id": i,
-            "customer": {"id": 1000 + (i % 17), "segment": rng.choice(["smb", "ent"])},
-            "status": rng.choice(statuses),
-            "items": items,
-            "total": round(sum(x["qty"] * x["price"] for x in items), 2),
-            "meta": {"currency": "EUR", "channel": rng.choice(["web", "api", "store"])},
-        })
+        orders.append(
+            {
+                "order_id": i,
+                "customer": {"id": 1000 + (i % 17), "segment": rng.choice(["smb", "ent"])},
+                "status": rng.choice(statuses),
+                "items": items,
+                "total": round(sum(x["qty"] * x["price"] for x in items), 2),
+                "meta": {"currency": "EUR", "channel": rng.choice(["web", "api", "store"])},
+            }
+        )
     doc = {"orders": orders, "page": 1, "page_size": n}
     paid = sum(1 for o in orders if o["status"] == "paid")
     items_total = sum(len(o["items"]) for o in orders)
@@ -169,5 +193,6 @@ def nested_api(n: int = 60, seed: int = 113) -> Dataset:
         Query("How many item objects are there across all orders?", str(items_total), "numeric"),
         Query("What is the sku of the first item of the first order?", first_item, "exact"),
     ]
-    return Dataset("nested_api", "A paginated JSON API response with nested orders and items.",
-                   doc, q)
+    return Dataset(
+        "nested_api", "A paginated JSON API response with nested orders and items.", doc, q
+    )

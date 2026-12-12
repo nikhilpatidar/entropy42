@@ -7,6 +7,7 @@ Rules enforced here (from the project brief):
 * Credentials are read from the environment at call time and never logged, echoed or
   written to artefacts.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -67,15 +68,23 @@ class Budget:
     def __post_init__(self) -> None:
         if not self.confirmed_by_user:
             raise BudgetExceeded("budget config is not confirmed_by_user")
-        for name in ("max_requests", "max_input_tokens", "max_output_tokens",
-                     "max_spend_usd", "price_per_mtok_input", "price_per_mtok_output"):
+        for name in (
+            "max_requests",
+            "max_input_tokens",
+            "max_output_tokens",
+            "max_spend_usd",
+            "price_per_mtok_input",
+            "price_per_mtok_output",
+        ):
             if getattr(self, name) <= 0:
-                raise BudgetExceeded(f"budget field {name} must be positive (got {getattr(self, name)!r})")
+                raise BudgetExceeded(
+                    f"budget field {name} must be positive (got {getattr(self, name)!r})"
+                )
         if not self.model:
             raise BudgetExceeded("budget config has no model")
 
     @classmethod
-    def from_file(cls, path: str | Path) -> "Budget":
+    def from_file(cls, path: str | Path) -> Budget:
         data = json.loads(Path(path).read_text())
         allowed = set(cls.__dataclass_fields__)
         unknown = set(data) - allowed
@@ -109,18 +118,20 @@ class Ledger:
     def check(self, est_input_tokens: int, max_output_tokens: int) -> None:
         b = self.budget
         if self.requests + 1 > b.max_requests:
-            raise BudgetExceeded(f"request cap reached ({b.max_requests}); "
-                                 f"{self.failures} prior attempts failed")
+            raise BudgetExceeded(
+                f"request cap reached ({b.max_requests}); {self.failures} prior attempts failed"
+            )
         if self.input_tokens + est_input_tokens > b.max_input_tokens:
             raise BudgetExceeded(f"input token cap reached ({b.max_input_tokens})")
         if self.output_tokens + max_output_tokens > b.max_output_tokens:
             raise BudgetExceeded(f"output token cap reached ({b.max_output_tokens})")
-        projected = (
-            (self.input_tokens + est_input_tokens) / 1e6 * b.price_per_mtok_input
-            + (self.output_tokens + max_output_tokens) / 1e6 * b.price_per_mtok_output
-        )
+        projected = (self.input_tokens + est_input_tokens) / 1e6 * b.price_per_mtok_input + (
+            self.output_tokens + max_output_tokens
+        ) / 1e6 * b.price_per_mtok_output
         if projected > b.max_spend_usd:
-            raise BudgetExceeded(f"spend cap would be exceeded ({projected:.4f} > {b.max_spend_usd})")
+            raise BudgetExceeded(
+                f"spend cap would be exceeded ({projected:.4f} > {b.max_spend_usd})"
+            )
         self.requests += 1  # reservation: counts even if the call then fails
 
     def record(self, resp: Response) -> None:

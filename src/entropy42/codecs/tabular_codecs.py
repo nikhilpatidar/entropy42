@@ -3,6 +3,7 @@
 Every codec here implements ``encode``/``decode`` and declares its fidelity.
 Lossless codecs are tested with Hypothesis for exact round-trip.
 """
+
 from __future__ import annotations
 
 import json
@@ -43,9 +44,7 @@ class MinifiedJSON(Codec):
     fidelity = Fidelity.LOSSLESS
 
     def encode(self, doc: Any) -> EncodeResult:
-        return EncodeResult(
-            payload=json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
-        )
+        return EncodeResult(payload=json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
 
     def decode(self, payload: str) -> Any:
         return json.loads(payload)

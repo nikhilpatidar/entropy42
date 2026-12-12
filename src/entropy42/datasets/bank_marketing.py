@@ -12,6 +12,7 @@ takes a seeded subset, and builds queries whose answers are computed from the su
 File hash (bank-additional/bank-additional-full.csv):
     74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8
 """
+
 from __future__ import annotations
 
 import csv

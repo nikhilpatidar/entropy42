@@ -23,6 +23,7 @@ cell (the decoder's split_row unquotes it).
 Lossless for homogeneous columns (a column is never "mixed"); a mixed column makes
 ``encode`` raise rather than silently lose types.
 """
+
 from __future__ import annotations
 
 import json
@@ -198,7 +199,7 @@ class OffuCodec(Codec):
                 parsed = json.loads(js)
                 body.append(("EXC", int(k), parsed))
             elif line.startswith(ROW_PREFIX):
-                body.append(("ROW", None, line[len(ROW_PREFIX):]))
+                body.append(("ROW", None, line[len(ROW_PREFIX) :]))
             else:
                 raise ValueError(f"unrecognised OFFU line: {line!r}")
 
@@ -222,7 +223,9 @@ class OffuCodec(Codec):
                 row.update(zip(explicit, cells, strict=True))
             rows.append(row)
 
-        id_to_row = {v: i for i, v in enumerate(id_vals)} if key == "id" and id_vals is not None else {}
+        id_to_row = (
+            {v: i for i, v in enumerate(id_vals)} if key == "id" and id_vals is not None else {}
+        )
         for kind, k, payload_row in body:
             if kind != "EXC":
                 continue

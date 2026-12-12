@@ -1,67 +1,225 @@
-# Entropy42 — AI-Native Information Compression
+# Entropy42
 
-Research project investigating whether information can be transformed into compact
-representations that LLMs can reason over directly, with fewer input tokens, without
-loss of factual content or reasoning accuracy.
+An open-source information optimisation framework that studies how lossless structured
+representations affect language-model accuracy, token consumption and inference economics.
 
-**Status: research in progress.** All numbers in this repository are produced by the code
-in it and are traceable to `results/`. The authoritative documents are:
+## The problem
 
-- `research/LITERATURE_REVIEW.md`, `research/PRIOR_ART.md`, `research/RESEARCH_GAPS.md`,
-  `research/THEORETICAL_LIMITS.md` — prior art and theory
-- `research/HYPOTHESES.md` — hypotheses and their status
-- `research/EXPERIMENTS.md` — experiment registry (id → config → result)
-- `research/FAILURES.md` — negative findings
-- `research/DISCOVERIES.md` — evidence-supported findings
-- `research/RESEARCH_LOG.md` — chronological decisions
+When tabular data is sent to a language model as JSON, 40--56% of the tokens are structural
+syntax (quotes, braces, commas, per-object key slots), not data. Conventional delimited
+encodings recover a large share of that overhead, and rule-based encodings (defaults plus
+exceptions) can compress further. But token savings are not free: if a compressed
+representation forces the model to reconstruct values it can no longer read directly, the
+reconstruction cost lands in output tokens and accuracy.
 
-## Scope and non-goals
+The question Entropy42 asks is precise: **at equal information, which lossless
+representation gives the lowest cost per correct answer at realistic output/input price
+ratios?**
 
-This is *not* a product. It is an experimental framework with a reference codec set,
-a reproducible benchmark on synthetic and (where licensed) public data, and an
-evaluation harness that measures **actual tokenizer counts** and, where an API budget
-is explicitly configured, **actual model comprehension**.
+## What Entropy42 does
 
-The central methodological commitments:
+- Ships a set of lossless codecs for flat scalar tables: typed CSV, OFFU V2, minified JSON,
+  plus experimental codecs (CIC, OFFU V3, delta, dict, RLE, compact).
+- Provides a frozen selector that chooses the cheapest row-aligned representation per table
+  (typed CSV | OFFU V2 | minified JSON) with an exact round-trip check.
+- Reports token counts, cost per correct answer, and accuracy from a reproducible benchmark
+  built on live model trials across seven experiments (E20--E24).
+- Documents every negative result alongside the positive findings.
 
-1. Token count, not character count, is the metric. Character counting is treated as
-   an approximation only when explicitly labelled.
-2. Information preservation (lossless round-trip) is measured separately from reasoning
-   preservation (task accuracy). They are not assumed to be related.
-3. Every codec pays for its dictionary and decoder description in the token budget.
-4. Strong baselines are implemented fairly: minified JSON and CSV are computed exactly,
-   not beaten against straw versions.
-5. Negative results are written down.
+## What Entropy42 does not do
 
-## Layout
+- It does not model accuracy or reliability. The selector minimises prompt tokens only; it
+  does not predict whether the model will answer correctly.
+- It does not guarantee accuracy equivalence. Perfect scores on synthetic tables are ceiling
+  effects, not evidence of equal accuracy at scale.
+- It does not publish on PyPI yet. Install from source for now.
+- It does not ship the hybrid/numerical variants from E24-B (composed hybrid OFFU, offsets,
+  frame-of-reference): all lost accuracy in evaluation.
 
-```
-src/entropy42/
-  codecs/        # compressor/decompressor interfaces + implementations
-  tokenizers/    # tiktoken families + estimation fallback
-  datasets/      # synthetic generators + loaders, frozen snapshot manifests
-  evaluators/    # deterministic task + round-trip evaluation
-  models/        # API adapters (disabled unless budget explicitly configured)
-  experiments/   # orchestration, caching, checkpointing
-scripts/         # CLI entry points for experiments
-tests/           # unit + property-based tests
-results/         # raw outputs (git-ignored if large); summaries are tracked
-reports/         # generated tables and Pareto plots
+## Install
+
+Entropy42 requires Python 3.11+. It is not published on PyPI; install from source:
+
+```bash
+git clone https://github.com/nikhilpatidar/entropy42.git
+cd entropy42
+python -m venv .venv
+.venv/bin/pip install -e .
 ```
 
 ## Quickstart
 
-```bash
-uv venv .venv && uv pip install --python .venv/bin/python -e ".[dev]"
-.venv/bin/python -m pytest -q
-.venv/bin/python scripts/run_tokenizer_bench.py --config configs/tokenizer_bench_v1.json
+```python
+from entropy42 import optimize, decompress
+
+data = [
+    {"id": 1, "name": "Alice", "status": "active", "score": 92.5},
+    {"id": 2, "name": "Bob", "status": "inactive", "score": 67.3},
+    {"id": 3, "name": "Carol", "status": "active", "score": 88.1},
+]
+
+result = optimize(data, format="auto")
+
+print(f"Format chosen:  {result.format}")
+print(f"Input tokens:   {result.input_tokens}")
+print(f"Source tokens:  {result.source_tokens}")
+print(f"Ratio:          {result.ratio:.3f}")
+print(f"Experimental:   {result.experimental}")
+
+# Verify round-trip
+restored = decompress(result.payload, format=result.format)
+assert restored == data, "Round-trip failed"
 ```
 
-## Reproducing
+`optimize` tries each supported representation, verifies exact round-trip, and returns the
+one with the fewest prompt tokens. The selector does not model accuracy or reliability -- it
+chooses on token cost alone.
 
-See `docs/REPRODUCTION.md` for exact commands, versions, and expected artefacts.
+## CLI
 
-## Licence
+```bash
+# Compress with the automatic selector
+entropy42 optimize examples/data/users.json
 
-MIT (see `LICENSE`). Datasets are synthetic or explicitly licensed; see
-`datasets/SOURCES.md`.
+# Compress with a specific format
+entropy42 compress examples/data/users.json --format offu_v2
+
+# Decompress
+entropy42 decompress payload.txt --format offu_v2
+
+# Compare all representations
+entropy42 compare examples/data/users.json
+
+# Run the benchmark summary
+entropy42 benchmark
+
+# JSON output
+entropy42 optimize examples/data/users.json --json
+
+# Use a different tokenizer
+entropy42 optimize examples/data/users.json --tokenizer o200k
+```
+
+## Architecture
+
+```
+src/entropy42/
+  codecs/          Codec implementations (CSV, OFFU V2, JSON, CIC, etc.)
+  tokenizers/      tiktoken encoding wrappers
+  datasets/        Synthetic generators and loaders
+  evaluators/      Comprehension scoring and statistics
+  models/          API adapters (disabled unless budget is configured)
+  experiments/     Benchmark orchestration
+  optimize.py      Selector: picks cheapest round-trip-verified representation
+  cli.py           Command-line interface
+  registry.py      Codec name-to-class mapping
+  prompt.py        Shared prompt template for comprehension evaluation
+scripts/           Experiment runners, benchmark exporter
+tests/             Unit and property-based tests (158+ tests)
+results/           Trial stores (JSONL), reconciled analyses
+reports/           Experiment reports (E20--E24)
+site/              Static website with benchmark explorer
+datasets/          Frozen case sets and protocol hashes
+docs/              Documentation pages
+```
+
+## Benchmark summary
+
+Numbers are generated from `site/data/benchmark.json` by `scripts/export_benchmark.py`.
+They reflect **relative price units per million tokens**, not vendor prices. Absolute dollar
+equivalents are lower bounds because responses billed without captured usage are counted as
+failures with zero recorded tokens.
+
+**E20** (1,680 trials, 120 cases x 7 representations x 2 models): At equal information,
+CIC is cheaper per completion than JSON but less accurate (paired -0.133 [-0.217, -0.058] on
+deepseek). OFFU V2 and typed CSV are cheaper and more accurate than CIC.
+
+**E23** (672 trials, 48 fresh cases x 7 representations x 2 models): Reproduces E20 on fresh
+seeds. `cic_explicit` (all columns raw) collapses to 0.33/0.31, confirming that row alignment,
+not compression, carries comprehension.
+
+**E24-B** (416 trials, 24 cases x 14 representations x 2 models): OFFU V2 is the only
+representation cheaper than typed CSV per correct answer at equal accuracy (r=5: 0.0048 vs
+0.0059 deepseek, 0.0045 vs 0.0055 qwen), conditional on default-structured tables. Every new
+primitive variant (inverted dict, grouped ranges, offsets, frame-of-reference) costs more.
+
+**E24-Selection** (128 trials, 16 fresh cases x 4 representations x 2 models): The frozen
+selector matches CSV on accuracy (16/16 both arms) and beats it on cost per correct answer
+(r=5: -0.0007 [-0.0013, -0.0001] deepseek, -0.0006 [-0.0011, -0.0001] qwen). Saving is
+input-side only; at r=50 typed CSV retakes the lead.
+
+## Research findings
+
+Five independently supported findings from the E24 phase:
+
+1. **Row alignment carries comprehension** (E24-A): representations that remove rows from the
+   prompt lose accumulation questions; representations that keep every row do not.
+2. **Reconstruction cost is billed as output tokens** (E24-B): every primitive that requires
+   the model to rebuild values from a base/stream added output tokens, and at r >= 5 that
+   outweighed its input saving.
+3. **Per-column compression evidence does not compose** (E24-B): the hybrid built from
+   individually supported primitives answered 9/24 because it omitted every column at once.
+4. **Explicit defaults-with-exceptions are readable; implicit streams are not** (E24-A/B):
+   default+exception layouts kept accuracy at 13--15% fewer payload tokens; index streams,
+   offsets and frame-of-reference did not.
+5. **OFFU V2 beats typed CSV on default-structured tables, and only there** (E24-B,
+   E24-Selection): the win is real, reproducible on fresh cases, ~18--20% at r=5, and
+   reverses on tables whose digits are already incompressible.
+
+### Negative results
+
+The following were tested and **not supported**:
+
+- That CIC improves comprehension or is a general efficiency upgrade (B partially supported,
+  C/D/E not supported).
+- That the semantic candidate (readable defaults+exceptions) improves on OFFU V2 (it is at
+  parity but costs +235/+517 more tokens per matched success).
+- That anchors help (E24-A: periodic anchoring is worse than bare column lists).
+- That the composed hybrid OFFU carrier works (9/24, 62% truncated or errored).
+
+## Limitations
+
+- **Ceiling effects.** Perfect 16/16 and 24/24 scores are ceilings on synthetic tables, not
+  evidence of equal accuracy at scale.
+- **Synthetic tables.** All evaluation uses synthetic schemas with one instruction template.
+- **Two relay endpoints** with unverified served identity (the relay could route to any
+  backend; see `reports/RELAY_METADATA.md`).
+- **Missing usage.** Failed requests have no reported usage; token totals are lower bounds.
+- **Relative prices.** Cost figures use relative units, not vendor prices. Cache coverage is
+  ~16%, so absolute costs are upper bounds.
+
+## Reproducibility
+
+All benchmark numbers are traceable to trial stores under `results/live/` and are exported by:
+
+```bash
+.venv/bin/python scripts/export_benchmark.py
+```
+
+The test suite covers codec round-trips, property-based adversarial inputs, selector
+correctness, and benchmark integrity. Run with:
+
+```bash
+.venv/bin/python -m pytest -q
+```
+
+## Links
+
+- [Website](https://nikhilpatidar.github.io/entropy42/) -- interactive benchmark explorer
+- [Installation guide](docs/installation.md)
+- [Quickstart](docs/quickstart.md)
+- [Python API](docs/python-api.md)
+- [CLI reference](docs/cli.md)
+- [Codecs](docs/codecs.md)
+- [Examples](docs/examples.md)
+- [Benchmarks](docs/benchmarks.md)
+- [Reproducibility](docs/reproducibility.md)
+- [FAQ](docs/faq.md)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, testing, and style guidelines.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

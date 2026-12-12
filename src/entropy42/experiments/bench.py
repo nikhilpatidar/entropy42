@@ -8,11 +8,11 @@ Design rules honoured here:
   failure is recorded as an error, never silently dropped.
 * Results are written as JSON with a config hash so reruns are traceable.
 """
+
 from __future__ import annotations
 
 import hashlib
 import json
-import os
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -26,8 +26,8 @@ from entropy42.codecs import (
     DictCodec,
     MinifiedJSON,
     OffuCodec,
-    RLECodec,
     RawJSON,
+    RLECodec,
     TypedCSV,
 )
 from entropy42.codecs.base import Fidelity
@@ -82,8 +82,12 @@ def _roundtrip_ok(doc: Any, dec: Any) -> bool:
                 # CSV decode yields strings; compare against the rendered scalar.
                 if k in b and b[k] == v:
                     continue
-                if k in b and isinstance(b[k], str) and isinstance(v, (int, float, bool)) \
-                        and b[k] == json.dumps(v):
+                if (
+                    k in b
+                    and isinstance(b[k], str)
+                    and isinstance(v, (int, float, bool))
+                    and b[k] == json.dumps(v)
+                ):
                     continue
                 return False
         return True
@@ -109,9 +113,16 @@ def benchmark(
                 try:
                     enc = codec.encode(ds.doc)
                 except ValueError as exc:
-                    out.append(Cell(ds_name, codec_name, enc_alias, ok=False,
-                                    raw_json_tokens=raw_tokens,
-                                    error=f"encode refused: {exc}"))
+                    out.append(
+                        Cell(
+                            ds_name,
+                            codec_name,
+                            enc_alias,
+                            ok=False,
+                            raw_json_tokens=raw_tokens,
+                            error=f"encode refused: {exc}",
+                        )
+                    )
                     continue
                 encode_ms = (time.perf_counter() - start) * 1000
                 start = time.perf_counter()
@@ -119,31 +130,42 @@ def benchmark(
                 if codec.fidelity == Fidelity.LOSSLESS:
                     try:
                         rt_ok = _roundtrip_ok(ds.doc, codec.decode(enc.payload))
-                    except Exception as exc:  # noqa: BLE001 - recorded, not swallowed
+                    except Exception as exc:
                         rt_ok = False
-                        out.append(Cell(ds_name, codec_name, enc_alias, ok=False,
-                                        payload_tokens=counter.count(enc.payload),
-                                        raw_json_tokens=raw_tokens,
-                                        error=f"decode failed: {exc}"))
+                        out.append(
+                            Cell(
+                                ds_name,
+                                codec_name,
+                                enc_alias,
+                                ok=False,
+                                payload_tokens=counter.count(enc.payload),
+                                raw_json_tokens=raw_tokens,
+                                error=f"decode failed: {exc}",
+                            )
+                        )
                         continue
                 decode_ms = (time.perf_counter() - start) * 1000
                 payload_tokens = counter.count(enc.payload)
                 legend_tokens = counter.count(enc.legend) if enc.legend else 0
-                out.append(Cell(
-                    dataset=ds_name,
-                    codec=codec_name,
-                    encoding=enc_alias,
-                    ok=True,
-                    payload_tokens=payload_tokens,
-                    legend_tokens=legend_tokens,
-                    payload_bytes=len(enc.payload.encode("utf-8")),
-                    raw_json_tokens=raw_tokens,
-                    ratio_vs_raw_json=round(payload_tokens / raw_tokens, 4) if raw_tokens else 0.0,
-                    roundtrip_ok=rt_ok,
-                    encode_ms=round(encode_ms, 3),
-                    decode_ms=round(decode_ms, 3),
-                    meta=enc.meta,
-                ))
+                out.append(
+                    Cell(
+                        dataset=ds_name,
+                        codec=codec_name,
+                        encoding=enc_alias,
+                        ok=True,
+                        payload_tokens=payload_tokens,
+                        legend_tokens=legend_tokens,
+                        payload_bytes=len(enc.payload.encode("utf-8")),
+                        raw_json_tokens=raw_tokens,
+                        ratio_vs_raw_json=round(payload_tokens / raw_tokens, 4)
+                        if raw_tokens
+                        else 0.0,
+                        roundtrip_ok=rt_ok,
+                        encode_ms=round(encode_ms, 3),
+                        decode_ms=round(decode_ms, 3),
+                        meta=enc.meta,
+                    )
+                )
     return out
 
 
@@ -158,8 +180,11 @@ def save_results(cfg: dict[str, Any], cells: list[Cell], tag: str = "") -> Path:
     RESULTS.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%Y%m%dT%H%M%S")
     path = RESULTS / f"{stamp}{('-' + tag) if tag else ''}-{config_hash(cfg)}.json"
-    payload = {"config": cfg, "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
-               "cells": [c.to_dict() for c in cells]}
+    payload = {
+        "config": cfg,
+        "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "cells": [c.to_dict() for c in cells],
+    }
     path.write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding="utf-8")
     return path
 
@@ -191,7 +216,9 @@ def summarise(cells: list[Cell], encoding: str | None = None) -> str:
                 cells_row.append(f"{'refused/err':>22}")
             else:
                 mark = "" if c.roundtrip_ok or c.codec not in LOSSLESS_ONLY else " (!)"
-                cells_row.append(f"{c.payload_tokens:>10} {c.ratio_vs_raw_json:6.2f}{mark:>3}".rjust(22))
+                cells_row.append(
+                    f"{c.payload_tokens:>10} {c.ratio_vs_raw_json:6.2f}{mark:>3}".rjust(22)
+                )
         lines.append("| " + codec.ljust(width) + " | " + " | ".join(cells_row) + " |")
     return "\n".join(lines) + "\n"
 

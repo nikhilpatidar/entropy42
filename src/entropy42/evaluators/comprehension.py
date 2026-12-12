@@ -13,6 +13,7 @@ API-reported input/output tokens when available, latency, and the configuration 
 Artifacts carry `"mode": "mock" | "live"`. Mock results are plumbing tests and must never be
 reported as comprehension evidence; the writer enforces a distinct directory for them.
 """
+
 from __future__ import annotations
 
 import json
@@ -36,12 +37,10 @@ from entropy42.datasets import Dataset
 from entropy42.evaluators.scoring import score
 from entropy42.evaluators.stats import bootstrap_accuracy_diff, mcnemar, wilson_ci
 from entropy42.models.base import ModelClient
-from entropy42.tokenizers import get_counter
 
 RESULTS = Path(__file__).resolve().parents[3] / "results"
 
-from entropy42.prompt import PROMPT_TEMPLATE, assemble_prompt  # noqa: E402
-
+from entropy42.prompt import assemble_prompt
 
 MOCK_LEGEND_NOTE = ""
 
@@ -106,12 +105,15 @@ def build_codec(name: str, counter: Any = None) -> Codec:
     if name == "auto":
         from entropy42.codecs.auto import AutoCodec
 
-        return AutoCodec({
-            "minjson": MinifiedJSON(),
-            "compact": CompactTable(),
-            "offu_v1": OffuCodec(0.85),
-            "offu_v2": build_codec("offu_v2", counter),
-        }, counter=counter)
+        return AutoCodec(
+            {
+                "minjson": MinifiedJSON(),
+                "compact": CompactTable(),
+                "offu_v1": OffuCodec(0.85),
+                "offu_v2": build_codec("offu_v2", counter),
+            },
+            counter=counter,
+        )
     if name == "cic":
         from entropy42.codecs.cic import CIC
 
@@ -182,17 +184,26 @@ def run_single(
         latency = (time.perf_counter() - t0) * 1000
         s = score(q.kind, q.answer, text)
         return Trial(
-            dataset=ds.name, condition=cond.name, question=q.q, expected=q.answer,
-            kind=q.kind, answer_text=text[:4000], correct=s.correct,
-            parse_failure=s.parse_failure, prompt_tokens=prompt_tokens,
-            input_tokens=resp.input_tokens, output_tokens=resp.output_tokens,
-            cached_input_tokens=int((getattr(resp, "meta", {}) or {})
-                                    .get("cached_input_tokens", 0) or 0),
-            latency_ms=round(latency, 2), tool_calls=tool_calls,
+            dataset=ds.name,
+            condition=cond.name,
+            question=q.q,
+            expected=q.answer,
+            kind=q.kind,
+            answer_text=text[:4000],
+            correct=s.correct,
+            parse_failure=s.parse_failure,
+            prompt_tokens=prompt_tokens,
+            input_tokens=resp.input_tokens,
+            output_tokens=resp.output_tokens,
+            cached_input_tokens=int(
+                (getattr(resp, "meta", {}) or {}).get("cached_input_tokens", 0) or 0
+            ),
+            latency_ms=round(latency, 2),
+            tool_calls=tool_calls,
             truncated=bool(getattr(resp, "meta", {}).get("truncated", False)),
             meta=dict(getattr(resp, "meta", {}) or {}),
         )
-    except Exception as exc:  # noqa: BLE001 - recorded per trial, never swallowed silently
+    except Exception as exc:
         # A budget/session stop is not an observation: re-raise so the runner stops and the
         # trial is re-scheduled later, instead of writing a fake trial record.
         from entropy42.models.base import PreRequestError
@@ -201,12 +212,21 @@ def run_single(
         if isinstance(exc, (QuotaExhausted, PreRequestError)):
             raise
         return Trial(
-            dataset=ds.name, condition=cond.name, question=q.q, expected=q.answer,
-            kind=q.kind, answer_text="", correct=False, parse_failure=True,
-            prompt_tokens=prompt_tokens, input_tokens=0, output_tokens=0,
+            dataset=ds.name,
+            condition=cond.name,
+            question=q.q,
+            expected=q.answer,
+            kind=q.kind,
+            answer_text="",
+            correct=False,
+            parse_failure=True,
+            prompt_tokens=prompt_tokens,
+            input_tokens=0,
+            output_tokens=0,
             cached_input_tokens=0,
             latency_ms=round((time.perf_counter() - t0) * 1000, 2),
-            tool_calls=tool_calls, error=f"{type(exc).__name__}: {exc}",
+            tool_calls=tool_calls,
+            error=f"{type(exc).__name__}: {exc}",
             meta={"exception": type(exc).__name__},
         )
 
@@ -235,24 +255,28 @@ def summarise(trials: list[Trial]) -> list[dict[str, Any]]:
         k = sum(1 for t in ok if t.correct)
         pf = sum(1 for t in ok if t.parse_failure)
         lo, hi = wilson_ci(k, len(ok))
-        out.append({
-            "condition": cond,
-            "n": n,
-            "errors": len(errors),
-            "truncated": len(truncated),
-            "n_scored": len(ok),
-            "correct": k,
-            "accuracy": round(k / len(ok), 4) if ok else None,
-            "ci95": [round(lo, 4), round(hi, 4)] if ok else None,
-            "accuracy_all_trials": round(k / n, 4) if n else None,
-            "parse_failures": pf,
-            "mean_prompt_tokens": round(sum(t.prompt_tokens for t in ts) / n, 1) if n else 0,
-            "mean_output_tokens": round(
-                sum(t.output_tokens for t in ts) / len(ok), 1) if ok else 0,
-            "mean_latency_ms": round(sum(t.latency_ms for t in ts) / n, 1) if n else 0,
-            "cost_per_correct_prompt_tokens": round(
-                sum(t.prompt_tokens for t in ok) / k, 1) if k else None,
-        })
+        out.append(
+            {
+                "condition": cond,
+                "n": n,
+                "errors": len(errors),
+                "truncated": len(truncated),
+                "n_scored": len(ok),
+                "correct": k,
+                "accuracy": round(k / len(ok), 4) if ok else None,
+                "ci95": [round(lo, 4), round(hi, 4)] if ok else None,
+                "accuracy_all_trials": round(k / n, 4) if n else None,
+                "parse_failures": pf,
+                "mean_prompt_tokens": round(sum(t.prompt_tokens for t in ts) / n, 1) if n else 0,
+                "mean_output_tokens": round(sum(t.output_tokens for t in ts) / len(ok), 1)
+                if ok
+                else 0,
+                "mean_latency_ms": round(sum(t.latency_ms for t in ts) / n, 1) if n else 0,
+                "cost_per_correct_prompt_tokens": round(sum(t.prompt_tokens for t in ok) / k, 1)
+                if k
+                else None,
+            }
+        )
     return out
 
 
@@ -282,28 +306,44 @@ def paired_report(trials: list[Trial], baseline: str = "csv") -> list[dict[str, 
         b = [base[k] for k in keys]
         mres = mcnemar(a, b, cond, baseline)
         point, lo, hi = bootstrap_accuracy_diff(a, b, seed=0)
-        out.append({
-            "condition": cond, "baseline": baseline, "n_pairs": len(keys),
-            "a_only": mres.a_only, "b_only": mres.b_only,
-            "accuracy_diff": round(point, 4),
-            "diff_ci95": [round(lo, 4), round(hi, 4)],
-            "mcnemar_p": None if mres.p_value is None else round(mres.p_value, 6),
-        })
+        out.append(
+            {
+                "condition": cond,
+                "baseline": baseline,
+                "n_pairs": len(keys),
+                "a_only": mres.a_only,
+                "b_only": mres.b_only,
+                "accuracy_diff": round(point, 4),
+                "diff_ci95": [round(lo, 4), round(hi, 4)],
+                "mcnemar_p": None if mres.p_value is None else round(mres.p_value, 6),
+            }
+        )
     return out
 
 
-def save(trials: list[Trial], summary: list[dict[str, Any]], paired: list[dict[str, Any]],
-         config: dict[str, Any], mode: str) -> Path:
+def save(
+    trials: list[Trial],
+    summary: list[dict[str, Any]],
+    paired: list[dict[str, Any]],
+    config: dict[str, Any],
+    mode: str,
+) -> Path:
     tag = "mock" if mode == "mock" else "live"
     directory = RESULTS / tag
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / f"{time.strftime('%Y%m%dT%H%M%S')}-e3.json"
-    path.write_text(json.dumps({
-        "mode": mode,
-        "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "config": config,
-        "summary": summary,
-        "paired": paired,
-        "trials": [asdict(t) for t in trials],
-    }, indent=1), encoding="utf-8")
+    path.write_text(
+        json.dumps(
+            {
+                "mode": mode,
+                "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                "config": config,
+                "summary": summary,
+                "paired": paired,
+                "trials": [asdict(t) for t in trials],
+            },
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
     return path

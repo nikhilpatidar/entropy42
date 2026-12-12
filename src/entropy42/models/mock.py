@@ -7,9 +7,9 @@ Behaviour: answers correctly only when the *expected* answer appears verbatim in
 mapping the runner supplies; otherwise returns a plausible wrong answer. This deliberately
 produces partial accuracy so the scoring path is exercised.
 """
+
 from __future__ import annotations
 
-import time
 from dataclasses import dataclass, field
 
 from entropy42.models.base import Response

@@ -1,6 +1,6 @@
 from entropy42.evaluators.comprehension import (
-    Condition,
     DEFAULT_CONDITIONS,
+    Condition,
     Trial,
     assemble_prompt,
     build_codec,

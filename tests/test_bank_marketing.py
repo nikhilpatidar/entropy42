@@ -3,6 +3,7 @@
 The dataset is not committed (personal data), so these tests must pass in a clean checkout by
 being skipped, and must exercise the loader when data is present.
 """
+
 from __future__ import annotations
 
 import pytest

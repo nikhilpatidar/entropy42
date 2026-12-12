@@ -30,6 +30,7 @@ must produce exactly `n` values and counts are checked before expansion.
 Selection: greedy per column, then an optional 1-opt local search, both measured on the
 complete payload (tokenization is not additive across boundaries).
 """
+
 from __future__ import annotations
 
 from collections import Counter
@@ -99,10 +100,15 @@ class CIC(Codec):
     name = "cic"
     fidelity = Fidelity.LOSSLESS
 
-    def __init__(self, counter: Any = None, shared_dicts: bool = True,
-                 local_search: bool = True, int_modes: bool = True,
-                 allowed: tuple[str, ...] | None = None,
-                 plain_dicts: bool = False) -> None:
+    def __init__(
+        self,
+        counter: Any = None,
+        shared_dicts: bool = True,
+        local_search: bool = True,
+        int_modes: bool = True,
+        allowed: tuple[str, ...] | None = None,
+        plain_dicts: bool = False,
+    ) -> None:
         # `allowed` restricts the mode set, which gives a fair "conventional column-wise"
         # baseline (raw/dict/rle/delta only) to compare the rule modes against.
         self.allowed = allowed
@@ -113,8 +119,11 @@ class CIC(Codec):
         # plain_dicts: emit dictionary words literally (readable) instead of
         # percent-encoded; removes no information and is verified by round-trip.
         self.plain_dicts = plain_dicts
-        self.name = "cic" if (shared_dicts and local_search) else (
-            "cic_noshared" if not shared_dicts else "cic_nosearch")
+        self.name = (
+            "cic"
+            if (shared_dicts and local_search)
+            else ("cic_noshared" if not shared_dicts else "cic_nosearch")
+        )
 
     # ------------------------------------------------------------------ cost
     def _cost(self, payload: str) -> int:
@@ -132,7 +141,7 @@ class CIC(Codec):
         if mode == "const":
             if not vals:
                 return None
-            if len({ (type(v).__name__, v) for v in vals }) != 1:
+            if len({(type(v).__name__, v) for v in vals}) != 1:
                 return None
             return "const " + _q(vals[0])
         if mode == "dict":
@@ -141,8 +150,11 @@ class CIC(Codec):
             if key in dicts:
                 words = dicts[key]
             else:
-                words = [w for w, _ in Counter(texts).most_common()
-                         if len(w) <= 24 and texts.count(w) >= 2]
+                words = [
+                    w
+                    for w, _ in Counter(texts).most_common()
+                    if len(w) <= 24 and texts.count(w) >= 2
+                ]
                 dicts[key] = words
             if not words:
                 return None
@@ -151,8 +163,12 @@ class CIC(Codec):
                 return None
             if len(words) >= n:
                 return None  # dictionary cannot pay when every value is unique
-            return ("dict " + ",".join(_plain(w) if self.plain_dicts else _q(w) for w in words)
-                    + "#" + SP.join(str(idx[t]) for t in texts))
+            return (
+                "dict "
+                + ",".join(_plain(w) if self.plain_dicts else _q(w) for w in words)
+                + "#"
+                + SP.join(str(idx[t]) for t in texts)
+            )
         if mode == "rle":
             runs: list[tuple[int, str]] = []
             for v in vals:
@@ -172,10 +188,12 @@ class CIC(Codec):
             freq = top[1]
             if freq / n < 0.5:
                 return None
-            exc = [(i + 1, v) for i, v in enumerate(vals)
-                   if (type(v).__name__, v) != (type(default).__name__, default)]
-            return ("deflt " + _q(default) + " "
-                    + SP.join(f"{i}={_q(v)}" for i, v in exc)).strip()
+            exc = [
+                (i + 1, v)
+                for i, v in enumerate(vals)
+                if (type(v).__name__, v) != (type(default).__name__, default)
+            ]
+            return ("deflt " + _q(default) + " " + SP.join(f"{i}={_q(v)}" for i, v in exc)).strip()
         if mode in ("delta", "seq") or mode.startswith("dadelta"):
             if not self.int_modes:
                 return None
@@ -191,7 +209,7 @@ class CIC(Codec):
                 return None
             k = None
             if mode.startswith("dadelta"):
-                k = int(mode[len("dadelta"):]) if mode[len("dadelta"):] else None
+                k = int(mode[len("dadelta") :]) if mode[len("dadelta") :] else None
                 if k is None or k < 2:
                     return None
             prev: int | None = None
@@ -210,8 +228,9 @@ class CIC(Codec):
             return head + " " + SP.join(out)
         return None
 
-    def _decode_mode(self, col: str, mode: str, body: str, n: int,
-                     types: dict[str, str]) -> list[Any]:
+    def _decode_mode(
+        self, col: str, mode: str, body: str, n: int, types: dict[str, str]
+    ) -> list[Any]:
         if mode == "raw":
             vals = split_row(body, SP) if body else []
             if len(vals) != n:
@@ -273,7 +292,7 @@ class CIC(Codec):
                 raise ValueError(f"{col}: delta expects {n} values, got {len(parts)}")
             k = None
             if mode.startswith("dadelta"):
-                k = int(mode[len("dadelta"):])
+                k = int(mode[len("dadelta") :])
             out: list[int] = []
             prev: int | None = None
             for i, p in enumerate(parts):
@@ -290,8 +309,13 @@ class CIC(Codec):
     def _mode_line(col: str, typ: str, mode: str, body: str) -> str:
         return f"{col}:{typ} {mode} {body}".rstrip(" ")
 
-    def _payload(self, doc: list[dict], cols: list[str], types: dict[str, str],
-                 chosen: dict[str, tuple[str, str]]) -> str:
+    def _payload(
+        self,
+        doc: list[dict],
+        cols: list[str],
+        types: dict[str, str],
+        chosen: dict[str, tuple[str, str]],
+    ) -> str:
         head = f"@cic n={len(doc)}" + ("" if self.shared_dicts else " shared=0")
         lines = [head]
         for c in cols:
@@ -365,10 +389,11 @@ class CIC(Codec):
                     chosen[c] = keep
 
         legend = CIC_LEGEND
-        return EncodeResult(payload=best, legend=legend,
-                            meta={"n_rows": n,
-                                  "modes": {c: chosen[c][0] for c in cols},
-                                  "tokens": best_cost})
+        return EncodeResult(
+            payload=best,
+            legend=legend,
+            meta={"n_rows": n, "modes": {c: chosen[c][0] for c in cols}, "tokens": best_cost},
+        )
 
     # ------------------------------------------------------------------ decode
     def decode(self, payload: str) -> list[dict[str, Any]]:

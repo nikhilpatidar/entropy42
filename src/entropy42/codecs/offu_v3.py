@@ -7,6 +7,7 @@ or on every k-th row — so references to an id do not require positional infere
 The transform is applied to V2's payload and inverted on decode, so V2's grammar stays the
 single source of truth. Both variants remain lossless.
 """
+
 from __future__ import annotations
 
 from typing import Any
@@ -21,8 +22,9 @@ class OffuV3(Codec):
     name = "offu_v3"
     fidelity = Fidelity.LOSSLESS
 
-    def __init__(self, counter: Any = None, anchor_every: int | None = None,
-                 label: str = "ids") -> None:
+    def __init__(
+        self, counter: Any = None, anchor_every: int | None = None, label: str = "ids"
+    ) -> None:
         self.inner = OffuV2(counter=counter)
         self.anchor_every = anchor_every  # None => id on every row
         self.label = label
@@ -57,13 +59,17 @@ class OffuV3(Codec):
             out.append(line)
         out[0] = out[0].replace("@v2 ", "@v3 ", 1)
         legend = res.legend
-        extra = ("Rows carry their id after `R ` (anchors after `A `); "
-                 "every row's id is explicit." if self.anchor_every is None else
-                 f"Rows are numbered from 1; every {self.anchor_every}st row carries its id after `A `.")
+        extra = (
+            "Rows carry their id after `R ` (anchors after `A `); every row's id is explicit."
+            if self.anchor_every is None
+            else f"Rows are numbered from 1; every {self.anchor_every}st row carries its id after `A `."
+        )
         legend = (legend + " " + extra).strip()
-        return EncodeResult(payload=NL.join(out), legend=legend,
-                            meta={**res.meta, "v3": True,
-                                  "anchor_every": self.anchor_every})
+        return EncodeResult(
+            payload=NL.join(out),
+            legend=legend,
+            meta={**res.meta, "v3": True, "anchor_every": self.anchor_every},
+        )
 
     def decode(self, payload: str) -> Any:
         if not payload.startswith("@v3 "):

@@ -5,6 +5,7 @@ line-dictionary codec: unique lines get ids, the body is a run-length list of id
 lines repeat (logs, diffs, boilerplate) and costs extra when they do not — which is exactly the
 kind of failure this project must report.
 """
+
 from __future__ import annotations
 
 from typing import Any
@@ -67,9 +68,10 @@ class ColumnarLines(Codec):
         if not rows:
             raise ValueError("empty document")
         enc = self._portfolio().encode(rows)
-        return EncodeResult(payload=enc.payload,
-                            meta={"n_lines": len(rows), "n_fields": self.n_fields,
-                                  "inner": enc.meta.get("chosen")})
+        return EncodeResult(
+            payload=enc.payload,
+            meta={"n_lines": len(rows), "n_fields": self.n_fields, "inner": enc.meta.get("chosen")},
+        )
 
     def decode(self, payload: str) -> str:
         rows = self._portfolio().decode(payload)
@@ -127,8 +129,9 @@ class LineDedup(Codec):
             parts.append(f"{i + 1}-{j + 1}:{ids[i]}" if j > i else f"{i + 1}:{ids[i]}")
             i = j + 1
         out.append("I " + " ".join(parts))
-        return EncodeResult(payload=NL.join(out),
-                            meta={"n_lines": len(lines), "n_unique": len(uniq)})
+        return EncodeResult(
+            payload=NL.join(out), meta={"n_lines": len(lines), "n_unique": len(uniq)}
+        )
 
     def decode(self, payload: str) -> str:
         lines = payload.split(NL)
@@ -136,7 +139,7 @@ class LineDedup(Codec):
             raise ValueError("missing @lines header")
         fields = dict(p.split("=", 1) for p in lines[0][7:].split(" ") if "=" in p)
         n, u = int(fields["n"]), int(fields["u"])
-        table = lines[1:1 + u]
+        table = lines[1 : 1 + u]
         if len(table) != u:
             raise ValueError("truncated line table")
         uniq = []
@@ -147,7 +150,7 @@ class LineDedup(Codec):
             uniq.append(text)
         if len(uniq) != u:
             raise ValueError("table size mismatch")
-        body = lines[1 + u:]
+        body = lines[1 + u :]
         if len(body) != 1 or not body[0].startswith("I "):
             raise ValueError("missing index line")
         out: list[str] = []

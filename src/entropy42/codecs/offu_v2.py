@@ -25,6 +25,7 @@ Grammar (self-contained)::
 
 Row keys in `X` lines are 1-based row numbers. Values are escaped for a space-delimited list.
 """
+
 from __future__ import annotations
 
 from collections import Counter
@@ -34,7 +35,6 @@ from urllib.parse import quote, unquote
 from entropy42.codecs.base import Codec, EncodeResult, Fidelity
 from entropy42.codecs.tabular import (
     column_type,
-    escape,
     fmt_scalar,
     is_flat_table,
     parse_scalar,
@@ -82,8 +82,9 @@ class OffuV2(Codec):
         """
         return quote(fmt_scalar(v), safe="~_.-")
 
-    def _encode_with(self, doc: list[dict], cols: list[str], types: dict[str, str],
-                     defaults: dict[str, Any]) -> tuple[str, str]:
+    def _encode_with(
+        self, doc: list[dict], cols: list[str], types: dict[str, str], defaults: dict[str, Any]
+    ) -> tuple[str, str]:
         n = len(doc)
         id_range = _contiguous_ids([r.get("id") for r in doc]) if "id" in cols else None
         explicit = [c for c in cols if c not in defaults and not (c == "id" and id_range)]
@@ -104,7 +105,8 @@ class OffuV2(Codec):
         for c, v in defaults.items():
             # rows (1-based) whose value differs from the default
             diffs: list[tuple[int, Any]] = [
-                (i + 1, r[c]) for i, r in enumerate(doc)
+                (i + 1, r[c])
+                for i, r in enumerate(doc)
                 if (type(r[c]).__name__, r[c]) != (type(v).__name__, v)
             ]
             if not diffs:
@@ -130,13 +132,17 @@ class OffuV2(Codec):
             lines.append(f"X {c}: " + " ".join(parts))
 
         legend = (
-            "OFFU v2 table: `@v2 n=N` gives the row count; `id=1..N` lists a contiguous id "
-            "column; `EXPLICIT` names the columns shown per row in the `R ` body lines "
-            "(pipe-separated, in EXPLICIT order); each `DEFAULT col=value` applies to all N "
-            "rows unless overridden; each `X col: p=v ...` line lists exceptions at 1-based "
-            "row positions, `p=v` or `a-b=v` (all rows a..b share v). `key=row` means "
-            "positions are row numbers. Rows not listed are default."
-        ) if any_exc else ""
+            (
+                "OFFU v2 table: `@v2 n=N` gives the row count; `id=1..N` lists a contiguous id "
+                "column; `EXPLICIT` names the columns shown per row in the `R ` body lines "
+                "(pipe-separated, in EXPLICIT order); each `DEFAULT col=value` applies to all N "
+                "rows unless overridden; each `X col: p=v ...` line lists exceptions at 1-based "
+                "row positions, `p=v` or `a-b=v` (all rows a..b share v). `key=row` means "
+                "positions are row numbers. Rows not listed are default."
+            )
+            if any_exc
+            else ""
+        )
         return NL.join(lines), legend
 
     # ------------------------------------------------------------------ encode
@@ -179,7 +185,8 @@ class OffuV2(Codec):
             meta={
                 "defaulted": chosen,
                 "n_defaulted": len(chosen),
-                "payload_tokens": best_cost - (self.counter.count(best_legend) if best_legend else 0),
+                "payload_tokens": best_cost
+                - (self.counter.count(best_legend) if best_legend else 0),
                 "fallback_to_explicit": not chosen,
                 "n_rows": len(doc),
             },
@@ -200,7 +207,11 @@ class OffuV2(Codec):
             elif part.startswith("cls="):
                 for spec in part[4:].split(","):
                     c, sep, t = spec.partition("=")
-                    if not sep or not c or t not in {"str", "int", "float", "bool", "null", "mixed"}:
+                    if (
+                        not sep
+                        or not c
+                        or t not in {"str", "int", "float", "bool", "null", "mixed"}
+                    ):
                         raise ValueError(f"bad cls spec {spec!r}")
                     cls[c] = t
             else:
@@ -240,10 +251,8 @@ class OffuV2(Codec):
                         entries.append((int(key), int(key), unquote(val)))
                 exceptions[c] = entries
             elif in_body and line.startswith(ROW_PREFIX):
-                cells = line[len(ROW_PREFIX):]
-                rows_raw.append(
-                    split_row(cells, DELIM, expected=len(explicit)) if explicit else []
-                )
+                cells = line[len(ROW_PREFIX) :]
+                rows_raw.append(split_row(cells, DELIM, expected=len(explicit)) if explicit else [])
             elif line == "":
                 continue
             else:

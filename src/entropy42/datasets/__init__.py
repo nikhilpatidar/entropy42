@@ -2,6 +2,7 @@ from entropy42.datasets import bank_marketing
 from entropy42.datasets.synthetic import (
     Dataset,
     Query,
+    agent_state,
     all_datasets,
     build,
     cat_lookup,
@@ -9,7 +10,6 @@ from entropy42.datasets.synthetic import (
     incompressible,
     numeric_grid,
     users_defaults,
-    agent_state,
 )
 
 __all__ = [

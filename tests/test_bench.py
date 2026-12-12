@@ -4,6 +4,7 @@ These are cheap and catch the failure mode that matters most: a codec that looks
 great in the token table but silently corrupts data, or a summary that mixes
 tokenizers without labels.
 """
+
 from __future__ import annotations
 
 import pytest

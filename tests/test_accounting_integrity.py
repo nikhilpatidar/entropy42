@@ -8,6 +8,7 @@ These cover the failure modes that produced the E23 integrity events:
 
 Every test is offline and spends nothing.
 """
+
 from __future__ import annotations
 
 import json
@@ -34,16 +35,30 @@ from entropy42.tokenizers import get_counter
 
 # ---------------------------------------------------------------- helpers
 def _budget(**kw):
-    base = dict(max_attempts=100, max_weighted=1000, max_input_tokens=10_000_000,
-                max_output_tokens=1_000_000, reserve_weighted=0,
-                confirmed_by_user=True, prepaid_research=True)
+    base = dict(
+        max_attempts=100,
+        max_weighted=1000,
+        max_input_tokens=10_000_000,
+        max_output_tokens=1_000_000,
+        reserve_weighted=0,
+        confirmed_by_user=True,
+        prepaid_research=True,
+    )
     base.update(kw)
     return WeightedBudget(**base)
 
 
 def _usage(**kw):
-    base = dict(attempts=0, successes=0, failures=0, retries=0, weighted=0,
-                input_tokens=0, output_tokens=0, by_model={})
+    base = dict(
+        attempts=0,
+        successes=0,
+        failures=0,
+        retries=0,
+        weighted=0,
+        input_tokens=0,
+        output_tokens=0,
+        by_model={},
+    )
     base.update(kw)
     return Usage(**base)
 
@@ -68,8 +83,7 @@ def test_append_only_store_duplicates_when_two_writers_share_it(tmp_path):
 def test_two_processes_appending_concurrently_lose_nothing_and_duplicate(tmp_path):
     p = tmp_path / "concurrent.jsonl"
     ctx = mp.get_context("fork") if hasattr(mp, "get_context") else mp
-    procs = [ctx.Process(target=_append_many, args=(str(p), 60, tag))
-             for tag in ("p1", "p2")]
+    procs = [ctx.Process(target=_append_many, args=(str(p), 60, tag)) for tag in ("p1", "p2")]
     for pr in procs:
         pr.start()
     for pr in procs:
@@ -99,10 +113,18 @@ def test_single_writer_lock_release_is_idempotent(tmp_path):
 
 
 # ---------------------------------------------------------------- ledger validation
-@pytest.mark.parametrize("field,value", [
-    ("weighted", None), ("attempts", None), ("weighted", 1.5), ("attempts", "3"),
-    ("weighted", True), ("input_tokens", -1), ("by_model", {"m": None}),
-])
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("weighted", None),
+        ("attempts", None),
+        ("weighted", 1.5),
+        ("attempts", "3"),
+        ("weighted", True),
+        ("input_tokens", -1),
+        ("by_model", {"m": None}),
+    ],
+)
 def test_invalid_usage_is_rejected_before_execution(field, value):
     with pytest.raises(LedgerIntegrityError, match=field):
         _usage(**{field: value})
@@ -120,12 +142,27 @@ def test_invalid_usage_rejected_at_ledger_construction():
 
 def test_historical_null_in_history_is_rejected(tmp_path):
     ckpt = tmp_path / "exp.json"
-    ckpt.write_text(json.dumps({"usage": {
-        "attempts": 10, "weighted": 30, "successes": 9, "failures": 1, "retries": 0,
-        "input_tokens": 100, "output_tokens": 10, "by_model": {"deepseek-v4.1-flash-1017": 30},
-        "history": [{"day": "2026-12-10", "attempts": 204, "weighted": 612},
-                    {"day": "2026-12-11", "attempts": 302, "weighted": None}],
-    }, "budget": {}}))
+    ckpt.write_text(
+        json.dumps(
+            {
+                "usage": {
+                    "attempts": 10,
+                    "weighted": 30,
+                    "successes": 9,
+                    "failures": 1,
+                    "retries": 0,
+                    "input_tokens": 100,
+                    "output_tokens": 10,
+                    "by_model": {"deepseek-v4.1-flash-1017": 30},
+                    "history": [
+                        {"day": "2026-12-10", "attempts": 204, "weighted": 612},
+                        {"day": "2026-12-11", "attempts": 302, "weighted": None},
+                    ],
+                },
+                "budget": {},
+            }
+        )
+    )
     data = json.loads(ckpt.read_text())
     from entropy42.models.weighted import _validate_usage_dict
 
@@ -137,12 +174,24 @@ def test_valid_historical_entries_load(tmp_path, monkeypatch):
     import entropy42.models.weighted as W
 
     ckpt = tmp_path / "exp.json"
-    ckpt.write_text(json.dumps({"usage": {
-        "attempts": 10, "weighted": 30, "successes": 9, "failures": 1, "retries": 0,
-        "input_tokens": 100, "output_tokens": 10,
-        "by_model": {"deepseek-v4.1-flash-1017": 30},
-        "history": [{"day": "2026-12-10", "attempts": 204, "weighted": 612}],
-    }, "budget": {}}))
+    ckpt.write_text(
+        json.dumps(
+            {
+                "usage": {
+                    "attempts": 10,
+                    "weighted": 30,
+                    "successes": 9,
+                    "failures": 1,
+                    "retries": 0,
+                    "input_tokens": 100,
+                    "output_tokens": 10,
+                    "by_model": {"deepseek-v4.1-flash-1017": 30},
+                    "history": [{"day": "2026-12-10", "attempts": 204, "weighted": 612}],
+                },
+                "budget": {},
+            }
+        )
+    )
     monkeypatch.setattr(W, "CKPT_DIR", tmp_path)
     u = W.load_usage("exp")
     assert u.weighted == 30 and u.history[0]["weighted"] == 612
@@ -203,8 +252,16 @@ def test_reconstruction_matches_live_counters(tmp_path):
             led.record_success(100 * i, 10, attempt_id=aid)
     live = led.usage.to_dict()
     rebuilt = log.reconstruct().to_dict()
-    for k in ("attempts", "successes", "failures", "retries", "weighted",
-              "input_tokens", "output_tokens", "by_model"):
+    for k in (
+        "attempts",
+        "successes",
+        "failures",
+        "retries",
+        "weighted",
+        "input_tokens",
+        "output_tokens",
+        "by_model",
+    ):
         assert rebuilt[k] == live[k], k
 
 
@@ -294,7 +351,6 @@ def test_dedupe_keeps_first_copy_and_never_consults_correctness(tmp_path):
     """The merge rule is per-trial-id, first-write-wins, quarantining later copies. It must
     not pick the copy that 'looks better': accuracy then depends on which runner finished
     first, which is not a property of the representation."""
-    from scripts.dedupe_trial_store import main as dedupe_main  # noqa: F401  (import check)
 
     # Behavioural check of the documented rule via the store semantics used by the script.
     recs = [
@@ -318,8 +374,9 @@ def _client_with_meta(meta, text="ANSWER: 1", inp=100, out=10):
         name = "c"
 
         def complete(self, prompt, max_tokens=64, temperature=0.0):
-            return Response(text=text, input_tokens=inp, output_tokens=out, model="c",
-                            latency_ms=1.0, meta=meta)
+            return Response(
+                text=text, input_tokens=inp, output_tokens=out, model="c", latency_ms=1.0, meta=meta
+            )
 
     return C()
 
@@ -335,9 +392,14 @@ def test_cached_tokens_flow_into_trial_record(tmp_path):
 
     from entropy42.codecs.base import EncodeResult
 
-    t = run_single(_client_with_meta({"cached_input_tokens": 40}), Dataset("d", "", [], []),
-                   Condition("x", "x"), Q, get_counter("cl100k"),
-                   EncodeResult(payload="p", legend=""))
+    t = run_single(
+        _client_with_meta({"cached_input_tokens": 40}),
+        Dataset("d", "", [], []),
+        Condition("x", "x"),
+        Q,
+        get_counter("cl100k"),
+        EncodeResult(payload="p", legend=""),
+    )
     assert t.cached_input_tokens == 40
 
 
@@ -351,14 +413,25 @@ def test_cached_tokens_missing_meta_defaults_to_zero(tmp_path):
 
     from entropy42.codecs.base import EncodeResult
 
-    t = run_single(_client_with_meta({}), Dataset("d", "", [], []), Condition("x", "x"), Q,
-                   get_counter("cl100k"), EncodeResult(payload="p", legend=""))
+    t = run_single(
+        _client_with_meta({}),
+        Dataset("d", "", [], []),
+        Condition("x", "x"),
+        Q,
+        get_counter("cl100k"),
+        EncodeResult(payload="p", legend=""),
+    )
     assert t.cached_input_tokens == 0
 
 
 def test_ledger_tracks_cached_tokens_separately(tmp_path):
-    led = Ledger(_budget(), usage=_usage(), ckpt=tmp_path / "c.json",
-                 attempt_log=AttemptLog(tmp_path / "a.jsonl"), exp_id="t")
+    led = Ledger(
+        _budget(),
+        usage=_usage(),
+        ckpt=tmp_path / "c.json",
+        attempt_log=AttemptLog(tmp_path / "a.jsonl"),
+        exp_id="t",
+    )
     aid = led.record_attempt("qwen3.8-flash", weight_of("qwen3.8-flash"))
     led.record_success(1000, 50, attempt_id=aid, cached_tokens=600)
     assert led.usage.input_tokens == 1000

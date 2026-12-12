@@ -4,6 +4,7 @@ A small difference between formats on the same questions is compared pairwise (d
 pairs only), so dataset difficulty cancels out. Nothing here turns "not significant" into
 "better".
 """
+
 from __future__ import annotations
 
 import math
@@ -28,8 +29,8 @@ class McNemar:
     fmt_a: str
     fmt_b: str
     n_pairs: int
-    a_only: int   # a correct, b wrong
-    b_only: int   # a wrong, b correct
+    a_only: int  # a correct, b wrong
+    b_only: int  # a wrong, b correct
     both_correct: int
     both_wrong: int
     p_value: float | None
@@ -49,14 +50,24 @@ def mcnemar(a_correct: list[bool], b_correct: list[bool], fmt_a: str, fmt_b: str
         p = 1.0
     else:
         # exact binomial two-sided
-        p = stats.binomtest(min(a_only, b_only), a_only + b_only, 0.5, alternative="two-sided").pvalue
-    return McNemar(fmt_a, fmt_b, len(a_correct), a_only, b_only,
-                   len(a_correct) - a_only - b_only, sum(1 for x, y in zip(a_correct, b_correct, strict=True) if not x and not y),
-                   p)
+        p = stats.binomtest(
+            min(a_only, b_only), a_only + b_only, 0.5, alternative="two-sided"
+        ).pvalue
+    return McNemar(
+        fmt_a,
+        fmt_b,
+        len(a_correct),
+        a_only,
+        b_only,
+        len(a_correct) - a_only - b_only,
+        sum(1 for x, y in zip(a_correct, b_correct, strict=True) if not x and not y),
+        p,
+    )
 
 
-def bootstrap_accuracy_diff(a_correct: list[bool], b_correct: list[bool], n_boot: int = 5000,
-                            seed: int = 0) -> tuple[float, float, float]:
+def bootstrap_accuracy_diff(
+    a_correct: list[bool], b_correct: list[bool], n_boot: int = 5000, seed: int = 0
+) -> tuple[float, float, float]:
     """Paired bootstrap of accuracy(a) - accuracy(b); returns (point, lo, hi) at 95%."""
     if len(a_correct) != len(b_correct):
         raise ValueError("paired lists must be the same length")

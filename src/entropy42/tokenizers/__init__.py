@@ -7,6 +7,7 @@ Qwen, Mistral) we require an explicit tokenizer file; without one we return an
 ``estimate`` clearly flagged as such, computed with a conservative heuristic and never
 mixed with measured counts in the same table without a marker.
 """
+
 from __future__ import annotations
 
 import functools
@@ -66,7 +67,7 @@ def available_counter_aliases() -> list[str]:
         try:
             get_counter(alias)
             out.append(alias)
-        except Exception:  # noqa: BLE001
+        except Exception:
             continue
     return out
 

@@ -7,12 +7,12 @@ Grammar conventions (self-contained, unambiguous):
   or a marker regex; data rows are protected against collision by quoting their
   first cell when needed.
 """
+
 from __future__ import annotations
 
-import json
 import re
 from collections import Counter
-from typing import Any, Callable
+from typing import Any
 
 from entropy42.codecs.base import Codec, EncodeResult, Fidelity
 from entropy42.codecs.tabular import (
@@ -85,7 +85,7 @@ class RLECodec(Codec):
         for line in lines[1:]:
             if m := RUN_MARKER.match(line):
                 n = int(line.split(" ")[1])
-                row = _decode_row(line[m.end():], cols, types)
+                row = _decode_row(line[m.end() :], cols, types)
                 out.extend([dict(row) for _ in range(n)])
             else:
                 out.append(_decode_row(line, cols, types))
@@ -103,8 +103,12 @@ class DeltaCodec(Codec):
     name = "delta"
     fidelity = Fidelity.LOSSLESS
 
-    def __init__(self, max_delta: int = 256, max_distinct_delta_frac: float = 0.25,
-                 anchor_every: int | None = None) -> None:
+    def __init__(
+        self,
+        max_delta: int = 256,
+        max_distinct_delta_frac: float = 0.25,
+        anchor_every: int | None = None,
+    ) -> None:
         self.max_delta = max_delta
         self.max_distinct_delta_frac = max_distinct_delta_frac
         # Periodically emit an absolute value instead of a difference, so a reader can
@@ -131,10 +135,13 @@ class DeltaCodec(Codec):
         cols = list(doc[0].keys())
         types = [column_type([r[c] for r in doc]) for c in cols]
         delta_cols = {
-            c for c, t in zip(cols, types, strict=True)
+            c
+            for c, t in zip(cols, types, strict=True)
             if t == "int" and self._eligible([r[c] for r in doc])
         }
-        head = ",".join(f"{c}:{t}{'~' if c in delta_cols else ''}" for c, t in zip(cols, types, strict=True))
+        head = ",".join(
+            f"{c}:{t}{'~' if c in delta_cols else ''}" for c, t in zip(cols, types, strict=True)
+        )
         lines = [head]
         prev: dict[str, int] = {}
         for i, row in enumerate(doc):
@@ -242,7 +249,9 @@ class DictCodec(Codec):
                 chosen[value] = symbol
         lines = [_typed_header(cols, types)]
         if chosen:
-            lines.append("SYM " + "; ".join(f"{sym}={escape(val, ',')}" for val, sym in chosen.items()))
+            lines.append(
+                "SYM " + "; ".join(f"{sym}={escape(val, ',')}" for val, sym in chosen.items())
+            )
         for r in doc:
             cells = []
             for c in cols:

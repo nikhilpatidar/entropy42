@@ -1,4 +1,5 @@
 """Exact-reconstruction tests for the E24-A alignment arms."""
+
 from __future__ import annotations
 
 import sys
@@ -10,8 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 
-import align_arms as A  # noqa: E402
-from entropy42.datasets.synthetic import FAMILIES  # noqa: E402
+import align_arms as A
+
+from entropy42.datasets.synthetic import FAMILIES
 
 
 @pytest.mark.parametrize("arm", A.ARMS)
@@ -20,12 +22,15 @@ def test_adversarial_values_roundtrip(arm):
 
 
 @pytest.mark.parametrize("arm", A.ARMS)
-@pytest.mark.parametrize("fam,kw", [
-    ("users_defaults", dict(n=40, n_exc=3, seed=95001)),
-    ("event_log", dict(n=60, seed=95001)),
-    ("cat_lookup", dict(n=40, seed=95001)),
-    ("numeric_grid", dict(n=25, seed=95001)),
-])
+@pytest.mark.parametrize(
+    "fam,kw",
+    [
+        ("users_defaults", dict(n=40, n_exc=3, seed=95001)),
+        ("event_log", dict(n=60, seed=95001)),
+        ("cat_lookup", dict(n=40, seed=95001)),
+        ("numeric_grid", dict(n=25, seed=95001)),
+    ],
+)
 def test_synthetic_roundtrip(arm, fam, kw):
     A.verify(FAMILIES[fam](**kw).doc, arm)
 

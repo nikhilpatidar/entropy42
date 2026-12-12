@@ -1,4 +1,5 @@
 """Tests for automatic codec selection."""
+
 from __future__ import annotations
 
 import pytest
@@ -39,8 +40,9 @@ def test_refuses_lossy_candidates_by_default():
 
 def test_skips_candidates_that_fail_roundtrip():
     doc = users_defaults(n=20, n_exc=2).doc
-    auto = AutoCodec({"corrupt": Corrupt(), "compact": CompactTable()},
-                     counter=get_counter("cl100k"))
+    auto = AutoCodec(
+        {"corrupt": Corrupt(), "compact": CompactTable()}, counter=get_counter("cl100k")
+    )
     enc = auto.encode(doc)
     assert enc.meta["chosen"] == "compact"
     assert auto.decode(enc.payload) == doc
@@ -49,8 +51,9 @@ def test_skips_candidates_that_fail_roundtrip():
 
 def test_skips_table_codec_on_non_table_documents():
     doc = "not a table"
-    auto = AutoCodec({"compact": CompactTable(), "minjson": MinifiedJSON()},
-                     counter=get_counter("cl100k"))
+    auto = AutoCodec(
+        {"compact": CompactTable(), "minjson": MinifiedJSON()}, counter=get_counter("cl100k")
+    )
     enc = auto.encode(doc)
     assert enc.meta["chosen"] == "minjson"
     assert auto.decode(enc.payload) == doc
@@ -58,8 +61,9 @@ def test_skips_table_codec_on_non_table_documents():
 
 def test_picks_smallest_token_cost():
     doc = users_defaults(n=50, n_exc=2).doc
-    auto = AutoCodec({"compact": CompactTable(), "minjson": MinifiedJSON()},
-                     counter=get_counter("cl100k"))
+    auto = AutoCodec(
+        {"compact": CompactTable(), "minjson": MinifiedJSON()}, counter=get_counter("cl100k")
+    )
     enc = auto.encode(doc)
     assert enc.meta["chosen"] == "compact"
     assert enc.meta["tokens"] > 0

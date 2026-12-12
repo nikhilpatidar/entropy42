@@ -7,6 +7,7 @@ same count that the research protocol measured.
 The template is intentionally fixed. Changing it changes every historical measurement, so it
 is versioned here rather than inlined in the campaign code.
 """
+
 from __future__ import annotations
 
 PROMPT_TEMPLATE = """You are given a dataset in a specific textual format.

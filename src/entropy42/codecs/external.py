@@ -4,6 +4,7 @@ The competitors are third-party reference implementations (TOON `toon-format`, J
 They are imported lazily so this repository's primary environment keeps passing its tests
 without those packages installed; only the competitive harness needs them.
 """
+
 from __future__ import annotations
 
 from typing import Any

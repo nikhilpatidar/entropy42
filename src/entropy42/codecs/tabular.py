@@ -6,6 +6,7 @@ A "flat table" is a non-empty list[dict] where
 
 Non-finite floats are rejected (NaN/Inf round-trip badly through text formats).
 """
+
 from __future__ import annotations
 
 import json
@@ -112,13 +113,7 @@ def escape(s: str, delim: str = ",") -> str:
     if s == "":
         return '""'
     need = (
-        delim in s
-        or '"' in s
-        or "\\" in s
-        or "\n" in s
-        or "\r" in s
-        or "\t" in s
-        or s != s.strip()
+        delim in s or '"' in s or "\\" in s or "\n" in s or "\r" in s or "\t" in s or s != s.strip()
     )
     if not need:
         return s
@@ -184,7 +179,9 @@ def render_row(cells: list[str], delim: str = ",") -> str:
 VALID_TYPES = frozenset({"str", "int", "float", "bool", "null", "mixed"})
 
 
-def parse_typed_header_flags(line: str, delim: str = ",") -> tuple[list[str], list[str], list[bool]]:
+def parse_typed_header_flags(
+    line: str, delim: str = ","
+) -> tuple[list[str], list[str], list[bool]]:
     """Like parse_typed_header but also returns per-column flag bits (``int~``)."""
     if not line:
         raise ValueError("empty header")
@@ -221,7 +218,7 @@ def force_quote(s: str) -> str:
     return '"' + "".join(_ESCAPE.get(ch, ch) for ch in s) + '"'
 
 
-def render_row_protected(cells: list[str], delim: str, marker: "re.Pattern[str]") -> str:
+def render_row_protected(cells: list[str], delim: str, marker: re.Pattern[str]) -> str:
     """Render a row; if it would collide with a structural marker, quote cell 0.
 
     Structural lines (run-length prefixes, exception lines) are recognised by the

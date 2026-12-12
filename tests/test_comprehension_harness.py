@@ -1,4 +1,5 @@
 """Tests for scoring, budgets, and the E3 harness plumbing (mock client only)."""
+
 from __future__ import annotations
 
 import json
@@ -7,8 +8,8 @@ import pytest
 
 from entropy42.datasets import users_defaults
 from entropy42.evaluators.comprehension import (
-    Condition,
     DEFAULT_CONDITIONS,
+    Condition,
     assemble_prompt,
     build_codec,
     encode_for_condition,
@@ -58,9 +59,16 @@ def test_exact_scoring_normalises_case_and_period():
 
 # ---------------------------------------------------------------- budget
 def _budget(**kw):
-    base = dict(model="m", max_requests=10, max_input_tokens=1000, max_output_tokens=100,
-                max_spend_usd=1.0, price_per_mtok_input=1.0, price_per_mtok_output=1.0,
-                confirmed_by_user=True)
+    base = dict(
+        model="m",
+        max_requests=10,
+        max_input_tokens=1000,
+        max_output_tokens=100,
+        max_spend_usd=1.0,
+        price_per_mtok_input=1.0,
+        price_per_mtok_output=1.0,
+        confirmed_by_user=True,
+    )
     base.update(kw)
     return Budget(**base)
 
@@ -70,8 +78,17 @@ def test_budget_requires_confirmation():
         _budget(confirmed_by_user=False)
 
 
-@pytest.mark.parametrize("field", ["max_requests", "max_input_tokens", "max_output_tokens",
-                                    "max_spend_usd", "price_per_mtok_input", "price_per_mtok_output"])
+@pytest.mark.parametrize(
+    "field",
+    [
+        "max_requests",
+        "max_input_tokens",
+        "max_output_tokens",
+        "max_spend_usd",
+        "price_per_mtok_input",
+        "price_per_mtok_output",
+    ],
+)
 def test_budget_rejects_non_positive_caps(field):
     with pytest.raises(BudgetExceeded, match=field):
         _budget(**{field: 0})
@@ -79,10 +96,21 @@ def test_budget_rejects_non_positive_caps(field):
 
 def test_budget_file_rejects_unknown_fields(tmp_path):
     p = tmp_path / "b.json"
-    p.write_text(json.dumps({"model": "m", "max_requests": 1, "max_input_tokens": 1,
-                             "max_output_tokens": 1, "max_spend_usd": 1,
-                             "price_per_mtok_input": 1, "price_per_mtok_output": 1,
-                             "confirmed_by_user": True, "extra": 1}))
+    p.write_text(
+        json.dumps(
+            {
+                "model": "m",
+                "max_requests": 1,
+                "max_input_tokens": 1,
+                "max_output_tokens": 1,
+                "max_spend_usd": 1,
+                "price_per_mtok_input": 1,
+                "price_per_mtok_output": 1,
+                "confirmed_by_user": True,
+                "extra": 1,
+            }
+        )
+    )
     with pytest.raises(BudgetExceeded, match="unknown"):
         Budget.from_file(p)
 
@@ -98,7 +126,7 @@ def test_ledger_blocks_before_spending():
 def test_ledger_counts_attempts_not_successes():
     led = Ledger(_budget(max_requests=2, max_input_tokens=10_000_000, max_spend_usd=100))
     led.check(1, 1)
-    led.record_failure()          # a failed attempt still consumes the request budget
+    led.record_failure()  # a failed attempt still consumes the request budget
     led.check(1, 1)
     with pytest.raises(BudgetExceeded, match="request cap"):
         led.check(1, 1)
@@ -131,7 +159,8 @@ def test_conditions_produce_distinct_prompts():
     for cond in DEFAULT_CONDITIONS:
         enc = encode_for_condition(ds.doc, cond, counter)
         by_name[cond.name] = assemble_prompt(
-            enc.payload, enc.legend if cond.use_legend else "", ds.queries[0].q)
+            enc.payload, enc.legend if cond.use_legend else "", ds.queries[0].q
+        )
     # The tool-assisted condition shares the CSV prompt by design: it changes the protocol,
     # not the data. Every other condition must differ on a table where defaulting pays.
     assert by_name["json_assisted"] == by_name["csv"]
@@ -253,8 +282,9 @@ def test_truncated_answers_count_as_end_to_end_failures():
         name = "trunc"
 
         def complete(self, prompt, max_tokens=64, temperature=0.0):
-            return Response("ANSWER: " + ds.queries[0].answer, 10, 5, "trunc", 0.0,
-                            meta={"truncated": True})
+            return Response(
+                "ANSWER: " + ds.queries[0].answer, 10, 5, "trunc", 0.0, meta={"truncated": True}
+            )
 
     t = run_single(Truncating(), ds, Condition("csv", "csv"), ds.queries[0], counter, enc)
     assert t.correct, "the visible answer matched"
@@ -291,8 +321,8 @@ def test_access_notice_is_never_cached_or_accepted(monkeypatch, tmp_path):
     """A 200 response whose body is a quota/expiry notice must raise, not become an answer."""
     import json as _json
 
-    import entropy42.models.base as base_mod
     import entropy42.models.anthropic as adapter
+    import entropy42.models.base as base_mod
 
     monkeypatch.setattr(base_mod, "CACHE_DIR", tmp_path)
     monkeypatch.setattr(adapter, "cached_response", lambda k: None)
@@ -305,16 +335,30 @@ def test_access_notice_is_never_cached_or_accepted(monkeypatch, tmp_path):
     client._protocol = "openai"
 
     class FakeResp:
-        def __init__(self, body): self._body = body
-        def read(self): return self._body
-        def __enter__(self): return self
-        def __exit__(self, *a): return False
+        def __init__(self, body):
+            self._body = body
 
-    notice = {"choices": [{"message": {"content": "Your subscription has expired.\nAPI key status: expired"},
-                           "finish_reason": "stop"}],
-              "usage": {"prompt_tokens": 5, "completion_tokens": 10}}
-    monkeypatch.setattr(adapter.urllib.request, "urlopen",
-                        lambda *a, **k: FakeResp(_json.dumps(notice).encode()))
+        def read(self):
+            return self._body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    notice = {
+        "choices": [
+            {
+                "message": {"content": "Your subscription has expired.\nAPI key status: expired"},
+                "finish_reason": "stop",
+            }
+        ],
+        "usage": {"prompt_tokens": 5, "completion_tokens": 10},
+    }
+    monkeypatch.setattr(
+        adapter.urllib.request, "urlopen", lambda *a, **k: FakeResp(_json.dumps(notice).encode())
+    )
     with pytest.raises(RuntimeError, match="rejected"):
         client.complete("hello", max_tokens=8)
     assert stored == [], "an access notice must never be cached as a response"

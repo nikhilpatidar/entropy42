@@ -26,6 +26,7 @@ Design principles
   ``lossless=True`` implies deterministic byte-exact reconstruction modulo
   ``canonicalize`` (e.g. whitespace/ordering in JSON).
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -76,7 +77,7 @@ class Codec(ABC):
         """
 
     # ---- utilities -------------------------------------------------------------
-    def supports(self, doc: Any) -> bool:  # noqa: ARG002
+    def supports(self, doc: Any) -> bool:
         return True
 
     @staticmethod
