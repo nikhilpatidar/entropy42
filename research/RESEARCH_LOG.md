@@ -7,7 +7,7 @@ authoritative, the clock is not.
 
 ## 2026-12-09 — session 1
 
-**23:19 — Repository located.** `/home/nick/research/entropy42`, git initialised, no commits.
+**23:19 — Repository located.** Local working tree, git initialised, no commits.
 Decision: work in place; do not commit until the user asks.
 
 **23:20 — Environment audit.** Python 3.14.4; numpy/scipy/pytest present; no tiktoken,

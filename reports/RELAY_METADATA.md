@@ -39,7 +39,7 @@ therefore exposes no documented identity signal that the harness kept.
 - **Establishes:** both endpoints are served over the OpenAI-compatible chat route; both
   report usage and prompt-cache counters; both sometimes emit `reasoning_content`; the
   harness has no record of which upstream model actually served a request, only the model id
-  it asked for (`deepseek-v4.1-flash-1017` and `Anthropic`).
+  it asked for (`deepseek-v4.1-flash-1017` and `qwen3.8-flash`).
 - **Does not establish:** that the served model matches the requested id. The relay could
   route to any backend. Earlier work noted a probe whose answer mentioned a "system
   message" (suggesting a serving prompt may differ across models); that remains unexplained
@@ -50,7 +50,7 @@ therefore exposes no documented identity signal that the harness kept.
 ## Implications for the results
 
 Every E24 conclusion is conditional on "two relay endpoints configured as
-deepseek-v4.1-flash-1017 and Anthropic". The models are never pooled; each is reported
+deepseek-v4.1-flash-1017 and qwen3.8-flash". The models are never pooled; each is reported
 separately precisely because their true identity is unverified. If the relay re-routes, the
 absolute cost figures could change, though the within-run paired comparisons (same endpoint,
 same cases) remain valid.

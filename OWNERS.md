@@ -34,7 +34,7 @@ and must not create files in another agent's directory.
 
 Rules for everyone:
 1. No AI-assistant attribution, co-author trailers or process notes anywhere.
-2. No absolute local paths (`/home/nick/...`) in tracked files you write.
+2. No absolute local paths or machine-specific directories in tracked files you write.
 3. No credentials, tokens or provider configuration.
 4. Do not run live API calls or experiment writers.
 5. Keep every new file ASCII-safe UTF-8 and targeted at Python 3.11+.

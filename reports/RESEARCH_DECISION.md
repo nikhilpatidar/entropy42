@@ -133,9 +133,9 @@ The frozen selector (typed CSV | OFFU V2 | minified JSON, cheapest prompt with e
 round-trip) matched CSV on accuracy on 16 new fresh-schema cases (16/16 both arms, both
 models) and cost **14–17% less per correct answer at r = 5**, **input-side only**: −1,017 to
 −1,125 input tokens per table against CSV, but +26 to +38 output tokens. The selector is
-cheaper than always-CSV up to r = 20 (deepseek) / r = 10 (Anthropic); at r = 50 CSV retakes
+cheaper than always-CSV up to r = 20 (deepseek) / r = 10 (qwen3.8-flash); at r = 50 CSV retakes
 the lead. Nominal per-table deployment cost vs always-CSV: −22.6%/−17.0%/+6.0% (deepseek) and
-−20.5%/−14.2%/+12.2% (Anthropic) at r = 1/5/50.
+−20.5%/−14.2%/+12.2% (qwen3.8-flash) at r = 1/5/50.
 
 ### Production recommendation
 
