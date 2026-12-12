@@ -1,16 +1,16 @@
 {
  "usage": {
-  "attempts": 133,
-  "successes": 114,
-  "failures": 17,
-  "retries": 3,
-  "weighted": 333,
-  "input_tokens": 709282,
-  "output_tokens": 94989,
-  "cached_input_tokens": 111872,
+  "attempts": 421,
+  "successes": 391,
+  "failures": 29,
+  "retries": 4,
+  "weighted": 1055,
+  "input_tokens": 2584917,
+  "output_tokens": 307634,
+  "cached_input_tokens": 410112,
   "by_model": {
-   "deepseek-v4.1-flash-1017": 201,
-   "qwen3.8-flash": 132
+   "deepseek-v4.1-flash-1017": 639,
+   "qwen3.8-flash": 416
   },
   "day": "2026-12-12",
   "history": []

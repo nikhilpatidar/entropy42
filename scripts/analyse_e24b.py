@@ -168,6 +168,47 @@ def savings(rows: list[dict], conds: list[str]) -> None:
               f"{do:>+10.0f}{dt:>+10.0f}{dc:>+11.4f}")
 
 
+def cost_ci(rows: list[dict], cond: str, ref: str, r_out: float) -> None:
+    """Paired per-case cost difference vs ref, clustered bootstrap over cases."""
+    by: dict[str, dict[str, dict]] = collections.defaultdict(dict)
+    for r in rows:
+        by[r["case"]][r["condition"]] = r
+    ks = [k for k in by if cond in by[k] and ref in by[k]
+          and e2e(by[k][cond]) and e2e(by[k][ref])]
+    if len(ks) < 2:
+        print(f"    {arm_label(cond, [cond]):<9} n<2 joint successes")
+        return
+    d = [cost(by[k][cond], r_out) - cost(by[k][ref], r_out) for k in ks]
+    rng = random.Random(SEED)
+    boot = sorted(statistics.mean([d[rng.randrange(len(d))] for _ in d]) for _ in range(BOOT))
+    wins = sum(1 for x in d if x < 0)
+    print(f"    {arm_label(cond, [cond]):<9} n={len(ks):2d}  Δ$/correct "
+          f"{statistics.mean(d):+.4f}  [{boot[int(0.025 * BOOT)]:+.4f},"
+          f"{boot[int(0.975 * BOOT) - 1]:+.4f}]  cheaper on {wins}/{len(d)} cases")
+
+
+def family_table(rows: list[dict], conds: list[str], r_out: float) -> None:
+    fams = sorted({r["family"] for r in rows})
+    print(f"{'family':<8}{'repr':<10}{'e2e':>7}{'mean_in':>9}{'mean_out':>9}"
+          f"{'in/corr':>9}{'out/corr':>9}{'$/corr':>10}")
+    for fam in fams:
+        sub = [r for r in rows if r["family"] == fam]
+        for c in conds:
+            cells = [r for r in sub if r["condition"] == c]
+            if not cells:
+                continue
+            succ = sum(1 for r in cells if e2e(r))
+            tin = sum(r.get("input_tokens") or 0 for r in cells)
+            tout = sum(r.get("output_tokens") or 0 for r in cells)
+            print(f"{fam:<8}{arm_label(c, conds):<10}{succ:>3}/{len(cells):<3}"
+                  f"{statistics.mean([r.get('input_tokens') or 0 for r in cells]):>9.0f}"
+                  f"{statistics.mean([r.get('output_tokens') or 0 for r in cells]):>9.0f}"
+                  f"{(tin / succ if succ else float('nan')):>9.0f}"
+                  f"{(tout / succ if succ else float('nan')):>9.0f}"
+                  f"{(sum(cost(r, r_out) for r in cells) / succ if succ else float('nan')):>10.4f}")
+        print()
+
+
 def main() -> int:
     path = Path(sys.argv[1] if len(sys.argv) > 1 else "results/live/e24b-v1.trials.jsonl")
     recs = [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
@@ -193,6 +234,19 @@ def main() -> int:
         paired(rows, conds, "explicit")
         print()
         savings(rows, conds)
+
+    for m in models:
+        rows = [r for r in recs if r["model"] == m]
+        print(f"\n== per family, {m} — cost per correct at r=5 (n=8 per cell) ==")
+        family_table(rows, conds, 5)
+
+    for m in models:
+        rows = [r for r in recs if r["model"] == m]
+        for r_out in (5, 50):
+            print(f"\n== paired cost per correct vs csv, {m}, r={r_out} ==")
+            for c in conds:
+                if c != "csv":
+                    cost_ci(rows, c, "csv", r_out)
 
     print("\n== cost per correct answer at output/input price ratio r ==")
     print("  (relay cache metadata: see caveat — 0 reported is not evidence of no caching)")
