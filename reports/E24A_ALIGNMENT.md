@@ -26,7 +26,7 @@ template), so any difference is attributable to spatial arrangement:
 | F structural | grouped defaults (columns sharing exceptions) + 4-row blocks | 1,741 |
 
 16 cases over five synthetic families (users_defaults, event_log, cat_lookup, numeric_grid,
-agent_state), mixed question kinds (10 numeric, 4 exact, 2 set). `max_tokens = 8192`,
+agent_state), mixed question kinds (10 numeric, 4 exact, 2 set). `max_tokens = 4096`,
 temperature 0, order shuffled (seed 2411), trials interleaved across arms. Every arm
 round-trips exactly (asserted in the builder before any API call). E2E = correct AND not
 truncated AND not errored; paired comparisons are case-clustered bootstrap over the 16 cases

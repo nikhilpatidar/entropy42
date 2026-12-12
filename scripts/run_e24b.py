@@ -107,11 +107,14 @@ def main() -> int:
             except (QuotaExhausted, PreRequestError) as exc:
                 print(f"stopping cleanly: {exc}", file=sys.stderr)
                 break
+            # `prompt_tokens` is the prompt run_single actually built (payload + legend, and
+            # the fixed instruction) for this exact request, so it is the design token count
+            # for every arm; no arm is priced without the text the model was given.
             rec = {**t.__dict__, "trial_id": tid, "model": model, "case": c["id"],
                    "family": c["family"], "dataset": c["dataset"],
                    "category": f"{c['family']}|{c['kind']}",
                    "condition": arm, "target": c["target"],
-                   "payload_tokens": c["prompt_tokens"][arm]}
+                   "payload_tokens": t.prompt_tokens}
             mem.append(rec)
             if store is not None:
                 store.append(rec)

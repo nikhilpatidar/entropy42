@@ -63,13 +63,12 @@ def _payloads(doc, target, family, baseline_kind, variant_kinds):
             return None
         out[kind] = (H.render(doc, encodings={target: kind}), "")
     out["explicit"] = (H.render(doc), "")
-    # OFFU V2 is a self-describing carrier and has no separate legend in use; its @v2 header
-    # is the whole declaration, so a legacy legend is not part of this baseline's prompt. Legacy OFFU's
-    # legend is therefore not part of this baseline's prompt.
+    # Every baseline gets exactly the prompt run_single will build from it (payload + its
+    # own legend); none is privileged or stripped.
     for rep in ("json", "csv", "offu_v2"):
         name = {"json": "minjson", "csv": "typed_csv"}.get(rep, rep)
         enc = encode_for_condition(doc, Condition(rep, name), COUNTER)
-        out[rep] = (enc.payload, enc.legend if rep != "offu_v2" else "")
+        out[rep] = (enc.payload, enc.legend)
     try:
         text, _, _ = hybrid_offu.choose(doc, COUNTER)
     except Exception:  # noqa: BLE001 - a case the hybrid cannot encode is skipped, not faked
@@ -214,7 +213,9 @@ def _make_inner(family, seed):
             "variants": list(variants), "question": q, "answer": str(a), "kind": kind,
             "n_rows": len(doc),
             "payloads": {k: {"text": v[0], "legend": v[1]} for k, v in payloads.items()},
-            "prompt_tokens": {k: COUNTER.count(v[0]) for k, v in payloads.items()}}
+            # Payload cost is what the model actually receives: payload plus any legend.
+            "prompt_tokens": {k: COUNTER.count(v[0] + (("\n" + v[1]) if v[1] else ""))
+                              for k, v in payloads.items()}}
 
 
 def main() -> int:

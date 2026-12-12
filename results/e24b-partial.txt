@@ -1,0 +1,91 @@
+trials: 21 from results/live/e24b-v1.trials.jsonl
+conditions: ['csv', 'offu_v2', 'explicit', 'baseline', 'runs', 'refs', 'offsets', 'resid', 'hybrid']
+prices: input=1, cached=0.1*input, output=r*input (units per Mtok, relative)
+
+===== model deepseek-v4.1-flash-1017  (11 trials, 7 cases) — headline at r=5 ======
+repr         n    e2e           95% CI   cond  trunc err   in_tok  out_tok  in/corr out/corr    $/corr   lat_ms
+csv          2  1.000    [1.000,1.000]  1.000      0   0     6493     1482     6493     1482     0.013    13230
+offu_v2      2  1.000    [1.000,1.000]  1.000      0   0     3634       88     3634       88     0.003     3367
+explicit     1  1.000    [1.000,1.000]  1.000      0   0     8086      726     8086      726     0.010     8679
+baseline     2  0.500    [0.000,1.000]  1.000      1   0     6996     2804    13993     5609     0.040    25422
+runs         1  1.000    [1.000,1.000]  1.000      0   0    12159     3112    12159     3112     0.026    47266
+refs         1  1.000    [1.000,1.000]  1.000      0   0     9246     1914     9246     1914     0.018    20851
+resid        1  1.000    [1.000,1.000]  1.000      0   0     5320      561     5320      561     0.007     7878
+hybrid       1  0.000    [0.000,0.000]    nan      0   1        0        0      nan      nan       nan    32054
+
+  paired vs csv (case-clustered bootstrap; tokens on joint-e2e cases):
+
+  paired vs baseline (case-clustered bootstrap; tokens on joint-e2e cases):
+
+  paired vs explicit (case-clustered bootstrap; tokens on joint-e2e cases):
+
+  design/billed savings vs csv (matched cases where both are e2e):
+    repr       cases   payload     input    output   tot_tok   cost r=5
+    offu_v2        0  (no joint successes)
+    explicit       1     +2562     +3428      -193     +3235    +0.0019
+    baseline       0  (no joint successes)
+    runs           0  (no joint successes)
+    refs           0  (no joint successes)
+    offsets        0  (no joint successes)
+    resid          0  (no joint successes)
+    hybrid         0  (no joint successes)
+
+===== model qwen3.8-flash  (10 trials, 7 cases) — headline at r=5 ======
+repr         n    e2e           95% CI   cond  trunc err   in_tok  out_tok  in/corr out/corr    $/corr   lat_ms
+csv          4  1.000    [1.000,1.000]  1.000      0   0     5795      117     5795      117     0.005     4301
+offu_v2      1  1.000    [1.000,1.000]  1.000      0   0     1999      438     1999      438     0.004     8094
+baseline     1  1.000    [1.000,1.000]  1.000      0   0     5421      128     5421      128     0.005     4208
+offsets      1  0.000    [0.000,0.000]  0.000      0   0     3389     1814      nan      nan       nan    18978
+resid        1  1.000    [1.000,1.000]  1.000      0   0     5315      337     5315      337     0.006     6093
+hybrid       2  0.500    [0.000,1.000]  1.000      1   0     4985     3636     9970     7271     0.045    35589
+
+  paired vs csv (case-clustered bootstrap; tokens on joint-e2e cases):
+
+  paired vs baseline (case-clustered bootstrap; tokens on joint-e2e cases):
+
+  paired vs explicit (case-clustered bootstrap; tokens on joint-e2e cases):
+
+  design/billed savings vs csv (matched cases where both are e2e):
+    repr       cases   payload     input    output   tot_tok   cost r=5
+    offu_v2        1     -4087     -4683      +331     -4352    -0.0016
+    explicit       0  (no joint successes)
+    baseline       0  (no joint successes)
+    runs           0  (no joint successes)
+    refs           0  (no joint successes)
+    offsets        0  (no joint successes)
+    resid          1     +1206     +2073      +210     +2283    +0.0022
+    hybrid         0  (no joint successes)
+
+== cost per correct answer at output/input price ratio r ==
+  (relay cache metadata: see caveat — 0 reported is not evidence of no caching)
+  model                     repr             r=1       r=2       r=5      r=10      r=20      r=50
+  deepseek-v4.1-flash-1017  csv           0.0069    0.0084    0.0128    0.0202    0.0350    0.0795
+  deepseek-v4.1-flash-1017  offu_v2       0.0030    0.0031    0.0034    0.0038    0.0047    0.0074
+  deepseek-v4.1-flash-1017  explicit      0.0074    0.0082    0.0103    0.0140    0.0212    0.0430
+  deepseek-v4.1-flash-1017  baseline      0.0178    0.0234    0.0402    0.0682    0.1243    0.2926
+  deepseek-v4.1-flash-1017  runs          0.0139    0.0170    0.0263    0.0419    0.0730    0.1664
+  deepseek-v4.1-flash-1017  refs          0.0107    0.0126    0.0184    0.0279    0.0471    0.1045
+  deepseek-v4.1-flash-1017  resid         0.0045    0.0051    0.0067    0.0095    0.0152    0.0320
+  qwen3.8-flash             csv           0.0048    0.0049    0.0052    0.0058    0.0070    0.0105
+  qwen3.8-flash             offu_v2       0.0024    0.0029    0.0042    0.0064    0.0108    0.0239
+  qwen3.8-flash             baseline      0.0042    0.0043    0.0047    0.0053    0.0066    0.0104
+  qwen3.8-flash             resid         0.0043    0.0046    0.0056    0.0073    0.0107    0.0208
+  qwen3.8-flash             hybrid        0.0159    0.0231    0.0449    0.0813    0.1540    0.3721
+
+== per family, e2e successes / cases (per model) ==
+-- deepseek-v4.1-flash-1017
+family                  csv  offu_v2 explicit baseline     runs     refs  offsets    resid   hybrid
+delta                     -      2/2        -      1/1        -        -        -      1/1        -
+dict                    2/2        -      1/1      0/1      1/1      1/1        -        -      0/1
+seq                       -        -        -        -        -        -        -        -        -
+-- qwen3.8-flash
+family                  csv  offu_v2 explicit baseline     runs     refs  offsets    resid   hybrid
+delta                   1/1        -        -        -        -        -      0/1      1/1        -
+dict                    2/2      1/1        -        -        -        -        -        -        -
+seq                     1/1        -        -      1/1        -        -        -        -      1/2
+
+== accounting ==
+  trials=21 missing_input_usage=1 missing_output_usage=1
+  provider input tokens=118,333 output tokens=25,518
+  provider-reported cached input tokens=21,376 (18.1% of input) in 17/21 trials
+  CAVEAT: a per-trial cached count of 0 is the absence of a provider report, not evidence that no caching occurred; costs are therefore labelled cold-priced upper bounds wherever caching happened unreported.
