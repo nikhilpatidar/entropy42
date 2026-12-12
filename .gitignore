@@ -6,7 +6,19 @@ __pycache__/
 .hypothesis/
 .ipynb_checkpoints/
 results/raw/
-results/api_cache/
-results/live/checkpoints/*.lock
 .env
 .venv-bench/
+
+# Laboratory-only artifacts: the publishable subset lives in results/public/
+results/api_cache/
+results/mock/
+results/live/
+results/raw/
+results/*.json
+results/*.txt
+!results/public/
+dist/
+build/
+*.whl
+site/wheels/
+.ruff_cache/
