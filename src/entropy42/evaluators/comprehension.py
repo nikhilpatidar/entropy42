@@ -40,19 +40,8 @@ from entropy42.tokenizers import get_counter
 
 RESULTS = Path(__file__).resolve().parents[3] / "results"
 
-PROMPT_TEMPLATE = """You are given a dataset in a specific textual format.
+from entropy42.prompt import PROMPT_TEMPLATE, assemble_prompt  # noqa: E402
 
-<data>
-{payload}
-</data>
-{legend_note}
-Answer this question using only the data above.
-
-Question: {question}
-
-Reply with reasoning (brief) and then a final line in exactly this form:
-ANSWER: <value>
-"""
 
 MOCK_LEGEND_NOTE = ""
 
@@ -159,13 +148,6 @@ def encode_for_condition(doc: Any, cond: Condition, counter: Any) -> EncodeResul
     if cond.use_legend and res.legend:
         return EncodeResult(payload=res.payload, legend=res.legend)
     return res
-
-
-def assemble_prompt(payload: str, legend: str, question: str) -> str:
-    legend_note = ""
-    if legend:
-        legend_note = f"\nFormat explanation: {legend}\n"
-    return PROMPT_TEMPLATE.format(payload=payload, legend_note=legend_note, question=question)
 
 
 def run_single(
