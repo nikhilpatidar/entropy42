@@ -1,0 +1,72 @@
+{
+ "json": {
+  "n": 240,
+  "successes": 191,
+  "e2e": 0.7958333333333333,
+  "accuracy": 0.7958333333333333,
+  "input": 2644063,
+  "output": 74094,
+  "missing_usage": 2,
+  "latency_mean": 11494.235916666667
+ },
+ "csv": {
+  "n": 240,
+  "successes": 183,
+  "e2e": 0.7625,
+  "accuracy": 0.7625,
+  "input": 1510353,
+  "output": 97491,
+  "missing_usage": 1,
+  "latency_mean": 10672.897708333334
+ },
+ "toon": {
+  "n": 240,
+  "successes": 183,
+  "e2e": 0.7625,
+  "accuracy": 0.7625,
+  "input": 1785923,
+  "output": 52804,
+  "missing_usage": 1,
+  "latency_mean": 9387.379958333333
+ },
+ "jton": {
+  "n": 240,
+  "successes": 184,
+  "e2e": 0.7666666666666667,
+  "accuracy": 0.7666666666666667,
+  "input": 2078614,
+  "output": 47068,
+  "missing_usage": 2,
+  "latency_mean": 9805.048208333334
+ },
+ "onto": {
+  "n": 240,
+  "successes": 80,
+  "e2e": 0.3333333333333333,
+  "accuracy": 0.3333333333333333,
+  "input": 1596536,
+  "output": 237169,
+  "missing_usage": 8,
+  "latency_mean": 15965.945083333334
+ },
+ "offu_v2": {
+  "n": 240,
+  "successes": 174,
+  "e2e": 0.725,
+  "accuracy": 0.725,
+  "input": 766667,
+  "output": 102704,
+  "missing_usage": 11,
+  "latency_mean": 12602.620375
+ },
+ "cic": {
+  "n": 240,
+  "successes": 155,
+  "e2e": 0.6458333333333334,
+  "accuracy": 0.6458333333333334,
+  "input": 672894,
+  "output": 206726,
+  "missing_usage": 5,
+  "latency_mean": 14646.365708333333
+ }
+}

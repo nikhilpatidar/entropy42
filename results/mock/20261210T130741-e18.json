@@ -1,0 +1,816 @@
+{
+ "mode": "mock",
+ "created": "2026-12-10T13:07:41",
+ "config": {
+  "mode": "mock",
+  "models": [
+   "deepseek-v4.1-flash-1017",
+   "qwen3.8-flash"
+  ],
+  "max_tokens": 512,
+  "seed": 2027,
+  "limit": 4,
+  "conditions": [
+   "json",
+   "csv",
+   "toon",
+   "cic"
+  ],
+  "ledger": null
+ },
+ "summary": [
+  {
+   "condition": "cic",
+   "n": 8,
+   "errors": 0,
+   "truncated": 0,
+   "n_scored": 8,
+   "correct": 6,
+   "accuracy": 0.75,
+   "ci95": [
+    0.4093,
+    0.9285
+   ],
+   "accuracy_all_trials": 0.75,
+   "parse_failures": 0,
+   "mean_prompt_tokens": 296.8,
+   "mean_output_tokens": 5.0,
+   "mean_latency_ms": 0.0,
+   "cost_per_correct_prompt_tokens": 395.7
+  },
+  {
+   "condition": "csv",
+   "n": 8,
+   "errors": 0,
+   "truncated": 0,
+   "n_scored": 8,
+   "correct": 6,
+   "accuracy": 0.75,
+   "ci95": [
+    0.4093,
+    0.9285
+   ],
+   "accuracy_all_trials": 0.75,
+   "parse_failures": 0,
+   "mean_prompt_tokens": 7066.8,
+   "mean_output_tokens": 5.0,
+   "mean_latency_ms": 0.0,
+   "cost_per_correct_prompt_tokens": 9422.3
+  },
+  {
+   "condition": "json",
+   "n": 8,
+   "errors": 0,
+   "truncated": 0,
+   "n_scored": 8,
+   "correct": 6,
+   "accuracy": 0.75,
+   "ci95": [
+    0.4093,
+    0.9285
+   ],
+   "accuracy_all_trials": 0.75,
+   "parse_failures": 0,
+   "mean_prompt_tokens": 16068.8,
+   "mean_output_tokens": 5.0,
+   "mean_latency_ms": 0.1,
+   "cost_per_correct_prompt_tokens": 21425.0
+  },
+  {
+   "condition": "toon",
+   "n": 8,
+   "errors": 0,
+   "truncated": 0,
+   "n_scored": 8,
+   "correct": 6,
+   "accuracy": 0.75,
+   "ci95": [
+    0.4093,
+    0.9285
+   ],
+   "accuracy_all_trials": 0.75,
+   "parse_failures": 0,
+   "mean_prompt_tokens": 9124.8,
+   "mean_output_tokens": 5.0,
+   "mean_latency_ms": 0.0,
+   "cost_per_correct_prompt_tokens": 12166.3
+  }
+ ],
+ "paired": [
+  {
+   "condition": "cic",
+   "baseline": "csv",
+   "n_pairs": 4,
+   "a_only": 0,
+   "b_only": 0,
+   "accuracy_diff": 0.0,
+   "diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "mcnemar_p": 1.0
+  },
+  {
+   "condition": "json",
+   "baseline": "csv",
+   "n_pairs": 4,
+   "a_only": 0,
+   "b_only": 0,
+   "accuracy_diff": 0.0,
+   "diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "mcnemar_p": 1.0
+  },
+  {
+   "condition": "toon",
+   "baseline": "csv",
+   "n_pairs": 4,
+   "a_only": 0,
+   "b_only": 0,
+   "accuracy_diff": 0.0,
+   "diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "mcnemar_p": 1.0
+  }
+ ],
+ "trials": [
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 9125,
+   "input_tokens": 1086,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 7064,
+   "input_tokens": 1043,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 9122,
+   "input_tokens": 1084,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 9129,
+   "input_tokens": 1088,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 301,
+   "input_tokens": 131,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 294,
+   "input_tokens": 127,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 297,
+   "input_tokens": 129,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 16067,
+   "input_tokens": 44,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 7065,
+   "input_tokens": 1044,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 7071,
+   "input_tokens": 1047,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 9123,
+   "input_tokens": 1085,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 16066,
+   "input_tokens": 43,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 16073,
+   "input_tokens": 47,
+   "output_tokens": 5,
+   "latency_ms": 0.06,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 7067,
+   "input_tokens": 1045,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 295,
+   "input_tokens": 128,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 16069,
+   "input_tokens": 45,
+   "output_tokens": 5,
+   "latency_ms": 0.06,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 9125,
+   "input_tokens": 1086,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 7064,
+   "input_tokens": 1043,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 9122,
+   "input_tokens": 1084,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 9129,
+   "input_tokens": 1088,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 301,
+   "input_tokens": 131,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 294,
+   "input_tokens": 127,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 297,
+   "input_tokens": 129,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 16067,
+   "input_tokens": 44,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 7065,
+   "input_tokens": 1044,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 7071,
+   "input_tokens": 1047,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 9123,
+   "input_tokens": 1085,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 16066,
+   "input_tokens": 43,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 16073,
+   "input_tokens": 47,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 7067,
+   "input_tokens": 1045,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 295,
+   "input_tokens": 128,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 16069,
+   "input_tokens": 45,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "truncated": false,
+   "error": ""
+  }
+ ],
+ "trial_meta": [
+  {
+   "case": "users_defaults-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "qwen3.8-flash"
+  }
+ ]
+}

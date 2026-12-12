@@ -1,0 +1,10 @@
+{
+  "max_attempts": 600,
+  "max_weighted": 1800,
+  "max_input_tokens": 10000000,
+  "max_output_tokens": 2000000,
+  "reserve_weighted": 1000,
+  "confirmed_by_user": true,
+  "account_remaining_weighted": null,
+  "note": "Phase VII authorisation, 2026-12-10: <=600 attempts, <=1800 weighted, <=10M input, <=2M output, >=1000 weighted reserve, $0. account_remaining_weighted MUST be set to the current reported quota before a live run; while null the runner refuses. Weighted projection for E18 (40 cases x 4 conditions x 2 models, weights 3 and 2) = 800."
+}

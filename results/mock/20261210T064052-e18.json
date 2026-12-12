@@ -1,0 +1,6540 @@
+{
+ "mode": "mock",
+ "created": "2026-12-10T06:40:52",
+ "config": {
+  "mode": "mock",
+  "models": [
+   "deepseek-v4.1-flash-1017",
+   "qwen3.8-flash"
+  ],
+  "max_tokens": 512,
+  "seed": 2027,
+  "limit": 0,
+  "conditions": [
+   "json",
+   "csv",
+   "toon",
+   "cic"
+  ],
+  "ledger": null
+ },
+ "summary": [
+  {
+   "condition": "cic",
+   "n": 80,
+   "errors": 0,
+   "n_scored": 80,
+   "correct": 6,
+   "accuracy": 0.075,
+   "ci95": [
+    0.0348,
+    0.1541
+   ],
+   "accuracy_all_trials": 0.075,
+   "parse_failures": 0,
+   "mean_prompt_tokens": 1476.5,
+   "mean_output_tokens": 5.0,
+   "mean_latency_ms": 0.0,
+   "cost_per_correct_prompt_tokens": 19687.0
+  },
+  {
+   "condition": "csv",
+   "n": 80,
+   "errors": 0,
+   "n_scored": 80,
+   "correct": 6,
+   "accuracy": 0.075,
+   "ci95": [
+    0.0348,
+    0.1541
+   ],
+   "accuracy_all_trials": 0.075,
+   "parse_failures": 0,
+   "mean_prompt_tokens": 3871.7,
+   "mean_output_tokens": 5.0,
+   "mean_latency_ms": 0.0,
+   "cost_per_correct_prompt_tokens": 51623.0
+  },
+  {
+   "condition": "json",
+   "n": 80,
+   "errors": 0,
+   "n_scored": 80,
+   "correct": 6,
+   "accuracy": 0.075,
+   "ci95": [
+    0.0348,
+    0.1541
+   ],
+   "accuracy_all_trials": 0.075,
+   "parse_failures": 0,
+   "mean_prompt_tokens": 7491.3,
+   "mean_output_tokens": 5.0,
+   "mean_latency_ms": 0.0,
+   "cost_per_correct_prompt_tokens": 99884.3
+  },
+  {
+   "condition": "toon",
+   "n": 80,
+   "errors": 0,
+   "n_scored": 80,
+   "correct": 6,
+   "accuracy": 0.075,
+   "ci95": [
+    0.0348,
+    0.1541
+   ],
+   "accuracy_all_trials": 0.075,
+   "parse_failures": 0,
+   "mean_prompt_tokens": 4730.5,
+   "mean_output_tokens": 5.0,
+   "mean_latency_ms": 0.0,
+   "cost_per_correct_prompt_tokens": 63073.7
+  }
+ ],
+ "paired": [
+  {
+   "condition": "cic",
+   "baseline": "csv",
+   "n_pairs": 40,
+   "a_only": 0,
+   "b_only": 0,
+   "accuracy_diff": 0.0,
+   "diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "mcnemar_p": 1.0
+  },
+  {
+   "condition": "json",
+   "baseline": "csv",
+   "n_pairs": 40,
+   "a_only": 0,
+   "b_only": 0,
+   "accuracy_diff": 0.0,
+   "diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "mcnemar_p": 1.0
+  },
+  {
+   "condition": "toon",
+   "baseline": "csv",
+   "n_pairs": 40,
+   "a_only": 0,
+   "b_only": 0,
+   "accuracy_diff": 0.0,
+   "diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "mcnemar_p": 1.0
+  }
+ ],
+ "trials": [
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "Which tool was used at the final step?",
+   "expected": "write_file",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 928,
+   "input_tokens": 120,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 295,
+   "input_tokens": 128,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "Which ids from 10 to 20 inclusive have status retry? List them ascending, comma-separated.",
+   "expected": "19,20",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8072,
+   "input_tokens": 51,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "Which id has the largest a value?",
+   "expected": "105",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3369,
+   "input_tokens": 335,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "What is the average of column a, rounded to 2 decimals?",
+   "expected": "52.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3375,
+   "input_tokens": 339,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 301,
+   "input_tokens": 131,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "Which id has the largest a value?",
+   "expected": "105",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2362,
+   "input_tokens": 848,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "Which id has the smallest b value?",
+   "expected": "8",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4809,
+   "input_tokens": 44,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "Are the a values of consecutive rows always different (no two consecutive equal)? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2374,
+   "input_tokens": 858,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "Are the counts of suspended users and unverified premium users equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 9133,
+   "input_tokens": 1093,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "What is the average gap between consecutive timestamps, rounded to 2 decimals?",
+   "expected": "3.79",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5727,
+   "input_tokens": 490,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "Which ids from 10 to 20 inclusive have status retry? List them ascending, comma-separated.",
+   "expected": "19,20",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1205,
+   "input_tokens": 547,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "Which ids from 10 to 20 inclusive have status retry? List them ascending, comma-separated.",
+   "expected": "19,20",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5732,
+   "input_tokens": 492,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 16067,
+   "input_tokens": 44,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "What is the smallest gap between consecutive timestamps t?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5722,
+   "input_tokens": 487,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "What is the timestamp t of the first failed row?",
+   "expected": "1700000053",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5723,
+   "input_tokens": 488,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "How many steps did NOT use the search tool?",
+   "expected": "46",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1106,
+   "input_tokens": 162,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "How many steps used write_file and ended ok?",
+   "expected": "5",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1539,
+   "input_tokens": 60,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "How many status runs (maximal consecutive equal-status groups) are there?",
+   "expected": "34",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5727,
+   "input_tokens": 488,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "Which id has the largest a value?",
+   "expected": "105",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2812,
+   "input_tokens": 294,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "Are the counts of north-tier-4 rows and tier-4 rows equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6972,
+   "input_tokens": 51,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "Do the step numbers form an arithmetic sequence with step 1? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 643,
+   "input_tokens": 363,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "How many rows have b < 0?",
+   "expected": "126",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3370,
+   "input_tokens": 335,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "What is the step number of the last error, or 0 if there were no errors?",
+   "expected": "59",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1115,
+   "input_tokens": 169,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 9123,
+   "input_tokens": 1085,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "Are the a values of consecutive rows always different (no two consecutive equal)? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3381,
+   "input_tokens": 345,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "How many steps ended with result error?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 927,
+   "input_tokens": 119,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "How many status runs (maximal consecutive equal-status groups) are there?",
+   "expected": "34",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8067,
+   "input_tokens": 47,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "How many rows are region east? (count only this condition)",
+   "expected": "49",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3672,
+   "input_tokens": 347,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "How many rows have region central and tier 2?",
+   "expected": "18",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2878,
+   "input_tokens": 1302,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "What is the sum of column a over all rows?",
+   "expected": "13029",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2815,
+   "input_tokens": 297,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "Which tool was used at the final step?",
+   "expected": "write_file",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 634,
+   "input_tokens": 356,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "Do the step numbers form an arithmetic sequence with step 1? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1114,
+   "input_tokens": 168,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "Which user ids have plan premium and are NOT verified? List them ascending, comma-separated.",
+   "expected": "75,220,405,597,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 305,
+   "input_tokens": 135,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "How many steps did NOT use the search tool?",
+   "expected": "46",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 635,
+   "input_tokens": 357,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "Are the counts of north-tier-4 rows and tier-4 rows equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2888,
+   "input_tokens": 1307,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "How many rows are region east and tier 1?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2878,
+   "input_tokens": 1302,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "How many users are suspended and NOT verified?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 296,
+   "input_tokens": 129,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "Which tool was used at the final step?",
+   "expected": "write_file",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1105,
+   "input_tokens": 161,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "Are the counts of suspended users and unverified premium users equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 16077,
+   "input_tokens": 52,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "What is the smallest user id with plan premium?",
+   "expected": "60",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 16069,
+   "input_tokens": 46,
+   "output_tokens": 5,
+   "latency_ms": 0.06,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "What is the step number of the last error, or 0 if there were no errors?",
+   "expected": "59",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1548,
+   "input_tokens": 68,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "How many users are suspended and NOT verified?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 9124,
+   "input_tokens": 1086,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "How many rows are region east? (count only this condition)",
+   "expected": "49",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2880,
+   "input_tokens": 1303,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "Do the step numbers form an arithmetic sequence with step 1? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1547,
+   "input_tokens": 67,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "What is the id of the row where b is exactly the maximum and a is greater than 50? Answer the id, or 0 if no such row.",
+   "expected": "88",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2837,
+   "input_tokens": 315,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "How many rows have status 'ok' immediately followed (row after) by status 'failed'?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8072,
+   "input_tokens": 50,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "How many steps used write_file and ended ok?",
+   "expected": "5",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1106,
+   "input_tokens": 161,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "At which step number did run_tests first appear?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 929,
+   "input_tokens": 120,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "How many steps have note 'retry scheduled'?",
+   "expected": "15",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1106,
+   "input_tokens": 160,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "Do the id values form the arithmetic sequence 1,2,3,... with constant difference? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4879,
+   "input_tokens": 453,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "How many steps did NOT use the search tool?",
+   "expected": "46",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1539,
+   "input_tokens": 61,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "Are the counts of north-tier-4 rows and tier-4 rows equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4325,
+   "input_tokens": 392,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "At which step number did run_tests first appear?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1106,
+   "input_tokens": 161,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "What is the smallest id whose score is greater than 99?",
+   "expected": "62",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3672,
+   "input_tokens": 348,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "What is the step number of the last error, or 0 if there were no errors?",
+   "expected": "59",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 938,
+   "input_tokens": 128,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "What is the smallest user id with plan premium?",
+   "expected": "60",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 297,
+   "input_tokens": 130,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "Which id has the highest score?",
+   "expected": "90",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4311,
+   "input_tokens": 384,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "Which id has the highest score?",
+   "expected": "90",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2874,
+   "input_tokens": 1299,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "What is the sum of column a over all rows?",
+   "expected": "13029",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2365,
+   "input_tokens": 851,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "How many rows are region east and tier 1?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6962,
+   "input_tokens": 46,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "Do the id values form the arithmetic sequence 1,2,3,... with constant difference? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5736,
+   "input_tokens": 494,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "Are the counts of suspended users and unverified premium users equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 7075,
+   "input_tokens": 1052,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "What is the smallest gap between consecutive timestamps t?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1195,
+   "input_tokens": 542,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "How many rows have status 'ok' immediately followed (row after) by status 'failed'?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1205,
+   "input_tokens": 546,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "How many steps used write_file and ended ok?",
+   "expected": "5",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 929,
+   "input_tokens": 120,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "How many rows are region east? (count only this condition)",
+   "expected": "49",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4317,
+   "input_tokens": 388,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "Do the id values form the arithmetic sequence 1,2,3,... with constant difference? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8076,
+   "input_tokens": 53,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "Do the step numbers form an arithmetic sequence with step 1? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 937,
+   "input_tokens": 127,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "Which ids from 10 to 20 inclusive have status retry? List them ascending, comma-separated.",
+   "expected": "19,20",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4875,
+   "input_tokens": 451,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "What is the timestamp t of the first failed row?",
+   "expected": "1700000053",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4866,
+   "input_tokens": 447,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 16066,
+   "input_tokens": 43,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "How many rows have tier 4?",
+   "expected": "75",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4312,
+   "input_tokens": 384,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "How many steps ended with result error?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1104,
+   "input_tokens": 160,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 16073,
+   "input_tokens": 47,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "How many rows have status failed?",
+   "expected": "82",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1192,
+   "input_tokens": 539,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "What is the smallest gap between consecutive timestamps t?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4865,
+   "input_tokens": 446,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 9122,
+   "input_tokens": 1084,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "What is the average of column a, rounded to 2 decimals?",
+   "expected": "52.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2368,
+   "input_tokens": 852,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "Which id has the smallest b value?",
+   "expected": "8",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2362,
+   "input_tokens": 848,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "How many rows are region east and tier 1?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3670,
+   "input_tokens": 346,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "How many steps used write_file and ended ok?",
+   "expected": "5",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 635,
+   "input_tokens": 356,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "How many rows are region east? (count only this condition)",
+   "expected": "49",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6964,
+   "input_tokens": 47,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "How many rows have b < 0?",
+   "expected": "126",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2813,
+   "input_tokens": 294,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "What is the sum of column a over all rows?",
+   "expected": "13029",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4812,
+   "input_tokens": 47,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "What is the id of the row where b is exactly the maximum and a is greater than 50? Answer the id, or 0 if no such row.",
+   "expected": "88",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2387,
+   "input_tokens": 869,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "How many steps ended with result error?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 633,
+   "input_tokens": 355,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "What is the average gap between consecutive timestamps, rounded to 2 decimals?",
+   "expected": "3.79",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8067,
+   "input_tokens": 49,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "What is the smallest user id with plan premium?",
+   "expected": "60",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 7067,
+   "input_tokens": 1046,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "Which user ids have plan premium and are NOT verified? List them ascending, comma-separated.",
+   "expected": "75,220,405,597,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 16077,
+   "input_tokens": 51,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "What is the step number of the last error, or 0 if there were no errors?",
+   "expected": "59",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 644,
+   "input_tokens": 364,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "Are the counts of suspended users and unverified premium users equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 305,
+   "input_tokens": 136,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "What is the average gap between consecutive timestamps, rounded to 2 decimals?",
+   "expected": "3.79",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1200,
+   "input_tokens": 545,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 7064,
+   "input_tokens": 1043,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "How many rows have b < 0?",
+   "expected": "126",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2363,
+   "input_tokens": 848,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "What is the score of id 151?",
+   "expected": "7.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6960,
+   "input_tokens": 44,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "How many steps ended with result error?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1537,
+   "input_tokens": 59,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "What is the smallest id whose score is greater than 99?",
+   "expected": "62",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6964,
+   "input_tokens": 48,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "How many rows have c greater than 9000?",
+   "expected": "28",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2365,
+   "input_tokens": 849,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "How many steps have note 'retry scheduled'?",
+   "expected": "15",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 635,
+   "input_tokens": 355,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 7065,
+   "input_tokens": 1044,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 7071,
+   "input_tokens": 1047,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "Which id has the highest score?",
+   "expected": "90",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3666,
+   "input_tokens": 343,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "What is the timestamp t of the first failed row?",
+   "expected": "1700000053",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8063,
+   "input_tokens": 47,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "What is the smallest user id with plan premium?",
+   "expected": "60",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 9125,
+   "input_tokens": 1087,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "How many steps have note 'retry scheduled'?",
+   "expected": "15",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 929,
+   "input_tokens": 119,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 7067,
+   "input_tokens": 1045,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "What is the score of id 151?",
+   "expected": "7.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3668,
+   "input_tokens": 344,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "How many rows have status failed?",
+   "expected": "82",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5719,
+   "input_tokens": 484,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "How many rows have status 'ok' immediately followed (row after) by status 'failed'?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5732,
+   "input_tokens": 491,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "How many steps have note 'retry scheduled'?",
+   "expected": "15",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1539,
+   "input_tokens": 59,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "What is the smallest gap between consecutive timestamps t?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8062,
+   "input_tokens": 46,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "Which user ids have plan premium and are NOT verified? List them ascending, comma-separated.",
+   "expected": "75,220,405,597,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 7075,
+   "input_tokens": 1051,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "Which id has the highest score?",
+   "expected": "90",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6958,
+   "input_tokens": 43,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "How many rows have status failed?",
+   "expected": "82",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8059,
+   "input_tokens": 43,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "Do the id values form the arithmetic sequence 1,2,3,... with constant difference? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1209,
+   "input_tokens": 549,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "Which tool was used at the final step?",
+   "expected": "write_file",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1538,
+   "input_tokens": 60,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "How many users are suspended and NOT verified?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 16068,
+   "input_tokens": 45,
+   "output_tokens": 5,
+   "latency_ms": 0.06,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "What is the average of column a, rounded to 2 decimals?",
+   "expected": "52.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4815,
+   "input_tokens": 48,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "How many rows have c greater than 9000?",
+   "expected": "28",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2815,
+   "input_tokens": 295,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 294,
+   "input_tokens": 127,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "What is the sum of column a over all rows?",
+   "expected": "13029",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3372,
+   "input_tokens": 338,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "Are the a values of consecutive rows always different (no two consecutive equal)? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2824,
+   "input_tokens": 304,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "How many rows have b < 0?",
+   "expected": "126",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4810,
+   "input_tokens": 44,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "How many users are suspended and NOT verified?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 7066,
+   "input_tokens": 1045,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "What is the average of column a, rounded to 2 decimals?",
+   "expected": "52.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2818,
+   "input_tokens": 298,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "How many rows have region central and tier 2?",
+   "expected": "18",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3670,
+   "input_tokens": 346,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "What is the score of id 151?",
+   "expected": "7.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4313,
+   "input_tokens": 385,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "What is the smallest id whose score is greater than 99?",
+   "expected": "62",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2880,
+   "input_tokens": 1304,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "What is the id of the row where b is exactly the maximum and a is greater than 50? Answer the id, or 0 if no such row.",
+   "expected": "88",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3394,
+   "input_tokens": 356,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "How many rows have status failed?",
+   "expected": "82",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4862,
+   "input_tokens": 443,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "Which id has the largest a value?",
+   "expected": "105",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4809,
+   "input_tokens": 44,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "Which id has the smallest b value?",
+   "expected": "8",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3369,
+   "input_tokens": 335,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "Are the a values of consecutive rows always different (no two consecutive equal)? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4821,
+   "input_tokens": 54,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "How many status runs (maximal consecutive equal-status groups) are there?",
+   "expected": "34",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1200,
+   "input_tokens": 543,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "What is the score of id 151?",
+   "expected": "7.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2876,
+   "input_tokens": 1300,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "How many rows have region central and tier 2?",
+   "expected": "18",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4315,
+   "input_tokens": 387,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "How many status runs (maximal consecutive equal-status groups) are there?",
+   "expected": "34",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4870,
+   "input_tokens": 447,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "What is the timestamp t of the first failed row?",
+   "expected": "1700000053",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1196,
+   "input_tokens": 543,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "At which step number did run_tests first appear?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1539,
+   "input_tokens": 60,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "Which id has the smallest b value?",
+   "expected": "8",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2812,
+   "input_tokens": 294,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "How many steps did NOT use the search tool?",
+   "expected": "46",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 929,
+   "input_tokens": 121,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "How many rows have tier 4?",
+   "expected": "75",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6959,
+   "input_tokens": 43,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 9129,
+   "input_tokens": 1088,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "Are the counts of north-tier-4 rows and tier-4 rows equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3680,
+   "input_tokens": 351,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "What is the smallest id whose score is greater than 99?",
+   "expected": "62",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4317,
+   "input_tokens": 389,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 9125,
+   "input_tokens": 1086,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "How many rows have tier 4?",
+   "expected": "75",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3667,
+   "input_tokens": 343,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "How many rows have region central and tier 2?",
+   "expected": "18",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6962,
+   "input_tokens": 46,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "How many rows have status 'ok' immediately followed (row after) by status 'failed'?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4875,
+   "input_tokens": 450,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "How many rows have tier 4?",
+   "expected": "75",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2875,
+   "input_tokens": 1299,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "At which step number did run_tests first appear?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 635,
+   "input_tokens": 356,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "How many rows have c greater than 9000?",
+   "expected": "28",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4812,
+   "input_tokens": 45,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "What is the average gap between consecutive timestamps, rounded to 2 decimals?",
+   "expected": "3.79",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4870,
+   "input_tokens": 449,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "What is the id of the row where b is exactly the maximum and a is greater than 50? Answer the id, or 0 if no such row.",
+   "expected": "88",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4834,
+   "input_tokens": 65,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "How many rows are region east and tier 1?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4315,
+   "input_tokens": 387,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 16069,
+   "input_tokens": 45,
+   "output_tokens": 5,
+   "latency_ms": 0.06,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "Which user ids have plan premium and are NOT verified? List them ascending, comma-separated.",
+   "expected": "75,220,405,597,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 9133,
+   "input_tokens": 1092,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "How many rows have c greater than 9000?",
+   "expected": "28",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3372,
+   "input_tokens": 336,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 297,
+   "input_tokens": 129,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "Which tool was used at the final step?",
+   "expected": "write_file",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 928,
+   "input_tokens": 120,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 295,
+   "input_tokens": 128,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "Which ids from 10 to 20 inclusive have status retry? List them ascending, comma-separated.",
+   "expected": "19,20",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8072,
+   "input_tokens": 51,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "Which id has the largest a value?",
+   "expected": "105",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3369,
+   "input_tokens": 335,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "What is the average of column a, rounded to 2 decimals?",
+   "expected": "52.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3375,
+   "input_tokens": 339,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 301,
+   "input_tokens": 131,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "Which id has the largest a value?",
+   "expected": "105",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2362,
+   "input_tokens": 848,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "Which id has the smallest b value?",
+   "expected": "8",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4809,
+   "input_tokens": 44,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "Are the a values of consecutive rows always different (no two consecutive equal)? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2374,
+   "input_tokens": 858,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "Are the counts of suspended users and unverified premium users equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 9133,
+   "input_tokens": 1093,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "What is the average gap between consecutive timestamps, rounded to 2 decimals?",
+   "expected": "3.79",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5727,
+   "input_tokens": 490,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "Which ids from 10 to 20 inclusive have status retry? List them ascending, comma-separated.",
+   "expected": "19,20",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1205,
+   "input_tokens": 547,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "Which ids from 10 to 20 inclusive have status retry? List them ascending, comma-separated.",
+   "expected": "19,20",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5732,
+   "input_tokens": 492,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 16067,
+   "input_tokens": 44,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "What is the smallest gap between consecutive timestamps t?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5722,
+   "input_tokens": 487,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "What is the timestamp t of the first failed row?",
+   "expected": "1700000053",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5723,
+   "input_tokens": 488,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "How many steps did NOT use the search tool?",
+   "expected": "46",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1106,
+   "input_tokens": 162,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "How many steps used write_file and ended ok?",
+   "expected": "5",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1539,
+   "input_tokens": 60,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "How many status runs (maximal consecutive equal-status groups) are there?",
+   "expected": "34",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5727,
+   "input_tokens": 488,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "Which id has the largest a value?",
+   "expected": "105",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2812,
+   "input_tokens": 294,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "Are the counts of north-tier-4 rows and tier-4 rows equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6972,
+   "input_tokens": 51,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "Do the step numbers form an arithmetic sequence with step 1? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 643,
+   "input_tokens": 363,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "How many rows have b < 0?",
+   "expected": "126",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3370,
+   "input_tokens": 335,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "What is the step number of the last error, or 0 if there were no errors?",
+   "expected": "59",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1115,
+   "input_tokens": 169,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 9123,
+   "input_tokens": 1085,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "Are the a values of consecutive rows always different (no two consecutive equal)? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3381,
+   "input_tokens": 345,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "How many steps ended with result error?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 927,
+   "input_tokens": 119,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "How many status runs (maximal consecutive equal-status groups) are there?",
+   "expected": "34",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8067,
+   "input_tokens": 47,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "How many rows are region east? (count only this condition)",
+   "expected": "49",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3672,
+   "input_tokens": 347,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "How many rows have region central and tier 2?",
+   "expected": "18",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2878,
+   "input_tokens": 1302,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "What is the sum of column a over all rows?",
+   "expected": "13029",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2815,
+   "input_tokens": 297,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "Which tool was used at the final step?",
+   "expected": "write_file",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 634,
+   "input_tokens": 356,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "Do the step numbers form an arithmetic sequence with step 1? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1114,
+   "input_tokens": 168,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "Which user ids have plan premium and are NOT verified? List them ascending, comma-separated.",
+   "expected": "75,220,405,597,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 305,
+   "input_tokens": 135,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "How many steps did NOT use the search tool?",
+   "expected": "46",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 635,
+   "input_tokens": 357,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "Are the counts of north-tier-4 rows and tier-4 rows equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2888,
+   "input_tokens": 1307,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "How many rows are region east and tier 1?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2878,
+   "input_tokens": 1302,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "How many users are suspended and NOT verified?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 296,
+   "input_tokens": 129,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "Which tool was used at the final step?",
+   "expected": "write_file",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1105,
+   "input_tokens": 161,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "Are the counts of suspended users and unverified premium users equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 16077,
+   "input_tokens": 52,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "What is the smallest user id with plan premium?",
+   "expected": "60",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 16069,
+   "input_tokens": 46,
+   "output_tokens": 5,
+   "latency_ms": 0.06,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "What is the step number of the last error, or 0 if there were no errors?",
+   "expected": "59",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1548,
+   "input_tokens": 68,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "How many users are suspended and NOT verified?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 9124,
+   "input_tokens": 1086,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "How many rows are region east? (count only this condition)",
+   "expected": "49",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2880,
+   "input_tokens": 1303,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "Do the step numbers form an arithmetic sequence with step 1? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1547,
+   "input_tokens": 67,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "What is the id of the row where b is exactly the maximum and a is greater than 50? Answer the id, or 0 if no such row.",
+   "expected": "88",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2837,
+   "input_tokens": 315,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "How many rows have status 'ok' immediately followed (row after) by status 'failed'?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8072,
+   "input_tokens": 50,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "How many steps used write_file and ended ok?",
+   "expected": "5",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1106,
+   "input_tokens": 161,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "At which step number did run_tests first appear?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 929,
+   "input_tokens": 120,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "How many steps have note 'retry scheduled'?",
+   "expected": "15",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1106,
+   "input_tokens": 160,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "Do the id values form the arithmetic sequence 1,2,3,... with constant difference? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4879,
+   "input_tokens": 453,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "How many steps did NOT use the search tool?",
+   "expected": "46",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1539,
+   "input_tokens": 61,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "Are the counts of north-tier-4 rows and tier-4 rows equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4325,
+   "input_tokens": 392,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "At which step number did run_tests first appear?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1106,
+   "input_tokens": 161,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "What is the smallest id whose score is greater than 99?",
+   "expected": "62",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3672,
+   "input_tokens": 348,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "What is the step number of the last error, or 0 if there were no errors?",
+   "expected": "59",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 938,
+   "input_tokens": 128,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "What is the smallest user id with plan premium?",
+   "expected": "60",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 297,
+   "input_tokens": 130,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "Which id has the highest score?",
+   "expected": "90",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4311,
+   "input_tokens": 384,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "Which id has the highest score?",
+   "expected": "90",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2874,
+   "input_tokens": 1299,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "What is the sum of column a over all rows?",
+   "expected": "13029",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2365,
+   "input_tokens": 851,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "How many rows are region east and tier 1?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6962,
+   "input_tokens": 46,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "Do the id values form the arithmetic sequence 1,2,3,... with constant difference? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5736,
+   "input_tokens": 494,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "Are the counts of suspended users and unverified premium users equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 7075,
+   "input_tokens": 1052,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "What is the smallest gap between consecutive timestamps t?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1195,
+   "input_tokens": 542,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "How many rows have status 'ok' immediately followed (row after) by status 'failed'?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1205,
+   "input_tokens": 546,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "How many steps used write_file and ended ok?",
+   "expected": "5",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 929,
+   "input_tokens": 120,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "How many rows are region east? (count only this condition)",
+   "expected": "49",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4317,
+   "input_tokens": 388,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "Do the id values form the arithmetic sequence 1,2,3,... with constant difference? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8076,
+   "input_tokens": 53,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "Do the step numbers form an arithmetic sequence with step 1? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 937,
+   "input_tokens": 127,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "Which ids from 10 to 20 inclusive have status retry? List them ascending, comma-separated.",
+   "expected": "19,20",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4875,
+   "input_tokens": 451,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "What is the timestamp t of the first failed row?",
+   "expected": "1700000053",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4866,
+   "input_tokens": 447,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 16066,
+   "input_tokens": 43,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "How many rows have tier 4?",
+   "expected": "75",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4312,
+   "input_tokens": 384,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "toon",
+   "question": "How many steps ended with result error?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1104,
+   "input_tokens": 160,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 16073,
+   "input_tokens": 47,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "How many rows have status failed?",
+   "expected": "82",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1192,
+   "input_tokens": 539,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "What is the smallest gap between consecutive timestamps t?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4865,
+   "input_tokens": 446,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 9122,
+   "input_tokens": 1084,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "What is the average of column a, rounded to 2 decimals?",
+   "expected": "52.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2368,
+   "input_tokens": 852,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "Which id has the smallest b value?",
+   "expected": "8",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2362,
+   "input_tokens": 848,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "How many rows are region east and tier 1?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3670,
+   "input_tokens": 346,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "How many steps used write_file and ended ok?",
+   "expected": "5",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 635,
+   "input_tokens": 356,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "How many rows are region east? (count only this condition)",
+   "expected": "49",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6964,
+   "input_tokens": 47,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "How many rows have b < 0?",
+   "expected": "126",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2813,
+   "input_tokens": 294,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "What is the sum of column a over all rows?",
+   "expected": "13029",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4812,
+   "input_tokens": 47,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "What is the id of the row where b is exactly the maximum and a is greater than 50? Answer the id, or 0 if no such row.",
+   "expected": "88",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2387,
+   "input_tokens": 869,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "How many steps ended with result error?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 633,
+   "input_tokens": 355,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "What is the average gap between consecutive timestamps, rounded to 2 decimals?",
+   "expected": "3.79",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8067,
+   "input_tokens": 49,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "What is the smallest user id with plan premium?",
+   "expected": "60",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 7067,
+   "input_tokens": 1046,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "Which user ids have plan premium and are NOT verified? List them ascending, comma-separated.",
+   "expected": "75,220,405,597,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 16077,
+   "input_tokens": 51,
+   "output_tokens": 5,
+   "latency_ms": 0.06,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "What is the step number of the last error, or 0 if there were no errors?",
+   "expected": "59",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 644,
+   "input_tokens": 364,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "Are the counts of suspended users and unverified premium users equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 305,
+   "input_tokens": 136,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "What is the average gap between consecutive timestamps, rounded to 2 decimals?",
+   "expected": "3.79",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1200,
+   "input_tokens": 545,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 7064,
+   "input_tokens": 1043,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "How many rows have b < 0?",
+   "expected": "126",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2363,
+   "input_tokens": 848,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "What is the score of id 151?",
+   "expected": "7.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6960,
+   "input_tokens": 44,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "How many steps ended with result error?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1537,
+   "input_tokens": 59,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "What is the smallest id whose score is greater than 99?",
+   "expected": "62",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6964,
+   "input_tokens": 48,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "cic",
+   "question": "How many rows have c greater than 9000?",
+   "expected": "28",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2365,
+   "input_tokens": 849,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "How many steps have note 'retry scheduled'?",
+   "expected": "15",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 635,
+   "input_tokens": 355,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "How many users are active and verified?",
+   "expected": "989",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 989",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 7065,
+   "input_tokens": 1044,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 7071,
+   "input_tokens": 1047,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "Which id has the highest score?",
+   "expected": "90",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3666,
+   "input_tokens": 343,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "What is the timestamp t of the first failed row?",
+   "expected": "1700000053",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8063,
+   "input_tokens": 47,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "What is the smallest user id with plan premium?",
+   "expected": "60",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 9125,
+   "input_tokens": 1087,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "How many steps have note 'retry scheduled'?",
+   "expected": "15",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 929,
+   "input_tokens": 119,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 7067,
+   "input_tokens": 1045,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "What is the score of id 151?",
+   "expected": "7.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3668,
+   "input_tokens": 344,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "How many rows have status failed?",
+   "expected": "82",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5719,
+   "input_tokens": 484,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "toon",
+   "question": "How many rows have status 'ok' immediately followed (row after) by status 'failed'?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 5732,
+   "input_tokens": 491,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "How many steps have note 'retry scheduled'?",
+   "expected": "15",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1539,
+   "input_tokens": 59,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "What is the smallest gap between consecutive timestamps t?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8062,
+   "input_tokens": 46,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "Which user ids have plan premium and are NOT verified? List them ascending, comma-separated.",
+   "expected": "75,220,405,597,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 7075,
+   "input_tokens": 1051,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "Which id has the highest score?",
+   "expected": "90",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6958,
+   "input_tokens": 43,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "json",
+   "question": "How many rows have status failed?",
+   "expected": "82",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 8059,
+   "input_tokens": 43,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "Do the id values form the arithmetic sequence 1,2,3,... with constant difference? Answer yes or no.",
+   "expected": "yes",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1209,
+   "input_tokens": 549,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "Which tool was used at the final step?",
+   "expected": "write_file",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1538,
+   "input_tokens": 60,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "How many users are suspended and NOT verified?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 16068,
+   "input_tokens": 45,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "What is the average of column a, rounded to 2 decimals?",
+   "expected": "52.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4815,
+   "input_tokens": 48,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "How many rows have c greater than 9000?",
+   "expected": "28",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2815,
+   "input_tokens": 295,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "How many users have status suspended?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 6",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 294,
+   "input_tokens": 127,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "What is the sum of column a over all rows?",
+   "expected": "13029",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3372,
+   "input_tokens": 338,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "Are the a values of consecutive rows always different (no two consecutive equal)? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2824,
+   "input_tokens": 304,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "How many rows have b < 0?",
+   "expected": "126",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4810,
+   "input_tokens": 44,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "csv",
+   "question": "How many users are suspended and NOT verified?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 7066,
+   "input_tokens": 1045,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "What is the average of column a, rounded to 2 decimals?",
+   "expected": "52.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2818,
+   "input_tokens": 298,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "How many rows have region central and tier 2?",
+   "expected": "18",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3670,
+   "input_tokens": 346,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "What is the score of id 151?",
+   "expected": "7.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4313,
+   "input_tokens": 385,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "What is the smallest id whose score is greater than 99?",
+   "expected": "62",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2880,
+   "input_tokens": 1304,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "What is the id of the row where b is exactly the maximum and a is greater than 50? Answer the id, or 0 if no such row.",
+   "expected": "88",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3394,
+   "input_tokens": 356,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "How many rows have status failed?",
+   "expected": "82",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4862,
+   "input_tokens": 443,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "Which id has the largest a value?",
+   "expected": "105",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4809,
+   "input_tokens": 44,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "Which id has the smallest b value?",
+   "expected": "8",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3369,
+   "input_tokens": 335,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "Are the a values of consecutive rows always different (no two consecutive equal)? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4821,
+   "input_tokens": 54,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "How many status runs (maximal consecutive equal-status groups) are there?",
+   "expected": "34",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1200,
+   "input_tokens": 543,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "What is the score of id 151?",
+   "expected": "7.12",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2876,
+   "input_tokens": 1300,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "How many rows have region central and tier 2?",
+   "expected": "18",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4315,
+   "input_tokens": 387,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "How many status runs (maximal consecutive equal-status groups) are there?",
+   "expected": "34",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4870,
+   "input_tokens": 447,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "cic",
+   "question": "What is the timestamp t of the first failed row?",
+   "expected": "1700000053",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1196,
+   "input_tokens": 543,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "json",
+   "question": "At which step number did run_tests first appear?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 1539,
+   "input_tokens": 60,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "csv",
+   "question": "Which id has the smallest b value?",
+   "expected": "8",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2812,
+   "input_tokens": 294,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "csv",
+   "question": "How many steps did NOT use the search tool?",
+   "expected": "46",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 929,
+   "input_tokens": 121,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "How many rows have tier 4?",
+   "expected": "75",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6959,
+   "input_tokens": 43,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+   "expected": "60,75,155,220,375,405,549,597,841,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 60,75,155,220,375,405,549,597,841,932",
+   "correct": true,
+   "parse_failure": false,
+   "prompt_tokens": 9129,
+   "input_tokens": 1088,
+   "output_tokens": 5,
+   "latency_ms": 0.04,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "Are the counts of north-tier-4 rows and tier-4 rows equal? Answer yes or no.",
+   "expected": "no",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3680,
+   "input_tokens": 351,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "What is the smallest id whose score is greater than 99?",
+   "expected": "62",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4317,
+   "input_tokens": 389,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 9125,
+   "input_tokens": 1086,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "csv",
+   "question": "How many rows have tier 4?",
+   "expected": "75",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3667,
+   "input_tokens": 343,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "json",
+   "question": "How many rows have region central and tier 2?",
+   "expected": "18",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 6962,
+   "input_tokens": 46,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "How many rows have status 'ok' immediately followed (row after) by status 'failed'?",
+   "expected": "6",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4875,
+   "input_tokens": 450,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "cic",
+   "question": "How many rows have tier 4?",
+   "expected": "75",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 2875,
+   "input_tokens": 1299,
+   "output_tokens": 5,
+   "latency_ms": 0.03,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "agent_state",
+   "condition": "cic",
+   "question": "At which step number did run_tests first appear?",
+   "expected": "1",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 635,
+   "input_tokens": 356,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "How many rows have c greater than 9000?",
+   "expected": "28",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4812,
+   "input_tokens": 45,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "event_log",
+   "condition": "csv",
+   "question": "What is the average gap between consecutive timestamps, rounded to 2 decimals?",
+   "expected": "3.79",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4870,
+   "input_tokens": 449,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "json",
+   "question": "What is the id of the row where b is exactly the maximum and a is greater than 50? Answer the id, or 0 if no such row.",
+   "expected": "88",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4834,
+   "input_tokens": 65,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "cat_lookup",
+   "condition": "toon",
+   "question": "How many rows are region east and tier 1?",
+   "expected": "16",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 4315,
+   "input_tokens": 387,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "json",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 16069,
+   "input_tokens": 45,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "toon",
+   "question": "Which user ids have plan premium and are NOT verified? List them ascending, comma-separated.",
+   "expected": "75,220,405,597,932",
+   "kind": "set",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 9133,
+   "input_tokens": 1092,
+   "output_tokens": 5,
+   "latency_ms": 0.05,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "numeric_grid",
+   "condition": "toon",
+   "question": "How many rows have c greater than 9000?",
+   "expected": "28",
+   "kind": "numeric",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 3372,
+   "input_tokens": 336,
+   "output_tokens": 5,
+   "latency_ms": 0.02,
+   "tool_calls": 0,
+   "error": ""
+  },
+  {
+   "dataset": "users_defaults",
+   "condition": "cic",
+   "question": "What is the plan of user id 501?",
+   "expected": "free",
+   "kind": "exact",
+   "answer_text": "reasoning omitted (mock)\nANSWER: 0",
+   "correct": false,
+   "parse_failure": false,
+   "prompt_tokens": 297,
+   "input_tokens": 129,
+   "output_tokens": 5,
+   "latency_ms": 0.01,
+   "tool_calls": 0,
+   "error": ""
+  }
+ ],
+ "trial_meta": [
+  {
+   "case": "agent_state-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-0",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-5",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-1",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "event_log-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-7",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "cat_lookup-2",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-4",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "numeric_grid-6",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "case": "agent_state-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-0",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-5",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "agent_state-1",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "event_log-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-7",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "cat_lookup-2",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-4",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "numeric_grid-6",
+   "model": "qwen3.8-flash"
+  },
+  {
+   "case": "users_defaults-3",
+   "model": "qwen3.8-flash"
+  }
+ ]
+}

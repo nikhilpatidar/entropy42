@@ -1,0 +1,12 @@
+.venv/
+.pylibs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.ipynb_checkpoints/
+results/raw/
+results/api_cache/
+results/live/checkpoints/*.lock
+.env
+.venv-bench/

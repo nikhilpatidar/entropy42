@@ -1,0 +1,117 @@
+[
+ {
+  "id": "dev-000",
+  "split": "dev",
+  "category": "exact_retrieval",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 5001
+  },
+  "question": "What is the score of id 121?",
+  "answer": "81.11",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "dev-001",
+  "split": "dev",
+  "category": "counting",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 109730
+  },
+  "question": "How many rows have status failed?",
+  "answer": "120",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "dev-002",
+  "split": "dev",
+  "category": "filtering_multi",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 214459
+  },
+  "question": "How many users are active and verified?",
+  "answer": "991",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "dev-003",
+  "split": "dev",
+  "category": "aggregation",
+  "family": "numeric_grid",
+  "params": {
+   "n": 250,
+   "seed": 319188
+  },
+  "question": "What is the sum of column a over all rows?",
+  "answer": "12429",
+  "kind": "numeric",
+  "n_rows": 250
+ },
+ {
+  "id": "dev-004",
+  "split": "dev",
+  "category": "default_exception",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 10,
+   "seed": 423917
+  },
+  "question": "How many users are premium?",
+  "answer": "6",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "dev-005",
+  "split": "dev",
+  "category": "exception_intersection",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 24,
+   "seed": 528646
+  },
+  "question": "Which user ids have plan premium and are NOT verified? List ascending, comma-separated.",
+  "answer": "56,318,370,490,587,786,840,940",
+  "kind": "set",
+  "n_rows": 1000
+ },
+ {
+  "id": "dev-006",
+  "split": "dev",
+  "category": "arithmetic_sequence",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 633375
+  },
+  "question": "Do the step numbers form an arithmetic sequence with difference 1? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact",
+  "n_rows": 60
+ },
+ {
+  "id": "dev-007",
+  "split": "dev",
+  "category": "delta_reconstruction",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 738104
+  },
+  "question": "What is the timestamp t of the row with id 390?",
+  "answer": "1700001510",
+  "kind": "numeric",
+  "n_rows": 400
+ }
+]

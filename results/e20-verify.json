@@ -1,0 +1,6727 @@
+{
+ "file": "datasets/e20_test.json",
+ "failures": [],
+ "rows": [
+  {
+   "case": "test-000",
+   "category": "exact_retrieval",
+   "rep": "json",
+   "prompt_tokens": 16068,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-000",
+   "category": "exact_retrieval",
+   "rep": "csv",
+   "prompt_tokens": 7072,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-000",
+   "category": "exact_retrieval",
+   "rep": "toon",
+   "prompt_tokens": 9203,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-000",
+   "category": "exact_retrieval",
+   "rep": "jton",
+   "prompt_tokens": 11265,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-000",
+   "category": "exact_retrieval",
+   "rep": "onto",
+   "prompt_tokens": 8208,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-000",
+   "category": "exact_retrieval",
+   "rep": "offu_v2",
+   "prompt_tokens": 325,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-000",
+   "category": "exact_retrieval",
+   "rep": "cic",
+   "prompt_tokens": 527,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-001",
+   "category": "counting",
+   "rep": "json",
+   "prompt_tokens": 16065,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-001",
+   "category": "counting",
+   "rep": "csv",
+   "prompt_tokens": 7069,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-001",
+   "category": "counting",
+   "rep": "toon",
+   "prompt_tokens": 9200,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-001",
+   "category": "counting",
+   "rep": "jton",
+   "prompt_tokens": 11262,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-001",
+   "category": "counting",
+   "rep": "onto",
+   "prompt_tokens": 8205,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-001",
+   "category": "counting",
+   "rep": "offu_v2",
+   "prompt_tokens": 322,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-001",
+   "category": "counting",
+   "rep": "cic",
+   "prompt_tokens": 524,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-002",
+   "category": "filtering_multi",
+   "rep": "json",
+   "prompt_tokens": 1541,
+   "payload_tokens": 1482,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-002",
+   "category": "filtering_multi",
+   "rep": "csv",
+   "prompt_tokens": 942,
+   "payload_tokens": 882,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-002",
+   "category": "filtering_multi",
+   "rep": "toon",
+   "prompt_tokens": 1192,
+   "payload_tokens": 1001,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-002",
+   "category": "filtering_multi",
+   "rep": "jton",
+   "prompt_tokens": 1404,
+   "payload_tokens": 1158,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-002",
+   "category": "filtering_multi",
+   "rep": "onto",
+   "prompt_tokens": 1117,
+   "payload_tokens": 932,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-002",
+   "category": "filtering_multi",
+   "rep": "offu_v2",
+   "prompt_tokens": 951,
+   "payload_tokens": 891,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-002",
+   "category": "filtering_multi",
+   "rep": "cic",
+   "prompt_tokens": 875,
+   "payload_tokens": 482,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-003",
+   "category": "aggregation",
+   "rep": "json",
+   "prompt_tokens": 6963,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-003",
+   "category": "aggregation",
+   "rep": "csv",
+   "prompt_tokens": 3677,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-003",
+   "category": "aggregation",
+   "rep": "toon",
+   "prompt_tokens": 4404,
+   "payload_tokens": 4211,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-003",
+   "category": "aggregation",
+   "rep": "jton",
+   "prompt_tokens": 5661,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-003",
+   "category": "aggregation",
+   "rep": "onto",
+   "prompt_tokens": 4108,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-003",
+   "category": "aggregation",
+   "rep": "offu_v2",
+   "prompt_tokens": 3955,
+   "payload_tokens": 3765,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-003",
+   "category": "aggregation",
+   "rep": "cic",
+   "prompt_tokens": 3126,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-004",
+   "category": "default_exception",
+   "rep": "json",
+   "prompt_tokens": 16066,
+   "payload_tokens": 16011,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-004",
+   "category": "default_exception",
+   "rep": "csv",
+   "prompt_tokens": 7068,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-004",
+   "category": "default_exception",
+   "rep": "toon",
+   "prompt_tokens": 9199,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-004",
+   "category": "default_exception",
+   "rep": "jton",
+   "prompt_tokens": 11263,
+   "payload_tokens": 11021,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-004",
+   "category": "default_exception",
+   "rep": "onto",
+   "prompt_tokens": 8206,
+   "payload_tokens": 8025,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-004",
+   "category": "default_exception",
+   "rep": "offu_v2",
+   "prompt_tokens": 357,
+   "payload_tokens": 173,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-004",
+   "category": "default_exception",
+   "rep": "cic",
+   "prompt_tokens": 565,
+   "payload_tokens": 175,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-005",
+   "category": "exception_intersection",
+   "rep": "json",
+   "prompt_tokens": 16068,
+   "payload_tokens": 16010,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-005",
+   "category": "exception_intersection",
+   "rep": "csv",
+   "prompt_tokens": 7071,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-005",
+   "category": "exception_intersection",
+   "rep": "toon",
+   "prompt_tokens": 9202,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-005",
+   "category": "exception_intersection",
+   "rep": "jton",
+   "prompt_tokens": 11265,
+   "payload_tokens": 11020,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-005",
+   "category": "exception_intersection",
+   "rep": "onto",
+   "prompt_tokens": 8208,
+   "payload_tokens": 8024,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-005",
+   "category": "exception_intersection",
+   "rep": "offu_v2",
+   "prompt_tokens": 338,
+   "payload_tokens": 151,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-005",
+   "category": "exception_intersection",
+   "rep": "cic",
+   "prompt_tokens": 543,
+   "payload_tokens": 150,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-006",
+   "category": "arithmetic_sequence",
+   "rep": "json",
+   "prompt_tokens": 8070,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-006",
+   "category": "arithmetic_sequence",
+   "rep": "csv",
+   "prompt_tokens": 4877,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-006",
+   "category": "arithmetic_sequence",
+   "rep": "toon",
+   "prompt_tokens": 5808,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-006",
+   "category": "arithmetic_sequence",
+   "rep": "jton",
+   "prompt_tokens": 6666,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-006",
+   "category": "arithmetic_sequence",
+   "rep": "onto",
+   "prompt_tokens": 5010,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-006",
+   "category": "arithmetic_sequence",
+   "rep": "offu_v2",
+   "prompt_tokens": 3244,
+   "payload_tokens": 3048,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-006",
+   "category": "arithmetic_sequence",
+   "rep": "cic",
+   "prompt_tokens": 1485,
+   "payload_tokens": 1083,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-007",
+   "category": "delta_reconstruction",
+   "rep": "json",
+   "prompt_tokens": 8065,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-007",
+   "category": "delta_reconstruction",
+   "rep": "csv",
+   "prompt_tokens": 4872,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-007",
+   "category": "delta_reconstruction",
+   "rep": "toon",
+   "prompt_tokens": 5803,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-007",
+   "category": "delta_reconstruction",
+   "rep": "jton",
+   "prompt_tokens": 6661,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-007",
+   "category": "delta_reconstruction",
+   "rep": "onto",
+   "prompt_tokens": 5005,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-007",
+   "category": "delta_reconstruction",
+   "rep": "offu_v2",
+   "prompt_tokens": 3209,
+   "payload_tokens": 3018,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-007",
+   "category": "delta_reconstruction",
+   "rep": "cic",
+   "prompt_tokens": 1455,
+   "payload_tokens": 1058,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-008",
+   "category": "cross_column",
+   "rep": "json",
+   "prompt_tokens": 1537,
+   "payload_tokens": 1479,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-008",
+   "category": "cross_column",
+   "rep": "csv",
+   "prompt_tokens": 933,
+   "payload_tokens": 875,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-008",
+   "category": "cross_column",
+   "rep": "toon",
+   "prompt_tokens": 1183,
+   "payload_tokens": 994,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-008",
+   "category": "cross_column",
+   "rep": "jton",
+   "prompt_tokens": 1401,
+   "payload_tokens": 1156,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-008",
+   "category": "cross_column",
+   "rep": "onto",
+   "prompt_tokens": 1114,
+   "payload_tokens": 931,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-008",
+   "category": "cross_column",
+   "rep": "offu_v2",
+   "prompt_tokens": 948,
+   "payload_tokens": 890,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-008",
+   "category": "cross_column",
+   "rep": "cic",
+   "prompt_tokens": 872,
+   "payload_tokens": 480,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-009",
+   "category": "negative_condition",
+   "rep": "json",
+   "prompt_tokens": 4810,
+   "payload_tokens": 4752,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-009",
+   "category": "negative_condition",
+   "rep": "csv",
+   "prompt_tokens": 2818,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-009",
+   "category": "negative_condition",
+   "rep": "toon",
+   "prompt_tokens": 3446,
+   "payload_tokens": 3256,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-009",
+   "category": "negative_condition",
+   "rep": "jton",
+   "prompt_tokens": 4006,
+   "payload_tokens": 3761,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-009",
+   "category": "negative_condition",
+   "rep": "onto",
+   "prompt_tokens": 2953,
+   "payload_tokens": 2769,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-009",
+   "category": "negative_condition",
+   "rep": "offu_v2",
+   "prompt_tokens": 2818,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-009",
+   "category": "negative_condition",
+   "rep": "cic",
+   "prompt_tokens": 2628,
+   "payload_tokens": 2235,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-010",
+   "category": "exact_retrieval",
+   "rep": "json",
+   "prompt_tokens": 6960,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-010",
+   "category": "exact_retrieval",
+   "rep": "csv",
+   "prompt_tokens": 3674,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-010",
+   "category": "exact_retrieval",
+   "rep": "toon",
+   "prompt_tokens": 4393,
+   "payload_tokens": 4203,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-010",
+   "category": "exact_retrieval",
+   "rep": "jton",
+   "prompt_tokens": 5658,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-010",
+   "category": "exact_retrieval",
+   "rep": "onto",
+   "prompt_tokens": 4105,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-010",
+   "category": "exact_retrieval",
+   "rep": "offu_v2",
+   "prompt_tokens": 3968,
+   "payload_tokens": 3781,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-010",
+   "category": "exact_retrieval",
+   "rep": "cic",
+   "prompt_tokens": 3123,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-011",
+   "category": "counting",
+   "rep": "json",
+   "prompt_tokens": 8059,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-011",
+   "category": "counting",
+   "rep": "csv",
+   "prompt_tokens": 4866,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-011",
+   "category": "counting",
+   "rep": "toon",
+   "prompt_tokens": 5797,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-011",
+   "category": "counting",
+   "rep": "jton",
+   "prompt_tokens": 6655,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-011",
+   "category": "counting",
+   "rep": "onto",
+   "prompt_tokens": 4999,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-011",
+   "category": "counting",
+   "rep": "offu_v2",
+   "prompt_tokens": 3233,
+   "payload_tokens": 3048,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-011",
+   "category": "counting",
+   "rep": "cic",
+   "prompt_tokens": 1474,
+   "payload_tokens": 1083,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-012",
+   "category": "filtering_multi",
+   "rep": "json",
+   "prompt_tokens": 16066,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-012",
+   "category": "filtering_multi",
+   "rep": "csv",
+   "prompt_tokens": 7070,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-012",
+   "category": "filtering_multi",
+   "rep": "toon",
+   "prompt_tokens": 9201,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-012",
+   "category": "filtering_multi",
+   "rep": "jton",
+   "prompt_tokens": 11263,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-012",
+   "category": "filtering_multi",
+   "rep": "onto",
+   "prompt_tokens": 8206,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-012",
+   "category": "filtering_multi",
+   "rep": "offu_v2",
+   "prompt_tokens": 323,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-012",
+   "category": "filtering_multi",
+   "rep": "cic",
+   "prompt_tokens": 525,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-013",
+   "category": "aggregation",
+   "rep": "json",
+   "prompt_tokens": 4812,
+   "payload_tokens": 4752,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-013",
+   "category": "aggregation",
+   "rep": "csv",
+   "prompt_tokens": 2820,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-013",
+   "category": "aggregation",
+   "rep": "toon",
+   "prompt_tokens": 3448,
+   "payload_tokens": 3256,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-013",
+   "category": "aggregation",
+   "rep": "jton",
+   "prompt_tokens": 4008,
+   "payload_tokens": 3761,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-013",
+   "category": "aggregation",
+   "rep": "onto",
+   "prompt_tokens": 2955,
+   "payload_tokens": 2769,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-013",
+   "category": "aggregation",
+   "rep": "offu_v2",
+   "prompt_tokens": 2820,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-013",
+   "category": "aggregation",
+   "rep": "cic",
+   "prompt_tokens": 2599,
+   "payload_tokens": 2204,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-014",
+   "category": "default_exception",
+   "rep": "json",
+   "prompt_tokens": 16065,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-014",
+   "category": "default_exception",
+   "rep": "csv",
+   "prompt_tokens": 7069,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-014",
+   "category": "default_exception",
+   "rep": "toon",
+   "prompt_tokens": 9200,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-014",
+   "category": "default_exception",
+   "rep": "jton",
+   "prompt_tokens": 11262,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-014",
+   "category": "default_exception",
+   "rep": "onto",
+   "prompt_tokens": 8205,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-014",
+   "category": "default_exception",
+   "rep": "offu_v2",
+   "prompt_tokens": 322,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-014",
+   "category": "default_exception",
+   "rep": "cic",
+   "prompt_tokens": 524,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-015",
+   "category": "exception_intersection",
+   "rep": "json",
+   "prompt_tokens": 16070,
+   "payload_tokens": 16012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-015",
+   "category": "exception_intersection",
+   "rep": "csv",
+   "prompt_tokens": 7071,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-015",
+   "category": "exception_intersection",
+   "rep": "toon",
+   "prompt_tokens": 9202,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-015",
+   "category": "exception_intersection",
+   "rep": "jton",
+   "prompt_tokens": 11267,
+   "payload_tokens": 11022,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-015",
+   "category": "exception_intersection",
+   "rep": "onto",
+   "prompt_tokens": 8210,
+   "payload_tokens": 8026,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-015",
+   "category": "exception_intersection",
+   "rep": "offu_v2",
+   "prompt_tokens": 385,
+   "payload_tokens": 198,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-015",
+   "category": "exception_intersection",
+   "rep": "cic",
+   "prompt_tokens": 597,
+   "payload_tokens": 204,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-016",
+   "category": "arithmetic_sequence",
+   "rep": "json",
+   "prompt_tokens": 1560,
+   "payload_tokens": 1493,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-016",
+   "category": "arithmetic_sequence",
+   "rep": "csv",
+   "prompt_tokens": 959,
+   "payload_tokens": 892,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-016",
+   "category": "arithmetic_sequence",
+   "rep": "toon",
+   "prompt_tokens": 1209,
+   "payload_tokens": 1011,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-016",
+   "category": "arithmetic_sequence",
+   "rep": "jton",
+   "prompt_tokens": 1434,
+   "payload_tokens": 1180,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-016",
+   "category": "arithmetic_sequence",
+   "rep": "onto",
+   "prompt_tokens": 1127,
+   "payload_tokens": 935,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-016",
+   "category": "arithmetic_sequence",
+   "rep": "offu_v2",
+   "prompt_tokens": 971,
+   "payload_tokens": 904,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-016",
+   "category": "arithmetic_sequence",
+   "rep": "cic",
+   "prompt_tokens": 892,
+   "payload_tokens": 491,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-017",
+   "category": "delta_reconstruction",
+   "rep": "json",
+   "prompt_tokens": 8065,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-017",
+   "category": "delta_reconstruction",
+   "rep": "csv",
+   "prompt_tokens": 4872,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-017",
+   "category": "delta_reconstruction",
+   "rep": "toon",
+   "prompt_tokens": 5803,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-017",
+   "category": "delta_reconstruction",
+   "rep": "jton",
+   "prompt_tokens": 6661,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-017",
+   "category": "delta_reconstruction",
+   "rep": "onto",
+   "prompt_tokens": 5005,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-017",
+   "category": "delta_reconstruction",
+   "rep": "offu_v2",
+   "prompt_tokens": 3233,
+   "payload_tokens": 3042,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-017",
+   "category": "delta_reconstruction",
+   "rep": "cic",
+   "prompt_tokens": 1490,
+   "payload_tokens": 1093,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-018",
+   "category": "cross_column",
+   "rep": "json",
+   "prompt_tokens": 6961,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-018",
+   "category": "cross_column",
+   "rep": "csv",
+   "prompt_tokens": 3675,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-018",
+   "category": "cross_column",
+   "rep": "toon",
+   "prompt_tokens": 4404,
+   "payload_tokens": 4213,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-018",
+   "category": "cross_column",
+   "rep": "jton",
+   "prompt_tokens": 5659,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-018",
+   "category": "cross_column",
+   "rep": "onto",
+   "prompt_tokens": 4106,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-018",
+   "category": "cross_column",
+   "rep": "offu_v2",
+   "prompt_tokens": 3947,
+   "payload_tokens": 3759,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-018",
+   "category": "cross_column",
+   "rep": "cic",
+   "prompt_tokens": 3124,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-019",
+   "category": "negative_condition",
+   "rep": "json",
+   "prompt_tokens": 6960,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-019",
+   "category": "negative_condition",
+   "rep": "csv",
+   "prompt_tokens": 3674,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-019",
+   "category": "negative_condition",
+   "rep": "toon",
+   "prompt_tokens": 4391,
+   "payload_tokens": 4201,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-019",
+   "category": "negative_condition",
+   "rep": "jton",
+   "prompt_tokens": 5658,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-019",
+   "category": "negative_condition",
+   "rep": "onto",
+   "prompt_tokens": 4105,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-019",
+   "category": "negative_condition",
+   "rep": "offu_v2",
+   "prompt_tokens": 3968,
+   "payload_tokens": 3781,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-019",
+   "category": "negative_condition",
+   "rep": "cic",
+   "prompt_tokens": 3123,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-020",
+   "category": "exact_retrieval",
+   "rep": "json",
+   "prompt_tokens": 1552,
+   "payload_tokens": 1494,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-020",
+   "category": "exact_retrieval",
+   "rep": "csv",
+   "prompt_tokens": 949,
+   "payload_tokens": 891,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-020",
+   "category": "exact_retrieval",
+   "rep": "toon",
+   "prompt_tokens": 1199,
+   "payload_tokens": 1010,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-020",
+   "category": "exact_retrieval",
+   "rep": "jton",
+   "prompt_tokens": 1424,
+   "payload_tokens": 1179,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-020",
+   "category": "exact_retrieval",
+   "rep": "onto",
+   "prompt_tokens": 1121,
+   "payload_tokens": 938,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-020",
+   "category": "exact_retrieval",
+   "rep": "offu_v2",
+   "prompt_tokens": 963,
+   "payload_tokens": 905,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-020",
+   "category": "exact_retrieval",
+   "rep": "cic",
+   "prompt_tokens": 888,
+   "payload_tokens": 496,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-021",
+   "category": "counting",
+   "rep": "json",
+   "prompt_tokens": 6959,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-021",
+   "category": "counting",
+   "rep": "csv",
+   "prompt_tokens": 3673,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-021",
+   "category": "counting",
+   "rep": "toon",
+   "prompt_tokens": 4398,
+   "payload_tokens": 4209,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-021",
+   "category": "counting",
+   "rep": "jton",
+   "prompt_tokens": 5657,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-021",
+   "category": "counting",
+   "rep": "onto",
+   "prompt_tokens": 4104,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-021",
+   "category": "counting",
+   "rep": "offu_v2",
+   "prompt_tokens": 3973,
+   "payload_tokens": 3915,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-021",
+   "category": "counting",
+   "rep": "cic",
+   "prompt_tokens": 3122,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-022",
+   "category": "filtering_multi",
+   "rep": "json",
+   "prompt_tokens": 6962,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-022",
+   "category": "filtering_multi",
+   "rep": "csv",
+   "prompt_tokens": 3676,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-022",
+   "category": "filtering_multi",
+   "rep": "toon",
+   "prompt_tokens": 4395,
+   "payload_tokens": 4203,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-022",
+   "category": "filtering_multi",
+   "rep": "jton",
+   "prompt_tokens": 5660,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-022",
+   "category": "filtering_multi",
+   "rep": "onto",
+   "prompt_tokens": 4107,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-022",
+   "category": "filtering_multi",
+   "rep": "offu_v2",
+   "prompt_tokens": 3952,
+   "payload_tokens": 3763,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-022",
+   "category": "filtering_multi",
+   "rep": "cic",
+   "prompt_tokens": 3125,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-023",
+   "category": "aggregation",
+   "rep": "json",
+   "prompt_tokens": 1544,
+   "payload_tokens": 1485,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-023",
+   "category": "aggregation",
+   "rep": "csv",
+   "prompt_tokens": 943,
+   "payload_tokens": 884,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-023",
+   "category": "aggregation",
+   "rep": "toon",
+   "prompt_tokens": 1193,
+   "payload_tokens": 1003,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-023",
+   "category": "aggregation",
+   "rep": "jton",
+   "prompt_tokens": 1412,
+   "payload_tokens": 1166,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-023",
+   "category": "aggregation",
+   "rep": "onto",
+   "prompt_tokens": 1117,
+   "payload_tokens": 933,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-023",
+   "category": "aggregation",
+   "rep": "offu_v2",
+   "prompt_tokens": 955,
+   "payload_tokens": 896,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-023",
+   "category": "aggregation",
+   "rep": "cic",
+   "prompt_tokens": 870,
+   "payload_tokens": 477,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-024",
+   "category": "default_exception",
+   "rep": "json",
+   "prompt_tokens": 16064,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-024",
+   "category": "default_exception",
+   "rep": "csv",
+   "prompt_tokens": 7068,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-024",
+   "category": "default_exception",
+   "rep": "toon",
+   "prompt_tokens": 9199,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-024",
+   "category": "default_exception",
+   "rep": "jton",
+   "prompt_tokens": 11261,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-024",
+   "category": "default_exception",
+   "rep": "onto",
+   "prompt_tokens": 8204,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-024",
+   "category": "default_exception",
+   "rep": "offu_v2",
+   "prompt_tokens": 321,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-024",
+   "category": "default_exception",
+   "rep": "cic",
+   "prompt_tokens": 523,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-025",
+   "category": "exception_intersection",
+   "rep": "json",
+   "prompt_tokens": 16078,
+   "payload_tokens": 16012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-025",
+   "category": "exception_intersection",
+   "rep": "csv",
+   "prompt_tokens": 7079,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-025",
+   "category": "exception_intersection",
+   "rep": "toon",
+   "prompt_tokens": 9210,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-025",
+   "category": "exception_intersection",
+   "rep": "jton",
+   "prompt_tokens": 11275,
+   "payload_tokens": 11022,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-025",
+   "category": "exception_intersection",
+   "rep": "onto",
+   "prompt_tokens": 8218,
+   "payload_tokens": 8026,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-025",
+   "category": "exception_intersection",
+   "rep": "offu_v2",
+   "prompt_tokens": 392,
+   "payload_tokens": 197,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-025",
+   "category": "exception_intersection",
+   "rep": "cic",
+   "prompt_tokens": 605,
+   "payload_tokens": 204,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-026",
+   "category": "arithmetic_sequence",
+   "rep": "json",
+   "prompt_tokens": 16076,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-026",
+   "category": "arithmetic_sequence",
+   "rep": "csv",
+   "prompt_tokens": 7080,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-026",
+   "category": "arithmetic_sequence",
+   "rep": "toon",
+   "prompt_tokens": 9211,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-026",
+   "category": "arithmetic_sequence",
+   "rep": "jton",
+   "prompt_tokens": 11273,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-026",
+   "category": "arithmetic_sequence",
+   "rep": "onto",
+   "prompt_tokens": 8216,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-026",
+   "category": "arithmetic_sequence",
+   "rep": "offu_v2",
+   "prompt_tokens": 333,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-026",
+   "category": "arithmetic_sequence",
+   "rep": "cic",
+   "prompt_tokens": 535,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-027",
+   "category": "delta_reconstruction",
+   "rep": "json",
+   "prompt_tokens": 8065,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-027",
+   "category": "delta_reconstruction",
+   "rep": "csv",
+   "prompt_tokens": 4872,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-027",
+   "category": "delta_reconstruction",
+   "rep": "toon",
+   "prompt_tokens": 5803,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-027",
+   "category": "delta_reconstruction",
+   "rep": "jton",
+   "prompt_tokens": 6661,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-027",
+   "category": "delta_reconstruction",
+   "rep": "onto",
+   "prompt_tokens": 5005,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-027",
+   "category": "delta_reconstruction",
+   "rep": "offu_v2",
+   "prompt_tokens": 3209,
+   "payload_tokens": 3018,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-027",
+   "category": "delta_reconstruction",
+   "rep": "cic",
+   "prompt_tokens": 1460,
+   "payload_tokens": 1063,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-028",
+   "category": "cross_column",
+   "rep": "json",
+   "prompt_tokens": 4809,
+   "payload_tokens": 4752,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-028",
+   "category": "cross_column",
+   "rep": "csv",
+   "prompt_tokens": 2817,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-028",
+   "category": "cross_column",
+   "rep": "toon",
+   "prompt_tokens": 3445,
+   "payload_tokens": 3256,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-028",
+   "category": "cross_column",
+   "rep": "jton",
+   "prompt_tokens": 4005,
+   "payload_tokens": 3761,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-028",
+   "category": "cross_column",
+   "rep": "onto",
+   "prompt_tokens": 2952,
+   "payload_tokens": 2769,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-028",
+   "category": "cross_column",
+   "rep": "offu_v2",
+   "prompt_tokens": 2817,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-028",
+   "category": "cross_column",
+   "rep": "cic",
+   "prompt_tokens": 2607,
+   "payload_tokens": 2215,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-029",
+   "category": "negative_condition",
+   "rep": "json",
+   "prompt_tokens": 16067,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-029",
+   "category": "negative_condition",
+   "rep": "csv",
+   "prompt_tokens": 7071,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-029",
+   "category": "negative_condition",
+   "rep": "toon",
+   "prompt_tokens": 9202,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-029",
+   "category": "negative_condition",
+   "rep": "jton",
+   "prompt_tokens": 11264,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-029",
+   "category": "negative_condition",
+   "rep": "onto",
+   "prompt_tokens": 8206,
+   "payload_tokens": 8022,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-029",
+   "category": "negative_condition",
+   "rep": "offu_v2",
+   "prompt_tokens": 324,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-029",
+   "category": "negative_condition",
+   "rep": "cic",
+   "prompt_tokens": 526,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-030",
+   "category": "exact_retrieval",
+   "rep": "json",
+   "prompt_tokens": 16068,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-030",
+   "category": "exact_retrieval",
+   "rep": "csv",
+   "prompt_tokens": 7072,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-030",
+   "category": "exact_retrieval",
+   "rep": "toon",
+   "prompt_tokens": 9203,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-030",
+   "category": "exact_retrieval",
+   "rep": "jton",
+   "prompt_tokens": 11265,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-030",
+   "category": "exact_retrieval",
+   "rep": "onto",
+   "prompt_tokens": 8208,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-030",
+   "category": "exact_retrieval",
+   "rep": "offu_v2",
+   "prompt_tokens": 325,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-030",
+   "category": "exact_retrieval",
+   "rep": "cic",
+   "prompt_tokens": 527,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-031",
+   "category": "counting",
+   "rep": "json",
+   "prompt_tokens": 16065,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-031",
+   "category": "counting",
+   "rep": "csv",
+   "prompt_tokens": 7069,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-031",
+   "category": "counting",
+   "rep": "toon",
+   "prompt_tokens": 9200,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-031",
+   "category": "counting",
+   "rep": "jton",
+   "prompt_tokens": 11262,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-031",
+   "category": "counting",
+   "rep": "onto",
+   "prompt_tokens": 8205,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-031",
+   "category": "counting",
+   "rep": "offu_v2",
+   "prompt_tokens": 322,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-031",
+   "category": "counting",
+   "rep": "cic",
+   "prompt_tokens": 524,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-032",
+   "category": "filtering_multi",
+   "rep": "json",
+   "prompt_tokens": 1547,
+   "payload_tokens": 1488,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-032",
+   "category": "filtering_multi",
+   "rep": "csv",
+   "prompt_tokens": 948,
+   "payload_tokens": 888,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-032",
+   "category": "filtering_multi",
+   "rep": "toon",
+   "prompt_tokens": 1198,
+   "payload_tokens": 1007,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-032",
+   "category": "filtering_multi",
+   "rep": "jton",
+   "prompt_tokens": 1417,
+   "payload_tokens": 1171,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-032",
+   "category": "filtering_multi",
+   "rep": "onto",
+   "prompt_tokens": 1117,
+   "payload_tokens": 932,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-032",
+   "category": "filtering_multi",
+   "rep": "offu_v2",
+   "prompt_tokens": 957,
+   "payload_tokens": 897,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-032",
+   "category": "filtering_multi",
+   "rep": "cic",
+   "prompt_tokens": 880,
+   "payload_tokens": 487,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-033",
+   "category": "aggregation",
+   "rep": "json",
+   "prompt_tokens": 6963,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-033",
+   "category": "aggregation",
+   "rep": "csv",
+   "prompt_tokens": 3677,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-033",
+   "category": "aggregation",
+   "rep": "toon",
+   "prompt_tokens": 4400,
+   "payload_tokens": 4207,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-033",
+   "category": "aggregation",
+   "rep": "jton",
+   "prompt_tokens": 5661,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-033",
+   "category": "aggregation",
+   "rep": "onto",
+   "prompt_tokens": 4108,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-033",
+   "category": "aggregation",
+   "rep": "offu_v2",
+   "prompt_tokens": 3965,
+   "payload_tokens": 3775,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-033",
+   "category": "aggregation",
+   "rep": "cic",
+   "prompt_tokens": 3126,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-034",
+   "category": "default_exception",
+   "rep": "json",
+   "prompt_tokens": 16066,
+   "payload_tokens": 16011,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-034",
+   "category": "default_exception",
+   "rep": "csv",
+   "prompt_tokens": 7068,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-034",
+   "category": "default_exception",
+   "rep": "toon",
+   "prompt_tokens": 9199,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-034",
+   "category": "default_exception",
+   "rep": "jton",
+   "prompt_tokens": 11263,
+   "payload_tokens": 11021,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-034",
+   "category": "default_exception",
+   "rep": "onto",
+   "prompt_tokens": 8206,
+   "payload_tokens": 8025,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-034",
+   "category": "default_exception",
+   "rep": "offu_v2",
+   "prompt_tokens": 355,
+   "payload_tokens": 171,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-034",
+   "category": "default_exception",
+   "rep": "cic",
+   "prompt_tokens": 565,
+   "payload_tokens": 175,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-035",
+   "category": "exception_intersection",
+   "rep": "json",
+   "prompt_tokens": 16076,
+   "payload_tokens": 16010,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-035",
+   "category": "exception_intersection",
+   "rep": "csv",
+   "prompt_tokens": 7079,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-035",
+   "category": "exception_intersection",
+   "rep": "toon",
+   "prompt_tokens": 9210,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-035",
+   "category": "exception_intersection",
+   "rep": "jton",
+   "prompt_tokens": 11273,
+   "payload_tokens": 11020,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-035",
+   "category": "exception_intersection",
+   "rep": "onto",
+   "prompt_tokens": 8216,
+   "payload_tokens": 8024,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-035",
+   "category": "exception_intersection",
+   "rep": "offu_v2",
+   "prompt_tokens": 345,
+   "payload_tokens": 150,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-035",
+   "category": "exception_intersection",
+   "rep": "cic",
+   "prompt_tokens": 551,
+   "payload_tokens": 150,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-036",
+   "category": "arithmetic_sequence",
+   "rep": "json",
+   "prompt_tokens": 8070,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-036",
+   "category": "arithmetic_sequence",
+   "rep": "csv",
+   "prompt_tokens": 4877,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-036",
+   "category": "arithmetic_sequence",
+   "rep": "toon",
+   "prompt_tokens": 5808,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-036",
+   "category": "arithmetic_sequence",
+   "rep": "jton",
+   "prompt_tokens": 6666,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-036",
+   "category": "arithmetic_sequence",
+   "rep": "onto",
+   "prompt_tokens": 5010,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-036",
+   "category": "arithmetic_sequence",
+   "rep": "offu_v2",
+   "prompt_tokens": 3184,
+   "payload_tokens": 2988,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-036",
+   "category": "arithmetic_sequence",
+   "rep": "cic",
+   "prompt_tokens": 1425,
+   "payload_tokens": 1023,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-037",
+   "category": "delta_reconstruction",
+   "rep": "json",
+   "prompt_tokens": 8065,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-037",
+   "category": "delta_reconstruction",
+   "rep": "csv",
+   "prompt_tokens": 4872,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-037",
+   "category": "delta_reconstruction",
+   "rep": "toon",
+   "prompt_tokens": 5803,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-037",
+   "category": "delta_reconstruction",
+   "rep": "jton",
+   "prompt_tokens": 6661,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-037",
+   "category": "delta_reconstruction",
+   "rep": "onto",
+   "prompt_tokens": 5005,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-037",
+   "category": "delta_reconstruction",
+   "rep": "offu_v2",
+   "prompt_tokens": 3197,
+   "payload_tokens": 3006,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-037",
+   "category": "delta_reconstruction",
+   "rep": "cic",
+   "prompt_tokens": 1435,
+   "payload_tokens": 1038,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-038",
+   "category": "cross_column",
+   "rep": "json",
+   "prompt_tokens": 1540,
+   "payload_tokens": 1482,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-038",
+   "category": "cross_column",
+   "rep": "csv",
+   "prompt_tokens": 935,
+   "payload_tokens": 876,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-038",
+   "category": "cross_column",
+   "rep": "toon",
+   "prompt_tokens": 1185,
+   "payload_tokens": 995,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-038",
+   "category": "cross_column",
+   "rep": "jton",
+   "prompt_tokens": 1404,
+   "payload_tokens": 1159,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-038",
+   "category": "cross_column",
+   "rep": "onto",
+   "prompt_tokens": 1116,
+   "payload_tokens": 932,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-038",
+   "category": "cross_column",
+   "rep": "offu_v2",
+   "prompt_tokens": 950,
+   "payload_tokens": 891,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-038",
+   "category": "cross_column",
+   "rep": "cic",
+   "prompt_tokens": 867,
+   "payload_tokens": 475,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-039",
+   "category": "negative_condition",
+   "rep": "json",
+   "prompt_tokens": 4810,
+   "payload_tokens": 4752,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-039",
+   "category": "negative_condition",
+   "rep": "csv",
+   "prompt_tokens": 2818,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-039",
+   "category": "negative_condition",
+   "rep": "toon",
+   "prompt_tokens": 3448,
+   "payload_tokens": 3258,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-039",
+   "category": "negative_condition",
+   "rep": "jton",
+   "prompt_tokens": 4006,
+   "payload_tokens": 3761,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-039",
+   "category": "negative_condition",
+   "rep": "onto",
+   "prompt_tokens": 2953,
+   "payload_tokens": 2769,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-039",
+   "category": "negative_condition",
+   "rep": "offu_v2",
+   "prompt_tokens": 2818,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-039",
+   "category": "negative_condition",
+   "rep": "cic",
+   "prompt_tokens": 2612,
+   "payload_tokens": 2219,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-040",
+   "category": "exact_retrieval",
+   "rep": "json",
+   "prompt_tokens": 6960,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-040",
+   "category": "exact_retrieval",
+   "rep": "csv",
+   "prompt_tokens": 3674,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-040",
+   "category": "exact_retrieval",
+   "rep": "toon",
+   "prompt_tokens": 4395,
+   "payload_tokens": 4205,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-040",
+   "category": "exact_retrieval",
+   "rep": "jton",
+   "prompt_tokens": 5658,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-040",
+   "category": "exact_retrieval",
+   "rep": "onto",
+   "prompt_tokens": 4105,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-040",
+   "category": "exact_retrieval",
+   "rep": "offu_v2",
+   "prompt_tokens": 3974,
+   "payload_tokens": 3915,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-040",
+   "category": "exact_retrieval",
+   "rep": "cic",
+   "prompt_tokens": 3123,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-041",
+   "category": "counting",
+   "rep": "json",
+   "prompt_tokens": 8059,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-041",
+   "category": "counting",
+   "rep": "csv",
+   "prompt_tokens": 4866,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-041",
+   "category": "counting",
+   "rep": "toon",
+   "prompt_tokens": 5797,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-041",
+   "category": "counting",
+   "rep": "jton",
+   "prompt_tokens": 6655,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-041",
+   "category": "counting",
+   "rep": "onto",
+   "prompt_tokens": 4999,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-041",
+   "category": "counting",
+   "rep": "offu_v2",
+   "prompt_tokens": 3239,
+   "payload_tokens": 3054,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-041",
+   "category": "counting",
+   "rep": "cic",
+   "prompt_tokens": 1489,
+   "payload_tokens": 1098,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-042",
+   "category": "filtering_multi",
+   "rep": "json",
+   "prompt_tokens": 16066,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-042",
+   "category": "filtering_multi",
+   "rep": "csv",
+   "prompt_tokens": 7070,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-042",
+   "category": "filtering_multi",
+   "rep": "toon",
+   "prompt_tokens": 9201,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-042",
+   "category": "filtering_multi",
+   "rep": "jton",
+   "prompt_tokens": 11263,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-042",
+   "category": "filtering_multi",
+   "rep": "onto",
+   "prompt_tokens": 8206,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-042",
+   "category": "filtering_multi",
+   "rep": "offu_v2",
+   "prompt_tokens": 323,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-042",
+   "category": "filtering_multi",
+   "rep": "cic",
+   "prompt_tokens": 525,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-043",
+   "category": "aggregation",
+   "rep": "json",
+   "prompt_tokens": 4812,
+   "payload_tokens": 4752,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-043",
+   "category": "aggregation",
+   "rep": "csv",
+   "prompt_tokens": 2820,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-043",
+   "category": "aggregation",
+   "rep": "toon",
+   "prompt_tokens": 3450,
+   "payload_tokens": 3258,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-043",
+   "category": "aggregation",
+   "rep": "jton",
+   "prompt_tokens": 4008,
+   "payload_tokens": 3761,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-043",
+   "category": "aggregation",
+   "rep": "onto",
+   "prompt_tokens": 2955,
+   "payload_tokens": 2769,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-043",
+   "category": "aggregation",
+   "rep": "offu_v2",
+   "prompt_tokens": 2820,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-043",
+   "category": "aggregation",
+   "rep": "cic",
+   "prompt_tokens": 2615,
+   "payload_tokens": 2220,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-044",
+   "category": "default_exception",
+   "rep": "json",
+   "prompt_tokens": 16067,
+   "payload_tokens": 16011,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-044",
+   "category": "default_exception",
+   "rep": "csv",
+   "prompt_tokens": 7069,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-044",
+   "category": "default_exception",
+   "rep": "toon",
+   "prompt_tokens": 9200,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-044",
+   "category": "default_exception",
+   "rep": "jton",
+   "prompt_tokens": 11264,
+   "payload_tokens": 11021,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-044",
+   "category": "default_exception",
+   "rep": "onto",
+   "prompt_tokens": 8207,
+   "payload_tokens": 8025,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-044",
+   "category": "default_exception",
+   "rep": "offu_v2",
+   "prompt_tokens": 359,
+   "payload_tokens": 174,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-044",
+   "category": "default_exception",
+   "rep": "cic",
+   "prompt_tokens": 567,
+   "payload_tokens": 176,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-045",
+   "category": "exception_intersection",
+   "rep": "json",
+   "prompt_tokens": 16070,
+   "payload_tokens": 16012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-045",
+   "category": "exception_intersection",
+   "rep": "csv",
+   "prompt_tokens": 7071,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-045",
+   "category": "exception_intersection",
+   "rep": "toon",
+   "prompt_tokens": 9202,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-045",
+   "category": "exception_intersection",
+   "rep": "jton",
+   "prompt_tokens": 11267,
+   "payload_tokens": 11022,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-045",
+   "category": "exception_intersection",
+   "rep": "onto",
+   "prompt_tokens": 8210,
+   "payload_tokens": 8026,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-045",
+   "category": "exception_intersection",
+   "rep": "offu_v2",
+   "prompt_tokens": 385,
+   "payload_tokens": 198,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-045",
+   "category": "exception_intersection",
+   "rep": "cic",
+   "prompt_tokens": 597,
+   "payload_tokens": 204,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-046",
+   "category": "arithmetic_sequence",
+   "rep": "json",
+   "prompt_tokens": 1548,
+   "payload_tokens": 1481,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-046",
+   "category": "arithmetic_sequence",
+   "rep": "csv",
+   "prompt_tokens": 943,
+   "payload_tokens": 875,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-046",
+   "category": "arithmetic_sequence",
+   "rep": "toon",
+   "prompt_tokens": 1193,
+   "payload_tokens": 994,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-046",
+   "category": "arithmetic_sequence",
+   "rep": "jton",
+   "prompt_tokens": 1415,
+   "payload_tokens": 1161,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-046",
+   "category": "arithmetic_sequence",
+   "rep": "onto",
+   "prompt_tokens": 1121,
+   "payload_tokens": 928,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-046",
+   "category": "arithmetic_sequence",
+   "rep": "offu_v2",
+   "prompt_tokens": 958,
+   "payload_tokens": 890,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-046",
+   "category": "arithmetic_sequence",
+   "rep": "cic",
+   "prompt_tokens": 876,
+   "payload_tokens": 475,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-047",
+   "category": "delta_reconstruction",
+   "rep": "json",
+   "prompt_tokens": 8065,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-047",
+   "category": "delta_reconstruction",
+   "rep": "csv",
+   "prompt_tokens": 4872,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-047",
+   "category": "delta_reconstruction",
+   "rep": "toon",
+   "prompt_tokens": 5803,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-047",
+   "category": "delta_reconstruction",
+   "rep": "jton",
+   "prompt_tokens": 6661,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-047",
+   "category": "delta_reconstruction",
+   "rep": "onto",
+   "prompt_tokens": 5005,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-047",
+   "category": "delta_reconstruction",
+   "rep": "offu_v2",
+   "prompt_tokens": 3215,
+   "payload_tokens": 3024,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-047",
+   "category": "delta_reconstruction",
+   "rep": "cic",
+   "prompt_tokens": 1465,
+   "payload_tokens": 1068,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-048",
+   "category": "cross_column",
+   "rep": "json",
+   "prompt_tokens": 6961,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-048",
+   "category": "cross_column",
+   "rep": "csv",
+   "prompt_tokens": 3675,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-048",
+   "category": "cross_column",
+   "rep": "toon",
+   "prompt_tokens": 4386,
+   "payload_tokens": 4195,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-048",
+   "category": "cross_column",
+   "rep": "jton",
+   "prompt_tokens": 5659,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-048",
+   "category": "cross_column",
+   "rep": "onto",
+   "prompt_tokens": 4106,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-048",
+   "category": "cross_column",
+   "rep": "offu_v2",
+   "prompt_tokens": 3965,
+   "payload_tokens": 3777,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-048",
+   "category": "cross_column",
+   "rep": "cic",
+   "prompt_tokens": 3124,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-049",
+   "category": "negative_condition",
+   "rep": "json",
+   "prompt_tokens": 6960,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-049",
+   "category": "negative_condition",
+   "rep": "csv",
+   "prompt_tokens": 3674,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-049",
+   "category": "negative_condition",
+   "rep": "toon",
+   "prompt_tokens": 4399,
+   "payload_tokens": 4209,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-049",
+   "category": "negative_condition",
+   "rep": "jton",
+   "prompt_tokens": 5658,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-049",
+   "category": "negative_condition",
+   "rep": "onto",
+   "prompt_tokens": 4105,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-049",
+   "category": "negative_condition",
+   "rep": "offu_v2",
+   "prompt_tokens": 3960,
+   "payload_tokens": 3773,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-049",
+   "category": "negative_condition",
+   "rep": "cic",
+   "prompt_tokens": 3123,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-050",
+   "category": "exact_retrieval",
+   "rep": "json",
+   "prompt_tokens": 1544,
+   "payload_tokens": 1486,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-050",
+   "category": "exact_retrieval",
+   "rep": "csv",
+   "prompt_tokens": 946,
+   "payload_tokens": 887,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-050",
+   "category": "exact_retrieval",
+   "rep": "toon",
+   "prompt_tokens": 1196,
+   "payload_tokens": 1006,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-050",
+   "category": "exact_retrieval",
+   "rep": "jton",
+   "prompt_tokens": 1413,
+   "payload_tokens": 1168,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-050",
+   "category": "exact_retrieval",
+   "rep": "onto",
+   "prompt_tokens": 1115,
+   "payload_tokens": 931,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-050",
+   "category": "exact_retrieval",
+   "rep": "offu_v2",
+   "prompt_tokens": 954,
+   "payload_tokens": 895,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-050",
+   "category": "exact_retrieval",
+   "rep": "cic",
+   "prompt_tokens": 877,
+   "payload_tokens": 484,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-051",
+   "category": "counting",
+   "rep": "json",
+   "prompt_tokens": 6959,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-051",
+   "category": "counting",
+   "rep": "csv",
+   "prompt_tokens": 3673,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-051",
+   "category": "counting",
+   "rep": "toon",
+   "prompt_tokens": 4402,
+   "payload_tokens": 4213,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-051",
+   "category": "counting",
+   "rep": "jton",
+   "prompt_tokens": 5657,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-051",
+   "category": "counting",
+   "rep": "onto",
+   "prompt_tokens": 4104,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-051",
+   "category": "counting",
+   "rep": "offu_v2",
+   "prompt_tokens": 3969,
+   "payload_tokens": 3783,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-051",
+   "category": "counting",
+   "rep": "cic",
+   "prompt_tokens": 3122,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-052",
+   "category": "filtering_multi",
+   "rep": "json",
+   "prompt_tokens": 6962,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-052",
+   "category": "filtering_multi",
+   "rep": "csv",
+   "prompt_tokens": 3676,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-052",
+   "category": "filtering_multi",
+   "rep": "toon",
+   "prompt_tokens": 4395,
+   "payload_tokens": 4203,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-052",
+   "category": "filtering_multi",
+   "rep": "jton",
+   "prompt_tokens": 5660,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-052",
+   "category": "filtering_multi",
+   "rep": "onto",
+   "prompt_tokens": 4107,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-052",
+   "category": "filtering_multi",
+   "rep": "offu_v2",
+   "prompt_tokens": 3972,
+   "payload_tokens": 3783,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-052",
+   "category": "filtering_multi",
+   "rep": "cic",
+   "prompt_tokens": 3125,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-053",
+   "category": "aggregation",
+   "rep": "json",
+   "prompt_tokens": 1539,
+   "payload_tokens": 1480,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-053",
+   "category": "aggregation",
+   "rep": "csv",
+   "prompt_tokens": 937,
+   "payload_tokens": 878,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-053",
+   "category": "aggregation",
+   "rep": "toon",
+   "prompt_tokens": 1187,
+   "payload_tokens": 997,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-053",
+   "category": "aggregation",
+   "rep": "jton",
+   "prompt_tokens": 1405,
+   "payload_tokens": 1159,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-053",
+   "category": "aggregation",
+   "rep": "onto",
+   "prompt_tokens": 1114,
+   "payload_tokens": 930,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-053",
+   "category": "aggregation",
+   "rep": "offu_v2",
+   "prompt_tokens": 950,
+   "payload_tokens": 891,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-053",
+   "category": "aggregation",
+   "rep": "cic",
+   "prompt_tokens": 866,
+   "payload_tokens": 473,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-054",
+   "category": "default_exception",
+   "rep": "json",
+   "prompt_tokens": 16064,
+   "payload_tokens": 16008,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-054",
+   "category": "default_exception",
+   "rep": "csv",
+   "prompt_tokens": 7069,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-054",
+   "category": "default_exception",
+   "rep": "toon",
+   "prompt_tokens": 9200,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-054",
+   "category": "default_exception",
+   "rep": "jton",
+   "prompt_tokens": 11261,
+   "payload_tokens": 11018,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-054",
+   "category": "default_exception",
+   "rep": "onto",
+   "prompt_tokens": 8204,
+   "payload_tokens": 8022,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-054",
+   "category": "default_exception",
+   "rep": "offu_v2",
+   "prompt_tokens": 299,
+   "payload_tokens": 114,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-054",
+   "category": "default_exception",
+   "rep": "cic",
+   "prompt_tokens": 499,
+   "payload_tokens": 108,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-055",
+   "category": "exception_intersection",
+   "rep": "json",
+   "prompt_tokens": 16078,
+   "payload_tokens": 16012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-055",
+   "category": "exception_intersection",
+   "rep": "csv",
+   "prompt_tokens": 7079,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-055",
+   "category": "exception_intersection",
+   "rep": "toon",
+   "prompt_tokens": 9210,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-055",
+   "category": "exception_intersection",
+   "rep": "jton",
+   "prompt_tokens": 11275,
+   "payload_tokens": 11022,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-055",
+   "category": "exception_intersection",
+   "rep": "onto",
+   "prompt_tokens": 8218,
+   "payload_tokens": 8026,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-055",
+   "category": "exception_intersection",
+   "rep": "offu_v2",
+   "prompt_tokens": 393,
+   "payload_tokens": 198,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-055",
+   "category": "exception_intersection",
+   "rep": "cic",
+   "prompt_tokens": 605,
+   "payload_tokens": 204,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-056",
+   "category": "arithmetic_sequence",
+   "rep": "json",
+   "prompt_tokens": 16076,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-056",
+   "category": "arithmetic_sequence",
+   "rep": "csv",
+   "prompt_tokens": 7080,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-056",
+   "category": "arithmetic_sequence",
+   "rep": "toon",
+   "prompt_tokens": 9211,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-056",
+   "category": "arithmetic_sequence",
+   "rep": "jton",
+   "prompt_tokens": 11273,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-056",
+   "category": "arithmetic_sequence",
+   "rep": "onto",
+   "prompt_tokens": 8216,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-056",
+   "category": "arithmetic_sequence",
+   "rep": "offu_v2",
+   "prompt_tokens": 333,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-056",
+   "category": "arithmetic_sequence",
+   "rep": "cic",
+   "prompt_tokens": 535,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-057",
+   "category": "delta_reconstruction",
+   "rep": "json",
+   "prompt_tokens": 8065,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-057",
+   "category": "delta_reconstruction",
+   "rep": "csv",
+   "prompt_tokens": 4872,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-057",
+   "category": "delta_reconstruction",
+   "rep": "toon",
+   "prompt_tokens": 5803,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-057",
+   "category": "delta_reconstruction",
+   "rep": "jton",
+   "prompt_tokens": 6661,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-057",
+   "category": "delta_reconstruction",
+   "rep": "onto",
+   "prompt_tokens": 5005,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-057",
+   "category": "delta_reconstruction",
+   "rep": "offu_v2",
+   "prompt_tokens": 3215,
+   "payload_tokens": 3024,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-057",
+   "category": "delta_reconstruction",
+   "rep": "cic",
+   "prompt_tokens": 1480,
+   "payload_tokens": 1083,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-058",
+   "category": "cross_column",
+   "rep": "json",
+   "prompt_tokens": 4809,
+   "payload_tokens": 4752,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-058",
+   "category": "cross_column",
+   "rep": "csv",
+   "prompt_tokens": 2817,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-058",
+   "category": "cross_column",
+   "rep": "toon",
+   "prompt_tokens": 3447,
+   "payload_tokens": 3258,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-058",
+   "category": "cross_column",
+   "rep": "jton",
+   "prompt_tokens": 4005,
+   "payload_tokens": 3761,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-058",
+   "category": "cross_column",
+   "rep": "onto",
+   "prompt_tokens": 2952,
+   "payload_tokens": 2769,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-058",
+   "category": "cross_column",
+   "rep": "offu_v2",
+   "prompt_tokens": 2817,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-058",
+   "category": "cross_column",
+   "rep": "cic",
+   "prompt_tokens": 2624,
+   "payload_tokens": 2232,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-059",
+   "category": "negative_condition",
+   "rep": "json",
+   "prompt_tokens": 16067,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-059",
+   "category": "negative_condition",
+   "rep": "csv",
+   "prompt_tokens": 7071,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-059",
+   "category": "negative_condition",
+   "rep": "toon",
+   "prompt_tokens": 9202,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-059",
+   "category": "negative_condition",
+   "rep": "jton",
+   "prompt_tokens": 11264,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-059",
+   "category": "negative_condition",
+   "rep": "onto",
+   "prompt_tokens": 8207,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-059",
+   "category": "negative_condition",
+   "rep": "offu_v2",
+   "prompt_tokens": 324,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-059",
+   "category": "negative_condition",
+   "rep": "cic",
+   "prompt_tokens": 526,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-060",
+   "category": "exact_retrieval",
+   "rep": "json",
+   "prompt_tokens": 16068,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-060",
+   "category": "exact_retrieval",
+   "rep": "csv",
+   "prompt_tokens": 7072,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-060",
+   "category": "exact_retrieval",
+   "rep": "toon",
+   "prompt_tokens": 9203,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-060",
+   "category": "exact_retrieval",
+   "rep": "jton",
+   "prompt_tokens": 11265,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-060",
+   "category": "exact_retrieval",
+   "rep": "onto",
+   "prompt_tokens": 8208,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-060",
+   "category": "exact_retrieval",
+   "rep": "offu_v2",
+   "prompt_tokens": 325,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-060",
+   "category": "exact_retrieval",
+   "rep": "cic",
+   "prompt_tokens": 527,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-061",
+   "category": "counting",
+   "rep": "json",
+   "prompt_tokens": 16065,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-061",
+   "category": "counting",
+   "rep": "csv",
+   "prompt_tokens": 7069,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-061",
+   "category": "counting",
+   "rep": "toon",
+   "prompt_tokens": 9200,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-061",
+   "category": "counting",
+   "rep": "jton",
+   "prompt_tokens": 11262,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-061",
+   "category": "counting",
+   "rep": "onto",
+   "prompt_tokens": 8205,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-061",
+   "category": "counting",
+   "rep": "offu_v2",
+   "prompt_tokens": 322,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-061",
+   "category": "counting",
+   "rep": "cic",
+   "prompt_tokens": 524,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-062",
+   "category": "filtering_multi",
+   "rep": "json",
+   "prompt_tokens": 1554,
+   "payload_tokens": 1495,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-062",
+   "category": "filtering_multi",
+   "rep": "csv",
+   "prompt_tokens": 956,
+   "payload_tokens": 896,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-062",
+   "category": "filtering_multi",
+   "rep": "toon",
+   "prompt_tokens": 1206,
+   "payload_tokens": 1015,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-062",
+   "category": "filtering_multi",
+   "rep": "jton",
+   "prompt_tokens": 1424,
+   "payload_tokens": 1178,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-062",
+   "category": "filtering_multi",
+   "rep": "onto",
+   "prompt_tokens": 1124,
+   "payload_tokens": 939,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-062",
+   "category": "filtering_multi",
+   "rep": "offu_v2",
+   "prompt_tokens": 964,
+   "payload_tokens": 904,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-062",
+   "category": "filtering_multi",
+   "rep": "cic",
+   "prompt_tokens": 881,
+   "payload_tokens": 488,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-063",
+   "category": "aggregation",
+   "rep": "json",
+   "prompt_tokens": 6963,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-063",
+   "category": "aggregation",
+   "rep": "csv",
+   "prompt_tokens": 3677,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-063",
+   "category": "aggregation",
+   "rep": "toon",
+   "prompt_tokens": 4398,
+   "payload_tokens": 4205,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-063",
+   "category": "aggregation",
+   "rep": "jton",
+   "prompt_tokens": 5661,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-063",
+   "category": "aggregation",
+   "rep": "onto",
+   "prompt_tokens": 4108,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-063",
+   "category": "aggregation",
+   "rep": "offu_v2",
+   "prompt_tokens": 3929,
+   "payload_tokens": 3739,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-063",
+   "category": "aggregation",
+   "rep": "cic",
+   "prompt_tokens": 3126,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-064",
+   "category": "default_exception",
+   "rep": "json",
+   "prompt_tokens": 16066,
+   "payload_tokens": 16011,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-064",
+   "category": "default_exception",
+   "rep": "csv",
+   "prompt_tokens": 7068,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-064",
+   "category": "default_exception",
+   "rep": "toon",
+   "prompt_tokens": 9199,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-064",
+   "category": "default_exception",
+   "rep": "jton",
+   "prompt_tokens": 11263,
+   "payload_tokens": 11021,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-064",
+   "category": "default_exception",
+   "rep": "onto",
+   "prompt_tokens": 8206,
+   "payload_tokens": 8025,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-064",
+   "category": "default_exception",
+   "rep": "offu_v2",
+   "prompt_tokens": 357,
+   "payload_tokens": 173,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-064",
+   "category": "default_exception",
+   "rep": "cic",
+   "prompt_tokens": 565,
+   "payload_tokens": 175,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-065",
+   "category": "exception_intersection",
+   "rep": "json",
+   "prompt_tokens": 16076,
+   "payload_tokens": 16010,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-065",
+   "category": "exception_intersection",
+   "rep": "csv",
+   "prompt_tokens": 7079,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-065",
+   "category": "exception_intersection",
+   "rep": "toon",
+   "prompt_tokens": 9210,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-065",
+   "category": "exception_intersection",
+   "rep": "jton",
+   "prompt_tokens": 11273,
+   "payload_tokens": 11020,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-065",
+   "category": "exception_intersection",
+   "rep": "onto",
+   "prompt_tokens": 8216,
+   "payload_tokens": 8024,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-065",
+   "category": "exception_intersection",
+   "rep": "offu_v2",
+   "prompt_tokens": 346,
+   "payload_tokens": 151,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-065",
+   "category": "exception_intersection",
+   "rep": "cic",
+   "prompt_tokens": 551,
+   "payload_tokens": 150,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-066",
+   "category": "arithmetic_sequence",
+   "rep": "json",
+   "prompt_tokens": 8070,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-066",
+   "category": "arithmetic_sequence",
+   "rep": "csv",
+   "prompt_tokens": 4877,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-066",
+   "category": "arithmetic_sequence",
+   "rep": "toon",
+   "prompt_tokens": 5808,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-066",
+   "category": "arithmetic_sequence",
+   "rep": "jton",
+   "prompt_tokens": 6666,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-066",
+   "category": "arithmetic_sequence",
+   "rep": "onto",
+   "prompt_tokens": 5010,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-066",
+   "category": "arithmetic_sequence",
+   "rep": "offu_v2",
+   "prompt_tokens": 3202,
+   "payload_tokens": 3006,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-066",
+   "category": "arithmetic_sequence",
+   "rep": "cic",
+   "prompt_tokens": 1455,
+   "payload_tokens": 1053,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-067",
+   "category": "delta_reconstruction",
+   "rep": "json",
+   "prompt_tokens": 8065,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-067",
+   "category": "delta_reconstruction",
+   "rep": "csv",
+   "prompt_tokens": 4872,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-067",
+   "category": "delta_reconstruction",
+   "rep": "toon",
+   "prompt_tokens": 5803,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-067",
+   "category": "delta_reconstruction",
+   "rep": "jton",
+   "prompt_tokens": 6661,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-067",
+   "category": "delta_reconstruction",
+   "rep": "onto",
+   "prompt_tokens": 5005,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-067",
+   "category": "delta_reconstruction",
+   "rep": "offu_v2",
+   "prompt_tokens": 3197,
+   "payload_tokens": 3006,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-067",
+   "category": "delta_reconstruction",
+   "rep": "cic",
+   "prompt_tokens": 1425,
+   "payload_tokens": 1028,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-068",
+   "category": "cross_column",
+   "rep": "json",
+   "prompt_tokens": 1536,
+   "payload_tokens": 1478,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-068",
+   "category": "cross_column",
+   "rep": "csv",
+   "prompt_tokens": 933,
+   "payload_tokens": 874,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-068",
+   "category": "cross_column",
+   "rep": "toon",
+   "prompt_tokens": 1183,
+   "payload_tokens": 993,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-068",
+   "category": "cross_column",
+   "rep": "jton",
+   "prompt_tokens": 1401,
+   "payload_tokens": 1156,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-068",
+   "category": "cross_column",
+   "rep": "onto",
+   "prompt_tokens": 1110,
+   "payload_tokens": 926,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-068",
+   "category": "cross_column",
+   "rep": "offu_v2",
+   "prompt_tokens": 946,
+   "payload_tokens": 887,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-068",
+   "category": "cross_column",
+   "rep": "cic",
+   "prompt_tokens": 856,
+   "payload_tokens": 464,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-069",
+   "category": "negative_condition",
+   "rep": "json",
+   "prompt_tokens": 4810,
+   "payload_tokens": 4752,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-069",
+   "category": "negative_condition",
+   "rep": "csv",
+   "prompt_tokens": 2818,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-069",
+   "category": "negative_condition",
+   "rep": "toon",
+   "prompt_tokens": 3448,
+   "payload_tokens": 3258,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-069",
+   "category": "negative_condition",
+   "rep": "jton",
+   "prompt_tokens": 4006,
+   "payload_tokens": 3761,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-069",
+   "category": "negative_condition",
+   "rep": "onto",
+   "prompt_tokens": 2953,
+   "payload_tokens": 2769,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-069",
+   "category": "negative_condition",
+   "rep": "offu_v2",
+   "prompt_tokens": 2818,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-069",
+   "category": "negative_condition",
+   "rep": "cic",
+   "prompt_tokens": 2623,
+   "payload_tokens": 2230,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-070",
+   "category": "exact_retrieval",
+   "rep": "json",
+   "prompt_tokens": 6960,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-070",
+   "category": "exact_retrieval",
+   "rep": "csv",
+   "prompt_tokens": 3674,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-070",
+   "category": "exact_retrieval",
+   "rep": "toon",
+   "prompt_tokens": 4401,
+   "payload_tokens": 4211,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-070",
+   "category": "exact_retrieval",
+   "rep": "jton",
+   "prompt_tokens": 5658,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-070",
+   "category": "exact_retrieval",
+   "rep": "onto",
+   "prompt_tokens": 4105,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-070",
+   "category": "exact_retrieval",
+   "rep": "offu_v2",
+   "prompt_tokens": 3974,
+   "payload_tokens": 3915,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-070",
+   "category": "exact_retrieval",
+   "rep": "cic",
+   "prompt_tokens": 3123,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-071",
+   "category": "counting",
+   "rep": "json",
+   "prompt_tokens": 8059,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-071",
+   "category": "counting",
+   "rep": "csv",
+   "prompt_tokens": 4866,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-071",
+   "category": "counting",
+   "rep": "toon",
+   "prompt_tokens": 5797,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-071",
+   "category": "counting",
+   "rep": "jton",
+   "prompt_tokens": 6655,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-071",
+   "category": "counting",
+   "rep": "onto",
+   "prompt_tokens": 4999,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-071",
+   "category": "counting",
+   "rep": "offu_v2",
+   "prompt_tokens": 3233,
+   "payload_tokens": 3048,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-071",
+   "category": "counting",
+   "rep": "cic",
+   "prompt_tokens": 1494,
+   "payload_tokens": 1103,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-072",
+   "category": "filtering_multi",
+   "rep": "json",
+   "prompt_tokens": 16066,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-072",
+   "category": "filtering_multi",
+   "rep": "csv",
+   "prompt_tokens": 7070,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-072",
+   "category": "filtering_multi",
+   "rep": "toon",
+   "prompt_tokens": 9201,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-072",
+   "category": "filtering_multi",
+   "rep": "jton",
+   "prompt_tokens": 11263,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-072",
+   "category": "filtering_multi",
+   "rep": "onto",
+   "prompt_tokens": 8206,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-072",
+   "category": "filtering_multi",
+   "rep": "offu_v2",
+   "prompt_tokens": 323,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-072",
+   "category": "filtering_multi",
+   "rep": "cic",
+   "prompt_tokens": 525,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-073",
+   "category": "aggregation",
+   "rep": "json",
+   "prompt_tokens": 4812,
+   "payload_tokens": 4752,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-073",
+   "category": "aggregation",
+   "rep": "csv",
+   "prompt_tokens": 2820,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-073",
+   "category": "aggregation",
+   "rep": "toon",
+   "prompt_tokens": 3448,
+   "payload_tokens": 3256,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-073",
+   "category": "aggregation",
+   "rep": "jton",
+   "prompt_tokens": 4008,
+   "payload_tokens": 3761,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-073",
+   "category": "aggregation",
+   "rep": "onto",
+   "prompt_tokens": 2955,
+   "payload_tokens": 2769,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-073",
+   "category": "aggregation",
+   "rep": "offu_v2",
+   "prompt_tokens": 2820,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-073",
+   "category": "aggregation",
+   "rep": "cic",
+   "prompt_tokens": 2618,
+   "payload_tokens": 2223,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-074",
+   "category": "default_exception",
+   "rep": "json",
+   "prompt_tokens": 16066,
+   "payload_tokens": 16011,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-074",
+   "category": "default_exception",
+   "rep": "csv",
+   "prompt_tokens": 7068,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-074",
+   "category": "default_exception",
+   "rep": "toon",
+   "prompt_tokens": 9199,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-074",
+   "category": "default_exception",
+   "rep": "jton",
+   "prompt_tokens": 11263,
+   "payload_tokens": 11021,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-074",
+   "category": "default_exception",
+   "rep": "onto",
+   "prompt_tokens": 8206,
+   "payload_tokens": 8025,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-074",
+   "category": "default_exception",
+   "rep": "offu_v2",
+   "prompt_tokens": 357,
+   "payload_tokens": 173,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-074",
+   "category": "default_exception",
+   "rep": "cic",
+   "prompt_tokens": 565,
+   "payload_tokens": 175,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-075",
+   "category": "exception_intersection",
+   "rep": "json",
+   "prompt_tokens": 16068,
+   "payload_tokens": 16010,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-075",
+   "category": "exception_intersection",
+   "rep": "csv",
+   "prompt_tokens": 7071,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-075",
+   "category": "exception_intersection",
+   "rep": "toon",
+   "prompt_tokens": 9202,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-075",
+   "category": "exception_intersection",
+   "rep": "jton",
+   "prompt_tokens": 11265,
+   "payload_tokens": 11020,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-075",
+   "category": "exception_intersection",
+   "rep": "onto",
+   "prompt_tokens": 8208,
+   "payload_tokens": 8024,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-075",
+   "category": "exception_intersection",
+   "rep": "offu_v2",
+   "prompt_tokens": 338,
+   "payload_tokens": 151,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-075",
+   "category": "exception_intersection",
+   "rep": "cic",
+   "prompt_tokens": 543,
+   "payload_tokens": 150,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-076",
+   "category": "arithmetic_sequence",
+   "rep": "json",
+   "prompt_tokens": 1548,
+   "payload_tokens": 1481,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-076",
+   "category": "arithmetic_sequence",
+   "rep": "csv",
+   "prompt_tokens": 944,
+   "payload_tokens": 876,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-076",
+   "category": "arithmetic_sequence",
+   "rep": "toon",
+   "prompt_tokens": 1194,
+   "payload_tokens": 995,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-076",
+   "category": "arithmetic_sequence",
+   "rep": "jton",
+   "prompt_tokens": 1414,
+   "payload_tokens": 1160,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-076",
+   "category": "arithmetic_sequence",
+   "rep": "onto",
+   "prompt_tokens": 1121,
+   "payload_tokens": 928,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-076",
+   "category": "arithmetic_sequence",
+   "rep": "offu_v2",
+   "prompt_tokens": 958,
+   "payload_tokens": 890,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-076",
+   "category": "arithmetic_sequence",
+   "rep": "cic",
+   "prompt_tokens": 871,
+   "payload_tokens": 469,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-077",
+   "category": "delta_reconstruction",
+   "rep": "json",
+   "prompt_tokens": 8065,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-077",
+   "category": "delta_reconstruction",
+   "rep": "csv",
+   "prompt_tokens": 4872,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-077",
+   "category": "delta_reconstruction",
+   "rep": "toon",
+   "prompt_tokens": 5803,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-077",
+   "category": "delta_reconstruction",
+   "rep": "jton",
+   "prompt_tokens": 6661,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-077",
+   "category": "delta_reconstruction",
+   "rep": "onto",
+   "prompt_tokens": 5005,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-077",
+   "category": "delta_reconstruction",
+   "rep": "offu_v2",
+   "prompt_tokens": 3185,
+   "payload_tokens": 2994,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-077",
+   "category": "delta_reconstruction",
+   "rep": "cic",
+   "prompt_tokens": 1435,
+   "payload_tokens": 1038,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-078",
+   "category": "cross_column",
+   "rep": "json",
+   "prompt_tokens": 6961,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-078",
+   "category": "cross_column",
+   "rep": "csv",
+   "prompt_tokens": 3675,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-078",
+   "category": "cross_column",
+   "rep": "toon",
+   "prompt_tokens": 4400,
+   "payload_tokens": 4209,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-078",
+   "category": "cross_column",
+   "rep": "jton",
+   "prompt_tokens": 5659,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-078",
+   "category": "cross_column",
+   "rep": "onto",
+   "prompt_tokens": 4106,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-078",
+   "category": "cross_column",
+   "rep": "offu_v2",
+   "prompt_tokens": 3959,
+   "payload_tokens": 3771,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-078",
+   "category": "cross_column",
+   "rep": "cic",
+   "prompt_tokens": 3124,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-079",
+   "category": "negative_condition",
+   "rep": "json",
+   "prompt_tokens": 6960,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-079",
+   "category": "negative_condition",
+   "rep": "csv",
+   "prompt_tokens": 3674,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-079",
+   "category": "negative_condition",
+   "rep": "toon",
+   "prompt_tokens": 4397,
+   "payload_tokens": 4207,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-079",
+   "category": "negative_condition",
+   "rep": "jton",
+   "prompt_tokens": 5658,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-079",
+   "category": "negative_condition",
+   "rep": "onto",
+   "prompt_tokens": 4105,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-079",
+   "category": "negative_condition",
+   "rep": "offu_v2",
+   "prompt_tokens": 3974,
+   "payload_tokens": 3915,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-079",
+   "category": "negative_condition",
+   "rep": "cic",
+   "prompt_tokens": 3123,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-080",
+   "category": "exact_retrieval",
+   "rep": "json",
+   "prompt_tokens": 1545,
+   "payload_tokens": 1487,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-080",
+   "category": "exact_retrieval",
+   "rep": "csv",
+   "prompt_tokens": 949,
+   "payload_tokens": 891,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-080",
+   "category": "exact_retrieval",
+   "rep": "toon",
+   "prompt_tokens": 1199,
+   "payload_tokens": 1010,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-080",
+   "category": "exact_retrieval",
+   "rep": "jton",
+   "prompt_tokens": 1407,
+   "payload_tokens": 1162,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-080",
+   "category": "exact_retrieval",
+   "rep": "onto",
+   "prompt_tokens": 1124,
+   "payload_tokens": 941,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-080",
+   "category": "exact_retrieval",
+   "rep": "offu_v2",
+   "prompt_tokens": 956,
+   "payload_tokens": 898,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-080",
+   "category": "exact_retrieval",
+   "rep": "cic",
+   "prompt_tokens": 877,
+   "payload_tokens": 485,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-081",
+   "category": "counting",
+   "rep": "json",
+   "prompt_tokens": 6959,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-081",
+   "category": "counting",
+   "rep": "csv",
+   "prompt_tokens": 3673,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-081",
+   "category": "counting",
+   "rep": "toon",
+   "prompt_tokens": 4398,
+   "payload_tokens": 4209,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-081",
+   "category": "counting",
+   "rep": "jton",
+   "prompt_tokens": 5657,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-081",
+   "category": "counting",
+   "rep": "onto",
+   "prompt_tokens": 4104,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-081",
+   "category": "counting",
+   "rep": "offu_v2",
+   "prompt_tokens": 3973,
+   "payload_tokens": 3915,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-081",
+   "category": "counting",
+   "rep": "cic",
+   "prompt_tokens": 3122,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-082",
+   "category": "filtering_multi",
+   "rep": "json",
+   "prompt_tokens": 6962,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-082",
+   "category": "filtering_multi",
+   "rep": "csv",
+   "prompt_tokens": 3676,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-082",
+   "category": "filtering_multi",
+   "rep": "toon",
+   "prompt_tokens": 4399,
+   "payload_tokens": 4207,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-082",
+   "category": "filtering_multi",
+   "rep": "jton",
+   "prompt_tokens": 5660,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-082",
+   "category": "filtering_multi",
+   "rep": "onto",
+   "prompt_tokens": 4107,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-082",
+   "category": "filtering_multi",
+   "rep": "offu_v2",
+   "prompt_tokens": 3976,
+   "payload_tokens": 3915,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-082",
+   "category": "filtering_multi",
+   "rep": "cic",
+   "prompt_tokens": 3125,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-083",
+   "category": "aggregation",
+   "rep": "json",
+   "prompt_tokens": 1545,
+   "payload_tokens": 1486,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-083",
+   "category": "aggregation",
+   "rep": "csv",
+   "prompt_tokens": 944,
+   "payload_tokens": 884,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-083",
+   "category": "aggregation",
+   "rep": "toon",
+   "prompt_tokens": 1194,
+   "payload_tokens": 1003,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-083",
+   "category": "aggregation",
+   "rep": "jton",
+   "prompt_tokens": 1411,
+   "payload_tokens": 1165,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-083",
+   "category": "aggregation",
+   "rep": "onto",
+   "prompt_tokens": 1119,
+   "payload_tokens": 934,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-083",
+   "category": "aggregation",
+   "rep": "offu_v2",
+   "prompt_tokens": 955,
+   "payload_tokens": 895,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-083",
+   "category": "aggregation",
+   "rep": "cic",
+   "prompt_tokens": 879,
+   "payload_tokens": 486,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-084",
+   "category": "default_exception",
+   "rep": "json",
+   "prompt_tokens": 16066,
+   "payload_tokens": 16011,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-084",
+   "category": "default_exception",
+   "rep": "csv",
+   "prompt_tokens": 7068,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-084",
+   "category": "default_exception",
+   "rep": "toon",
+   "prompt_tokens": 9199,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-084",
+   "category": "default_exception",
+   "rep": "jton",
+   "prompt_tokens": 11263,
+   "payload_tokens": 11021,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-084",
+   "category": "default_exception",
+   "rep": "onto",
+   "prompt_tokens": 8206,
+   "payload_tokens": 8025,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-084",
+   "category": "default_exception",
+   "rep": "offu_v2",
+   "prompt_tokens": 357,
+   "payload_tokens": 173,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-084",
+   "category": "default_exception",
+   "rep": "cic",
+   "prompt_tokens": 565,
+   "payload_tokens": 175,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-085",
+   "category": "exception_intersection",
+   "rep": "json",
+   "prompt_tokens": 16078,
+   "payload_tokens": 16012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-085",
+   "category": "exception_intersection",
+   "rep": "csv",
+   "prompt_tokens": 7079,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-085",
+   "category": "exception_intersection",
+   "rep": "toon",
+   "prompt_tokens": 9210,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-085",
+   "category": "exception_intersection",
+   "rep": "jton",
+   "prompt_tokens": 11275,
+   "payload_tokens": 11022,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-085",
+   "category": "exception_intersection",
+   "rep": "onto",
+   "prompt_tokens": 8218,
+   "payload_tokens": 8026,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-085",
+   "category": "exception_intersection",
+   "rep": "offu_v2",
+   "prompt_tokens": 392,
+   "payload_tokens": 197,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-085",
+   "category": "exception_intersection",
+   "rep": "cic",
+   "prompt_tokens": 605,
+   "payload_tokens": 204,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-086",
+   "category": "arithmetic_sequence",
+   "rep": "json",
+   "prompt_tokens": 16076,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-086",
+   "category": "arithmetic_sequence",
+   "rep": "csv",
+   "prompt_tokens": 7080,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-086",
+   "category": "arithmetic_sequence",
+   "rep": "toon",
+   "prompt_tokens": 9211,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-086",
+   "category": "arithmetic_sequence",
+   "rep": "jton",
+   "prompt_tokens": 11273,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-086",
+   "category": "arithmetic_sequence",
+   "rep": "onto",
+   "prompt_tokens": 8216,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-086",
+   "category": "arithmetic_sequence",
+   "rep": "offu_v2",
+   "prompt_tokens": 333,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-086",
+   "category": "arithmetic_sequence",
+   "rep": "cic",
+   "prompt_tokens": 535,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-087",
+   "category": "delta_reconstruction",
+   "rep": "json",
+   "prompt_tokens": 8065,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-087",
+   "category": "delta_reconstruction",
+   "rep": "csv",
+   "prompt_tokens": 4872,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-087",
+   "category": "delta_reconstruction",
+   "rep": "toon",
+   "prompt_tokens": 5803,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-087",
+   "category": "delta_reconstruction",
+   "rep": "jton",
+   "prompt_tokens": 6661,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-087",
+   "category": "delta_reconstruction",
+   "rep": "onto",
+   "prompt_tokens": 5005,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-087",
+   "category": "delta_reconstruction",
+   "rep": "offu_v2",
+   "prompt_tokens": 3197,
+   "payload_tokens": 3006,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-087",
+   "category": "delta_reconstruction",
+   "rep": "cic",
+   "prompt_tokens": 1450,
+   "payload_tokens": 1053,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-088",
+   "category": "cross_column",
+   "rep": "json",
+   "prompt_tokens": 4809,
+   "payload_tokens": 4752,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-088",
+   "category": "cross_column",
+   "rep": "csv",
+   "prompt_tokens": 2817,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-088",
+   "category": "cross_column",
+   "rep": "toon",
+   "prompt_tokens": 3447,
+   "payload_tokens": 3258,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-088",
+   "category": "cross_column",
+   "rep": "jton",
+   "prompt_tokens": 4005,
+   "payload_tokens": 3761,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-088",
+   "category": "cross_column",
+   "rep": "onto",
+   "prompt_tokens": 2952,
+   "payload_tokens": 2769,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-088",
+   "category": "cross_column",
+   "rep": "offu_v2",
+   "prompt_tokens": 2817,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-088",
+   "category": "cross_column",
+   "rep": "cic",
+   "prompt_tokens": 2622,
+   "payload_tokens": 2230,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-089",
+   "category": "negative_condition",
+   "rep": "json",
+   "prompt_tokens": 16067,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-089",
+   "category": "negative_condition",
+   "rep": "csv",
+   "prompt_tokens": 7071,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-089",
+   "category": "negative_condition",
+   "rep": "toon",
+   "prompt_tokens": 9202,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-089",
+   "category": "negative_condition",
+   "rep": "jton",
+   "prompt_tokens": 11264,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-089",
+   "category": "negative_condition",
+   "rep": "onto",
+   "prompt_tokens": 8207,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-089",
+   "category": "negative_condition",
+   "rep": "offu_v2",
+   "prompt_tokens": 324,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-089",
+   "category": "negative_condition",
+   "rep": "cic",
+   "prompt_tokens": 526,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-090",
+   "category": "exact_retrieval",
+   "rep": "json",
+   "prompt_tokens": 16068,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-090",
+   "category": "exact_retrieval",
+   "rep": "csv",
+   "prompt_tokens": 7072,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-090",
+   "category": "exact_retrieval",
+   "rep": "toon",
+   "prompt_tokens": 9203,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-090",
+   "category": "exact_retrieval",
+   "rep": "jton",
+   "prompt_tokens": 11265,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-090",
+   "category": "exact_retrieval",
+   "rep": "onto",
+   "prompt_tokens": 8208,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-090",
+   "category": "exact_retrieval",
+   "rep": "offu_v2",
+   "prompt_tokens": 325,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-090",
+   "category": "exact_retrieval",
+   "rep": "cic",
+   "prompt_tokens": 527,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-091",
+   "category": "counting",
+   "rep": "json",
+   "prompt_tokens": 16065,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-091",
+   "category": "counting",
+   "rep": "csv",
+   "prompt_tokens": 7069,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-091",
+   "category": "counting",
+   "rep": "toon",
+   "prompt_tokens": 9200,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-091",
+   "category": "counting",
+   "rep": "jton",
+   "prompt_tokens": 11262,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-091",
+   "category": "counting",
+   "rep": "onto",
+   "prompt_tokens": 8205,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-091",
+   "category": "counting",
+   "rep": "offu_v2",
+   "prompt_tokens": 322,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-091",
+   "category": "counting",
+   "rep": "cic",
+   "prompt_tokens": 524,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-092",
+   "category": "filtering_multi",
+   "rep": "json",
+   "prompt_tokens": 1554,
+   "payload_tokens": 1495,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-092",
+   "category": "filtering_multi",
+   "rep": "csv",
+   "prompt_tokens": 950,
+   "payload_tokens": 890,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-092",
+   "category": "filtering_multi",
+   "rep": "toon",
+   "prompt_tokens": 1200,
+   "payload_tokens": 1009,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-092",
+   "category": "filtering_multi",
+   "rep": "jton",
+   "prompt_tokens": 1429,
+   "payload_tokens": 1183,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-092",
+   "category": "filtering_multi",
+   "rep": "onto",
+   "prompt_tokens": 1119,
+   "payload_tokens": 934,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-092",
+   "category": "filtering_multi",
+   "rep": "offu_v2",
+   "prompt_tokens": 964,
+   "payload_tokens": 904,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-092",
+   "category": "filtering_multi",
+   "rep": "cic",
+   "prompt_tokens": 872,
+   "payload_tokens": 478,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-093",
+   "category": "aggregation",
+   "rep": "json",
+   "prompt_tokens": 6963,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-093",
+   "category": "aggregation",
+   "rep": "csv",
+   "prompt_tokens": 3677,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-093",
+   "category": "aggregation",
+   "rep": "toon",
+   "prompt_tokens": 4402,
+   "payload_tokens": 4209,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-093",
+   "category": "aggregation",
+   "rep": "jton",
+   "prompt_tokens": 5661,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-093",
+   "category": "aggregation",
+   "rep": "onto",
+   "prompt_tokens": 4108,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-093",
+   "category": "aggregation",
+   "rep": "offu_v2",
+   "prompt_tokens": 3957,
+   "payload_tokens": 3767,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-093",
+   "category": "aggregation",
+   "rep": "cic",
+   "prompt_tokens": 3126,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-094",
+   "category": "default_exception",
+   "rep": "json",
+   "prompt_tokens": 16064,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-094",
+   "category": "default_exception",
+   "rep": "csv",
+   "prompt_tokens": 7068,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-094",
+   "category": "default_exception",
+   "rep": "toon",
+   "prompt_tokens": 9199,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-094",
+   "category": "default_exception",
+   "rep": "jton",
+   "prompt_tokens": 11261,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-094",
+   "category": "default_exception",
+   "rep": "onto",
+   "prompt_tokens": 8204,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-094",
+   "category": "default_exception",
+   "rep": "offu_v2",
+   "prompt_tokens": 321,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-094",
+   "category": "default_exception",
+   "rep": "cic",
+   "prompt_tokens": 523,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-095",
+   "category": "exception_intersection",
+   "rep": "json",
+   "prompt_tokens": 16068,
+   "payload_tokens": 16010,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-095",
+   "category": "exception_intersection",
+   "rep": "csv",
+   "prompt_tokens": 7071,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-095",
+   "category": "exception_intersection",
+   "rep": "toon",
+   "prompt_tokens": 9202,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-095",
+   "category": "exception_intersection",
+   "rep": "jton",
+   "prompt_tokens": 11265,
+   "payload_tokens": 11020,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-095",
+   "category": "exception_intersection",
+   "rep": "onto",
+   "prompt_tokens": 8208,
+   "payload_tokens": 8024,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-095",
+   "category": "exception_intersection",
+   "rep": "offu_v2",
+   "prompt_tokens": 338,
+   "payload_tokens": 151,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-095",
+   "category": "exception_intersection",
+   "rep": "cic",
+   "prompt_tokens": 543,
+   "payload_tokens": 150,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-096",
+   "category": "arithmetic_sequence",
+   "rep": "json",
+   "prompt_tokens": 8070,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-096",
+   "category": "arithmetic_sequence",
+   "rep": "csv",
+   "prompt_tokens": 4877,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-096",
+   "category": "arithmetic_sequence",
+   "rep": "toon",
+   "prompt_tokens": 5808,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-096",
+   "category": "arithmetic_sequence",
+   "rep": "jton",
+   "prompt_tokens": 6666,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-096",
+   "category": "arithmetic_sequence",
+   "rep": "onto",
+   "prompt_tokens": 5010,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-096",
+   "category": "arithmetic_sequence",
+   "rep": "offu_v2",
+   "prompt_tokens": 3220,
+   "payload_tokens": 3024,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-096",
+   "category": "arithmetic_sequence",
+   "rep": "cic",
+   "prompt_tokens": 1485,
+   "payload_tokens": 1083,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-097",
+   "category": "delta_reconstruction",
+   "rep": "json",
+   "prompt_tokens": 8065,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-097",
+   "category": "delta_reconstruction",
+   "rep": "csv",
+   "prompt_tokens": 4872,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-097",
+   "category": "delta_reconstruction",
+   "rep": "toon",
+   "prompt_tokens": 5803,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-097",
+   "category": "delta_reconstruction",
+   "rep": "jton",
+   "prompt_tokens": 6661,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-097",
+   "category": "delta_reconstruction",
+   "rep": "onto",
+   "prompt_tokens": 5005,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-097",
+   "category": "delta_reconstruction",
+   "rep": "offu_v2",
+   "prompt_tokens": 3237,
+   "payload_tokens": 3046,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-097",
+   "category": "delta_reconstruction",
+   "rep": "cic",
+   "prompt_tokens": 1485,
+   "payload_tokens": 1088,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-098",
+   "category": "cross_column",
+   "rep": "json",
+   "prompt_tokens": 1544,
+   "payload_tokens": 1486,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-098",
+   "category": "cross_column",
+   "rep": "csv",
+   "prompt_tokens": 942,
+   "payload_tokens": 884,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-098",
+   "category": "cross_column",
+   "rep": "toon",
+   "prompt_tokens": 1192,
+   "payload_tokens": 1003,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-098",
+   "category": "cross_column",
+   "rep": "jton",
+   "prompt_tokens": 1414,
+   "payload_tokens": 1169,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-098",
+   "category": "cross_column",
+   "rep": "onto",
+   "prompt_tokens": 1115,
+   "payload_tokens": 932,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-098",
+   "category": "cross_column",
+   "rep": "offu_v2",
+   "prompt_tokens": 955,
+   "payload_tokens": 897,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-098",
+   "category": "cross_column",
+   "rep": "cic",
+   "prompt_tokens": 866,
+   "payload_tokens": 474,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-099",
+   "category": "negative_condition",
+   "rep": "json",
+   "prompt_tokens": 4810,
+   "payload_tokens": 4752,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-099",
+   "category": "negative_condition",
+   "rep": "csv",
+   "prompt_tokens": 2818,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-099",
+   "category": "negative_condition",
+   "rep": "toon",
+   "prompt_tokens": 3448,
+   "payload_tokens": 3258,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-099",
+   "category": "negative_condition",
+   "rep": "jton",
+   "prompt_tokens": 4006,
+   "payload_tokens": 3761,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-099",
+   "category": "negative_condition",
+   "rep": "onto",
+   "prompt_tokens": 2953,
+   "payload_tokens": 2769,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-099",
+   "category": "negative_condition",
+   "rep": "offu_v2",
+   "prompt_tokens": 2818,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-099",
+   "category": "negative_condition",
+   "rep": "cic",
+   "prompt_tokens": 2600,
+   "payload_tokens": 2207,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-100",
+   "category": "exact_retrieval",
+   "rep": "json",
+   "prompt_tokens": 6960,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-100",
+   "category": "exact_retrieval",
+   "rep": "csv",
+   "prompt_tokens": 3674,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-100",
+   "category": "exact_retrieval",
+   "rep": "toon",
+   "prompt_tokens": 4393,
+   "payload_tokens": 4203,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-100",
+   "category": "exact_retrieval",
+   "rep": "jton",
+   "prompt_tokens": 5658,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-100",
+   "category": "exact_retrieval",
+   "rep": "onto",
+   "prompt_tokens": 4105,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-100",
+   "category": "exact_retrieval",
+   "rep": "offu_v2",
+   "prompt_tokens": 3964,
+   "payload_tokens": 3777,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-100",
+   "category": "exact_retrieval",
+   "rep": "cic",
+   "prompt_tokens": 3123,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-101",
+   "category": "counting",
+   "rep": "json",
+   "prompt_tokens": 8059,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-101",
+   "category": "counting",
+   "rep": "csv",
+   "prompt_tokens": 4866,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-101",
+   "category": "counting",
+   "rep": "toon",
+   "prompt_tokens": 5797,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-101",
+   "category": "counting",
+   "rep": "jton",
+   "prompt_tokens": 6655,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-101",
+   "category": "counting",
+   "rep": "onto",
+   "prompt_tokens": 4999,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-101",
+   "category": "counting",
+   "rep": "offu_v2",
+   "prompt_tokens": 3239,
+   "payload_tokens": 3054,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-101",
+   "category": "counting",
+   "rep": "cic",
+   "prompt_tokens": 1489,
+   "payload_tokens": 1098,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-102",
+   "category": "filtering_multi",
+   "rep": "json",
+   "prompt_tokens": 16066,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-102",
+   "category": "filtering_multi",
+   "rep": "csv",
+   "prompt_tokens": 7070,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-102",
+   "category": "filtering_multi",
+   "rep": "toon",
+   "prompt_tokens": 9201,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-102",
+   "category": "filtering_multi",
+   "rep": "jton",
+   "prompt_tokens": 11263,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-102",
+   "category": "filtering_multi",
+   "rep": "onto",
+   "prompt_tokens": 8206,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-102",
+   "category": "filtering_multi",
+   "rep": "offu_v2",
+   "prompt_tokens": 323,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-102",
+   "category": "filtering_multi",
+   "rep": "cic",
+   "prompt_tokens": 525,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-103",
+   "category": "aggregation",
+   "rep": "json",
+   "prompt_tokens": 4812,
+   "payload_tokens": 4752,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-103",
+   "category": "aggregation",
+   "rep": "csv",
+   "prompt_tokens": 2820,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-103",
+   "category": "aggregation",
+   "rep": "toon",
+   "prompt_tokens": 3450,
+   "payload_tokens": 3258,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-103",
+   "category": "aggregation",
+   "rep": "jton",
+   "prompt_tokens": 4008,
+   "payload_tokens": 3761,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-103",
+   "category": "aggregation",
+   "rep": "onto",
+   "prompt_tokens": 2955,
+   "payload_tokens": 2769,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-103",
+   "category": "aggregation",
+   "rep": "offu_v2",
+   "prompt_tokens": 2820,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-103",
+   "category": "aggregation",
+   "rep": "cic",
+   "prompt_tokens": 2617,
+   "payload_tokens": 2222,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-104",
+   "category": "default_exception",
+   "rep": "json",
+   "prompt_tokens": 16064,
+   "payload_tokens": 16008,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-104",
+   "category": "default_exception",
+   "rep": "csv",
+   "prompt_tokens": 7069,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-104",
+   "category": "default_exception",
+   "rep": "toon",
+   "prompt_tokens": 9200,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-104",
+   "category": "default_exception",
+   "rep": "jton",
+   "prompt_tokens": 11261,
+   "payload_tokens": 11018,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-104",
+   "category": "default_exception",
+   "rep": "onto",
+   "prompt_tokens": 8204,
+   "payload_tokens": 8022,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-104",
+   "category": "default_exception",
+   "rep": "offu_v2",
+   "prompt_tokens": 300,
+   "payload_tokens": 115,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-104",
+   "category": "default_exception",
+   "rep": "cic",
+   "prompt_tokens": 499,
+   "payload_tokens": 108,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-105",
+   "category": "exception_intersection",
+   "rep": "json",
+   "prompt_tokens": 16078,
+   "payload_tokens": 16012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-105",
+   "category": "exception_intersection",
+   "rep": "csv",
+   "prompt_tokens": 7079,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-105",
+   "category": "exception_intersection",
+   "rep": "toon",
+   "prompt_tokens": 9210,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-105",
+   "category": "exception_intersection",
+   "rep": "jton",
+   "prompt_tokens": 11275,
+   "payload_tokens": 11022,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-105",
+   "category": "exception_intersection",
+   "rep": "onto",
+   "prompt_tokens": 8218,
+   "payload_tokens": 8026,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-105",
+   "category": "exception_intersection",
+   "rep": "offu_v2",
+   "prompt_tokens": 393,
+   "payload_tokens": 198,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-105",
+   "category": "exception_intersection",
+   "rep": "cic",
+   "prompt_tokens": 605,
+   "payload_tokens": 204,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-106",
+   "category": "arithmetic_sequence",
+   "rep": "json",
+   "prompt_tokens": 1556,
+   "payload_tokens": 1489,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-106",
+   "category": "arithmetic_sequence",
+   "rep": "csv",
+   "prompt_tokens": 954,
+   "payload_tokens": 887,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-106",
+   "category": "arithmetic_sequence",
+   "rep": "toon",
+   "prompt_tokens": 1204,
+   "payload_tokens": 1006,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-106",
+   "category": "arithmetic_sequence",
+   "rep": "jton",
+   "prompt_tokens": 1424,
+   "payload_tokens": 1170,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-106",
+   "category": "arithmetic_sequence",
+   "rep": "onto",
+   "prompt_tokens": 1129,
+   "payload_tokens": 937,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-106",
+   "category": "arithmetic_sequence",
+   "rep": "offu_v2",
+   "prompt_tokens": 967,
+   "payload_tokens": 900,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-106",
+   "category": "arithmetic_sequence",
+   "rep": "cic",
+   "prompt_tokens": 889,
+   "payload_tokens": 488,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-107",
+   "category": "delta_reconstruction",
+   "rep": "json",
+   "prompt_tokens": 8065,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-107",
+   "category": "delta_reconstruction",
+   "rep": "csv",
+   "prompt_tokens": 4872,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-107",
+   "category": "delta_reconstruction",
+   "rep": "toon",
+   "prompt_tokens": 5803,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-107",
+   "category": "delta_reconstruction",
+   "rep": "jton",
+   "prompt_tokens": 6661,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-107",
+   "category": "delta_reconstruction",
+   "rep": "onto",
+   "prompt_tokens": 5005,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-107",
+   "category": "delta_reconstruction",
+   "rep": "offu_v2",
+   "prompt_tokens": 3215,
+   "payload_tokens": 3024,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-107",
+   "category": "delta_reconstruction",
+   "rep": "cic",
+   "prompt_tokens": 1465,
+   "payload_tokens": 1068,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-108",
+   "category": "cross_column",
+   "rep": "json",
+   "prompt_tokens": 6961,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-108",
+   "category": "cross_column",
+   "rep": "csv",
+   "prompt_tokens": 3675,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-108",
+   "category": "cross_column",
+   "rep": "toon",
+   "prompt_tokens": 4396,
+   "payload_tokens": 4205,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-108",
+   "category": "cross_column",
+   "rep": "jton",
+   "prompt_tokens": 5659,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-108",
+   "category": "cross_column",
+   "rep": "onto",
+   "prompt_tokens": 4106,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-108",
+   "category": "cross_column",
+   "rep": "offu_v2",
+   "prompt_tokens": 3959,
+   "payload_tokens": 3771,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-108",
+   "category": "cross_column",
+   "rep": "cic",
+   "prompt_tokens": 3124,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-109",
+   "category": "negative_condition",
+   "rep": "json",
+   "prompt_tokens": 6960,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-109",
+   "category": "negative_condition",
+   "rep": "csv",
+   "prompt_tokens": 3674,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-109",
+   "category": "negative_condition",
+   "rep": "toon",
+   "prompt_tokens": 4395,
+   "payload_tokens": 4205,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-109",
+   "category": "negative_condition",
+   "rep": "jton",
+   "prompt_tokens": 5658,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-109",
+   "category": "negative_condition",
+   "rep": "onto",
+   "prompt_tokens": 4105,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-109",
+   "category": "negative_condition",
+   "rep": "offu_v2",
+   "prompt_tokens": 3974,
+   "payload_tokens": 3915,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-109",
+   "category": "negative_condition",
+   "rep": "cic",
+   "prompt_tokens": 3123,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-110",
+   "category": "exact_retrieval",
+   "rep": "json",
+   "prompt_tokens": 1535,
+   "payload_tokens": 1477,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-110",
+   "category": "exact_retrieval",
+   "rep": "csv",
+   "prompt_tokens": 931,
+   "payload_tokens": 872,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-110",
+   "category": "exact_retrieval",
+   "rep": "toon",
+   "prompt_tokens": 1181,
+   "payload_tokens": 991,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-110",
+   "category": "exact_retrieval",
+   "rep": "jton",
+   "prompt_tokens": 1400,
+   "payload_tokens": 1155,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-110",
+   "category": "exact_retrieval",
+   "rep": "onto",
+   "prompt_tokens": 1110,
+   "payload_tokens": 926,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-110",
+   "category": "exact_retrieval",
+   "rep": "offu_v2",
+   "prompt_tokens": 945,
+   "payload_tokens": 886,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-110",
+   "category": "exact_retrieval",
+   "rep": "cic",
+   "prompt_tokens": 873,
+   "payload_tokens": 480,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-111",
+   "category": "counting",
+   "rep": "json",
+   "prompt_tokens": 6959,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-111",
+   "category": "counting",
+   "rep": "csv",
+   "prompt_tokens": 3673,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-111",
+   "category": "counting",
+   "rep": "toon",
+   "prompt_tokens": 4396,
+   "payload_tokens": 4207,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-111",
+   "category": "counting",
+   "rep": "jton",
+   "prompt_tokens": 5657,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-111",
+   "category": "counting",
+   "rep": "onto",
+   "prompt_tokens": 4104,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-111",
+   "category": "counting",
+   "rep": "offu_v2",
+   "prompt_tokens": 3969,
+   "payload_tokens": 3783,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-111",
+   "category": "counting",
+   "rep": "cic",
+   "prompt_tokens": 3122,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-112",
+   "category": "filtering_multi",
+   "rep": "json",
+   "prompt_tokens": 6962,
+   "payload_tokens": 6902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-112",
+   "category": "filtering_multi",
+   "rep": "csv",
+   "prompt_tokens": 3676,
+   "payload_tokens": 3615,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-112",
+   "category": "filtering_multi",
+   "rep": "toon",
+   "prompt_tokens": 4401,
+   "payload_tokens": 4209,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-112",
+   "category": "filtering_multi",
+   "rep": "jton",
+   "prompt_tokens": 5660,
+   "payload_tokens": 5413,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-112",
+   "category": "filtering_multi",
+   "rep": "onto",
+   "prompt_tokens": 4107,
+   "payload_tokens": 3921,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-112",
+   "category": "filtering_multi",
+   "rep": "offu_v2",
+   "prompt_tokens": 3976,
+   "payload_tokens": 3915,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-112",
+   "category": "filtering_multi",
+   "rep": "cic",
+   "prompt_tokens": 3125,
+   "payload_tokens": 2730,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-113",
+   "category": "aggregation",
+   "rep": "json",
+   "prompt_tokens": 1552,
+   "payload_tokens": 1493,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-113",
+   "category": "aggregation",
+   "rep": "csv",
+   "prompt_tokens": 950,
+   "payload_tokens": 890,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-113",
+   "category": "aggregation",
+   "rep": "toon",
+   "prompt_tokens": 1200,
+   "payload_tokens": 1009,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-113",
+   "category": "aggregation",
+   "rep": "jton",
+   "prompt_tokens": 1420,
+   "payload_tokens": 1174,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-113",
+   "category": "aggregation",
+   "rep": "onto",
+   "prompt_tokens": 1124,
+   "payload_tokens": 939,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-113",
+   "category": "aggregation",
+   "rep": "offu_v2",
+   "prompt_tokens": 962,
+   "payload_tokens": 902,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-113",
+   "category": "aggregation",
+   "rep": "cic",
+   "prompt_tokens": 884,
+   "payload_tokens": 491,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-114",
+   "category": "default_exception",
+   "rep": "json",
+   "prompt_tokens": 16066,
+   "payload_tokens": 16011,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-114",
+   "category": "default_exception",
+   "rep": "csv",
+   "prompt_tokens": 7068,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-114",
+   "category": "default_exception",
+   "rep": "toon",
+   "prompt_tokens": 9199,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-114",
+   "category": "default_exception",
+   "rep": "jton",
+   "prompt_tokens": 11263,
+   "payload_tokens": 11021,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-114",
+   "category": "default_exception",
+   "rep": "onto",
+   "prompt_tokens": 8206,
+   "payload_tokens": 8025,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-114",
+   "category": "default_exception",
+   "rep": "offu_v2",
+   "prompt_tokens": 357,
+   "payload_tokens": 173,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-114",
+   "category": "default_exception",
+   "rep": "cic",
+   "prompt_tokens": 565,
+   "payload_tokens": 175,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-115",
+   "category": "exception_intersection",
+   "rep": "json",
+   "prompt_tokens": 16074,
+   "payload_tokens": 16008,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-115",
+   "category": "exception_intersection",
+   "rep": "csv",
+   "prompt_tokens": 7079,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-115",
+   "category": "exception_intersection",
+   "rep": "toon",
+   "prompt_tokens": 9210,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-115",
+   "category": "exception_intersection",
+   "rep": "jton",
+   "prompt_tokens": 11271,
+   "payload_tokens": 11018,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-115",
+   "category": "exception_intersection",
+   "rep": "onto",
+   "prompt_tokens": 8214,
+   "payload_tokens": 8022,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-115",
+   "category": "exception_intersection",
+   "rep": "offu_v2",
+   "prompt_tokens": 321,
+   "payload_tokens": 126,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-115",
+   "category": "exception_intersection",
+   "rep": "cic",
+   "prompt_tokens": 521,
+   "payload_tokens": 120,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-116",
+   "category": "arithmetic_sequence",
+   "rep": "json",
+   "prompt_tokens": 16076,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-116",
+   "category": "arithmetic_sequence",
+   "rep": "csv",
+   "prompt_tokens": 7080,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-116",
+   "category": "arithmetic_sequence",
+   "rep": "toon",
+   "prompt_tokens": 9211,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-116",
+   "category": "arithmetic_sequence",
+   "rep": "jton",
+   "prompt_tokens": 11273,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-116",
+   "category": "arithmetic_sequence",
+   "rep": "onto",
+   "prompt_tokens": 8216,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-116",
+   "category": "arithmetic_sequence",
+   "rep": "offu_v2",
+   "prompt_tokens": 333,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-116",
+   "category": "arithmetic_sequence",
+   "rep": "cic",
+   "prompt_tokens": 535,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-117",
+   "category": "delta_reconstruction",
+   "rep": "json",
+   "prompt_tokens": 8065,
+   "payload_tokens": 8003,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-117",
+   "category": "delta_reconstruction",
+   "rep": "csv",
+   "prompt_tokens": 4872,
+   "payload_tokens": 4809,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-117",
+   "category": "delta_reconstruction",
+   "rep": "toon",
+   "prompt_tokens": 5803,
+   "payload_tokens": 5609,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-117",
+   "category": "delta_reconstruction",
+   "rep": "jton",
+   "prompt_tokens": 6661,
+   "payload_tokens": 6412,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-117",
+   "category": "delta_reconstruction",
+   "rep": "onto",
+   "prompt_tokens": 5005,
+   "payload_tokens": 4817,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-117",
+   "category": "delta_reconstruction",
+   "rep": "offu_v2",
+   "prompt_tokens": 3233,
+   "payload_tokens": 3042,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-117",
+   "category": "delta_reconstruction",
+   "rep": "cic",
+   "prompt_tokens": 1485,
+   "payload_tokens": 1088,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-118",
+   "category": "cross_column",
+   "rep": "json",
+   "prompt_tokens": 4809,
+   "payload_tokens": 4752,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-118",
+   "category": "cross_column",
+   "rep": "csv",
+   "prompt_tokens": 2817,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-118",
+   "category": "cross_column",
+   "rep": "toon",
+   "prompt_tokens": 3445,
+   "payload_tokens": 3256,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-118",
+   "category": "cross_column",
+   "rep": "jton",
+   "prompt_tokens": 4005,
+   "payload_tokens": 3761,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-118",
+   "category": "cross_column",
+   "rep": "onto",
+   "prompt_tokens": 2952,
+   "payload_tokens": 2769,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-118",
+   "category": "cross_column",
+   "rep": "offu_v2",
+   "prompt_tokens": 2817,
+   "payload_tokens": 2759,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-118",
+   "category": "cross_column",
+   "rep": "cic",
+   "prompt_tokens": 2609,
+   "payload_tokens": 2217,
+   "legend_tokens": 331
+  },
+  {
+   "case": "test-119",
+   "category": "negative_condition",
+   "rep": "json",
+   "prompt_tokens": 16067,
+   "payload_tokens": 16009,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-119",
+   "category": "negative_condition",
+   "rep": "csv",
+   "prompt_tokens": 7071,
+   "payload_tokens": 7012,
+   "legend_tokens": 0
+  },
+  {
+   "case": "test-119",
+   "category": "negative_condition",
+   "rep": "toon",
+   "prompt_tokens": 9202,
+   "payload_tokens": 9012,
+   "legend_tokens": 128
+  },
+  {
+   "case": "test-119",
+   "category": "negative_condition",
+   "rep": "jton",
+   "prompt_tokens": 11264,
+   "payload_tokens": 11019,
+   "legend_tokens": 184
+  },
+  {
+   "case": "test-119",
+   "category": "negative_condition",
+   "rep": "onto",
+   "prompt_tokens": 8207,
+   "payload_tokens": 8023,
+   "legend_tokens": 122
+  },
+  {
+   "case": "test-119",
+   "category": "negative_condition",
+   "rep": "offu_v2",
+   "prompt_tokens": 324,
+   "payload_tokens": 137,
+   "legend_tokens": 125
+  },
+  {
+   "case": "test-119",
+   "category": "negative_condition",
+   "rep": "cic",
+   "prompt_tokens": 526,
+   "payload_tokens": 133,
+   "legend_tokens": 331
+  }
+ ],
+ "hash": "59418e1c6c75"
+}

@@ -1,0 +1,221 @@
+{
+ "versions": {
+  "toon-format": "1.2.0",
+  "jton": "1.0.3",
+  "onto": "0.1.0",
+  "onto_git": "ea168805cb9950378a1040ca6ee73daf53243bd3",
+  "python": "3.12.13"
+ },
+ "rows": [
+  {
+   "dataset": "users_defaults",
+   "format": "toon",
+   "n_rows": 1000,
+   "ok": true,
+   "stage": "done",
+   "chars": 22969,
+   "enc_ms": 3.28,
+   "dec_ms": 2.44
+  },
+  {
+   "dataset": "users_defaults",
+   "format": "jton",
+   "n_rows": 1000,
+   "ok": true,
+   "stage": "done",
+   "chars": 28972,
+   "enc_ms": 0.18,
+   "dec_ms": 0.29
+  },
+  {
+   "dataset": "users_defaults",
+   "format": "onto",
+   "n_rows": 1000,
+   "ok": true,
+   "stage": "done",
+   "chars": 20989,
+   "enc_ms": 2.74,
+   "dec_ms": 4.47
+  },
+  {
+   "dataset": "event_log",
+   "format": "toon",
+   "n_rows": 400,
+   "ok": true,
+   "stage": "done",
+   "chars": 10462,
+   "enc_ms": 1.59,
+   "dec_ms": 1.38
+  },
+  {
+   "dataset": "event_log",
+   "format": "jton",
+   "n_rows": 400,
+   "ok": true,
+   "stage": "done",
+   "chars": 12865,
+   "enc_ms": 0.08,
+   "dec_ms": 0.13
+  },
+  {
+   "dataset": "event_log",
+   "format": "onto",
+   "n_rows": 400,
+   "ok": true,
+   "stage": "done",
+   "chars": 9682,
+   "enc_ms": 1.18,
+   "dec_ms": 2.22
+  },
+  {
+   "dataset": "cat_lookup",
+   "format": "toon",
+   "n_rows": 300,
+   "ok": true,
+   "stage": "done",
+   "chars": 6982,
+   "enc_ms": 1.63,
+   "dec_ms": 1.22
+  },
+  {
+   "dataset": "cat_lookup",
+   "format": "jton",
+   "n_rows": 300,
+   "ok": true,
+   "stage": "done",
+   "chars": 9098,
+   "enc_ms": 0.09,
+   "dec_ms": 0.11
+  },
+  {
+   "dataset": "cat_lookup",
+   "format": "onto",
+   "n_rows": 300,
+   "ok": true,
+   "stage": "done",
+   "chars": 6419,
+   "enc_ms": 1.06,
+   "dec_ms": 1.83
+  },
+  {
+   "dataset": "numeric_grid",
+   "format": "toon",
+   "n_rows": 250,
+   "ok": true,
+   "stage": "done",
+   "chars": 4982,
+   "enc_ms": 0.92,
+   "dec_ms": 0.88
+  },
+  {
+   "dataset": "numeric_grid",
+   "format": "jton",
+   "n_rows": 250,
+   "ok": true,
+   "stage": "done",
+   "chars": 5485,
+   "enc_ms": 0.05,
+   "dec_ms": 0.07
+  },
+  {
+   "dataset": "numeric_grid",
+   "format": "onto",
+   "n_rows": 250,
+   "ok": true,
+   "stage": "done",
+   "chars": 4502,
+   "enc_ms": 0.43,
+   "dec_ms": 1.17
+  },
+  {
+   "dataset": "agent_state",
+   "format": "toon",
+   "n_rows": 60,
+   "ok": true,
+   "stage": "done",
+   "chars": 2549,
+   "enc_ms": 0.33,
+   "dec_ms": 0.34
+  },
+  {
+   "dataset": "agent_state",
+   "format": "jton",
+   "n_rows": 60,
+   "ok": true,
+   "stage": "done",
+   "chars": 3141,
+   "enc_ms": 0.03,
+   "dec_ms": 0.04
+  },
+  {
+   "dataset": "agent_state",
+   "format": "onto",
+   "n_rows": 60,
+   "ok": true,
+   "stage": "done",
+   "chars": 2454,
+   "enc_ms": 0.28,
+   "dec_ms": 0.49
+  },
+  {
+   "dataset": "incompressible",
+   "format": "toon",
+   "n_rows": 200,
+   "ok": true,
+   "stage": "done",
+   "chars": 9512,
+   "enc_ms": 0.7,
+   "dec_ms": 0.55
+  },
+  {
+   "dataset": "incompressible",
+   "format": "jton",
+   "n_rows": 200,
+   "ok": true,
+   "stage": "done",
+   "chars": 10514,
+   "enc_ms": 0.05,
+   "dec_ms": 0.06
+  },
+  {
+   "dataset": "incompressible",
+   "format": "onto",
+   "n_rows": 200,
+   "ok": true,
+   "stage": "done",
+   "chars": 9127,
+   "enc_ms": 0.52,
+   "dec_ms": 1.3
+  },
+  {
+   "dataset": "bank_marketing",
+   "format": "toon",
+   "n_rows": 2000,
+   "ok": true,
+   "stage": "done",
+   "chars": 250437,
+   "enc_ms": 43.48,
+   "dec_ms": 23.02
+  },
+  {
+   "dataset": "bank_marketing",
+   "format": "jton",
+   "n_rows": 2000,
+   "ok": true,
+   "stage": "done",
+   "chars": 335620,
+   "enc_ms": 3.23,
+   "dec_ms": 3.69
+  },
+  {
+   "dataset": "bank_marketing",
+   "format": "onto",
+   "n_rows": 2000,
+   "ok": true,
+   "stage": "done",
+   "chars": 247701,
+   "enc_ms": 31.4,
+   "dec_ms": 60.55
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "deepseek-v4.1-flash-1017|toon": {
+  "n": 120,
+  "e2e": 89,
+  "tokens": 918897,
+  "fail_trials": 1
+ },
+ "deepseek-v4.1-flash-1017|cic": {
+  "n": 120,
+  "e2e": 77,
+  "tokens": 427408,
+  "fail_trials": 5
+ },
+ "deepseek-v4.1-flash-1017|onto": {
+  "n": 120,
+  "e2e": 38,
+  "tokens": 927319,
+  "fail_trials": 15
+ },
+ "deepseek-v4.1-flash-1017|jton": {
+  "n": 120,
+  "e2e": 92,
+  "tokens": 1053474,
+  "fail_trials": 2
+ },
+ "deepseek-v4.1-flash-1017|offu_v2": {
+  "n": 120,
+  "e2e": 87,
+  "tokens": 413831,
+  "fail_trials": 10
+ },
+ "deepseek-v4.1-flash-1017|json": {
+  "n": 120,
+  "e2e": 93,
+  "tokens": 1364105,
+  "fail_trials": 1
+ },
+ "deepseek-v4.1-flash-1017|csv": {
+  "n": 120,
+  "e2e": 89,
+  "tokens": 805954,
+  "fail_trials": 4
+ },
+ "qwen3.8-flash|toon": {
+  "n": 120,
+  "e2e": 93,
+  "tokens": 912416,
+  "fail_trials": 3
+ },
+ "qwen3.8-flash|cic": {
+  "n": 120,
+  "e2e": 76,
+  "tokens": 439065,
+  "fail_trials": 14
+ },
+ "qwen3.8-flash|onto": {
+  "n": 120,
+  "e2e": 42,
+  "tokens": 906386,
+  "fail_trials": 13
+ },
+ "qwen3.8-flash|jton": {
+  "n": 120,
+  "e2e": 90,
+  "tokens": 1046087,
+  "fail_trials": 2
+ },
+ "qwen3.8-flash|offu_v2": {
+  "n": 120,
+  "e2e": 87,
+  "tokens": 455540,
+  "fail_trials": 6
+ },
+ "qwen3.8-flash|json": {
+  "n": 120,
+  "e2e": 93,
+  "tokens": 1296117,
+  "fail_trials": 8
+ },
+ "qwen3.8-flash|csv": {
+  "n": 120,
+  "e2e": 92,
+  "tokens": 788116,
+  "fail_trials": 3
+ }
+}

@@ -1,0 +1,6 @@
+672 trials
+554c60e370ae72d26ea5a87e3e69eb892186091bd5acdd18ae866bd1311db738  results/live/e23-v1.trials.jsonl
+9adf2b8d7d2b1509fd7cbb194b654c36a2b3c92dc0ba6b9cc4be30c40c7427b0  results/live/e23-v1.trials.dupes.jsonl
+5a5165323e2eb85a18ef2faac0a0f9a44da8dc4deb8dbb67a25dd2f4f2d5c924  results/live/e23-v1.trials.qwen-ledger-bug.jsonl
+6ff79ddba8bf2a799caee1b859058b5dd44aea38b033a18982786389d23d1a9f  results/live/e23-v1.trials.deepseek-ledger-bug.jsonl
+dc45d7e8cdec1ee9f1fa2b75a3835b1df4c05d650093c01ad18345d93a84ade4  results/live/archive/e23-v1.trials.pre-dedupe-20261212.jsonl

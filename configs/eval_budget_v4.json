@@ -1,0 +1,10 @@
+{
+  "max_attempts": 1000,
+  "max_weighted": 3000,
+  "max_input_tokens": 10000000,
+  "max_output_tokens": 1000000,
+  "reserve_weighted": 1000,
+  "confirmed_by_user": true,
+  "account_remaining_weighted": 4363,
+  "note": "Phase IV authorisation, 2026-12-10: <=1000 external attempts, <=3000 weighted requests, <=10M input tokens, <=1M output tokens, >=1000 weighted reserve, $0 additional spend. account_remaining_weighted is the user-reported snapshot (4363) and may be stale; effective cap = min(3000, remaining-1000)=3000. Resets at 00:00 UTC; no automatic resumption."
+}

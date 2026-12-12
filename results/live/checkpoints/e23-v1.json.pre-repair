@@ -1,0 +1,39 @@
+{
+ "usage": {
+  "attempts": 672,
+  "successes": 643,
+  "failures": 29,
+  "retries": 0,
+  "weighted": 1680,
+  "input_tokens": 2919392,
+  "output_tokens": 751920,
+  "by_model": {
+   "deepseek-v4.1-flash-1017": 1008,
+   "qwen3.8-flash": 672
+  },
+  "day": "2026-12-12",
+  "history": [
+   {
+    "day": "2026-12-10",
+    "attempts": 204,
+    "weighted": 612
+   },
+   {
+    "day": "2026-12-11",
+    "attempts": 302,
+    "weighted": null
+   }
+  ]
+ },
+ "budget": {
+  "max_attempts": 3000,
+  "max_weighted": 8000,
+  "max_input_tokens": 800000000,
+  "max_output_tokens": 20000000,
+  "reserve_weighted": 0,
+  "confirmed_by_user": true,
+  "note": "Phase VIII prepaid research mode. Provider account is the real ceiling; these caps are runaway safety nets only and were widened to allow the planned 1,680-trial E20 study plus E21. Cumulative ledger persists in results/live/checkpoints.",
+  "account_remaining_weighted": null,
+  "prepaid_research": true
+ }
+}

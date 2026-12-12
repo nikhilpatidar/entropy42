@@ -1,0 +1,119 @@
+{
+ "rows": [
+  {
+   "model": "deepseek-v4.1-flash-1017",
+   "chars": 10,
+   "local_tokens": 8,
+   "provider_input": 1830,
+   "overhead": 1822,
+   "ratio": 228.75
+  },
+  {
+   "model": "deepseek-v4.1-flash-1017",
+   "chars": 200,
+   "local_tokens": 45,
+   "provider_input": 1867,
+   "overhead": 1822,
+   "ratio": 41.489
+  },
+  {
+   "model": "deepseek-v4.1-flash-1017",
+   "chars": 1000,
+   "local_tokens": 202,
+   "provider_input": 2024,
+   "overhead": 1822,
+   "ratio": 10.02
+  },
+  {
+   "model": "deepseek-v4.1-flash-1017",
+   "chars": 4000,
+   "local_tokens": 790,
+   "provider_input": 2612,
+   "overhead": 1822,
+   "ratio": 3.306
+  },
+  {
+   "model": "deepseek-v4.1-flash-1017",
+   "chars": 8000,
+   "local_tokens": 1572,
+   "provider_input": 3394,
+   "overhead": 1822,
+   "ratio": 2.159
+  },
+  {
+   "model": "deepseek-v4.1-flash-1017",
+   "chars": 16000,
+   "local_tokens": 3137,
+   "error": "RuntimeError: invalid response: content is NoneType (finish_reason='length')"
+  },
+  {
+   "model": "qwen3.8-flash",
+   "chars": 10,
+   "local_tokens": 8,
+   "provider_input": 966,
+   "overhead": 958,
+   "ratio": 120.75
+  },
+  {
+   "model": "qwen3.8-flash",
+   "chars": 200,
+   "local_tokens": 45,
+   "provider_input": 1003,
+   "overhead": 958,
+   "ratio": 22.289
+  },
+  {
+   "model": "qwen3.8-flash",
+   "chars": 1000,
+   "local_tokens": 202,
+   "provider_input": 1160,
+   "overhead": 958,
+   "ratio": 5.743
+  },
+  {
+   "model": "qwen3.8-flash",
+   "chars": 4000,
+   "local_tokens": 790,
+   "provider_input": 1748,
+   "overhead": 958,
+   "ratio": 2.213
+  },
+  {
+   "model": "qwen3.8-flash",
+   "chars": 8000,
+   "local_tokens": 1572,
+   "provider_input": 3389,
+   "overhead": 1817,
+   "ratio": 2.156
+  },
+  {
+   "model": "qwen3.8-flash",
+   "chars": 16000,
+   "local_tokens": 3137,
+   "provider_input": 4095,
+   "overhead": 958,
+   "ratio": 1.305
+  }
+ ],
+ "ledger": {
+  "attempts": 12,
+  "successes": 11,
+  "failures": 1,
+  "retries": 0,
+  "weighted": 30,
+  "input_tokens": 24088,
+  "output_tokens": 709,
+  "by_model": {
+   "deepseek-v4.1-flash-1017": 18,
+   "qwen3.8-flash": 12
+  },
+  "day": "2026-12-09",
+  "history": [],
+  "caps": {
+   "attempts": 600,
+   "weighted_effective": 1800,
+   "input_tokens": 5000000,
+   "output_tokens": 1000000
+  }
+ }
+}

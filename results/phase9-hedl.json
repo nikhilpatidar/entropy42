@@ -1,0 +1,37 @@
+{
+ "users_defaults": {
+  "tokens": 8039,
+  "chars": 23030,
+  "roundtrip": false
+ },
+ "event_log": {
+  "tokens": 5236,
+  "chars": 10523,
+  "roundtrip": false
+ },
+ "cat_lookup": {
+  "tokens": 3940,
+  "chars": 7055,
+  "roundtrip": false
+ },
+ "numeric_grid": {
+  "tokens": 3035,
+  "chars": 5043,
+  "roundtrip": false
+ },
+ "agent_state": {
+  "tokens": 967,
+  "chars": 2538,
+  "roundtrip": false
+ },
+ "incompressible": {
+  "tokens": 6625,
+  "chars": 9573,
+  "roundtrip": false
+ },
+ "bank_marketing": {
+  "tokens": 116236,
+  "chars": 251652,
+  "roundtrip": false
+ }
+}

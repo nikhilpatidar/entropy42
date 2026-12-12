@@ -1,0 +1,83 @@
+{
+ "rows": [
+  {
+   "model": "deepseek-v4.1-flash-1017",
+   "weight": 3,
+   "ok": true,
+   "text": "OK",
+   "input_tokens": 968,
+   "output_tokens": 46,
+   "finish": "stop",
+   "usage_reported": true,
+   "latency_ms": 4738,
+   "elapsed_ms": 4739
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "weight": 2,
+   "ok": false,
+   "error": "RuntimeError: invalid response: content is NoneType",
+   "elapsed_ms": 118786
+  },
+  {
+   "model": "qwen3.8-flash",
+   "weight": 2,
+   "ok": true,
+   "text": "OK",
+   "input_tokens": 1822,
+   "output_tokens": 38,
+   "finish": "stop",
+   "usage_reported": true,
+   "latency_ms": 3690,
+   "elapsed_ms": 3699
+  },
+  {
+   "model": "glm-5.3-flash",
+   "weight": 2,
+   "ok": true,
+   "text": "OK",
+   "input_tokens": 1804,
+   "output_tokens": 2,
+   "finish": "stop",
+   "usage_reported": true,
+   "latency_ms": 2443,
+   "elapsed_ms": 2453
+  },
+  {
+   "model": "MiniMax-M3.1-Flash",
+   "weight": 2,
+   "ok": true,
+   "text": "OK",
+   "input_tokens": 965,
+   "output_tokens": 33,
+   "finish": "stop",
+   "usage_reported": true,
+   "latency_ms": 4294,
+   "elapsed_ms": 4304
+  }
+ ],
+ "ledger": {
+  "attempts": 6,
+  "successes": 4,
+  "failures": 2,
+  "retries": 1,
+  "weighted": 13,
+  "input_tokens": 5559,
+  "output_tokens": 119,
+  "by_model": {
+   "deepseek-v4.1-flash-1017": 3,
+   "claude-sonnet-5-5": 4,
+   "qwen3.8-flash": 2,
+   "glm-5.3-flash": 2,
+   "MiniMax-M3.1-Flash": 2
+  },
+  "day": "2026-12-09",
+  "history": [],
+  "caps": {
+   "attempts": 1000,
+   "weighted_effective": 3000,
+   "input_tokens": 10000000,
+   "output_tokens": 1000000
+  }
+ }
+}

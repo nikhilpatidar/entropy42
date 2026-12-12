@@ -1,0 +1,11 @@
+{
+ "config": {
+  "models": [
+   "m1",
+   "m2"
+  ],
+  "max_tokens": 8192,
+  "ledger": null
+ },
+ "trials": []
+}

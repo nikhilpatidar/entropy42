@@ -1,0 +1,691 @@
+[
+ {
+  "dataset": "users_defaults",
+  "codec": "compact",
+  "payload_tokens": 8016,
+  "legend_tokens": 0,
+  "encode_ms": 1.9,
+  "roundtrip": true,
+  "meta": {
+   "types": [
+    "int",
+    "str",
+    "bool",
+    "str"
+   ]
+  }
+ },
+ {
+  "dataset": "users_defaults",
+  "codec": "offu_v1_85",
+  "payload_tokens": 198,
+  "legend_tokens": 43,
+  "encode_ms": 1.8,
+  "roundtrip": true,
+  "meta": {
+   "mode": "full",
+   "n_rows": 1000,
+   "n_exceptions": 12,
+   "defaulted": [
+    "plan",
+    "status",
+    "verified"
+   ],
+   "explicit": [],
+   "types": {
+    "id": "int",
+    "status": "str",
+    "verified": "bool",
+    "plan": "str"
+   }
+  }
+ },
+ {
+  "dataset": "users_defaults",
+  "codec": "offu_v1_95",
+  "payload_tokens": 198,
+  "legend_tokens": 43,
+  "encode_ms": 1.8,
+  "roundtrip": true,
+  "meta": {
+   "mode": "full",
+   "n_rows": 1000,
+   "n_exceptions": 12,
+   "defaulted": [
+    "plan",
+    "status",
+    "verified"
+   ],
+   "explicit": [],
+   "types": {
+    "id": "int",
+    "status": "str",
+    "verified": "bool",
+    "plan": "str"
+   }
+  }
+ },
+ {
+  "dataset": "users_defaults",
+  "codec": "offu_v2",
+  "payload_tokens": 126,
+  "legend_tokens": 36,
+  "encode_ms": 17.2,
+  "roundtrip": true,
+  "meta": {
+   "defaulted": [
+    "status",
+    "verified",
+    "plan"
+   ],
+   "n_defaulted": 3,
+   "payload_tokens": 126,
+   "fallback_to_explicit": false,
+   "n_rows": 1000
+  }
+ },
+ {
+  "dataset": "event_log",
+  "codec": "compact",
+  "payload_tokens": 4809,
+  "legend_tokens": 0,
+  "encode_ms": 0.9,
+  "roundtrip": true,
+  "meta": {
+   "types": [
+    "int",
+    "int",
+    "str",
+    "str"
+   ]
+  }
+ },
+ {
+  "dataset": "event_log",
+  "codec": "offu_v1_85",
+  "payload_tokens": 4834,
+  "legend_tokens": 43,
+  "encode_ms": 1.1,
+  "roundtrip": true,
+  "meta": {
+   "mode": "partial",
+   "n_rows": 400,
+   "n_exceptions": 0,
+   "defaulted": [],
+   "explicit": [
+    "t",
+    "job",
+    "status"
+   ],
+   "types": {
+    "id": "int",
+    "t": "int",
+    "job": "str",
+    "status": "str"
+   }
+  }
+ },
+ {
+  "dataset": "event_log",
+  "codec": "offu_v1_95",
+  "payload_tokens": 4834,
+  "legend_tokens": 43,
+  "encode_ms": 1.1,
+  "roundtrip": true,
+  "meta": {
+   "mode": "partial",
+   "n_rows": 400,
+   "n_exceptions": 0,
+   "defaulted": [],
+   "explicit": [
+    "t",
+    "job",
+    "status"
+   ],
+   "types": {
+    "id": "int",
+    "t": "int",
+    "job": "str",
+    "status": "str"
+   }
+  }
+ },
+ {
+  "dataset": "event_log",
+  "codec": "offu_v2",
+  "payload_tokens": 3024,
+  "legend_tokens": 36,
+  "encode_ms": 13.9,
+  "roundtrip": true,
+  "meta": {
+   "defaulted": [
+    "job",
+    "status",
+    "t"
+   ],
+   "n_defaulted": 3,
+   "payload_tokens": 3024,
+   "fallback_to_explicit": false,
+   "n_rows": 400
+  }
+ },
+ {
+  "dataset": "cat_lookup",
+  "codec": "compact",
+  "payload_tokens": 3915,
+  "legend_tokens": 0,
+  "encode_ms": 0.9,
+  "roundtrip": true,
+  "meta": {
+   "types": [
+    "int",
+    "str",
+    "str",
+    "int",
+    "float"
+   ]
+  }
+ },
+ {
+  "dataset": "cat_lookup",
+  "codec": "offu_v1_85",
+  "payload_tokens": 3644,
+  "legend_tokens": 43,
+  "encode_ms": 1.1,
+  "roundtrip": true,
+  "meta": {
+   "mode": "partial",
+   "n_rows": 300,
+   "n_exceptions": 0,
+   "defaulted": [],
+   "explicit": [
+    "category",
+    "region",
+    "tier",
+    "score"
+   ],
+   "types": {
+    "id": "int",
+    "category": "str",
+    "region": "str",
+    "tier": "int",
+    "score": "float"
+   }
+  }
+ },
+ {
+  "dataset": "cat_lookup",
+  "codec": "offu_v1_95",
+  "payload_tokens": 3644,
+  "legend_tokens": 43,
+  "encode_ms": 1.1,
+  "roundtrip": true,
+  "meta": {
+   "mode": "partial",
+   "n_rows": 300,
+   "n_exceptions": 0,
+   "defaulted": [],
+   "explicit": [
+    "category",
+    "region",
+    "tier",
+    "score"
+   ],
+   "types": {
+    "id": "int",
+    "category": "str",
+    "region": "str",
+    "tier": "int",
+    "score": "float"
+   }
+  }
+ },
+ {
+  "dataset": "cat_lookup",
+  "codec": "offu_v2",
+  "payload_tokens": 3775,
+  "legend_tokens": 36,
+  "encode_ms": 14.9,
+  "roundtrip": true,
+  "meta": {
+   "defaulted": [
+    "tier"
+   ],
+   "n_defaulted": 1,
+   "payload_tokens": 3775,
+   "fallback_to_explicit": false,
+   "n_rows": 300
+  }
+ },
+ {
+  "dataset": "numeric_grid",
+  "codec": "compact",
+  "payload_tokens": 2759,
+  "legend_tokens": 0,
+  "encode_ms": 0.6,
+  "roundtrip": true,
+  "meta": {
+   "types": [
+    "int",
+    "int",
+    "float",
+    "int"
+   ]
+  }
+ },
+ {
+  "dataset": "numeric_grid",
+  "codec": "offu_v1_85",
+  "payload_tokens": 2783,
+  "legend_tokens": 43,
+  "encode_ms": 0.8,
+  "roundtrip": true,
+  "meta": {
+   "mode": "partial",
+   "n_rows": 250,
+   "n_exceptions": 0,
+   "defaulted": [],
+   "explicit": [
+    "a",
+    "b",
+    "c"
+   ],
+   "types": {
+    "id": "int",
+    "a": "int",
+    "b": "float",
+    "c": "int"
+   }
+  }
+ },
+ {
+  "dataset": "numeric_grid",
+  "codec": "offu_v1_95",
+  "payload_tokens": 2783,
+  "legend_tokens": 43,
+  "encode_ms": 0.8,
+  "roundtrip": true,
+  "meta": {
+   "mode": "partial",
+   "n_rows": 250,
+   "n_exceptions": 0,
+   "defaulted": [],
+   "explicit": [
+    "a",
+    "b",
+    "c"
+   ],
+   "types": {
+    "id": "int",
+    "a": "int",
+    "b": "float",
+    "c": "int"
+   }
+  }
+ },
+ {
+  "dataset": "numeric_grid",
+  "codec": "offu_v2",
+  "payload_tokens": 2759,
+  "legend_tokens": 0,
+  "encode_ms": 5.7,
+  "roundtrip": true,
+  "meta": {
+   "defaulted": [],
+   "n_defaulted": 0,
+   "payload_tokens": 2759,
+   "fallback_to_explicit": true,
+   "n_rows": 250
+  }
+ },
+ {
+  "dataset": "agent_state",
+  "codec": "compact",
+  "payload_tokens": 891,
+  "legend_tokens": 0,
+  "encode_ms": 0.2,
+  "roundtrip": true,
+  "meta": {
+   "types": [
+    "int",
+    "str",
+    "str",
+    "str",
+    "str"
+   ]
+  }
+ },
+ {
+  "dataset": "agent_state",
+  "codec": "offu_v1_85",
+  "payload_tokens": 1037,
+  "legend_tokens": 43,
+  "encode_ms": 0.2,
+  "roundtrip": true,
+  "meta": {
+   "mode": "partial",
+   "n_rows": 60,
+   "n_exceptions": 0,
+   "defaulted": [],
+   "explicit": [
+    "step",
+    "tool",
+    "target",
+    "result",
+    "note"
+   ],
+   "types": {
+    "step": "int",
+    "tool": "str",
+    "target": "str",
+    "result": "str",
+    "note": "str"
+   }
+  }
+ },
+ {
+  "dataset": "agent_state",
+  "codec": "offu_v1_95",
+  "payload_tokens": 1037,
+  "legend_tokens": 43,
+  "encode_ms": 0.2,
+  "roundtrip": true,
+  "meta": {
+   "mode": "partial",
+   "n_rows": 60,
+   "n_exceptions": 0,
+   "defaulted": [],
+   "explicit": [
+    "step",
+    "tool",
+    "target",
+    "result",
+    "note"
+   ],
+   "types": {
+    "step": "int",
+    "tool": "str",
+    "target": "str",
+    "result": "str",
+    "note": "str"
+   }
+  }
+ },
+ {
+  "dataset": "agent_state",
+  "codec": "offu_v2",
+  "payload_tokens": 891,
+  "legend_tokens": 0,
+  "encode_ms": 2.3,
+  "roundtrip": true,
+  "meta": {
+   "defaulted": [],
+   "n_defaulted": 0,
+   "payload_tokens": 891,
+   "fallback_to_explicit": true,
+   "n_rows": 60
+  }
+ },
+ {
+  "dataset": "incompressible",
+  "codec": "compact",
+  "payload_tokens": 6587,
+  "legend_tokens": 0,
+  "encode_ms": 0.4,
+  "roundtrip": true,
+  "meta": {
+   "types": [
+    "int",
+    "str",
+    "str"
+   ]
+  }
+ },
+ {
+  "dataset": "incompressible",
+  "codec": "offu_v1_85",
+  "payload_tokens": 6455,
+  "legend_tokens": 43,
+  "encode_ms": 0.5,
+  "roundtrip": true,
+  "meta": {
+   "mode": "partial",
+   "n_rows": 200,
+   "n_exceptions": 0,
+   "defaulted": [],
+   "explicit": [
+    "nonce",
+    "ref"
+   ],
+   "types": {
+    "id": "int",
+    "nonce": "str",
+    "ref": "str"
+   }
+  }
+ },
+ {
+  "dataset": "incompressible",
+  "codec": "offu_v1_95",
+  "payload_tokens": 6455,
+  "legend_tokens": 43,
+  "encode_ms": 0.5,
+  "roundtrip": true,
+  "meta": {
+   "mode": "partial",
+   "n_rows": 200,
+   "n_exceptions": 0,
+   "defaulted": [],
+   "explicit": [
+    "nonce",
+    "ref"
+   ],
+   "types": {
+    "id": "int",
+    "nonce": "str",
+    "ref": "str"
+   }
+  }
+ },
+ {
+  "dataset": "incompressible",
+  "codec": "offu_v2",
+  "payload_tokens": 6587,
+  "legend_tokens": 0,
+  "encode_ms": 4.4,
+  "roundtrip": true,
+  "meta": {
+   "defaulted": [],
+   "n_defaulted": 0,
+   "payload_tokens": 6587,
+   "fallback_to_explicit": true,
+   "n_rows": 200
+  }
+ },
+ {
+  "dataset": "bank_marketing",
+  "codec": "compact",
+  "payload_tokens": 120918,
+  "legend_tokens": 0,
+  "encode_ms": 22.9,
+  "roundtrip": true,
+  "meta": {
+   "types": [
+    "int",
+    "int",
+    "str",
+    "str",
+    "str",
+    "str",
+    "str",
+    "str",
+    "str",
+    "str",
+    "str",
+    "int",
+    "int",
+    "int",
+    "int",
+    "str",
+    "float",
+    "float",
+    "float",
+    "float",
+    "float",
+    "str"
+   ]
+  }
+ },
+ {
+  "dataset": "bank_marketing",
+  "codec": "offu_v1_85",
+  "payload_tokens": 108988,
+  "legend_tokens": 43,
+  "encode_ms": 29.8,
+  "roundtrip": true,
+  "meta": {
+   "mode": "partial",
+   "n_rows": 2000,
+   "n_exceptions": 429,
+   "defaulted": [
+    "pdays",
+    "poutcome",
+    "previous",
+    "y"
+   ],
+   "explicit": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "day_of_week",
+    "duration",
+    "campaign",
+    "emp.var.rate",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "euribor3m",
+    "nr.employed"
+   ],
+   "types": {
+    "id": "int",
+    "age": "int",
+    "job": "str",
+    "marital": "str",
+    "education": "str",
+    "default": "str",
+    "housing": "str",
+    "loan": "str",
+    "contact": "str",
+    "month": "str",
+    "day_of_week": "str",
+    "duration": "int",
+    "campaign": "int",
+    "pdays": "int",
+    "previous": "int",
+    "poutcome": "str",
+    "emp.var.rate": "float",
+    "cons.price.idx": "float",
+    "cons.conf.idx": "float",
+    "euribor3m": "float",
+    "nr.employed": "float",
+    "y": "str"
+   }
+  }
+ },
+ {
+  "dataset": "bank_marketing",
+  "codec": "offu_v1_95",
+  "payload_tokens": 116831,
+  "legend_tokens": 43,
+  "encode_ms": 29.7,
+  "roundtrip": true,
+  "meta": {
+   "mode": "partial",
+   "n_rows": 2000,
+   "n_exceptions": 68,
+   "defaulted": [
+    "pdays"
+   ],
+   "explicit": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "day_of_week",
+    "duration",
+    "campaign",
+    "previous",
+    "poutcome",
+    "emp.var.rate",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "euribor3m",
+    "nr.employed",
+    "y"
+   ],
+   "types": {
+    "id": "int",
+    "age": "int",
+    "job": "str",
+    "marital": "str",
+    "education": "str",
+    "default": "str",
+    "housing": "str",
+    "loan": "str",
+    "contact": "str",
+    "month": "str",
+    "day_of_week": "str",
+    "duration": "int",
+    "campaign": "int",
+    "pdays": "int",
+    "previous": "int",
+    "poutcome": "str",
+    "emp.var.rate": "float",
+    "cons.price.idx": "float",
+    "cons.conf.idx": "float",
+    "euribor3m": "float",
+    "nr.employed": "float",
+    "y": "str"
+   }
+  }
+ },
+ {
+  "dataset": "bank_marketing",
+  "codec": "offu_v2",
+  "payload_tokens": 53684,
+  "legend_tokens": 36,
+  "encode_ms": 5868.1,
+  "roundtrip": true,
+  "meta": {
+   "defaulted": [
+    "nr.employed",
+    "emp.var.rate",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "euribor3m",
+    "contact",
+    "poutcome",
+    "month",
+    "day_of_week",
+    "pdays",
+    "y",
+    "previous"
+   ],
+   "n_defaulted": 12,
+   "payload_tokens": 53684,
+   "fallback_to_explicit": false,
+   "n_rows": 2000
+  }
+ }
+]
