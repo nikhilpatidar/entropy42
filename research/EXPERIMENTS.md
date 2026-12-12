@@ -328,3 +328,23 @@ comprehensibility is untested.
 - **Mechanism note**: cic_explicit prompts are *smaller* than JSON but fail by looping to the 8,192-token cap; `raw` columns have no row boundaries or cross-column alignment. CIC's gains come from row alignment at low token cost, not compression per se.
 - **Ledger**: 672 attempts, 643 successes, 29 failures, 1,680 weighted, 2,919,392 input / 751,920 output tokens.
 - **Integrity**: 119 duplicate records removed (two concurrent runners; archived); 370 records produced by a `weighted=None` ledger bug quarantined (never billed as observations). `run_e23.py` now holds an exclusive lock.
+
+## E24-A — LIVE row-alignment layout experiment (Phase IX, complete)
+- **Artefact**: `results/live/e24a-v1.trials.jsonl` (192 trials = 16 cases × 6 layouts × 2 models); `reports/E24A_ALIGNMENT.md`; `reports/E24A_PER_LAYOUT.md`.
+- Same table, same question, six arrangements (A full rows, B bare column lists, C anchors every 8, D 4-row blocks, E defaults+exceptions, F grouped structural). Fresh seeds ≥96,000.
+- **E2E**: A/D/E/F 16/16 both models; B 14/16 (both); C 13/16 (ds) / 14/16 (qw). Paired B−A −0.125 [−0.312,0], C−A −0.188 [−0.375,0]. Ceiling effect: four arms tie.
+- **Cost** (r=5): A/D/E/F 0.0046–0.0052; B 0.0081–0.0088; C 0.0111–0.0130. Anchors cost latency too.
+
+## E24-B — LIVE primitive variants and hybrid candidate (Phase IX, complete)
+- **Artefact**: `results/live/e24b-v1.trials.jsonl` (416 trials = 24 cases × 8–9 representations × 2 models); `reports/E24B_PRIMITIVES.md`; reconciliation `results/e24b_reconciled.json`; analysis `results/e24b-analysis.txt`. Fresh seeds ≥98,000.
+- **Families**: dict (inv/runs/refs on plan/target/status), seq (formula/anchor on id), delta (offsets/for8/resid on a synthetic linear walk); baselines JSON, typed CSV, OFFU V2, explicit, CIC-primitive-in-carrier, hybrid OFFU.
+- **E2E**: JSON/CSV/OFFU V2/explicit 24/24 both models. inv 8/8, runs 8/8, refs 7/8 (ds), formula 8/8, anchor 8/8, resid 6/8 (ds) / 8/8 (qw), for8 3/8, **offsets 0/8**, baseline 13/24 (ds) / 12/24 (qw), **hybrid 9/24**.
+- **Cost per correct, r=5**: OFFU V2 0.0048/0.0045 (cheapest at every ratio); CSV 0.0059/0.0055; formula 0.0072/0.0071; JSON 0.0085/0.0091; inv ~0.010; hybrid 0.028/0.029. Paired vs CSV: offu_v2 −0.0012 [−0.0025,+0.0003] ds, −0.0010 [−0.0017,−0.0005] qw.
+- **Separate savings vs CSV (matched)**: OFFU V2 −1,019 input / −71 output (ds), −994 / −25 (qw); hybrid −1,047 input / +686 output. Output cost is where reconstruction shows up.
+- **Integrity**: 8 OFFU V2 trials ran without the legend; 106 trials recorded prompt tokens in the earlier (payload+legend) semantics. Reconciled against the attempt-log sha256; question/answer drift 0. **Not a clean frozen run as originally described**; corrected values used in all tables.
+
+## E24-Selection — LIVE frozen selector evaluation (Phase IX, complete)
+- **Artefact**: `results/live/e24sel-v1.trials.jsonl` (128 trials = 16 cases × 4 representations × 2 models); `reports/E24_SELECTOR.md`; rule `scripts/select_rep.py`; analysis `results/e24sel-analysis.txt`. Fresh seeds ≥99,000.
+- Frozen rule (from E24-A/B only): cheapest prompt among typed CSV, OFFU V2, minified JSON, with exact round-trip. Chose OFFU V2 on all 10 default/sequential cases and CSV on all 6 linear-walk cases.
+- **E2E**: 16/16 all four arms on both models (ceiling; no equivalence claim). Selector vs CSV r=5: −0.0007 [−0.0013,−0.0001] ds, −0.0006 [−0.0011,−0.0001] qw; input-side only (−1,017..−1,125 input, +26..+38 output). Cheapest up to r=20 (ds) / r=10 (qw); CSV at r=50.
+- **Expenditure vs deployment**: 96 billed attempts (32 byte-identical cache hits priced at nominal cost in algorithm comparisons). Nominal per-table vs always-CSV: −22.6%/−17.0%/+6.0% (ds), −20.5%/−14.2%/+12.2% (qw) at r=1/5/50.

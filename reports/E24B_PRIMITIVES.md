@@ -38,9 +38,36 @@ the case is rejected rather than patched), and every payload round-trips to the 
 
 Payload tokens are the **prompt actually sent** — carrier text plus any legend plus the
 fixed instruction — for every representation, so no arm is priced without the text the
-model received. This corrects an earlier build in which OFFU V2's legend was omitted from
-its price; that build was stopped after 106 trials and resumed under the corrected
-builder (`prompt_tokens` now comes from `run_single`).
+model received.
+
+### Run integrity and reconciliation (`scripts/reconcile_e24b.py`)
+
+E24-B ran in two processes, and the suite builder was edited between them. This is disclosed
+in full rather than papered over:
+
+1. **Legend.** For a while the builder dropped the OFFU V2 legend from the payload. **8
+   trials** (4 cases × 2 models) were transmitted without it; the remaining 408 carried the
+   full payload+legend prompt. Every trial's transmitted prompt is reconstructed
+   deterministically from the stored payload, legend and question, and matched against the
+   attempt log's `sha256(prompt)` — all 416 reconstruct to an actual attempt
+   (`results/e24b_reconciled.json`).
+2. **Recorded `payload_tokens`.** The runner was changed mid-run from recording
+   payload+legend to recording the full assembled prompt. **106 trials** (`payload_plus_legend`
+   regime) therefore recorded a value 59–64 tokens (the fixed instruction suffix) below their
+   true prompt size; the other 310 recorded the full prompt. No observation was modified: the
+   raw store is untouched, and `results/e24b_reconciled.json` holds the authoritative
+   `prompt_tokens_recon` used by every table in this report.
+3. **Documents and questions are the frozen suite.** Every trial's question and expected
+   answer match `datasets/e24b_cases.json` exactly (`question/answer drift = 0`), so the
+   accuracy comparisons are valid; only the *design* token counts and the OFFU V2 legend
+   exposure required reconciliation.
+4. **No cached trials.** All 416 trials made a real HTTP attempt (attempt log: 421 attempts,
+   420 outcomes, 4 retries, 25 usage-less errors); none was served from the response cache,
+   so no trial reports usage it did not incur.
+
+Because the 8 legend-less OFFU V2 trials differ from the rest only in the legend, their
+accuracy is unaffected, but their input tokens are slightly lower than the frozen-suite
+value; they are included as billed and flagged in the reconciled file.
 
 ## Results — end-to-end success (correct AND not truncated AND not errored)
 
@@ -238,6 +265,11 @@ unjustified, replicating E24-A's C-vs-B result and E20.
 - Synthetic tables and 8 cases per family; the paired CIs at n = 8 are wide, and the
   cross-representation bullets are descriptive, not powered tests. The two 24-case
   contrasts (offu_v2, json, explicit vs csv) are the only ones with n = 24.
+- **No statistical equivalence is claimed from the perfect scores.** CSV, JSON, OFFU V2 and
+  explicit all scored 24/24 on both models; that is a ceiling, not a demonstration of equal
+  accuracy at larger tables. The cost comparisons for those arms are conditional on the
+  suite being answerable by all four, which is exactly why every failure appears in the
+  compressed arms rather than in the baselines.
 - `max_tokens = 4096` truncates 33 trials (14 hybrid). For the hybrid, a longer budget
   could recover some accuracy; it cannot recover cost, since the observed output already
   exceeds CSV's.

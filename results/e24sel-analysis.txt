@@ -1,0 +1,109 @@
+trials: 128 from results/live/e24sel-v1.trials.jsonl
+
+===== deepseek-v4.1-flash-1017  (64 trials, 16 cases) =====
+repr         n    e2e   cond   in_tok  out_tok  in/corr out/corr  $/corr r=5   lat_ms
+selector    16  1.000  1.000     2908      148     2908      148      0.0032     1570
+csv         16  1.000  1.000     4033      121     4033      121      0.0039     3520
+offu_v2     16  1.000  1.000     3022      147     3022      147      0.0034     2751
+json        16  1.000  1.000     6580      140     6580      140      0.0064     4214
+
+  paired vs csv (case-clustered bootstrap):
+    selector  Δe2e +0.000 [+0.000,+0.000]  Δ$/correct -0.0007 [-0.0013,-0.0001]  cheaper 7/16
+    offu_v2   Δe2e +0.000 [+0.000,+0.000]  Δ$/correct -0.0005 [-0.0012,+0.0001]  cheaper 7/16
+    json      Δe2e +0.000 [+0.000,+0.000]  Δ$/correct +0.0025 [+0.0019,+0.0032]  cheaper 0/16
+
+  per case: choice, e2e per arm, cost per case at r=5
+    case    chose      sel  csv offu json     sel$     csv$    offu$    json$
+    def-01  offu_v2      1    1    1    1   0.0046   0.0075   0.0046   0.0108
+    def-02  offu_v2      1    1    1    1   0.0040   0.0032   0.0040   0.0060
+    def-03  offu_v2      1    1    1    1   0.0051   0.0064   0.0051   0.0104
+    def-04  offu_v2      1    1    1    1   0.0016   0.0056   0.0016   0.0111
+    def-05  offu_v2      1    1    1    1   0.0018   0.0036   0.0018   0.0065
+    def-06  offu_v2      1    1    1    1   0.0056   0.0064   0.0056   0.0105
+    lin-01  csv          1    1    1    1   0.0033   0.0033   0.0034   0.0066
+    lin-02  csv          1    1    1    1   0.0022   0.0022   0.0023   0.0030
+    lin-03  csv          1    1    1    1   0.0028   0.0028   0.0031   0.0040
+    lin-04  csv          1    1    1    1   0.0023   0.0023   0.0024   0.0027
+    lin-05  csv          1    1    1    1   0.0014   0.0014   0.0023   0.0024
+    lin-06  csv          1    1    1    1   0.0030   0.0030   0.0035   0.0041
+    seq-01  offu_v2      1    1    1    1   0.0035   0.0037   0.0035   0.0069
+    seq-02  offu_v2      1    1    1    1   0.0034   0.0034   0.0034   0.0052
+    seq-03  offu_v2      1    1    1    1   0.0035   0.0044   0.0035   0.0069
+    seq-04  offu_v2      1    1    1    1   0.0037   0.0034   0.0037   0.0053
+
+  cost per correct at output/input price ratio r
+    repr             r=1       r=2       r=5      r=10      r=20      r=50
+    selector      0.0027    0.0028    0.0032    0.0040    0.0055    0.0099
+    csv           0.0034    0.0035    0.0039    0.0045    0.0057    0.0094
+    offu_v2       0.0028    0.0029    0.0034    0.0041    0.0056    0.0100
+    json          0.0058    0.0060    0.0064    0.0071    0.0085    0.0127
+  selector cheaper-or-equal than csv on 7/16 cases (r=5)
+  post-hoc oracle (cheapest successful arm per case, NOT deployable): total r=5 cost 0.0508 over 16 cases; selector total 0.0520
+
+===== qwen3.8-flash  (64 trials, 16 cases) =====
+repr         n    e2e   cond   in_tok  out_tok  in/corr out/corr  $/corr r=5   lat_ms
+selector    16  1.000  1.000     3065      160     3065      160      0.0034     5081
+csv         16  1.000  1.000     4082      122     4082      122      0.0040     3333
+offu_v2     16  1.000  1.000     3125      165     3125      165      0.0034     2814
+json        16  1.000  1.000     6411      142     6411      142      0.0064     4439
+
+  paired vs csv (case-clustered bootstrap):
+    selector  Δe2e +0.000 [+0.000,+0.000]  Δ$/correct -0.0006 [-0.0011,-0.0001]  cheaper 6/16
+    offu_v2   Δe2e +0.000 [+0.000,+0.000]  Δ$/correct -0.0006 [-0.0012,-0.0001]  cheaper 10/16
+    json      Δe2e +0.000 [+0.000,+0.000]  Δ$/correct +0.0024 [+0.0016,+0.0032]  cheaper 0/16
+
+  per case: choice, e2e per arm, cost per case at r=5
+    case    chose      sel  csv offu json     sel$     csv$    offu$    json$
+    def-01  offu_v2      1    1    1    1   0.0043   0.0072   0.0043   0.0101
+    def-02  offu_v2      1    1    1    1   0.0019   0.0033   0.0019   0.0063
+    def-03  offu_v2      1    1    1    1   0.0051   0.0051   0.0051   0.0107
+    def-04  offu_v2      1    1    1    1   0.0032   0.0057   0.0032   0.0112
+    def-05  offu_v2      1    1    1    1   0.0018   0.0037   0.0018   0.0064
+    def-06  offu_v2      1    1    1    1   0.0068   0.0064   0.0068   0.0104
+    lin-01  csv          1    1    1    1   0.0037   0.0037   0.0036   0.0040
+    lin-02  csv          1    1    1    1   0.0022   0.0022   0.0032   0.0033
+    lin-03  csv          1    1    1    1   0.0033   0.0033   0.0037   0.0040
+    lin-04  csv          1    1    1    1   0.0032   0.0032   0.0018   0.0033
+    lin-05  csv          1    1    1    1   0.0021   0.0021   0.0017   0.0031
+    lin-06  csv          1    1    1    1   0.0032   0.0032   0.0031   0.0040
+    seq-01  offu_v2      1    1    1    1   0.0037   0.0037   0.0037   0.0075
+    seq-02  offu_v2      1    1    1    1   0.0033   0.0034   0.0033   0.0054
+    seq-03  offu_v2      1    1    1    1   0.0036   0.0046   0.0036   0.0075
+    seq-04  offu_v2      1    1    1    1   0.0037   0.0033   0.0037   0.0053
+
+  cost per correct at output/input price ratio r
+    repr             r=1       r=2       r=5      r=10      r=20      r=50
+    selector      0.0028    0.0030    0.0034    0.0042    0.0058    0.0107
+    csv           0.0035    0.0036    0.0040    0.0046    0.0058    0.0095
+    offu_v2       0.0027    0.0029    0.0034    0.0042    0.0059    0.0108
+    json          0.0058    0.0060    0.0064    0.0071    0.0085    0.0128
+  selector cheaper-or-equal than csv on 6/16 cases (r=5)
+  post-hoc oracle (cheapest successful arm per case, NOT deployable): total r=5 cost 0.0523 over 16 cases; selector total 0.0550
+
+== expenditure: billed attempts vs nominal deployment ==
+  HTTP attempts billed this run: 96; r=1:0.3864 r=5:0.4400 r=50:1.0425
+  deepseek-v4.1-flash-1017: 48 billed attempts r=1:0.1930 r=5:0.2191 r=50:0.5124
+  qwen3.8-flash: 48 billed attempts r=1:0.1934 r=5:0.2209 r=50:0.5301
+  These are actual billed attempts only: trials served from a byte-identical cached response made no HTTP attempt and therefore contribute nothing here.
+  deepseek-v4.1-flash-1017 r=1: selector nominal 42,451 vs always-csv 54,832 token-units over 16 tables (-22.6%)
+  deepseek-v4.1-flash-1017 r=5: selector nominal 51,955 vs always-csv 62,588 token-units over 16 tables (-17.0%)
+  deepseek-v4.1-flash-1017 r=50: selector nominal 158,875 vs always-csv 149,843 token-units over 16 tables (+6.0%)
+  qwen3.8-flash r=1: selector nominal 44,693 vs always-csv 56,212 token-units over 16 tables (-20.5%)
+  qwen3.8-flash r=5: selector nominal 54,965 vs always-csv 64,032 token-units over 16 tables (-14.2%)
+  qwen3.8-flash r=50: selector nominal 170,525 vs always-csv 152,007 token-units over 16 tables (+12.2%)
+
+== separate input/output consumption vs JSON and typed CSV ==
+  -- deepseek-v4.1-flash-1017
+     repr         n  Δin vs json  Δout vs json  Δin vs csv  Δout vs csv
+     selector    16        -3672            +9        -1125           +27
+     offu_v2     16        -3558            +7        -1011           +26
+     json        16           +0            +0        +2547           +18
+  -- qwen3.8-flash
+     repr         n  Δin vs json  Δout vs json  Δin vs csv  Δout vs csv
+     selector    16        -3347           +19        -1017           +38
+     offu_v2     16        -3287           +24         -957           +43
+     json        16           +0            +0        +2329           +20
+
+== accounting ==
+  trials=128 missing_usage=0 input=531,619 output=18,334
+  reported cached input=84,864 (16.0% of input); 0 per trial is an absent report, not evidence of no caching

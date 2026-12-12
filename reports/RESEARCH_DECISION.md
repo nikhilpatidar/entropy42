@@ -109,3 +109,78 @@ requires, per the brief, a new frozen protocol. We do not implement it here.
   "system message", so serving prompts may differ across models); failed-request usage missing
   (token totals are lower bounds); synthetic tables; one instruction template; qwen saturates
   on four of seven E23 representations, so its magnitudes are not identified.
+
+## Phase IX update (2026-12-13): E24-A/B and the frozen selector
+
+E24-A showed that **row alignment, not compression, carries comprehension**: full-row,
+4-row-block and defaults-with-exceptions layouts answer every case, while bare column lists
+and periodic anchors lose accumulation questions. E24-B then tested the primitives inside a
+row-aligned carrier against typed CSV on 24 fresh cases.
+
+**What survived, per correct answer at output/input ratio r = 5, relative to typed CSV:**
+
+| candidate | e2e (24 cases × 2 models) | Δ$/correct | verdict |
+|---|---|---|---|
+| OFFU V2 | 24/24 | −0.0012 / −0.0010 | **adopt where it applies** |
+| typed CSV | 24/24 | reference | **adopt as default** |
+| explicit formula / anchor | 8/8 / 8/8 | +0.0021 / +0.0028 | niche (step-1 sequences only) |
+| inverted dict / ranges / codes | 8/8, 8/8, 7–8/8 | +0.0003 to +0.0054 | no |
+| CIC primitive in carrier | 13/24 / 12/24 | +0.0047 | no |
+| composed hybrid OFFU | **9/24** | +0.0027 / +0.0038 | **no — composition breaks** |
+| offsets / for8 / resid | 0/8, 3/8, 6–8/8 | +0.0030 to +0.0148 | no |
+
+The frozen selector (typed CSV | OFFU V2 | minified JSON, cheapest prompt with exact
+round-trip) matched CSV on accuracy on 16 new fresh-schema cases (16/16 both arms, both
+models) and cost **14–17% less per correct answer at r = 5**, **input-side only**: −1,017 to
+−1,125 input tokens per table against CSV, but +26 to +38 output tokens. The selector is
+cheaper than always-CSV up to r = 20 (deepseek) / r = 10 (Anthropic); at r = 50 CSV retakes
+the lead. Nominal per-table deployment cost vs always-CSV: −22.6%/−17.0%/+6.0% (deepseek) and
+−20.5%/−14.2%/+12.2% (Anthropic) at r = 1/5/50.
+
+### Production recommendation
+
+**Ship the selector, not a codec.** The production-ready candidate is the two-representation
+selector: typed CSV by default, OFFU V2 when its prompt (including its schema legend) is
+strictly smaller and round-trips exactly. Rationale:
+
+- it is the only configuration that beat CSV on cost per correct answer at equal measured
+  accuracy, on fresh tables, under both endpoints;
+- it is robust to the failure modes E24-B exposed, because both of its candidates keep every
+  row in the prompt;
+- it degrades to plain CSV on tables where compression does not pay (the linear-walk family),
+  which is exactly where OFFU V2 alone loses.
+
+**Do not ship** the composed hybrid OFFU carrier, CIC's delta/RLE primitives, or any
+frame-of-reference/offset representation: all lost accuracy, and the losses were concentrated
+in output tokens, which dominate realistic price ratios.
+
+### Remaining limitations
+
+- **No equivalence claim.** All baselines score 24/24 and 16/16; that is a ceiling on
+  synthetic tables, not evidence of equal accuracy at scale. The only defensible claim is "no
+  accuracy loss was observed where accuracy was measurable".
+- Synthetic schemas, one instruction template, two relay endpoints whose served identity is
+  unverified (`reports/RELAY_METADATA.md`), relative rather than vendor prices, 15.9% cache
+  coverage so absolute costs are upper bounds.
+- E24-B ran with two mid-run recording changes; all observations were reconciled against the
+  transmitted prompts (`results/e24b_reconciled.json`), but the run is not a pristine frozen
+  protocol and is described as such.
+- The selector's rules were fixed from E24-B, which shares one of its table families with the
+  evaluation; a production selector should be re-validated on real schemas.
+
+### Independently supported findings
+
+1. **Row alignment carries comprehension** (E24-A, and the 0/8–9/24 collapse of E24-B's
+   row-dropping arms): representations that remove rows from the prompt lose
+   accumulation questions; representations that keep every row do not.
+2. **Reconstruction cost is billed as output tokens** (E24-B): every primitive that requires
+   the model to rebuild values from a base/stream added output tokens, and at r ≥ 5 that
+   outweighed its input saving.
+3. **Per-column compression evidence does not compose** (E24-B): the hybrid built from
+   individually supported primitives answered 9/24 because it omitted every column at once.
+4. **Explicit defaults-with-exceptions are readable; implicit streams are not** (E24-A/B):
+   default+exception layouts kept accuracy at 13–15% fewer payload tokens; index streams,
+   offsets and frame-of-reference did not.
+5. **OFFU V2 beats typed CSV on default-structured tables, and only there** (E24-B, E24-Selection):
+   the win is real, reproducible on fresh cases, ~18–20% at r = 5, and reverses on tables whose
+   digits are already incompressible.

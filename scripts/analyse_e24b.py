@@ -130,7 +130,7 @@ def paired(rows: list[dict], conds: list[str], ref: str) -> None:
                 return statistics.mean(by[k][cond][0].get(field) or 0 for k in joint)
             di = mean_of(c, "input_tokens") - mean_of(ref, "input_tokens")
             do = mean_of(c, "output_tokens") - mean_of(ref, "output_tokens")
-            dp = mean_of(c, "prompt_tokens") - mean_of(ref, "prompt_tokens")
+            dp = mean_of(c, "payload_tokens") - mean_of(ref, "payload_tokens")
             tok = (f"n={len(joint):2d}  in {di:+7.0f}  out {do:+7.0f}  "
                    f"payload {dp:+7.0f}")
         else:
@@ -157,7 +157,7 @@ def savings(rows: list[dict], conds: list[str]) -> None:
             continue
         def mean_of(cond, field):
             return statistics.mean(by[k][cond].get(field) or 0 for k in keys)
-        dp = mean_of(c, "prompt_tokens") - mean_of("csv", "prompt_tokens")
+        dp = mean_of(c, "payload_tokens") - mean_of("csv", "payload_tokens")
         di = mean_of(c, "input_tokens") - mean_of("csv", "input_tokens")
         do = mean_of(c, "output_tokens") - mean_of("csv", "output_tokens")
         dt = (mean_of(c, "input_tokens") + mean_of(c, "output_tokens")
@@ -212,6 +212,19 @@ def family_table(rows: list[dict], conds: list[str], r_out: float) -> None:
 def main() -> int:
     path = Path(sys.argv[1] if len(sys.argv) > 1 else "results/live/e24b-v1.trials.jsonl")
     recs = [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
+    # Reconcile the recorded prompt tokens against the reconstructed transmitted prompt
+    # (scripts/reconcile_e24b.py). The store is never modified; the authoritative design
+    # cost is prompt_tokens_recon. For the 106 pre-fix trials the recorded payload_tokens
+    # omits the fixed instruction suffix (59-64 tokens), so we overlay the reconciled value.
+    recon_path = Path(__file__).resolve().parents[1] / "results" / "e24b_reconciled.json"
+    recon = {}
+    if recon_path.exists():
+        recon = {t["trial_id"]: t for t in json.loads(recon_path.read_text())["trials"]}
+    for r in recs:
+        t = recon.get(r["trial_id"])
+        if t and t.get("prompt_tokens_recon") is not None:
+            r["payload_tokens"] = t["prompt_tokens_recon"]
+            r["reporting_regime"] = t.get("reporting_regime")
     models = sorted({r["model"] for r in recs})
     conds = [c for c in ("json", "csv", "offu_v2", "explicit", "baseline", "dict", "inv",
                          "runs", "refs", "seq", "formula", "anchor", "delta", "offsets",
