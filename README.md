@@ -63,7 +63,7 @@ result = optimize(data, format="auto")
 print(f"Format chosen:  {result.format}")
 print(f"Input tokens:   {result.input_tokens}")
 print(f"Source tokens:  {result.source_tokens}")
-print(f"Ratio:          {result.ratio:.3f}")
+print(f"Ratio:          {result.ratio:.3f}")  # >1 = cheaper than minified JSON
 print(f"Experimental:   {result.experimental}")
 
 # Verify round-trip

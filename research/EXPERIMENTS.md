@@ -304,7 +304,7 @@ comprehensibility is untested.
 ## E20 — LIVE comprehension, independent-case design (Phase VIII, complete)
 - **Date**: 2026-12-10/11. **Command**: `.venv-bench/bin/python scripts/run_e20.py --mode live --cases datasets/e20_test.json --limit 120 --models deepseek-v4.1-flash-1017,qwen3.8-flash --max-tokens 8192 --exp-id e20-main-v1 --out-dir results/live [--resume]`
 - **Artefact**: `results/live/e20-main-v1.trials.jsonl` (1,680 trials); summary analysis in `reports/E20_COMPREHENSION.md`.
-- **Ledger**: 1,668 attempts, 1,634 successes, 34 failures, 3 retries, 4,176 weighted, 10,945,025 input tokens, 809,690 output tokens. Zero cache hits (all prompts fresh).
+- **Ledger**: 1,684 attempts, 1,650 successes, 34 failures, 3 retries, 4,208 weighted, 11,055,050 input tokens, 818,056 output tokens. No per-trial cache flag; cache hits cannot be counted or refuted from the store.
 - **E2E (120 cases/model)**: deepseek json 0.775, jton 0.767, csv 0.742, toon 0.742, offu_v2 0.725, **cic 0.642**, onto 0.317. qwen json 0.817, csv/toon 0.783, jton 0.767, offu_v2 0.725, **cic 0.650**, onto 0.350. (Recomputed from the raw store; see `reports/E20_RECONCILIATION.md`.)
 - **Paired**: cic−json −0.133 [−0.217,−0.058] (deepseek), −0.167 [−0.267,−0.067] (qwen); cic−csv −0.100 [−0.175,−0.017], −0.133 [−0.233,−0.033]; cic−offu −0.083 [−0.175,+0.008], −0.075 [−0.167,+0.008]; cic−onto +0.325, +0.300.
 - **Tokens per success (all attempts ÷ successes)**: cic 5,663; offu_v2 4,996; csv 8,807; toon 10,062; jton 11,536; json 14,302; onto 22,921. On matched joint successes: cic 3,132 vs offu_v2 2,777; cic saves 347 input tokens but adds 276 output tokens (CI [127,452]) → net −72 [−265,+124].

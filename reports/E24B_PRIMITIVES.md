@@ -186,10 +186,17 @@ The relay **did** report prompt-cache metadata on most requests: 410,112 cached 
 tokens, 15.9% of provider input, reported in 347/416 trials. A per-trial
 `cached_input_tokens = 0` is therefore the absence of a report, not evidence that no
 caching occurred. The tables above deduct reported cache tokens at 0.1× input; wherever
-caching happened unreported, the cold-priced figures are **upper bounds** on true cost.
+caching happened unreported, the cold-priced figures are **upper bounds** on what those
+   tokens truly cost (while missing usage makes the totals simultaneously lower bounds — see below).
 The *ranking* of representations is unaffected because the cache share is similar across
 arms (every arm sees the same system prompt and table sizes), but the absolute
 dollar-equivalents are not vendor prices and must not be read as such.
+
+Two bound effects point in opposite directions and are reported separately rather than
+collapsed into one direction: unreported caching makes the cold-priced figure an *upper* bound
+on what was truly paid for those tokens, while the 25 responses billed without captured usage
+are missing from the numerator and make every total a *lower* bound by at most those responses.
+Neither dominates by construction, so these figures are approximations, not bounds.
 
 ## Accounting
 

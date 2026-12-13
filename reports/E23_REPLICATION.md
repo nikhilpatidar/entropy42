@@ -163,7 +163,7 @@ negative controls are where it costs.
 | scheduled trials | 672 |
 | API attempts (surviving records) | 672 |
 | successful responses | 643 |
-| failed responses | 29 (28 output-cap truncations-as-errors, 1 rate-limit) |
+| failed responses | 29 (28 responses rejected with `content=None` at `finish_reason='length'`, 1 rate-limit); separately, 37 responses in the store carry `truncated=True` |
 | weighted requests (surviving trials only) | 1,680 |
 | provider input tokens | 2,919,392 |
 | provider output tokens | 751,920 |

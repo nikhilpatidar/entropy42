@@ -33,7 +33,7 @@ from entropy42.codecs.tabular import is_flat_table
 from entropy42.codecs.tabular_codecs import MinifiedJSON
 from entropy42.errors import DecodeError, FormatError, UnsupportedInputError
 from entropy42.prompt import assemble_prompt
-from entropy42.registry import AUTO_CANDIDATES, FormatSpec, FORMATS, get_spec
+from entropy42.registry import AUTO_CANDIDATES, FORMATS, FormatSpec, get_spec
 from entropy42.tokenizers import TokenCounter, get_counter
 
 DEFAULT_TOKENIZER = "cl100k"
@@ -107,7 +107,7 @@ class Result:
 def _resolve_counter(tokenizer: str) -> TokenCounter:
     try:
         return get_counter(tokenizer)
-    except Exception as exc:  # noqa: BLE001 -- surface a clean message, not a stack trace
+    except Exception as exc:
         raise UnsupportedInputError(
             f"tokenizer {tokenizer!r} is not available (tiktoken could not load it): {exc}"
         ) from exc
@@ -122,26 +122,38 @@ def _validate_source(data: Any) -> Any:
             f"input is not JSON-serialisable ({exc}); Entropy42 encodes JSON-compatible "
             "data (flat tables of dict rows, or JSON-serialisable objects)"
         ) from exc
+    _reject_non_string_keys(data)
     return data
 
 
-def _require_flat_table(data: Any) -> list[dict[str, Any]]:
-    """Validate that ``data`` is a flat table of dict rows.
+def _reject_non_string_keys(data: Any, path: str = "data") -> None:
+    """Reject objects with non-string keys.
 
-    A flat table is a non-empty ``list[dict]`` where every row has the same keys and every
-    value is a JSON scalar. Nested rows (a dict whose values are lists/dicts) and non-dict
-    documents are rejected: the tabular codecs cannot represent them and the selector would
-    have to guess.
+    JSON object keys are always strings, so a payload like ``{1: "a"}`` would silently
+    decode as ``{"1": "a"}`` -- a lossy transform. Entropy42 refuses such input instead of
+    returning something that does not round-trip.
     """
-    if not is_flat_table(data):
-        raise UnsupportedInputError(
-            "tabular formats require a flat table: a non-empty list of dict rows whose "
-            "values are JSON scalars (str/int/float/bool/null) and whose rows share the "
-            "same keys. Use format='json' for nested or non-tabular documents."
+    if isinstance(data, dict):
+        for key, value in data.items():
+            if not isinstance(key, str):
+                raise UnsupportedInputError(
+                    f"{path} has a non-string key {key!r} ({type(key).__name__}); JSON object "
+                    "keys are always strings, so this input cannot round-trip exactly. "
+                    "Convert the keys to strings first."
+                )
+            _reject_non_string_keys(value, f"{path}[{key!r}]")
+    elif isinstance(data, list):
+        for i, value in enumerate(data):
+            _reject_non_string_keys(value, f"{path}[{i}]")
+
+
+def _check_experimental(spec: FormatSpec, allow_experimental: bool) -> None:
+    """Refuse an experimental format unless the caller explicitly opted in."""
+    if spec.experimental and not allow_experimental:
+        raise FormatError(
+            f"format {spec.name!r} is experimental (a research artifact, not a stable "
+            "public format); pass allow_experimental=True to use it"
         )
-    rows = data
-    assert isinstance(rows, list)
-    return rows
 
 
 def _make_codec(spec: FormatSpec, counter: TokenCounter) -> Codec:
@@ -165,7 +177,7 @@ def _round_trips(codec: Codec, data: Any, encoded: EncodeResult) -> bool:
     """True iff decoding ``encoded.payload`` reproduces ``data`` exactly."""
     try:
         return codec.decode(encoded.payload) == data
-    except Exception:  # noqa: BLE001 -- any decode failure means "not an exact round-trip"
+    except Exception:
         return False
 
 
@@ -190,7 +202,7 @@ def compress(
     format: str = "csv",
     tokenizer: str = DEFAULT_TOKENIZER,
     question: str | None = None,
-    allow_experimental: bool = True,
+    allow_experimental: bool = False,
 ) -> Result:
     """Encode ``data`` with an explicit codec and measure its prompt cost.
 
@@ -201,22 +213,23 @@ def compress(
     format:
         Public format name. ``"csv"``, ``"offu_v2"``, ``"json"`` are stable; ``"cic"``,
         ``"offu_v3"``, ``"delta"``, ``"dict"``, ``"rle"``, ``"compact"`` are experimental
-        and marked ``experimental=True`` on the result.
+        research artifacts and need ``allow_experimental=True``.
     tokenizer:
         tiktoken encoding alias (default ``"cl100k"``).
     question:
         Optional question. When given, ``input_tokens`` counts the full assembled research
         prompt so the figure matches what a model would be billed.
     allow_experimental:
-        Present for symmetry with :func:`optimize`; experimental formats are always
-        reachable by explicit name here.
+        Opt in to the experimental formats. Without it, asking for one raises
+        ``FormatError`` rather than silently producing a research artifact.
 
     Raises
     ------
     UnsupportedInputError
         If ``data`` is not JSON-serialisable, or the format cannot represent it.
     FormatError
-        If ``format`` is not an exposed format name.
+        If ``format`` is not an exposed format name, or is experimental and
+        ``allow_experimental`` is false.
     """
     counter = _resolve_counter(tokenizer)
     _validate_source(data)
@@ -225,6 +238,8 @@ def compress(
         spec = get_spec(format)
     except ValueError as exc:
         raise FormatError(str(exc)) from exc
+
+    _check_experimental(spec, allow_experimental)
 
     if not is_flat_table(data):
         # Non-tabular input can only go to a JSON-capable format.
@@ -249,6 +264,9 @@ def compress(
 def decompress(payload: str, *, format: str) -> Any:
     """Decode a payload produced by :func:`compress` (or the CLI) back to its source.
 
+    Experimental formats are accepted here: the format is named explicitly by the caller,
+    and decoding an existing payload selects nothing on the caller's behalf.
+
     Raises
     ------
     FormatError
@@ -266,8 +284,8 @@ def decompress(payload: str, *, format: str) -> Any:
 
     codec = _make_codec(spec, get_counter(DEFAULT_TOKENIZER))
     try:
-        return codec.decode(payload)
-    except Exception as exc:  # noqa: BLE001 -- wrap any codec failure as a DecodeError
+        return codec.decode(payload.rstrip("\n"))
+    except Exception as exc:
         raise DecodeError(
             f"could not decode payload as {spec.name!r}: {exc}"
         ) from exc
@@ -279,6 +297,7 @@ def optimize(
     format: str = "auto",
     tokenizer: str = DEFAULT_TOKENIZER,
     question: str | None = None,
+    allow_experimental: bool = False,
 ) -> Result:
     """Choose the representation whose full prompt costs the fewest tokens.
 
@@ -297,7 +316,8 @@ def optimize(
         If ``data`` is not JSON-serialisable, or (for a flat-table candidate set) cannot be
         represented at all.
     FormatError
-        If ``format`` is not ``"auto"`` or an exposed format name.
+        If ``format`` is not ``"auto"`` or an exposed format name, or is experimental and
+        ``allow_experimental`` is false.
     """
     counter = _resolve_counter(tokenizer)
     _validate_source(data)
@@ -308,6 +328,7 @@ def optimize(
             format=format,
             tokenizer=tokenizer,
             question=question,
+            allow_experimental=allow_experimental,
         )
 
     if not is_flat_table(data):
@@ -354,7 +375,7 @@ def optimize(
     if best is None:
         raise UnsupportedInputError(
             "no candidate representation round-trips this input exactly; the auto selector "
-            "refuses to return a lossy representation. Consider a specific format."
+            "refuses to return a lossy representation"
         )
 
     _prompt, winner_name, winner_spec, winner_encoded = best

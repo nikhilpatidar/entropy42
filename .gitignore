@@ -19,6 +19,7 @@ results/*.txt
 !results/public/
 dist/
 build/
+*.egg-info/
 *.whl
 site/wheels/
 .ruff_cache/

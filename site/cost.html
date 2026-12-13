@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entropy42 cost calculator — three-term model: uncached input, cached input, output price.">
+  <title>Cost Calculator — Entropy42</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,2 30,10 30,22 16,30 2,22 2,10' stroke='%232dd4bf' stroke-width='2' fill='none'/><polygon points='16,8 24,12.5 24,19.5 16,24 8,19.5 8,12.5' fill='%230f766e' opacity='0.7'/></svg>" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <div class="page-header">
+    <h1>Cost Calculator</h1>
+    <p>Three-term cost model using measured output-consumption figures from E24-B and E24-Selection. All inputs stay in the browser.</p>
+  </div>
+
+  <div class="alert alert-warn" role="note">
+    <strong>Important:</strong> Compression reduces <em>input</em> tokens. It does not guarantee output-token savings. Output consumption depends on how the model reasons over the data, not just how compactly the data is encoded. The measured output-token figures below come from specific experiments on specific tasks; your workload may differ.
+  </div>
+
+  <section class="section" aria-labelledby="inputs">
+    <h2 id="inputs">Your parameters</h2>
+    <div class="grid-3">
+      <div class="field">
+        <label for="price-input">Uncached input price <span class="status">(per M tokens)</span></label>
+        <input type="number" id="price-input" value="1.00" min="0" step="0.01" aria-describedby="price-input-hint">
+        <p id="price-input-hint" class="field-hint">Vendor's base input price per million tokens.</p>
+      </div>
+      <div class="field">
+        <label for="price-cached">Cached input price <span class="status">(per M tokens)</span></label>
+        <input type="number" id="price-cached" value="0.10" min="0" step="0.01" aria-describedby="price-cached-hint">
+        <p id="price-cached-hint" class="field-hint">Prompt-cache hit rate (if your provider supports it).</p>
+      </div>
+      <div class="field">
+        <label for="price-output">Output price <span class="status">(per M tokens)</span></label>
+        <input type="number" id="price-output" value="5.00" min="0" step="0.01" aria-describedby="price-output-hint">
+        <p id="price-output-hint" class="field-hint">Output token price per million.</p>
+      </div>
+      <div class="field">
+        <label for="cache-coverage">Cache coverage <span class="status">(%)</span></label>
+        <input type="number" id="cache-coverage" value="0" min="0" max="100" step="1" aria-describedby="cache-hint">
+        <p id="cache-hint" class="field-hint">Fraction of input tokens served from cache (0 if unknown).</p>
+      </div>
+      <div class="field">
+        <label for="task-volume">Task volume <span class="status">(tasks)</span></label>
+        <input type="number" id="task-volume" value="1000" min="1" step="1" aria-describedby="volume-hint">
+        <p id="volume-hint" class="field-hint">Number of tasks you expect to run.</p>
+      </div>
+      <div class="field">
+        <label for="correct-rate">Expected correct rate <span class="status">(%)</span></label>
+        <input type="number" id="correct-rate" value="85" min="0" max="100" step="1" aria-describedby="rate-hint">
+        <p id="rate-hint" class="field-hint">Your expected end-to-end accuracy for the representation.</p>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="btn-calc">Calculate</button>
+      <button class="btn" id="btn-reset">Reset to defaults</button>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="measured">
+    <h2 id="measured">Measured output consumption (E24-B and E24-Selection)</h2>
+    <p>These are <strong>observed</strong> mean output-token figures from held-out trials. They are historical measurements, not estimates. Use them as a baseline; your actual output will vary with question complexity and model behaviour.</p>
+    <div id="measured-table" class="table-wrap">
+      <p>Loading measured data...</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="comparison">
+    <h2 id="comparison">Representation comparison</h2>
+    <p>Using your price inputs and the measured mean output tokens from E24-Selection, the table below shows estimated cost per task and total cost for your volume.</p>
+    <div id="comparison-table" class="table-wrap">
+      <p>Enter your parameters above and click Calculate.</p>
+    </div>
+    <div id="comparison-note" class="alert alert-info" hidden role="note"></div>
+  </section>
+
+  <section class="section" aria-labelledby="limitations">
+    <h2 id="limitations">Limitations of this estimate</h2>
+    <ul>
+      <li><strong>Output is not guaranteed to shrink.</strong> E22 showed that delta encoding increased output tokens by 2-3x versus explicit values despite reducing input tokens. The measured output figures above come from specific tasks; different questions will produce different output.</li>
+      <li><strong>Cache coverage is provider-specific.</strong> The benchmarks were run without confirmed cache hits. If your provider charges full input price for all tokens (no cache), set cache coverage to 0%.</li>
+      <li><strong>Missing usage records are excluded.</strong> Per-trial token counts are lower bounds on true consumption because some API calls returned no usage data. The actual bill may be slightly higher.</li>
+      <li><strong>The correct rate is your estimate.</strong> The E24-Selection selector achieved 100% end-to-end accuracy on its evaluation set (n=96 per condition per model), but this is a held-out benchmark result, not a guarantee on your data.</li>
+    </ul>
+  </section>
+</main>
+
+<script type="module">
+import { initChrome, loadJSON, fmtNum, fmtPct, showError, setLoading } from 'assets/site.js';
+initChrome();
+
+let benchmarkData = null;
+
+const priceInputEl = document.getElementById('price-input');
+const priceCachedEl = document.getElementById('price-cached');
+const priceOutputEl = document.getElementById('price-output');
+const cacheCoverageEl = document.getElementById('cache-coverage');
+const taskVolumeEl = document.getElementById('task-volume');
+const correctRateEl = document.getElementById('correct-rate');
+const btnCalcEl = document.getElementById('btn-calc');
+const btnResetEl = document.getElementById('btn-reset');
+const measuredTableEl = document.getElementById('measured-table');
+const comparisonTableEl = document.getElementById('comparison-table');
+const comparisonNoteEl = document.getElementById('comparison-note');
+
+// Defaults
+const DEFAULTS = { priceInput: 1.00, priceCached: 0.10, priceOutput: 5.00, cacheCoverage: 0, taskVolume: 1000, correctRate: 85 };
+
+function resetDefaults() {
+  priceInputEl.value = DEFAULTS.priceInput;
+  priceCachedEl.value = DEFAULTS.priceCached;
+  priceOutputEl.value = DEFAULTS.priceOutput;
+  cacheCoverageEl.value = DEFAULTS.cacheCoverage;
+  taskVolumeEl.value = DEFAULTS.taskVolume;
+  correctRateEl.value = DEFAULTS.correctRate;
+}
+
+btnResetEl.addEventListener('click', () => { resetDefaults(); calculate(); });
+btnCalcEl.addEventListener('click', calculate);
+
+// Load measured data
+async function loadMeasured() {
+  try {
+    setLoading(measuredTableEl, 'Loading...');
+    benchmarkData = await loadJSON('data/benchmark.json');
+    renderMeasuredTable();
+  } catch (err) {
+    showError(measuredTableEl, err.message);
+  }
+}
+
+function renderMeasuredTable() {
+  if (!benchmarkData) return;
+
+  // Pull E24-B and E24-Selection summaries
+  const sections = [
+    { label: 'E24-B', key: 'E24-B', conditions: ['csv', 'json', 'offu_v2', 'hybrid', 'baseline'] },
+    { label: 'E24-Selection', key: 'E24-Selection', conditions: ['csv', 'json', 'offu_v2', 'selector'] },
+  ];
+
+  let html = '<table><thead><tr><th>Experiment</th><th>Model</th><th>Representation</th>'
+    + '<th class="num">Mean input tokens</th><th class="num">Mean output tokens</th>'
+    + '<th class="num">E2E accuracy</th><th class="num">95% CI</th></tr></thead><tbody>';
+
+  for (const sec of sections) {
+    const exp = benchmarkData.experiments[sec.key];
+    if (!exp || !exp.summary) continue;
+    for (const model of Object.keys(exp.summary)) {
+      for (const cond of sec.conditions) {
+        const c = exp.summary[model][cond];
+        if (!c) continue;
+        const ciStr = c.e2e_ci ? `[${c.e2e_ci[0].toFixed(3)}, ${c.e2e_ci[1].toFixed(3)}]` : '—';
+        html += `<tr>
+          <td>${sec.label}</td>
+          <td>${model}</td>
+          <td>${cond}</td>
+          <td class="num">${c.mean_input_tokens != null ? fmtNum(c.mean_input_tokens, 0) : '—'}</td>
+          <td class="num">${c.mean_output_tokens != null ? fmtNum(c.mean_output_tokens, 1) : '—'}</td>
+          <td class="num">${c.e2e != null ? fmtPct(c.e2e) : '—'}</td>
+          <td class="num">${ciStr}</td>
+        </tr>`;
+      }
+    }
+  }
+  html += '</tbody></table>';
+  measuredTableEl.innerHTML = html;
+}
+
+function calculate() {
+  if (!benchmarkData) {
+    comparisonTableEl.innerHTML = '<p>Benchmark data not loaded yet.</p>';
+    return;
+  }
+
+  const pIn = parseFloat(priceInputEl.value) || 0;
+  const pCached = parseFloat(priceCachedEl.value) || 0;
+  const pOut = parseFloat(priceOutputEl.value) || 0;
+  const cacheFrac = (parseFloat(cacheCoverageEl.value) || 0) / 100;
+  const volume = parseInt(taskVolumeEl.value) || 1;
+  const correctRate = (parseFloat(correctRateEl.value) || 0) / 100;
+
+  // Use E24-Selection data (most representative for the selector)
+  const exp = benchmarkData.experiments['E24-Selection'];
+  if (!exp || !exp.summary) {
+    comparisonTableEl.innerHTML = '<p>E24-Selection data not available.</p>';
+    return;
+  }
+
+  // Average across models for each condition
+  const models = Object.keys(exp.summary);
+  const conds = exp.conditions || ['csv', 'json', 'offu_v2', 'selector'];
+
+  let html = '<table><thead><tr><th>Representation</th>'
+    + '<th class="num">Mean input tokens</th>'
+    + '<th class="num">Mean output tokens</th>'
+    + '<th class="num">Input cost/task</th>'
+    + '<th class="num">Output cost/task</th>'
+    + '<th class="num">Total cost/task</th>'
+    + `<th class="num">Total cost (${volume.toLocaleString()} tasks)</th>`
+    + '</tr></thead><tbody>';
+
+  let bestCond = null, bestCost = Infinity;
+  const results = [];
+
+  for (const cond of conds) {
+    let totIn = 0, totOut = 0, n = 0;
+    for (const model of models) {
+      const c = exp.summary[model] && exp.summary[model][cond];
+      if (!c || c.mean_input_tokens == null) continue;
+      totIn += c.mean_input_tokens;
+      totOut += c.mean_output_tokens || 0;
+      n++;
+    }
+    if (n === 0) continue;
+    const meanIn = totIn / n;
+    const meanOut = totOut / n;
+
+    // Cost per task (in relative units / M tokens)
+    const uncachedFrac = 1 - cacheFrac;
+    const inputCost = (meanIn * uncachedFrac * pIn + meanIn * cacheFrac * pCached) / 1e6;
+    const outputCost = (meanOut * pOut) / 1e6;
+    const costPerTask = inputCost + outputCost;
+    // Adjusted for accuracy: divide by expected correct rate
+    const costPerCorrect = correctRate > 0 ? costPerTask / correctRate : costPerTask;
+    const totalCost = costPerCorrect * volume;
+
+    results.push({ cond, meanIn, meanOut, inputCost, outputCost, costPerTask, costPerCorrect, totalCost });
+    if (costPerTask < bestCost) { bestCost = costPerTask; bestCond = cond; }
+  }
+
+  for (const r of results) {
+    const isBest = r.cond === bestCond;
+    const cls = isBest ? ' class="best"' : '';
+    html += `<tr>
+      <td${cls}>${r.cond}${isBest ? ' (best)' : ''}</td>
+      <td class="num">${fmtNum(r.meanIn, 0)}</td>
+      <td class="num">${fmtNum(r.meanOut, 1)}</td>
+      <td class="num">$${r.inputCost.toFixed(6)}</td>
+      <td class="num">$${r.outputCost.toFixed(6)}</td>
+      <td class="num">$${r.costPerTask.toFixed(6)}</td>
+      <td class="num">$${r.totalCost.toFixed(2)}</td>
+    </tr>`;
+  }
+
+  html += '</tbody></table>';
+  comparisonTableEl.innerHTML = html;
+
+  comparisonNoteEl.hidden = false;
+  comparisonNoteEl.innerHTML = `<strong>Note:</strong> Costs shown are in the price units you entered (e.g. if you entered prices in USD/M-tokens, results are USD). Output token figures are measured from E24-Selection held-out trials; your workload may differ. The selector representation is highlighted when it has the lowest input+output cost per task.`;
+}
+
+loadMeasured();
+</script>
+</body>
+</html>

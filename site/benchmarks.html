@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entropy42 benchmarks — per-experiment, per-model, per-representation results from the artifact data.">
+  <title>Benchmarks — Entropy42</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,2 30,10 30,22 16,30 2,22 2,10' stroke='%232dd4bf' stroke-width='2' fill='none'/><polygon points='16,8 24,12.5 24,19.5 16,24 8,19.5 8,12.5' fill='%230f766e' opacity='0.7'/></svg>" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <div class="page-header">
+    <h1>Benchmarks</h1>
+    <p>All figures are read live from <a href="data/benchmark.json">data/benchmark.json</a>. No value is hard-coded. Experiments E20 through E24-Selection.</p>
+  </div>
+
+  <section class="section" aria-labelledby="filter-section">
+    <h2 id="filter-section">Filters</h2>
+    <div class="filters" role="search" aria-label="Benchmark filters">
+      <div class="field">
+        <label for="filter-experiment">Experiment</label>
+        <select id="filter-experiment">
+          <option value="">All experiments</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-model">Model</label>
+        <select id="filter-model">
+          <option value="">All models</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-representation">Representation</label>
+        <select id="filter-representation">
+          <option value="">All representations</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-ratio">Cost ratio (output:input)</label>
+        <select id="filter-ratio">
+          <option value="1">r=1</option>
+          <option value="5" selected>r=5</option>
+          <option value="50">r=50</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="charts-section">
+    <h2 id="charts-section">Charts</h2>
+    <div id="charts-container">
+      <p>Loading...</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="table-section">
+    <h2 id="table-section">Results table</h2>
+    <div id="table-container" class="table-wrap">
+      <p>Loading...</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="billed-section">
+    <h2 id="billed-section">Trial accounting</h2>
+    <div id="billed-container">
+      <p>Loading...</p>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { initChrome, loadJSON, fmtNum, fmtPct, fmtCI, showError, setLoading } from 'assets/site.js';
+import { groupedBars, dotPlot } from 'assets/charts.js';
+initChrome();
+
+let benchmarkData = null;
+
+const COLORS = ['#2dd4bf','#22d3ee','#a78bfa','#fb923c','#f472b6','#34d399','#fbbf24','#60a5fa','#e879f9','#4ade80','#fb7185','#38bdf8','#a3e635','#f97316'];
+
+// UI refs
+const filterExpEl = document.getElementById('filter-experiment');
+const filterModelEl = document.getElementById('filter-model');
+const filterRepEl = document.getElementById('filter-representation');
+const filterRatioEl = document.getElementById('filter-ratio');
+const chartsContainer = document.getElementById('charts-container');
+const tableContainer = document.getElementById('table-container');
+const billedContainer = document.getElementById('billed-container');
+
+filterExpEl.addEventListener('change', render);
+filterModelEl.addEventListener('change', render);
+filterRepEl.addEventListener('change', render);
+filterRatioEl.addEventListener('change', render);
+
+async function init() {
+  try {
+    setLoading(chartsContainer, 'Loading benchmark data...');
+    benchmarkData = await loadJSON('data/benchmark.json');
+    populateFilters();
+    renderBilled();
+    render();
+  } catch (err) {
+    showError(chartsContainer, err.message);
+    showError(tableContainer, err.message);
+    showError(billedContainer, err.message);
+  }
+}
+
+function populateFilters() {
+  const exps = Object.keys(benchmarkData.experiments);
+  exps.forEach(k => {
+    const opt = document.createElement('option');
+    opt.value = k;
+    opt.textContent = k + ' — ' + (benchmarkData.experiments[k].title || k);
+    filterExpEl.appendChild(opt);
+  });
+
+  const models = new Set();
+  const reps = new Set();
+  for (const expKey of exps) {
+    const exp = benchmarkData.experiments[expKey];
+    (exp.models || []).forEach(m => models.add(m));
+    (exp.conditions || []).forEach(c => reps.add(c));
+    if (exp.summary) {
+      Object.keys(exp.summary).forEach(m => models.add(m));
+      for (const model of Object.keys(exp.summary)) {
+        Object.keys(exp.summary[model]).forEach(c => reps.add(c));
+      }
+    }
+  }
+
+  Array.from(models).sort().forEach(m => {
+    const opt = document.createElement('option');
+    opt.value = m; opt.textContent = m;
+    filterModelEl.appendChild(opt);
+  });
+
+  Array.from(reps).sort().forEach(r => {
+    const opt = document.createElement('option');
+    opt.value = r; opt.textContent = r;
+    filterRepEl.appendChild(opt);
+  });
+}
+
+function getFilteredData() {
+  const expFilter = filterExpEl.value;
+  const modelFilter = filterModelEl.value;
+  const repFilter = filterRepEl.value;
+
+  const expKeys = expFilter ? [expFilter] : Object.keys(benchmarkData.experiments);
+  const rows = [];
+
+  for (const expKey of expKeys) {
+    const exp = benchmarkData.experiments[expKey];
+    if (!exp || !exp.summary) continue;
+    for (const model of Object.keys(exp.summary)) {
+      if (modelFilter && model !== modelFilter) continue;
+      for (const cond of Object.keys(exp.summary[model])) {
+        if (repFilter && cond !== repFilter) continue;
+        const cell = exp.summary[model][cond];
+        rows.push({ expKey, model, cond, cell });
+      }
+    }
+  }
+  return rows;
+}
+
+function render() {
+  if (!benchmarkData) return;
+  const rows = getFilteredData();
+  renderTable(rows);
+  renderCharts(rows);
+}
+
+function renderTable(rows) {
+  const ratio = filterRatioEl.value;
+  let html = `<div class="table-wrap"><table>
+    <thead><tr>
+      <th>Experiment</th><th>Model</th><th>Representation</th>
+      <th class="num">Trials</th>
+      <th class="num">E2E accuracy</th>
+      <th class="num">95% CI</th>
+      <th class="num">Cond. accuracy</th>
+      <th class="num">Mean input tokens</th>
+      <th class="num">Mean output tokens</th>
+      <th class="num">Mean latency (ms)</th>
+      <th class="num">Truncations</th>
+      <th class="num">Errors</th>
+      <th class="num">Missing usage</th>
+      <th class="num">Cost/correct r=${ratio}</th>
+    </tr></thead><tbody>`;
+
+  for (const { expKey, model, cond, cell } of rows) {
+    const cpc = cell.cost_per_correct ? cell.cost_per_correct[ratio] : null;
+    const ciStr = cell.e2e_ci ? fmtCI(cell.e2e_ci) : '—';
+    html += `<tr>
+      <td>${expKey}</td>
+      <td>${model}</td>
+      <td>${cond}</td>
+      <td class="num">${cell.n_trials != null ? cell.n_trials : '—'}</td>
+      <td class="num">${cell.e2e != null ? fmtPct(cell.e2e) : '—'}</td>
+      <td class="num">${ciStr}</td>
+      <td class="num">${cell.conditional_accuracy != null ? fmtPct(cell.conditional_accuracy) : '—'}</td>
+      <td class="num">${cell.mean_input_tokens != null ? fmtNum(cell.mean_input_tokens, 0) : '—'}</td>
+      <td class="num">${cell.mean_output_tokens != null ? fmtNum(cell.mean_output_tokens, 1) : '—'}</td>
+      <td class="num">${cell.mean_latency_ms != null ? fmtNum(cell.mean_latency_ms, 0) : '—'}</td>
+      <td class="num${cell.truncations > 0 ? ' warn' : ''}">${cell.truncations != null ? cell.truncations : '—'}</td>
+      <td class="num${cell.errors > 0 ? ' bad' : ''}">${cell.errors != null ? cell.errors : '—'}</td>
+      <td class="num">${cell.n_missing_usage != null ? cell.n_missing_usage : '—'}</td>
+      <td class="num">${cpc != null ? cpc.toFixed(4) : '—'}</td>
+    </tr>`;
+  }
+  html += '</tbody></table></div>';
+  tableContainer.innerHTML = html || '<p>No results match the current filters.</p>';
+}
+
+function renderCharts(rows) {
+  chartsContainer.innerHTML = '';
+
+  if (rows.length === 0) {
+    chartsContainer.innerHTML = '<p>No results match the current filters.</p>';
+    return;
+  }
+
+  // Group by experiment+model, show representations as groups
+  const groups = new Map();
+  for (const r of rows) {
+    const key = r.expKey + ' / ' + r.model;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(r);
+  }
+
+  // Chart definitions
+  const chartDefs = [
+    { id: 'chart-prompt-tokens', title: 'Mean prompt (input) tokens', field: 'mean_input_tokens', fmt: v => fmtNum(v, 0), label: 'Input tokens' },
+    { id: 'chart-output-tokens', title: 'Mean output tokens', field: 'mean_output_tokens', fmt: v => fmtNum(v, 1), label: 'Output tokens' },
+    { id: 'chart-e2e', title: 'End-to-end accuracy', field: 'e2e', fmt: v => fmtPct(v), label: 'E2E accuracy', ci: true },
+    { id: 'chart-latency', title: 'Mean latency (ms)', field: 'mean_latency_ms', fmt: v => fmtNum(v, 0), label: 'Latency (ms)' },
+  ];
+
+  for (const chartDef of chartDefs) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'chart-container';
+    wrapper.id = chartDef.id;
+
+    const titleEl = document.createElement('div');
+    titleEl.className = 'chart-title';
+    titleEl.textContent = chartDef.title;
+    wrapper.appendChild(titleEl);
+
+    const chartDiv = document.createElement('div');
+    wrapper.appendChild(chartDiv);
+    chartsContainer.appendChild(wrapper);
+
+    // Build chart data
+    const groupKeys = Array.from(groups.keys());
+    const seriesNames = [];
+    const data = [];
+    const ciData = [];
+
+    // For each experiment/model group, create one series
+    // We'll group by representation and show each experiment/model as a group
+    // Actually: groups = representations, series = experiment/model combos
+    // Let's restructure: for each representation, show all experiment/model combos
+
+    const reps = [...new Set(rows.map(r => r.cond))];
+    const expModelKeys = [...new Set(rows.map(r => r.expKey + '/' + r.model))];
+
+    const barData = reps.map(rep =>
+      expModelKeys.map(emk => {
+        const r = rows.find(x => x.cond === rep && (x.expKey + '/' + x.model) === emk);
+        return r ? r.cell[chartDef.field] : null;
+      })
+    );
+
+    const barCI = chartDef.ci
+      ? reps.map(rep =>
+          expModelKeys.map(emk => {
+            const r = rows.find(x => x.cond === rep && (x.expKey + '/' + x.model) === emk);
+            return r && r.cell.e2e_ci ? r.cell.e2e_ci : null;
+          })
+        )
+      : null;
+
+    const chartOpts = {
+      title: chartDef.title,
+      desc: chartDef.title + ' by representation across experiment/model combinations.',
+      groups: reps,
+      series: expModelKeys,
+      data: barData,
+      yLabel: chartDef.label,
+      yFmt: chartDef.fmt,
+      ci: barCI,
+    };
+
+    try {
+      groupedBars(chartDiv, chartOpts);
+    } catch (e) {
+      chartDiv.innerHTML = `<p class="status">Chart rendering error: ${e.message}</p>`;
+    }
+  }
+}
+
+function renderBilled() {
+  if (!benchmarkData) return;
+  let html = '<div class="table-wrap"><table><thead><tr>'
+    + '<th>Experiment</th><th class="num">Scheduled trials</th>'
+    + '<th class="num">Billed attempts</th><th class="num">Billed outcomes</th>'
+    + '<th class="num">Retries</th>'
+    + '<th class="num">Billed input tokens</th><th class="num">Billed output tokens</th>'
+    + '<th class="num">Cached input tokens</th>'
+    + '</tr></thead><tbody>';
+
+  for (const expKey of Object.keys(benchmarkData.experiments)) {
+    const exp = benchmarkData.experiments[expKey];
+    const billed = exp.billed;
+    html += `<tr>
+      <td>${expKey}</td>
+      <td class="num">${exp.n_trials != null ? exp.n_trials : '—'}</td>
+      <td class="num">${billed ? billed.attempts : '—'}</td>
+      <td class="num">${billed ? billed.outcomes : '—'}</td>
+      <td class="num">${billed ? billed.retries : '—'}</td>
+      <td class="num">${billed ? billed.billed_input_tokens.toLocaleString() : '—'}</td>
+      <td class="num">${billed ? billed.billed_output_tokens.toLocaleString() : '—'}</td>
+      <td class="num">${billed ? billed.reported_cached_input_tokens.toLocaleString() : '—'}</td>
+    </tr>`;
+  }
+  html += '</tbody></table></div>';
+  html += `<p class="alert alert-info" style="margin-top:0.75rem" role="note">
+    <strong>Trial vs billed attempt:</strong> A scheduled trial is one held-out case scheduled for evaluation. A billed attempt is one API call. Retries occur when a provider error or timeout requires re-submission. Missing-usage counts per cell are shown in the results table above. The relay does not report a prompt-cache breakdown; cached-input figures are zero for experiments that did not record cache hits.
+  </p>`;
+  billedContainer.innerHTML = html;
+}
+
+init();
+</script>
+</body>
+</html>

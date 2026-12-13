@@ -1,0 +1,12 @@
+[
+  {"id": 1, "name": "Alice", "status": "active", "score": 92.5},
+  {"id": 2, "name": "Bob", "status": "inactive", "score": 67.3},
+  {"id": 3, "name": "Carol", "status": "active", "score": 88.1},
+  {"id": 4, "name": "Dave", "status": "active", "score": 74.9},
+  {"id": 5, "name": "Eve", "status": "active", "score": 95.2},
+  {"id": 6, "name": "Frank", "status": "suspended", "score": 45.0},
+  {"id": 7, "name": "Grace", "status": "active", "score": 81.7},
+  {"id": 8, "name": "Heidi", "status": "active", "score": 79.4},
+  {"id": 9, "name": "Ivan", "status": "active", "score": 83.6},
+  {"id": 10, "name": "Judy", "status": "inactive", "score": 61.8}
+]

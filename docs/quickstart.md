@@ -28,7 +28,7 @@ prompt tokens.
 print(result.format)         # e.g. "offu_v2" or "csv" or "json"
 print(result.input_tokens)   # tokens in the compressed payload
 print(result.source_tokens)  # tokens in the original minified JSON
-print(result.ratio)          # input_tokens / source_tokens
+print(result.ratio)          # source_tokens / input_tokens (>1 = cheaper than JSON)
 print(result.experimental)   # False for supported formats
 print(result.tokenizer)      # e.g. "cl100k"
 ```

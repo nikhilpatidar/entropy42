@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use Entropy42 in your research, please cite it as below."
+title: "Entropy42: An Information Optimisation Framework for Language-Model Token Economics"
+abstract: >
+  Entropy42 studies how lossless structured representations affect language-model accuracy,
+  token consumption and inference economics. The framework ships a codec library (typed CSV,
+  OFFU V2, minified JSON, plus experimental codecs), a frozen selector that chooses the
+  cheapest row-aligned representation per table, and a reproducible benchmark built on live
+  model trials across seven experiments (E20--E24, 2,961 total trials). The key finding is
+  that OFFU V2 is the only representation cheaper than typed CSV per correct answer at equal
+  accuracy, conditional on default-structured tables; the selector matches CSV on accuracy
+  and beats it on cost per correct answer by 14--17% at output/input ratio r=5. Negative
+  results are documented: composed hybrid carriers, implicit reconstruction primitives (delta,
+  RLE, offsets) and frame-of-reference representations all lose accuracy.
+authors:
+  - name: Nikhil Patidar
+    github-username: nikhilpatidar
+license: MIT
+repository-code: "https://github.com/nikhilpatidar/entropy42"
+date-released: "2026-12-13"
+version: "0.1.0"

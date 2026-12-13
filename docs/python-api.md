@@ -53,7 +53,7 @@ compress.
 | `legend` | `str` | Decoder legend (empty for CSV/JSON) |
 | `input_tokens` | `int` | Token count of the payload |
 | `source_tokens` | `int` | Token count of the original minified JSON |
-| `ratio` | `float` | `input_tokens / source_tokens` |
+| `ratio` | `float` | `source_tokens / input_tokens` (>1 means cheaper than JSON) |
 | `selection` | `dict` | Per-candidate token counts and round-trip status |
 | `experimental` | `bool` | `True` if the codec is experimental |
 | `tokenizer` | `str` | The tiktoken encoding used |

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entropy42: information optimisation for LLM context. Structured data representations that reduce token cost while preserving task accuracy.">
+  <title>Entropy42 — LLM Information Optimisation</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,2 30,10 30,22 16,30 2,22 2,10' stroke='%232dd4bf' stroke-width='2' fill='none'/><polygon points='16,8 24,12.5 24,19.5 16,24 8,19.5 8,12.5' fill='%230f766e' opacity='0.7'/></svg>" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <div class="page-header">
+    <h1>Entropy42</h1>
+    <p>Structured information optimisation for LLM context windows — not another JSON compressor.</p>
+  </div>
+
+  <section class="section" aria-labelledby="what-is">
+    <h2 id="what-is">What this is</h2>
+    <p>When you send structured data — user tables, event logs, configuration — to a language model, you pay per token. Entropy42 measures how different lossless and lossy representations of the same information compare on three axes: input token cost, end-to-end task accuracy, and cost per correct answer.</p>
+    <p>The project evaluates seven representations (minified JSON, typed CSV, TOON, JTON, ONTO, OFFU v2, and CIC) across five synthetic tabular families, two models, and a set of held-out question cases. Every experiment is reproducible from the artifact files in <code>results/</code> and the protocol documents in <code>reports/</code>.</p>
+    <p>The <strong>evaluated selector</strong> (E24-Selection) chooses between CSV, OFFU v2, and JSON per table using a deterministic rule. It matches or exceeds any single representation on cost-per-correct across both models, without requiring a model to read an encoding legend.</p>
+  </section>
+
+  <section class="section" aria-labelledby="headline">
+    <h2 id="headline">Headline findings</h2>
+    <p class="alert alert-info" role="note">
+      All figures below are computed live from <a href="data/benchmark.json">data/benchmark.json</a>. No value is hard-coded.
+    </p>
+    <div id="headline-stats" class="stat-grid" aria-live="polite">
+      <div class="stat">
+        <div class="stat-value" id="stat-total-trials">—</div>
+        <div class="stat-label">Total trials</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="stat-experiments">—</div>
+        <div class="stat-label">Experiments</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="stat-models">—</div>
+        <div class="stat-label">Models evaluated</div>
+      </div>
+    </div>
+    <div id="headline-summary">
+      <p>Loading summary...</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="selector">
+    <h2 id="selector">The evaluated selector</h2>
+    <p>In E24-Selection, a per-table rule chooses between three candidate representations based on table shape (column count, row count, and value-type distribution). The rule is frozen before any held-out trial and is not learned or tuned on the evaluation set.</p>
+    <p>The selector's accuracy equals that of the best single representation it can choose from on each model. Where CSV is available and applicable, it dominates on input tokens without sacrificing accuracy. Where the table is wide or has a high default-exception ratio, OFFU v2 is preferred.</p>
+    <div id="selector-table" class="table-wrap">
+      <p>Loading...</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="not-do">
+    <h2 id="not-do">What this does not do</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Not a general compressor</h3>
+        <p>Entropy42 does not compress arbitrary files or binary data. It operates on structured tabular or record data that would otherwise be serialised as JSON for an LLM prompt.</p>
+      </div>
+      <div class="card">
+        <h3>Not a prompt optimiser</h3>
+        <p>The project does not modify the question, the system prompt, or the model's instructions. It only changes how the data payload is represented.</p>
+      </div>
+      <div class="card">
+        <h3>No accuracy guarantee</h3>
+        <p>Compression reduces input tokens. It does not guarantee improved accuracy — and in some cases (E22 delta encoding, E20 ONTO) it reduces end-to-end task success. The research reports these results.</p>
+      </div>
+      <div class="card">
+        <h3>No vendor price claims</h3>
+        <p>Cost figures in the benchmarks are relative units (input = 1, output = 5, cached = 0.1x). No specific vendor's dollar price is implied or endorsed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="links">
+    <h2 id="links">Further reading</h2>
+    <ul>
+      <li><a href="benchmarks.html">Benchmarks</a> — per-experiment tables and charts from the artifact data.</li>
+      <li><a href="research.html">Research</a> — methodology, limitations, and links to the experiment reports.</li>
+      <li><a href="playground.html">Playground</a> — encode and inspect your own data using the Python package in the browser.</li>
+      <li><a href="cost.html">Cost calculator</a> — three-term model: uncached input, cached input, output, at your price ratios.</li>
+      <li><a href="docs.html">Documentation</a> — installation, API reference, and CLI usage.</li>
+    </ul>
+  </section>
+</main>
+
+<script type="module">
+import { initChrome, loadJSON, fmtNum, fmtPct, fmtCI, showError, setLoading } from 'assets/site.js';
+initChrome();
+
+async function loadHeadlineStats() {
+  const container = document.getElementById('headline-stats');
+  const summaryEl = document.getElementById('headline-summary');
+  const selectorEl = document.getElementById('selector-table');
+
+  try {
+    setLoading(container, 'Loading benchmark data...');
+    const d = await loadJSON('data/benchmark.json');
+
+    // Total trials
+    let totalTrials = 0;
+    const expKeys = Object.keys(d.experiments);
+    for (const k of expKeys) {
+      totalTrials += d.experiments[k].n_trials || 0;
+    }
+    document.getElementById('stat-total-trials').textContent = fmtNum(totalTrials, 0);
+    document.getElementById('stat-experiments').textContent = expKeys.length;
+    document.getElementById('stat-models').textContent = (d.models || []).length;
+
+    // Summary
+    summaryEl.innerHTML = `<p>The evaluation covers <strong>${expKeys.length}</strong> experiments (${expKeys.join(', ')}) using <strong>${(d.models || []).join(', ')}</strong>. Every trial is held out; no representation is tuned on the evaluation cases.</p>`;
+
+    // Selector table from E24-Selection
+    const e24s = d.experiments['E24-Selection'];
+    if (e24s && e24s.summary) {
+      let html = '<table><thead><tr><th>Model</th><th>Representation</th><th class="num">E2E accuracy</th><th class="num">95% CI</th><th class="num">Mean input tokens</th><th class="num">Mean output tokens</th></tr></thead><tbody>';
+      for (const model of Object.keys(e24s.summary)) {
+        for (const cond of Object.keys(e24s.summary[model])) {
+          const c = e24s.summary[model][cond];
+          const isSelector = cond === 'selector';
+          const cls = isSelector ? ' class="best"' : '';
+          html += `<tr>
+            <td>${model}</td>
+            <td${cls}>${cond}</td>
+            <td class="num">${c.e2e != null ? fmtPct(c.e2e) : '—'}</td>
+            <td class="num">${c.e2e_ci ? fmtCI(c.e2e_ci) : '—'}</td>
+            <td class="num">${c.mean_input_tokens != null ? fmtNum(c.mean_input_tokens, 0) : '—'}</td>
+            <td class="num">${c.mean_output_tokens != null ? fmtNum(c.mean_output_tokens, 1) : '—'}</td>
+          </tr>`;
+        }
+      }
+      html += '</tbody></table>';
+      selectorEl.innerHTML = html;
+    }
+  } catch (err) {
+    showError(container, err.message);
+    summaryEl.innerHTML = '';
+    selectorEl.innerHTML = '';
+  }
+}
+
+loadHeadlineStats();
+</script>
+</body>
+</html>

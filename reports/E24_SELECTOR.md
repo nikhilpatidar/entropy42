@@ -124,21 +124,31 @@ would pay for them), summed over the 16 fresh tables:
 | qw | 5 | 54,965 | 64,032 | **−14.2%** |
 | qw | 50 | 170,525 | 152,007 | +12.2% |
 
-The experimental expenditure is ~10× the nominal per-table cost because it pays for four
-representations of every table; the comparison between algorithms uses the nominal column.
+The experiment billed 96 HTTP attempts for 128 trials: the four arms share one prompt, so
+whichever arm ran first paid and the other three were byte-identical cache hits within the run.
+The billed attempt total is **4.12×** the nominal per-table cost at r = 5 (4.43× at r = 1,
+3.16× at r = 50) because the experiment still issued three distinct prompts for most tables
+(csv, offu_v2 and json) where a deployment issues one. The comparison between algorithms uses
+the nominal column; the expenditure column is what the study cost, not what a user would pay.
 
 ## Accounting
 
 | | value |
 |---|---|
 | scheduled trials | 128 |
-| HTTP attempts | 96 (32 byte-identical cache hits, no attempt) |
+| HTTP attempts (billed) | 96 (32 byte-identical cache hits, no request) |
 | outcomes recorded | 96 |
 | retries | 0 |
 | errors / truncations | 0 / 0 |
-| provider input tokens | 531,619 |
-| provider output tokens | 18,334 |
-| provider-reported cached input | 84,864 (16.0% of input) |
+| **billed** input tokens | 436,056 |
+| **billed** output tokens | 13,390 |
+| **billed** provider-reported cached input | 70,016 (16.1% of billed input) |
+| trial-embedded usage (128 records, incl. 32 cached copies) | input 531,619 / output 18,334 / cached 84,864 |
+
+The two token rows are different quantities. The experiment billed 96 responses; the 128 trial
+records carry usage for all 128, because 32 of them copy the byte-identical cached response of
+their twin arm. Algorithm comparisons use the 128-trial records (a cached hit would have cost
+the same nominal tokens); expenditure and billing statements use the 96 attempts.
 
 ## Findings
 
@@ -167,5 +177,6 @@ representations of every table; the comparison between algorithms uses the nomin
 - 32/128 trials were byte-identical cache hits (the selector chose the same representation as
   `csv` or `offu_v2`); their usage is nominal, and the expenditure table shows only the 96
   billed attempts.
-- Relative prices, not vendor prices; cache metadata covers 16% of input, so absolute
-  dollar-equivalents are upper bounds.
+- Relative prices, not vendor prices; cache metadata covers 16% of input (upper-bound effect
+  where caching was unreported) and no trial lacks usage (selector run: 0 missing), so the only
+  bound that applies here is the caching one.

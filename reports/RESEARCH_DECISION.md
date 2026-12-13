@@ -160,8 +160,14 @@ in output tokens, which dominate realistic price ratios.
   synthetic tables, not evidence of equal accuracy at scale. The only defensible claim is "no
   accuracy loss was observed where accuracy was measurable".
 - Synthetic schemas, one instruction template, two relay endpoints whose served identity is
-  unverified (`reports/RELAY_METADATA.md`), relative rather than vendor prices, 15.9% cache
-  coverage so absolute costs are upper bounds.
+  unverified (`reports/RELAY_METADATA.md`), relative rather than vendor prices. **Cost bounds:**
+  reported cache tokens (15.9% of input in E24-B) are deducted at the cached rate, so the cold
+  price is an *upper* bound where caching happened unreported; conversely responses that were
+  billed without captured usage are missing from the numerator, so every token total is a
+  *lower* bound by at most those responses. Both effects exist, point in opposite directions, and
+  are not additive; the absolute cost figures are therefore reported as approximate, and the
+  rankings (which compare representations under the same billing conditions) are what the study
+  supports.
 - E24-B ran with two mid-run recording changes; all observations were reconciled against the
   transmitted prompts (`results/e24b_reconciled.json`), but the run is not a pristine frozen
   protocol and is described as such.

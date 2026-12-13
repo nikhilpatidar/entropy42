@@ -33,20 +33,23 @@
 | | value |
 |---|---|
 | scheduled trials | 1,680 |
-| API attempts | 1,668 |
-| successful responses | 1,634 |
-| failed responses | 34 |
+| API attempts | 1,684 |
+| recorded outcomes | 1,684 (1,650 with provider usage, 34 without) |
 | retries | 3 |
-| weighted requests | 4,176 |
-| provider input tokens | 10,945,025 |
-| provider output tokens | 809,690 |
-| trial-level cache hits (inferred) | 15 |
+| weighted requests | 4,208 |
+| provider input tokens | 11,055,050 |
+| provider output tokens | 818,056 |
 
-Reconciliation: attempts = validated successes (1,634) + failures (34) = 1,668, and
-attempts = fresh trials + retries (3), so 1,665 fresh trials plus 15 trials served from the
-response cache = 1,680. The 15 cache hits are inferred from ledger arithmetic; the store does
-not record a per-trial `cached` flag. Provider token totals are identical in the ledger and in
-the store's sum, so cached trials contributed no extra billed usage.
+Reconciliation: the run's checkpoint records 1,684 attempts, 1,650 successes, 34 failures and
+3 retries. The store holds 1,680 trials, of which 1,650 carry provider usage; **30** are
+errored records with zero usage (the checkpoint's 34 failures include failed attempts that
+were retried and therefore have no trial record of their own). Attempts 1,684 minus retries 3
+gives 1,681 first attempts against 1,680 trials — a one-response discrepancy between the
+checkpoint and the store that cannot be resolved from the available artefacts; it is recorded
+here rather than smoothed over. No per-trial cache flag exists for E20, so cache hits cannot be
+counted or refuted; the earlier text's figure of 15 was an inference from the same arithmetic
+and is withdrawn. Token totals above are the store's sums, which are lower bounds because the
+30 usage-less responses were billed.
 
 Missing usage: failed attempts were rejected by the provider before usage was reported
 (`input_tokens = 0` in the record). They are **excluded from token totals, not counted as
