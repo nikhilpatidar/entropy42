@@ -10,6 +10,7 @@ The public surface is small on purpose:
 The selector minimises prompt tokens only; it has no reliability or accuracy model. See
 the README and docs for the research context and the limits of these claims.
 """
+
 from __future__ import annotations
 
 from entropy42.codecs.base import (

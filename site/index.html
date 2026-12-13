@@ -17,9 +17,9 @@
 
   <section class="section" aria-labelledby="what-is">
     <h2 id="what-is">What this is</h2>
-    <p>When you send structured data — user tables, event logs, configuration — to a language model, you pay per token. Entropy42 measures how different lossless and lossy representations of the same information compare on three axes: input token cost, end-to-end task accuracy, and cost per correct answer.</p>
-    <p>The project evaluates seven representations (minified JSON, typed CSV, TOON, JTON, ONTO, OFFU v2, and CIC) across five synthetic tabular families, two models, and a set of held-out question cases. Every experiment is reproducible from the artifact files in <code>results/</code> and the protocol documents in <code>reports/</code>.</p>
-    <p>The <strong>evaluated selector</strong> (E24-Selection) chooses between CSV, OFFU v2, and JSON per table using a deterministic rule. It matches or exceeds any single representation on cost-per-correct across both models, without requiring a model to read an encoding legend.</p>
+    <p>When you send structured data — user tables, event logs, configuration — to a language model, you pay per token. Entropy42 measures how different lossless representations of the same information compare on three axes: input token cost, end-to-end task accuracy, and cost per correct answer.</p>
+    <p>The project evaluates seven representations (minified JSON, typed CSV, TOON, JTON, ONTO, OFFU v2, and CIC) across five synthetic tabular families, two models, and a set of held-out question cases. Every experiment is reproducible from the artifact files in <code>results/public/</code> and the protocol documents in <code>reports/</code>.</p>
+    <p>The <strong>evaluated selector</strong> (E24-Selection) chooses between typed CSV, OFFU v2 and minified JSON per table by the fewest prompt tokens, with an exact round-trip check. On 16 fresh-schema cases it matched typed CSV on accuracy (16/16 both arms, both endpoints) and cost 14-17% less per correct answer at an output/input price ratio of 5 — on input tokens only; at a ratio of 50 typed CSV retakes the lead. Those are ceiling scores on synthetic tables, not a claim of equal accuracy at scale.</p>
   </section>
 
   <section class="section" aria-labelledby="headline">
@@ -48,8 +48,8 @@
 
   <section class="section" aria-labelledby="selector">
     <h2 id="selector">The evaluated selector</h2>
-    <p>In E24-Selection, a per-table rule chooses between three candidate representations based on table shape (column count, row count, and value-type distribution). The rule is frozen before any held-out trial and is not learned or tuned on the evaluation set.</p>
-    <p>The selector's accuracy equals that of the best single representation it can choose from on each model. Where CSV is available and applicable, it dominates on input tokens without sacrificing accuracy. Where the table is wide or has a high default-exception ratio, OFFU v2 is preferred.</p>
+    <p>In E24-Selection, a per-table rule chooses among typed CSV, OFFU v2 and minified JSON: it encodes each candidate, verifies an exact round-trip, and keeps the one whose full prompt (payload plus its legend) costs the fewest tokens. The rule was frozen from the earlier experiments before the evaluation cases were generated; it is not learned or tuned on them.</p>
+    <p>On 16 fresh-schema cases the selector matched typed CSV on e2e accuracy (16/16 on both endpoints) and cost less per correct answer at every output/input price ratio up to 20 on one endpoint and 10 on the other; typed CSV retook the lead at 50. The saving is on input tokens; the selector emitted slightly more output tokens than CSV.</p>
     <div id="selector-table" class="table-wrap">
       <p>Loading...</p>
     </div>
@@ -90,7 +90,7 @@
 </main>
 
 <script type="module">
-import { initChrome, loadJSON, fmtNum, fmtPct, fmtCI, showError, setLoading } from 'assets/site.js';
+import { initChrome, loadJSON, fmtNum, fmtPct, fmtCI, showError, setLoading } from './assets/site.js';
 initChrome();
 
 async function loadHeadlineStats() {
@@ -99,7 +99,9 @@ async function loadHeadlineStats() {
   const selectorEl = document.getElementById('selector-table');
 
   try {
-    setLoading(container, 'Loading benchmark data...');
+    // Keep the stat tiles in place; the summary shows the loading state instead, so the
+    // element ids the script writes to are never cleared.
+    summaryEl.textContent = 'Loading benchmark data...';
     const d = await loadJSON('data/benchmark.json');
 
     // Total trials
@@ -110,10 +112,10 @@ async function loadHeadlineStats() {
     }
     document.getElementById('stat-total-trials').textContent = fmtNum(totalTrials, 0);
     document.getElementById('stat-experiments').textContent = expKeys.length;
-    document.getElementById('stat-models').textContent = (d.models || []).length;
+    document.getElementById('stat-models').textContent = Object.keys(d.models || {}).length;
 
     // Summary
-    summaryEl.innerHTML = `<p>The evaluation covers <strong>${expKeys.length}</strong> experiments (${expKeys.join(', ')}) using <strong>${(d.models || []).join(', ')}</strong>. Every trial is held out; no representation is tuned on the evaluation cases.</p>`;
+    summaryEl.innerHTML = `<p>The evaluation covers <strong>${expKeys.length}</strong> experiments (${expKeys.join(', ')}) using <strong>${Object.keys(d.models || {}).join(', ')}</strong>. Representations were fixed before the evaluation cases were generated; the selector's rule was frozen from the earlier experiments. Synthetic tables and two relay endpoints whose served identity is unverified.</p>`;
 
     // Selector table from E24-Selection
     const e24s = d.experiments['E24-Selection'];

@@ -3,6 +3,7 @@
 Mirrors the ``entropy42`` console script so the CLI works from a source checkout without
 installation.
 """
+
 from __future__ import annotations
 
 from entropy42.cli import main

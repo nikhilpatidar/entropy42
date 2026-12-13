@@ -21,5 +21,4 @@ dist/
 build/
 *.egg-info/
 *.whl
-site/wheels/
 .ruff_cache/

@@ -22,6 +22,7 @@ Determinism: given the same input, ``optimize`` always returns the same format, 
 and ``selection`` rationale. All codecs here are deterministic; ties are broken by the
 stable candidate order (csv, offu_v2, json).
 """
+
 from __future__ import annotations
 
 import json
@@ -181,9 +182,7 @@ def _round_trips(codec: Codec, data: Any, encoded: EncodeResult) -> bool:
         return False
 
 
-def _prompt_tokens(
-    counter: TokenCounter, payload: str, legend: str, question: str | None
-) -> int:
+def _prompt_tokens(counter: TokenCounter, payload: str, legend: str, question: str | None) -> int:
     if question is not None:
         return counter.count(assemble_prompt(payload, legend, question))
     # No question: count the payload plus its legend, joined the way a prompt would place
@@ -286,9 +285,7 @@ def decompress(payload: str, *, format: str) -> Any:
     try:
         return codec.decode(payload.rstrip("\n"))
     except Exception as exc:
-        raise DecodeError(
-            f"could not decode payload as {spec.name!r}: {exc}"
-        ) from exc
+        raise DecodeError(f"could not decode payload as {spec.name!r}: {exc}") from exc
 
 
 def optimize(
@@ -350,8 +347,7 @@ def optimize(
             encoded = _encode(spec, data, counter)
         except UnsupportedInputError:
             candidates.append(
-                {"format": name, "available": False,
-                 "reason": "codec refused this input"}
+                {"format": name, "available": False, "reason": "codec refused this input"}
             )
             continue
 
@@ -429,9 +425,7 @@ def compare(
     counter = _resolve_counter(tokenizer)
     _validate_source(data)
     if not is_flat_table(data):
-        raise UnsupportedInputError(
-            "compare requires a flat table of dict rows"
-        )
+        raise UnsupportedInputError("compare requires a flat table of dict rows")
 
     source_tokens = counter.count(MinifiedJSON().encode(data).payload)
     results: list[Result] = []
@@ -499,9 +493,7 @@ def _single_selection(
                 "format": spec.name,
                 "available": True,
                 "payload_tokens": counter.count(encoded.payload),
-                "prompt_tokens": _prompt_tokens(
-                    counter, encoded.payload, encoded.legend, question
-                ),
+                "prompt_tokens": _prompt_tokens(counter, encoded.payload, encoded.legend, question),
             }
         ],
         "winner": spec.name,

@@ -1,4 +1,5 @@
 """Tests for the public Entropy42 SDK (optimize, compress, decompress)."""
+
 from __future__ import annotations
 
 import pytest
@@ -14,6 +15,7 @@ from entropy42 import (
 
 # ------------------------------------------------------------------ fixtures
 
+
 def sample_table():
     """A flat table with mixed types, some structure for OFFU to exploit."""
     return [
@@ -27,13 +29,11 @@ def sample_table():
 
 def default_structured_table():
     """A table where most values repeat, so OFFU V2 defaults pay."""
-    return [
-        {"id": i, "status": "active" if i != 3 else "suspended"}
-        for i in range(1, 11)
-    ]
+    return [{"id": i, "status": "active" if i != 3 else "suspended"} for i in range(1, 11)]
 
 
 # ------------------------------------------------------------------ round-trip
+
 
 class TestRoundTrip:
     """Every public format must round-trip exactly."""
@@ -86,6 +86,7 @@ class TestRoundTrip:
 
 # ------------------------------------------------------------------ adversarial values
 
+
 class TestAdversarial:
     """Values with delimiters, quotes, newlines, unicode, empty strings."""
 
@@ -105,7 +106,11 @@ class TestAdversarial:
             assert decompress(result.payload, format=result.format) == data
 
     def test_unicode(self):
-        data = [{"name": "héllo✓", "val": None}, {"name": "日本", "val": 42}]
+        # Escapes keep this source file ASCII while still exercising non-ASCII values.
+        data = [
+            {"name": "h\u00e9llo\u2713", "val": None},
+            {"name": "\u65e5\u672c", "val": 42},
+        ]
         for fmt in ["csv", "offu_v2", "json"]:
             result = compress(data, format=fmt)
             assert decompress(result.payload, format=result.format) == data
@@ -118,6 +123,7 @@ class TestAdversarial:
 
 
 # ------------------------------------------------------------------ unsupported input
+
 
 class TestUnsupportedInput:
     """Non-flat-table and non-JSON-serialisable inputs must raise."""
@@ -141,6 +147,7 @@ class TestUnsupportedInput:
     def test_non_json_serialisable(self):
         class NotSerializable:
             pass
+
         with pytest.raises(UnsupportedInputError, match="JSON-serialisable"):
             optimize(NotSerializable(), format="json")
 
@@ -163,6 +170,7 @@ class TestUnsupportedInput:
 
 # ------------------------------------------------------------------ malformed payloads
 
+
 class TestMalformedPayload:
     """decompress must raise DecodeError on garbage."""
 
@@ -183,11 +191,13 @@ class TestMalformedPayload:
 
 # ------------------------------------------------------------------ token accounting
 
+
 class TestTokenAccounting:
     """input_tokens must equal counter.count of the assembled prompt (or payload+legend)."""
 
     def test_no_question_payload_plus_legend(self):
         from entropy42.tokenizers import get_counter
+
         data = sample_table()
         result = optimize(data)
         counter = get_counter(result.tokenizer)
@@ -199,6 +209,7 @@ class TestTokenAccounting:
     def test_with_question_uses_assemble_prompt(self):
         from entropy42.prompt import assemble_prompt
         from entropy42.tokenizers import get_counter
+
         data = sample_table()
         q = "How many are active?"
         result = optimize(data, question=q)
@@ -208,9 +219,11 @@ class TestTokenAccounting:
 
     def test_source_tokens_is_minified_json(self):
         from entropy42.tokenizers import get_counter
+
         data = sample_table()
         result = optimize(data)
         import json
+
         counter = get_counter(result.tokenizer)
         expected = counter.count(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
         assert result.source_tokens == expected
@@ -222,6 +235,7 @@ class TestTokenAccounting:
 
 
 # ------------------------------------------------------------------ determinism
+
 
 class TestDeterminism:
     """Same input -> same output, same rationale."""
@@ -247,6 +261,7 @@ class TestDeterminism:
 
 # ------------------------------------------------------------------ Result dataclass
 
+
 class TestResult:
     def test_frozen(self):
         data = sample_table()
@@ -259,8 +274,17 @@ class TestResult:
         result = optimize(data)
         d = result.to_dict()
         assert set(d.keys()) >= {
-            "format", "payload", "legend", "input_tokens", "payload_tokens",
-            "source_tokens", "ratio", "selection", "experimental", "tokenizer", "question",
+            "format",
+            "payload",
+            "legend",
+            "input_tokens",
+            "payload_tokens",
+            "source_tokens",
+            "ratio",
+            "selection",
+            "experimental",
+            "tokenizer",
+            "question",
         }
 
     def test_experimental_flag(self):

@@ -15,6 +15,7 @@ self-describing; ``decompress`` reads that header back (or honours ``-f``).
 
 Exit codes: 0 on success, 2 on any Entropy42 error or usage error.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -125,10 +126,7 @@ def _cmd_optimize(args: argparse.Namespace) -> int:
         _write_output(args.output or "-", json.dumps(result.to_dict(), indent=2) + "\n")
         return 0
     if args.output:
-        header = (
-            f"# entropy42 v{__version__} format={result.format} "
-            f"tokenizer={args.tokenizer}\n"
-        )
+        header = f"# entropy42 v{__version__} format={result.format} tokenizer={args.tokenizer}\n"
         _write_output(args.output, header + result.payload + "\n")
     sys.stdout.write(
         f"selected {result.format}  "
@@ -142,17 +140,13 @@ def _cmd_compare(args: argparse.Namespace) -> int:
     data = _load_json(_read_input(args.input), args.input)
     results = compare(data, tokenizer=args.tokenizer, question=args.question)
     if args.json:
-        _write_output(
-            "-", json.dumps([r.to_dict() for r in results], indent=2) + "\n"
-        )
+        _write_output("-", json.dumps([r.to_dict() for r in results], indent=2) + "\n")
         return 0
     rows = []
     for r in results:
         rt = r.selection.get("exact_round_trip")
         rt_str = "yes" if rt else ("no" if rt is False else "n/a")
-        rows.append(
-            (r.format, r.payload_tokens, r.input_tokens, f"{r.ratio:.3f}x", rt_str)
-        )
+        rows.append((r.format, r.payload_tokens, r.input_tokens, f"{r.ratio:.3f}x", rt_str))
     _print_table(
         ["representation", "payload_tok", "prompt_tok", "ratio_vs_json", "roundtrip"],
         rows,
@@ -236,8 +230,10 @@ def _print_table(headers: list[str], rows: list[tuple[Any, ...]]) -> None:
     for row in str_rows:
         for i, cell in enumerate(row):
             widths[i] = max(widths[i], len(cell))
+
     def line(cells: list[str]) -> str:
         return "  ".join(c.ljust(widths[i]) for i, c in enumerate(cells)).rstrip()
+
     sys.stdout.write(line(headers) + "\n")
     sys.stdout.write("  ".join("-" * w for w in widths) + "\n")
     for row in str_rows:
@@ -252,7 +248,9 @@ def _add_common(p: argparse.ArgumentParser, *, with_format: bool, with_output: b
     p.add_argument("--json", action="store_true", help="emit machine-readable JSON")
     if with_format:
         p.add_argument(
-            "-f", "--format", default=None,
+            "-f",
+            "--format",
+            default=None,
             help=(
                 f"format name; stable: {', '.join(public_names())}. "
                 f"Experimental (need --experimental): {', '.join(experimental_names())}"
@@ -273,16 +271,15 @@ def build_parser() -> argparse.ArgumentParser:
         epilog=_EPILOG,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument(
-        "--version", action="version", version=f"entropy42 {__version__}"
-    )
+    parser.add_argument("--version", action="version", version=f"entropy42 {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_compress = sub.add_parser("compress", help="encode data with an explicit format")
     p_compress.add_argument("input", help="input JSON file or '-' for stdin")
     _add_common(p_compress, with_format=True, with_output=True)
     p_compress.add_argument(
-        "--experimental", action="store_true",
+        "--experimental",
+        action="store_true",
         help="allow experimental research formats (cic, offu_v3, delta, dict, rle, compact)",
     )
     p_compress.set_defaults(func=_cmd_compress)
@@ -296,7 +293,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_opt.add_argument("input", help="input JSON file or '-' for stdin")
     p_opt.add_argument("--tokenizer", default="cl100k", help="tokenizer alias (default: cl100k)")
     p_opt.add_argument(
-        "--question", default=None,
+        "--question",
+        default=None,
         help="include a question so prompt tokens match a full research prompt",
     )
     p_opt.add_argument("--json", action="store_true", help="emit machine-readable JSON")

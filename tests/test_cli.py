@@ -1,4 +1,5 @@
 """Tests for the Entropy42 CLI."""
+
 from __future__ import annotations
 
 import json
@@ -57,6 +58,7 @@ def run_cli_package(*args: str, stdin: str | None = None) -> subprocess.Complete
 
 # ------------------------------------------------------------------ fixtures
 
+
 @pytest.fixture
 def sample_file(tmp_path: Path) -> Path:
     data = [
@@ -75,6 +77,7 @@ def output_file(tmp_path: Path) -> Path:
 
 # ------------------------------------------------------------------ version
 
+
 class TestVersion:
     def test_version(self):
         result = run_cli("--version")
@@ -90,6 +93,7 @@ class TestVersion:
 
 
 # ------------------------------------------------------------------ compress
+
 
 class TestCompress:
     def test_compress_to_stdout(self, sample_file):
@@ -139,6 +143,7 @@ class TestCompress:
 
 # ------------------------------------------------------------------ decompress
 
+
 class TestDecompress:
     def test_decompress_with_header(self, sample_file, output_file):
         # First compress, then decompress.
@@ -166,9 +171,13 @@ class TestDecompress:
 
     def test_decompress_strips_header_even_with_format_override(self):
         # The header is metadata, not payload: it is stripped whether or not -f is given.
-        sample = run_cli("compress", "-", "-f", "offu_v2", stdin=json.dumps(
-            [{"id": 1, "name": "Ann"}, {"id": 2, "name": "Bo"}]
-        ))
+        sample = run_cli(
+            "compress",
+            "-",
+            "-f",
+            "offu_v2",
+            stdin=json.dumps([{"id": 1, "name": "Ann"}, {"id": 2, "name": "Bo"}]),
+        )
         assert sample.returncode == 0
         result = run_cli("decompress", "-", "-f", "offu_v2", stdin=sample.stdout)
         assert result.returncode == 0
@@ -179,15 +188,14 @@ class TestDecompress:
         cmd1 = [sys.executable, "-m", "entropy42.cli", "compress", str(sample_file), "-f", "csv"]
         cmd2 = [sys.executable, "-m", "entropy42.cli", "decompress", "-"]
         p1 = subprocess.run(cmd1, capture_output=True, text=True, env=_child_env())
-        p2 = subprocess.run(
-            cmd2, capture_output=True, text=True, input=p1.stdout, env=_child_env()
-        )
+        p2 = subprocess.run(cmd2, capture_output=True, text=True, input=p1.stdout, env=_child_env())
         assert p2.returncode == 0
         data = json.loads(p2.stdout)
         assert len(data) == 2
 
 
 # ------------------------------------------------------------------ optimize
+
 
 class TestOptimize:
     def test_optimize_to_stdout(self, sample_file):
@@ -206,9 +214,7 @@ class TestOptimize:
         assert "candidates" in obj["selection"]
 
     def test_optimize_with_question(self, sample_file):
-        result = run_cli(
-            "optimize", str(sample_file), "--question", "How many rows?"
-        )
+        result = run_cli("optimize", str(sample_file), "--question", "How many rows?")
         assert result.returncode == 0
         assert "selected" in result.stdout
 
@@ -221,6 +227,7 @@ class TestOptimize:
 
 
 # ------------------------------------------------------------------ compare
+
 
 class TestCompare:
     def test_compare_table(self, sample_file):
@@ -243,6 +250,7 @@ class TestCompare:
 
 # ------------------------------------------------------------------ benchmark
 
+
 class TestBenchmark:
     def test_benchmark_runs(self):
         # The benchmark command should run even if the data is missing (prints a message).
@@ -259,6 +267,7 @@ class TestBenchmark:
 
 
 # ------------------------------------------------------------------ errors
+
 
 class TestErrors:
     def test_missing_file(self):
