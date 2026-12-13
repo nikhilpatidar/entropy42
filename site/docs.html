@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entropy42 documentation: installation, Python API, CLI reference and codec descriptions.">
+  <title>Entropy42 — Documentation</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,2 30,10 30,22 16,30 2,22 2,10' stroke='%232dd4bf' stroke-width='2' fill='none'/><polygon points='16,8 24,12.5 24,19.5 16,24 8,19.5 8,12.5' fill='%230f766e' opacity='0.7'/></svg>" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <div class="page-header">
+    <h1>Documentation</h1>
+    <p>Installation, the Python API, the CLI and the codecs. The full Markdown documentation lives in <a href="https://github.com/nikhilpatidar/entropy42/tree/master/docs">docs/</a>.</p>
+  </div>
+
+  <section class="section" aria-labelledby="install">
+    <h2 id="install">Installation</h2>
+    <p>Entropy42 requires Python 3.11 or newer. It is not on PyPI yet; install from source:</p>
+    <pre><code>git clone https://github.com/nikhilpatidar/entropy42.git
+cd entropy42
+python -m venv .venv
+.venv/bin/pip install -e .</code></pre>
+  </section>
+
+  <section class="section" aria-labelledby="api">
+    <h2 id="api">Python API</h2>
+    <pre><code>from entropy42 import optimize, compress, decompress
+
+result = optimize(data)                  # format="auto" by default
+print(result.format, result.input_tokens, result.ratio)
+
+result = compress(data, format="offu_v2")  # explicit codec
+assert decompress(result.payload, format=result.format) == data</code></pre>
+    <dl>
+      <dt><code>optimize(data, *, format="auto", tokenizer="cl100k", question=None)</code></dt>
+      <dd>Encodes every supported candidate, requires an exact round-trip, and keeps the representation whose prompt costs the fewest tokens. <strong>The selector minimises prompt tokens only; it does not model accuracy or reliability.</strong></dd>
+      <dt><code>compress(data, format=...)</code></dt>
+      <dd>Encodes with one explicit codec. Supported: <code>"csv"</code> (typed CSV), <code>"offu_v2"</code>, <code>"json"</code>. Experimental (research artifacts): <code>"cic"</code>, <code>"offu_v3"</code>, <code>"delta"</code>, <code>"dict"</code>, <code>"rle"</code>, <code>"compact"</code>.</dd>
+      <dt><code>decompress(payload, *, format)</code></dt>
+      <dd>Decodes and validates; raises <code>DecodeError</code> on malformed input.</dd>
+    </dl>
+    <p>Every call returns a <code>Result</code> with <code>format</code>, <code>payload</code>, <code>legend</code>, <code>input_tokens</code> (prompt tokens), <code>payload_tokens</code>, <code>source_tokens</code> (minified JSON of the original), <code>ratio</code> and <code>selection</code> (per-candidate token counts and the reason the winner won).</p>
+  </section>
+
+  <section class="section" aria-labelledby="cli">
+    <h2 id="cli">Command line</h2>
+    <pre><code>entropy42 compare data.json          # every representation, token counts, round-trip
+entropy42 optimize data.json -o data.e42
+entropy42 compress data.json -f offu_v2 -o data.e42
+entropy42 decompress data.e42 -o data.json
+echo '[{"id":1,"status":"ok"}]' | entropy42 compare - --json</code></pre>
+    <p>Compressed files begin with a header line (<code># entropy42 v0.1.0 format=... tokenizer=...</code>) so they decode without external state. <code>--json</code> makes any command machine-readable.</p>
+  </section>
+
+  <section class="section" aria-labelledby="codecs">
+    <h2 id="codecs">Codecs</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Status</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>typed CSV</td><td>supported</td><td>Comma-separated rows with a <code>col:type</code> header. The E24 baseline.</td></tr>
+        <tr><td>OFFU v2</td><td>supported</td><td>Self-describing defaults-and-exceptions carrier; wins on default-structured tables.</td></tr>
+        <tr><td>minified JSON</td><td>supported</td><td>The ubiquitous baseline every ratio is measured against.</td></tr>
+        <tr><td>CIC, OFFU v3, delta, dict, RLE, compact</td><td>experimental</td><td>Research artifacts kept for reproducibility. Delta and RLE lost accuracy in E20–E23; they are not enabled by default.</td></tr>
+      </tbody>
+    </table>
+    <p>The composed hybrid carrier, independent offsets, frame-of-reference and formula-plus-residual variants from E24-B are <strong>not exposed</strong>: they lost accuracy in evaluation.</p>
+  </section>
+</main>
+<script type="module">
+import { initChrome } from './assets/site.js';
+initChrome();
+</script>
+</body>
+</html>
