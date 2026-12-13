@@ -430,6 +430,13 @@ textarea { resize: vertical; min-height: 140px; line-height: 1.5; }
   padding: 1.25rem;
   margin-bottom: 1.5rem;
 }
+/* The SVG keeps a fixed viewBox; on narrow screens it scrolls horizontally rather than
+   shrinking its labels to unreadable text. */
+.chart-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.chart-scroll > svg { min-width: 640px; }
 .chart-title {
   font-size: 0.875rem;
   font-weight: 600;

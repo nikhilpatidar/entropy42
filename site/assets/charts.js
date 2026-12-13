@@ -79,6 +79,9 @@ export function groupedBars(container, opts) {
     role: 'img',
     style: 'display:block;overflow:visible',
   });
+  const scroll = document.createElement('div');
+  scroll.className = 'chart-scroll';
+  scroll.appendChild(svg);
   svg.appendChild(svgEl('title')).textContent = title;
   if (desc) {
     const descEl = svgEl('desc');
@@ -193,7 +196,7 @@ export function groupedBars(container, opts) {
   }
 
   container.innerHTML = '';
-  container.appendChild(svg);
+  container.appendChild(scroll);
 
   // Legend
   const legend = document.createElement('div');
@@ -267,6 +270,9 @@ export function dotPlot(container, opts) {
     'aria-label': title, role: 'img',
     style: 'display:block;overflow:visible',
   });
+  const scroll = document.createElement('div');
+  scroll.className = 'chart-scroll';
+  scroll.appendChild(svg);
   svg.appendChild(svgEl('title')).textContent = title;
   if (desc) { const d = svgEl('desc'); d.textContent = desc; svg.appendChild(d); }
 
@@ -339,7 +345,7 @@ export function dotPlot(container, opts) {
   });
 
   container.innerHTML = '';
-  container.appendChild(svg);
+  container.appendChild(scroll);
 
   const legend = document.createElement('div');
   legend.className = 'chart-legend';
