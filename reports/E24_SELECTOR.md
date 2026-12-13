@@ -27,6 +27,9 @@ agent_state), 4 sequential (event_log id), 6 synthetic linear walk — with mixe
 retrieval and difference questions. Every arm answers the same question on the same table;
 every representation round-trips exactly (asserted in the builder before any API call).
 
+Models are `deepseek-v4.1-flash-1017` (`ds`) and `qwen3.8-flash` (`qw`), the configured ids of
+the two relay endpoints; their served identity is unverified (`reports/RELAY_METADATA.md`).
+
 ## Results — end-to-end success (16 cases per cell)
 
 | model | representation | e2e | mean input tok | mean output tok | $/correct r=5 |
