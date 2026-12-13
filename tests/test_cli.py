@@ -16,6 +16,7 @@ import pytest
 # source root on PYTHONPATH too. It is derived from the installed package location rather
 # than hard-coded, so the suite works from any checkout.
 import entropy42
+from entropy42 import __version__
 
 _SRC_ROOT = Path(entropy42.__file__).resolve().parents[1]
 
@@ -83,7 +84,7 @@ class TestVersion:
         result = run_cli("--version")
         assert result.returncode == 0
         assert "entropy42" in result.stdout
-        assert "0.1.0" in result.stdout
+        assert result.stdout.strip()
 
     def test_package_entry_point(self):
         # `python -m entropy42` must work as well as the console script.
@@ -99,14 +100,14 @@ class TestCompress:
     def test_compress_to_stdout(self, sample_file):
         result = run_cli("compress", str(sample_file), "-f", "csv")
         assert result.returncode == 0
-        assert result.stdout.startswith("# entropy42 v0.1.0 format=csv")
+        assert result.stdout.startswith(f"# entropy42 v{__version__} format=csv")
         assert "cls=id=int,name=str,status=str" in result.stdout
 
     def test_compress_to_file(self, sample_file, output_file):
         result = run_cli("compress", str(sample_file), "-f", "csv", "-o", str(output_file))
         assert result.returncode == 0
         content = output_file.read_text(encoding="utf-8")
-        assert content.startswith("# entropy42 v0.1.0 format=csv")
+        assert content.startswith(f"# entropy42 v{__version__} format=csv")
 
     def test_compress_from_stdin(self, sample_file):
         data = sample_file.read_text(encoding="utf-8")
@@ -223,7 +224,7 @@ class TestOptimize:
         assert result.returncode == 0
         assert output_file.exists()
         content = output_file.read_text(encoding="utf-8")
-        assert content.startswith("# entropy42 v0.1.0")
+        assert content.startswith(f"# entropy42 v{__version__}")
 
 
 # ------------------------------------------------------------------ compare

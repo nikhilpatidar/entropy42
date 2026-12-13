@@ -10,7 +10,7 @@ Subcommands
 
 Input and output are files or ``-`` (stdin/stdout). Every command supports ``--json`` for
 a machine-readable result. ``compress`` writes a one-line header
-(``# entropy42 v0.1.0 format=<fmt> tokenizer=<tok>``) before the payload so the output is
+(``# entropy42 v<version> format=<fmt> tokenizer=<tok>``) before the payload so the output is
 self-describing; ``decompress`` reads that header back (or honours ``-f``).
 
 Exit codes: 0 on success, 2 on any Entropy42 error or usage error.

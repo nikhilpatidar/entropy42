@@ -29,7 +29,12 @@ from entropy42.errors import (
 )
 from entropy42.optimize import Result, compare, compress, decompress, optimize
 
-__version__ = "0.1.0"
+try:  # single source of truth: the installed package metadata
+    from importlib.metadata import version as _dist_version
+
+    __version__ = _dist_version("entropy42")
+except Exception:  # a source checkout that was never installed
+    __version__ = "0.2.0"
 
 __all__ = [
     # public SDK
