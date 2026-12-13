@@ -1,0 +1,395 @@
+{
+ "meta": {
+  "generated_by": "web/scripts/generate_token_parity_fixture.py",
+  "encoding": "cl100k_base",
+  "python_call": "tiktoken.get_encoding('cl100k_base').encode(text, disallowed_special=())",
+  "js_call": "new Tiktoken(cl100k_base_ranks).encode(text, 'all', [])",
+  "note": "Every figure here comes from the Python tiktoken package. The Node harness re-counts the same strings with js-tiktoken, the module the web worker loads, and requires identical counts."
+ },
+ "records": [
+  {
+   "name": "payload:users:csv",
+   "chars": 135,
+   "tokens": 55,
+   "text": "@e42csv v=2 cls=id=int,name=str,status=str,score=float\nid|name|status|score\n1|Alice|active|92.5\n2|Bob|inactive|67.3\n3|Carol|active|88.1"
+  },
+  {
+   "name": "payload:users:offu",
+   "chars": 125,
+   "tokens": 60,
+   "text": "@e42v2 v=2 cls=id=int,name=str,status=str,score=float\nR 1|1|Alice|active|92.5\nR 2|2|Bob|inactive|67.3\nR 3|3|Carol|active|88.1"
+  },
+  {
+   "name": "payload:users:json",
+   "chars": 166,
+   "tokens": 56,
+   "text": "[{\"id\":1,\"name\":\"Alice\",\"status\":\"active\",\"score\":92.5},{\"id\":2,\"name\":\"Bob\",\"status\":\"inactive\",\"score\":67.3},{\"id\":3,\"name\":\"Carol\",\"status\":\"active\",\"score\":88.1}]"
+  },
+  {
+   "name": "payload:events:csv",
+   "chars": 174,
+   "tokens": 59,
+   "text": "@e42csv v=2 cls=timestamp=int,event=str,user=str,success=bool\ntimestamp|event|user|success\n1704067200|login|alice|true\n1704067260|login|bob|true\n1704067320|logout|alice|false"
+  },
+  {
+   "name": "payload:events:offu",
+   "chars": 156,
+   "tokens": 64,
+   "text": "@e42v2 v=2 cls=timestamp=int,event=str,user=str,success=bool\nR 1|1704067200|login|alice|true\nR 2|1704067260|login|bob|true\nR 3|1704067320|logout|alice|false"
+  },
+  {
+   "name": "payload:events:json",
+   "chars": 214,
+   "tokens": 59,
+   "text": "[{\"timestamp\":1704067200,\"event\":\"login\",\"user\":\"alice\",\"success\":true},{\"timestamp\":1704067260,\"event\":\"login\",\"user\":\"bob\",\"success\":true},{\"timestamp\":1704067320,\"event\":\"logout\",\"user\":\"alice\",\"success\":false}]"
+  },
+  {
+   "name": "payload:repeated:csv",
+   "chars": 377,
+   "tokens": 113,
+   "text": "@e42csv v=2 cls=plan=str,id=int\nplan|id\npremium_enterprise_annual|0\npremium_enterprise_annual|1\npremium_enterprise_annual|2\npremium_enterprise_annual|3\npremium_enterprise_annual|4\npremium_enterprise_annual|5\npremium_enterprise_annual|6\npremium_enterprise_annual|7\npremium_enterprise_annual|8\npremium_enterprise_annual|9\npremium_enterprise_annual|10\npremium_enterprise_annual|11"
+  },
+  {
+   "name": "payload:repeated:offu",
+   "chars": 154,
+   "tokens": 98,
+   "text": "@e42v2 v=2 cls=plan=str,id=int\ncols id\nDEFAULT plan=premium_enterprise_annual\nR 1|0\nR 2|1\nR 3|2\nR 4|3\nR 5|4\nR 6|5\nR 7|6\nR 8|7\nR 9|8\nR 10|9\nR 11|10\nR 12|11"
+  },
+  {
+   "name": "payload:repeated:json",
+   "chars": 531,
+   "tokens": 146,
+   "text": "[{\"plan\":\"premium_enterprise_annual\",\"id\":0},{\"plan\":\"premium_enterprise_annual\",\"id\":1},{\"plan\":\"premium_enterprise_annual\",\"id\":2},{\"plan\":\"premium_enterprise_annual\",\"id\":3},{\"plan\":\"premium_enterprise_annual\",\"id\":4},{\"plan\":\"premium_enterprise_annual\",\"id\":5},{\"plan\":\"premium_enterprise_annual\",\"id\":6},{\"plan\":\"premium_enterprise_annual\",\"id\":7},{\"plan\":\"premium_enterprise_annual\",\"id\":8},{\"plan\":\"premium_enterprise_annual\",\"id\":9},{\"plan\":\"premium_enterprise_annual\",\"id\":10},{\"plan\":\"premium_enterprise_annual\",\"id\":11}]"
+  },
+  {
+   "name": "payload:unicode:csv",
+   "chars": 118,
+   "tokens": 65,
+   "text": "@e42csv v=2 cls=caf%C3%A9=str,%E6%95%B0%E6%8D%AE=str,emoji=str\ncafé|数据|emoji\nÜnïcødé|日本語|🎉 rocket\nplain ascii|中文|plain"
+  },
+  {
+   "name": "payload:unicode:offu",
+   "chars": 111,
+   "tokens": 67,
+   "text": "@e42v2 v=2 cls=caf%C3%A9=str,%E6%95%B0%E6%8D%AE=str,emoji=str\nR 1|Ünïcødé|日本語|🎉 rocket\nR 2|plain ascii|中文|plain"
+  },
+  {
+   "name": "payload:unicode:json",
+   "chars": 99,
+   "tokens": 42,
+   "text": "[{\"café\":\"Ünïcødé\",\"数据\":\"日本語\",\"emoji\":\"🎉 rocket\"},{\"café\":\"plain ascii\",\"数据\":\"中文\",\"emoji\":\"plain\"}]"
+  },
+  {
+   "name": "payload:escapes:csv",
+   "chars": 306,
+   "tokens": 146,
+   "text": "@e42csv v=2 cls=col%7Cpipe=str,%22q%5C%22uote%22=str,%22back%5C%5Cslash%22=str,%22new%5Cnline%22=str,%22tab%5Ctchar%22=str,empty=str,nullstr=str\n\"col|pipe\"|\"q\\\"uote\"|\"back\\\\slash\"|\"new\\nline\"|\"tab\\tchar\"|empty|nullstr\n\"a|b\"|\"say \\\"hi\\\"\"|\"a\\\\b\"|\"line1\\nline2\"|\"a\\tb\"|\"\"|null\n\"c|d\"|plain|z|one|b|not empty|\"\""
+  },
+  {
+   "name": "payload:escapes:offu",
+   "chars": 240,
+   "tokens": 125,
+   "text": "@e42v2 v=2 cls=col%7Cpipe=str,%22q%5C%22uote%22=str,%22back%5C%5Cslash%22=str,%22new%5Cnline%22=str,%22tab%5Ctchar%22=str,empty=str,nullstr=str\nR 1|\"a|b\"|\"say \\\"hi\\\"\"|\"a\\\\b\"|\"line1\\nline2\"|\"a\\tb\"|\"\"|null\nR 2|\"c|d\"|plain|z|one|b|not empty|\"\""
+  },
+  {
+   "name": "payload:escapes:json",
+   "chars": 260,
+   "tokens": 95,
+   "text": "[{\"col|pipe\":\"a|b\",\"q\\\"uote\":\"say \\\"hi\\\"\",\"back\\\\slash\":\"a\\\\b\",\"new\\nline\":\"line1\\nline2\",\"tab\\tchar\":\"a\\tb\",\"empty\":\"\",\"nullstr\":\"null\"},{\"col|pipe\":\"c|d\",\"q\\\"uote\":\"plain\",\"back\\\\slash\":\"z\",\"new\\nline\":\"one\",\"tab\\tchar\":\"b\",\"empty\":\"not empty\",\"nullstr\":\"\"}]"
+  },
+  {
+   "name": "prompt:payload+legend",
+   "chars": 48,
+   "tokens": 22,
+   "text": "@e42csv v=2 cls=id=int|name=str\nid|name\n1|Alice\n"
+  },
+  {
+   "name": "prompt:assembled",
+   "chars": 262,
+   "tokens": 62,
+   "text": "You are given a dataset in a specific textual format.\n\n<data>\nid,name\n1,Alice\n\n</data>\n\nAnswer this question using only the data above.\n\nQuestion: How many rows are there?\n\nReply with reasoning (brief) and then a final line in exactly this form:\nANSWER: <value>\n"
+  },
+  {
+   "name": "prompt:assembled-with-legend",
+   "chars": 296,
+   "tokens": 71,
+   "text": "You are given a dataset in a specific textual format.\n\n<data>\nR 1|1|Alice\n</data>\n\nFormat explanation: csv: typed columns\n\nAnswer this question using only the data above.\n\nQuestion: What is the mean score?\n\nReply with reasoning (brief) and then a final line in exactly this form:\nANSWER: <value>\n"
+  },
+  {
+   "name": "empty",
+   "chars": 0,
+   "tokens": 0,
+   "text": ""
+  },
+  {
+   "name": "single-word",
+   "chars": 5,
+   "tokens": 1,
+   "text": "hello"
+  },
+  {
+   "name": "two-words",
+   "chars": 11,
+   "tokens": 2,
+   "text": "hello world"
+  },
+  {
+   "name": "punctuation",
+   "chars": 15,
+   "tokens": 12,
+   "text": "a,b.c!d?e;f:g;h"
+  },
+  {
+   "name": "json-object",
+   "chars": 41,
+   "tokens": 20,
+   "text": "{\"id\": 1, \"name\": \"Alice\", \"score\": 92.5}"
+  },
+  {
+   "name": "json-array",
+   "chars": 35,
+   "tokens": 30,
+   "text": "[1, 2, 3, 5, 8, 13, 21, 34, 55, 89]"
+  },
+  {
+   "name": "csv-row",
+   "chars": 41,
+   "tokens": 16,
+   "text": "id,name,status,score\n1,Alice,active,92.5\n"
+  },
+  {
+   "name": "whitespace-only",
+   "chars": 9,
+   "tokens": 3,
+   "text": "   \t  \n  "
+  },
+  {
+   "name": "leading-space",
+   "chars": 8,
+   "tokens": 1,
+   "text": " leading"
+  },
+  {
+   "name": "trailing-space",
+   "chars": 9,
+   "tokens": 3,
+   "text": "trailing "
+  },
+  {
+   "name": "many-spaces",
+   "chars": 22,
+   "tokens": 3,
+   "text": "a                    b"
+  },
+  {
+   "name": "newlines",
+   "chars": 3,
+   "tokens": 1,
+   "text": "\n\n\n"
+  },
+  {
+   "name": "mixed-case",
+   "chars": 35,
+   "tokens": 15,
+   "text": "TheQUICKBROWNFOXJUMPSOVERTHELAZYDOG"
+  },
+  {
+   "name": "camelCase",
+   "chars": 30,
+   "tokens": 5,
+   "text": "computeTokensForPayloadExactly"
+  },
+  {
+   "name": "snake_case",
+   "chars": 34,
+   "tokens": 6,
+   "text": "compute_tokens_for_payload_exactly"
+  },
+  {
+   "name": "numbers",
+   "chars": 28,
+   "tokens": 13,
+   "text": "0123456789 9876543210 -42 +7"
+  },
+  {
+   "name": "floats",
+   "chars": 36,
+   "tokens": 25,
+   "text": "0.1 3.14159 2.718281828 1e-7 6.02e23"
+  },
+  {
+   "name": "percent",
+   "chars": 22,
+   "tokens": 12,
+   "text": "45.2% 0.023 ratio 100%"
+  },
+  {
+   "name": "pipe-delimited",
+   "chars": 9,
+   "tokens": 9,
+   "text": "a|b|c|d|e"
+  },
+  {
+   "name": "url",
+   "chars": 37,
+   "tokens": 14,
+   "text": "https://example.com/path?a=1&b=2#frag"
+  },
+  {
+   "name": "markdown",
+   "chars": 34,
+   "tokens": 11,
+   "text": "## Heading\n\n- item one\n- item two\n"
+  },
+  {
+   "name": "code",
+   "chars": 27,
+   "tokens": 11,
+   "text": "def f(x):\n    return x * 2\n"
+  },
+  {
+   "name": "control-chars",
+   "chars": 7,
+   "tokens": 7,
+   "text": "a\u0000b\u0001c\u001fd"
+  },
+  {
+   "name": "bell-and-bs",
+   "chars": 6,
+   "tokens": 6,
+   "text": "x\by\u0007z\f"
+  },
+  {
+   "name": "del-char",
+   "chars": 3,
+   "tokens": 3,
+   "text": "pq"
+  },
+  {
+   "name": "nul-heavy",
+   "chars": 16,
+   "tokens": 16,
+   "text": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+  },
+  {
+   "name": "latin1-range",
+   "chars": 21,
+   "tokens": 12,
+   "text": "café naïve résumé Ωå∆"
+  },
+  {
+   "name": "cjk",
+   "chars": 15,
+   "tokens": 13,
+   "text": "日本語のテキスト입니다 한국어"
+  },
+  {
+   "name": "emoji",
+   "chars": 26,
+   "tokens": 12,
+   "text": "🎉🚀🐍 unicode emoji sequence"
+  },
+  {
+   "name": "emoji-zwj",
+   "chars": 18,
+   "tokens": 21,
+   "text": "👨‍👩‍👧‍👦 family zwj"
+  },
+  {
+   "name": "combining",
+   "chars": 19,
+   "tokens": 9,
+   "text": "éclair café naı̈ve"
+  },
+  {
+   "name": "rtl",
+   "chars": 23,
+   "tokens": 20,
+   "text": "مرحبا بالعالم שלום עולם"
+  },
+  {
+   "name": "surrogate-pair",
+   "chars": 11,
+   "tokens": 30,
+   "text": "𝔘𝔫𝔦𝔠𝔬𝔡𝔢 𝔞𝔯𝔱"
+  },
+  {
+   "name": "box-drawing",
+   "chars": 23,
+   "tokens": 23,
+   "text": "┌──┬──┐\n│  │  │\n├──┼──┤"
+  },
+  {
+   "name": "mixed-script",
+   "chars": 20,
+   "tokens": 13,
+   "text": "Hello 世界 café שלום 🎉"
+  },
+  {
+   "name": "long-word",
+   "chars": 170,
+   "tokens": 63,
+   "text": "supercalifragilisticexpialidocioussupercalifragilisticexpialidocioussupercalifragilisticexpialidocioussupercalifragilisticexpialidocioussupercalifragilisticexpialidocious"
+  },
+  {
+   "name": "repeated-token",
+   "chars": 800,
+   "tokens": 201,
+   "text": "the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the "
+  },
+  {
+   "name": "long-number-run",
+   "chars": 400,
+   "tokens": 134,
+   "text": "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+  },
+  {
+   "name": "long-mixed",
+   "chars": 5500,
+   "tokens": 1501,
+   "text": "key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; key=value; "
+  },
+  {
+   "name": "long-utf8",
+   "chars": 2200,
+   "tokens": 1401,
+   "text": "Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 Ünïcødé 数据 "
+  },
+  {
+   "name": "near-cap-ascii",
+   "chars": 5000,
+   "tokens": 1000,
+   "text": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij"
+  },
+  {
+   "name": "tabular-grid",
+   "chars": 1891,
+   "tokens": 959,
+   "text": "r0000\tcol0\t0\nr0001\tcol1\t3\nr0002\tcol2\t6\nr0003\tcol3\t9\nr0004\tcol4\t12\nr0005\tcol5\t15\nr0006\tcol6\t18\nr0007\tcol7\t21\nr0008\tcol8\t24\nr0009\tcol9\t27\nr0010\tcol10\t30\nr0011\tcol11\t33\nr0012\tcol12\t36\nr0013\tcol13\t39\nr0014\tcol14\t42\nr0015\tcol15\t45\nr0016\tcol16\t48\nr0017\tcol17\t51\nr0018\tcol18\t54\nr0019\tcol19\t57\nr0020\tcol20\t60\nr0021\tcol21\t63\nr0022\tcol22\t66\nr0023\tcol23\t69\nr0024\tcol24\t72\nr0025\tcol25\t75\nr0026\tcol26\t78\nr0027\tcol27\t81\nr0028\tcol28\t84\nr0029\tcol29\t87\nr0030\tcol30\t90\nr0031\tcol31\t93\nr0032\tcol32\t96\nr0033\tcol33\t99\nr0034\tcol34\t102\nr0035\tcol35\t105\nr0036\tcol36\t108\nr0037\tcol37\t111\nr0038\tcol38\t114\nr0039\tcol39\t117\nr0040\tcol40\t120\nr0041\tcol41\t123\nr0042\tcol42\t126\nr0043\tcol43\t129\nr0044\tcol44\t132\nr0045\tcol45\t135\nr0046\tcol46\t138\nr0047\tcol47\t141\nr0048\tcol48\t144\nr0049\tcol49\t147\nr0050\tcol50\t150\nr0051\tcol51\t153\nr0052\tcol52\t156\nr0053\tcol53\t159\nr0054\tcol54\t162\nr0055\tcol55\t165\nr0056\tcol56\t168\nr0057\tcol57\t171\nr0058\tcol58\t174\nr0059\tcol59\t177\nr0060\tcol60\t180\nr0061\tcol61\t183\nr0062\tcol62\t186\nr0063\tcol63\t189\nr0064\tcol64\t192\nr0065\tcol65\t195\nr0066\tcol66\t198\nr0067\tcol67\t201\nr0068\tcol68\t204\nr0069\tcol69\t207\nr0070\tcol70\t210\nr0071\tcol71\t213\nr0072\tcol72\t216\nr0073\tcol73\t219\nr0074\tcol74\t222\nr0075\tcol75\t225\nr0076\tcol76\t228\nr0077\tcol77\t231\nr0078\tcol78\t234\nr0079\tcol79\t237\nr0080\tcol80\t240\nr0081\tcol81\t243\nr0082\tcol82\t246\nr0083\tcol83\t249\nr0084\tcol84\t252\nr0085\tcol85\t255\nr0086\tcol86\t258\nr0087\tcol87\t261\nr0088\tcol88\t264\nr0089\tcol89\t267\nr0090\tcol90\t270\nr0091\tcol91\t273\nr0092\tcol92\t276\nr0093\tcol93\t279\nr0094\tcol94\t282\nr0095\tcol95\t285\nr0096\tcol96\t288\nr0097\tcol97\t291\nr0098\tcol98\t294\nr0099\tcol99\t297\nr0100\tcol100\t300\nr0101\tcol101\t303\nr0102\tcol102\t306\nr0103\tcol103\t309\nr0104\tcol104\t312\nr0105\tcol105\t315\nr0106\tcol106\t318\nr0107\tcol107\t321\nr0108\tcol108\t324\nr0109\tcol109\t327\nr0110\tcol110\t330\nr0111\tcol111\t333\nr0112\tcol112\t336\nr0113\tcol113\t339\nr0114\tcol114\t342\nr0115\tcol115\t345\nr0116\tcol116\t348\nr0117\tcol117\t351\nr0118\tcol118\t354\nr0119\tcol119\t357"
+  },
+  {
+   "name": "base64-ish",
+   "chars": 720,
+   "tokens": 500,
+   "text": "QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo=QUJDREVGZ2hpamtsbW5vcHFyc3R1dnd4eXo="
+  },
+  {
+   "name": "hex-ish",
+   "chars": 480,
+   "tokens": 150,
+   "text": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  {
+   "name": "quoted",
+   "chars": 32,
+   "tokens": 10,
+   "text": "He said \"hello, world\" and left."
+  },
+  {
+   "name": "backslashes",
+   "chars": 29,
+   "tokens": 9,
+   "text": "C:\\\\Program Files\\\\app\\\\bin\\\\"
+  }
+ ]
+}

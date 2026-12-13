@@ -8,5 +8,10 @@
     "skipLibCheck": true,
     "esModuleInterop": true
   },
-  "include": ["../src/lib/engine.ts", "../src/lib/escape.ts", "../src/lib/csvParser.ts"]
+  "include": [
+    "../src/lib/engine.ts",
+    "../src/lib/escape.ts",
+    "../src/lib/csvParser.ts",
+    "../src/lib/tokenCount.ts"
+  ]
 }
