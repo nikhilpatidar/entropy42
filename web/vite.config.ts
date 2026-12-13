@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: '/entropy42/',
+  base: './',
   build: {
     outDir: 'dist',
     assetsInlineLimit: 0,

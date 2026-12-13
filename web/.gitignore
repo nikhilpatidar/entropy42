@@ -8,9 +8,14 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
+# web/dist is the committed GitHub Pages artifact: re-include it here even though
+# the repo-root .gitignore has a blanket `dist/` rule.
+!dist
 dist-ssr
 *.local
+
+# Local TypeScript parity-check build output
+.parity-build/
 
 # Editor directories and files
 .vscode/*
