@@ -112,7 +112,9 @@ def cost(r: dict, r_out: float) -> float:
     inp = r.get("input_tokens") or 0
     out = r.get("output_tokens") or 0
     cached = min(r.get("cached_input_tokens") or 0, inp)
-    return ((inp - cached) * 1.0 + cached * 0.1 + out * r_out) / 1e6
+    # Round the per-trial cost so repeated sums are exactly reproducible (float addition is
+    # order-dependent otherwise, and the site data must regenerate byte-identically).
+    return round(((inp - cached) * 1.0 + cached * 0.1 + out * r_out) / 1e6, 9)
 
 
 def boot_ci(values: list[float], seed: int = 4242, n_boot: int = 1500) -> list[float] | None:
