@@ -130,15 +130,14 @@ difference has mean `−δ` under the alternative and standard error driven by t
 required number of pairs is:
 
 ```
-n ≥ ( z_{1-α} + z_{1-β} )² · p_d / δ²
-  = ( 1.645 + 0.8416 )² · 0.10 / 0.02²
-  = ( 2.4866 )² · 0.10 / 0.0004
-  = 6.1832 · 0.10 / 0.0004
-  = 0.61832 / 0.0004
-  = 1545.8  ... pairs
+n ≥ ( z_{1-α} + z_{1-β} )² · p_d / (δ/2)²
+  = ( 1.645 + 0.8416 )² · 0.10 / (0.01)²
+  = ( 2.4866 )² · 0.10 / 0.0001
+  = 6.1832 · 0.10 / 0.0001
+  = 6183  ... pairs
 ```
 
-That figure (≈1546) is the count of *paired cases* the normal approximation asks for when the
+That figure (≈6,183) is the count of *paired cases* the normal approximation asks for when the
 entire signal is carried by a 10% discordance rate against a 2-point margin. The builder ships a
 small simulation (`_required_cases_sim`) that draws paired binary outcomes whose discordant
 split carries that same 2-point shift on a 10% discordance base, runs the McNemar statistic, and
@@ -148,8 +147,8 @@ size so the reasoning is auditable, and the test checks the two agree within a f
 
 ### Honest statement of the power gap
 
-The closed-form requirement (≈1546 paired cases) **exceeds any compute budget the coordinator
-can spend**: at 6 representations × 2 policies × 2 models that is ≈37,000 live trials, far past
+The closed-form requirement (≈6,183 paired cases) **exceeds any compute budget the coordinator
+can spend**: at 6 representations × 2 policies × 2 models that is ≈148,000 live trials, far past
 the cap. The simulation reaches 80% power at ≈400 cases, still ≈9,600 trials.
 
 We therefore size the suite to **120 cases** (real: 6, synthetic: 6 families × 19) = **2,880
@@ -160,7 +159,7 @@ at 80% power. The analysis report computes the achieved paired confidence interv
 non-inferiority verdict at whatever size the run reaches, and the conclusion is labelled
 *non-inferior*, *superior*, *inferior* or *under-powered* accordingly — it does not overclaim a
 non-inferiority result from a sample the pre-registration itself says is under-powered. If the
-coordinator wants a certified non-inferiority claim, the suite must be grown to ≥1546 cases (the
+coordinator wants a certified non-inferiority claim, the suite must be grown to ≥6,183 cases (the
 formula) or ≥400 (the optimistic simulation), at the corresponding trial cost; the builder takes
 `SYNTH_PER_FAMILY` and `BANK_N` as constants so this is a one-line change.
 
