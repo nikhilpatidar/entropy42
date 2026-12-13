@@ -112,7 +112,7 @@ def test_no_absolute_local_paths(page):
     """No absolute filesystem paths leak into the published pages."""
     text = (SITE / page).read_text(encoding="utf-8")
     assert "/" + "home/" not in text, page
-    assert "/Users/" not in text, page
+    assert "/" + "Users/" not in text, page
 
 
 def test_no_absolute_paths_in_assets():
