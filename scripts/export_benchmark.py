@@ -259,6 +259,9 @@ def main() -> int:
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=1), encoding="utf-8")
+    packaged = ROOT / "src" / "entropy42" / "data" / "benchmark.json"
+    if packaged.parent.exists():
+        packaged.write_text(json.dumps(result, indent=1), encoding="utf-8")
     print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KiB)")
     for key, exp in result["experiments"].items():
         print(f"  {key:14s} trials={exp['n_trials']:5d}  "

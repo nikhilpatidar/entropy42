@@ -213,7 +213,14 @@ def _cmd_benchmark(args: argparse.Namespace) -> int:
 
 def _find_benchmark() -> Path | None:
     """Locate benchmark.json in a few known places (source checkout or installed site)."""
+    from importlib.resources import files
+
+    try:
+        packaged = Path(str(files("entropy42.data") / "benchmark.json"))
+    except (ModuleNotFoundError, TypeError):
+        packaged = Path("/nonexistent")
     candidates = [
+        packaged,
         Path.cwd() / _BENCHMARK_RELATIVE,
         Path(__file__).resolve().parents[2] / _BENCHMARK_RELATIVE,
         Path(__file__).resolve().parents[3] / _BENCHMARK_RELATIVE,
