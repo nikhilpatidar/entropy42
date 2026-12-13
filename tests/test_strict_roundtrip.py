@@ -232,3 +232,21 @@ def test_decode_does_not_need_tiktoken(monkeypatch):
     monkeypatch.setattr(opt, "_make_codec", opt._make_codec)
     payload = opt.compress([{"a": 1}], format="csv").payload
     assert opt.decompress(payload, format="csv") == [{"a": 1}]
+
+
+# --------------------------------------------------------------------------- declaration values
+
+
+@pytest.mark.parametrize("value", ["a|b", "a b", 'q"x', "p\\q", "a=b", "50%", "ñandú", "~", ""])
+def test_offu_declaration_values_round_trip(value):
+    """Defaults and exceptions must survive delimiter, quote, space and percent content."""
+    doc = [{"id": i, "status": value if i % 40 < 5 else "ok"} for i in range(60)]
+    payload = OffuV2Strict().encode(doc).payload
+    assert strict_equal(OffuV2Strict().decode(payload), doc)
+
+
+@pytest.mark.parametrize("value", [1, 2.5, True, None])
+def test_offu_typed_defaults_round_trip(value):
+    doc = [{"id": i, "v": value if i % 10 < 3 else 0} for i in range(40)]
+    payload = OffuV2Strict().encode(doc).payload
+    assert strict_equal(OffuV2Strict().decode(payload), doc)

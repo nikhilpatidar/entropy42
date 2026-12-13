@@ -188,11 +188,24 @@ def _split_cells(line: str) -> list[str]:
     return out
 
 
+def _parse_value_token(token: str, typ: str) -> Any:
+    """Parse a declaration value written by :func:`_token_value`."""
+    from urllib.parse import unquote
+
+    return _parse(unquote(token), typ)
+
+
 def _parse_cell(token: str, typ: str) -> Any:
-    """Parse one *quoted* token from :func:`_split_cells` into its typed value."""
+    """Parse one *quoted* token into its typed value, without re-splitting it."""
     if typ == "str":
-        return None if token == '"~"' else split_row(token, DELIM)[0]
-    return _parse(split_row(token, DELIM)[0], typ)
+        # None is the quoted tilde; any other token is unquoted exactly once.
+        return None if token == '"~"' else _unquote_token(token)
+    return _parse(_unquote_token(token), typ)
+
+
+def _unquote_token(token: str) -> str:
+    """Inverse of :func:`escape` for a token that came from a single-cell context."""
+    return split_row(token, DELIM + NL)[0]
 
 
 def _parse(cell: str, typ: str) -> Any:
@@ -244,6 +257,15 @@ def _token(c: str) -> str:
     from urllib.parse import quote
 
     return quote(escape(c, " "), safe="~_.-")
+
+
+def _token_value(v: Any) -> str:
+    """One whitespace-free, '='-free, quote-free token for a declaration value."""
+    from urllib.parse import quote
+
+    # Raw text, percent-encoded: `_render` is for cells inside a row and would quote it twice.
+    text = "" if v is None else (repr(v) if isinstance(v, float) else str(v))
+    return quote(text, safe="~_.-")
 
 
 def _untoken(t: str) -> str:
@@ -427,7 +449,7 @@ class OffuV2Strict(_Typed):
             lines.append("cols " + DELIM.join(escape(c, DELIM) for c in kept))
         for c in active:
             base = (modal or {}).get(c) or _first_modal(rows, c, types[c])
-            lines.append(f"DEFAULT {escape(c, ' ')}={escape(base, ' ')}")
+            lines.append(f"DEFAULT {_token(c)}={_token_value(base)}")
         for c in active:
             spans = (runs or {}).get(c)
             if spans is None:
@@ -435,7 +457,7 @@ class OffuV2Strict(_Typed):
                 col_values = values[c] if values else [r[c] for r in rows]
                 spans = _runs([_render(v, types[c]) for v in col_values], base)
             if spans:
-                lines.append(f"X {escape(c, ' ')}: " + " ".join(spans))
+                lines.append(f"X {_token(c)}: " + " ".join(spans))
         # Columns defaulted but never overridden still need their DEFAULT line; a column with
         # no exceptions is the maximal win, and dropping it would force a per-row value.
         for i, r in enumerate(rows, start=1):
@@ -462,15 +484,15 @@ class OffuV2Strict(_Typed):
                     raise ValueError("'cols' names a column absent from the header")
             elif line.startswith("DEFAULT "):
                 c, _, val = line[8:].partition("=")
-                c = _unescape_token(c)
+                c = _untoken(c)
                 if c not in cols:
                     raise ValueError(f"DEFAULT names unknown column {c!r}")
                 if c in defaulted:
                     raise ValueError(f"duplicate DEFAULT for {c!r}")
-                defaulted[c] = _parse_cell(val, types[c])
+                defaulted[c] = _parse_value_token(val, types[c])
             elif line.startswith("X "):
                 c, _, rest = line[2:].partition(": ")
-                c = _unescape_token(c)
+                c = _untoken(c)
                 if c not in cols:
                     raise ValueError(f"exception for unknown column {c!r}")
                 if c in overrides:
@@ -492,7 +514,7 @@ class OffuV2Strict(_Typed):
                             f"overlapping exception rows for {c!r}: {sorted(overlap)[:3]}"
                         )
                     covered.update(range(lo, hi + 1))
-                    spans.append((lo, hi, _parse_cell(val, types[c])))
+                    spans.append((lo, hi, _parse_value_token(val, types[c])))
                 overrides[c] = spans
             elif line.startswith("R "):
                 body = line[2:]
@@ -558,7 +580,7 @@ def _runs(values: list[Any], base: str) -> list[str]:
         while j + 1 < len(values) and _render(values[j + 1], "str") == _render(values[i], "str"):
             j += 1
         start, end = i + 1, j + 1
-        val = escape(_render(values[i], "str"), " ")
+        val = _token_value(values[i])
         spans.append(f"{start}={val}" if start == end else f"{start}-{end}={val}")
         i = j + 1
     return spans
