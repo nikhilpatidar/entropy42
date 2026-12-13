@@ -172,5 +172,59 @@ def test_engine_parity_with_python():
     assert "0 failed" in result.stdout
 
 
+def test_token_parity_fixture_exists():
+    """The Python-generated token parity fixture must exist and be coherent."""
+    fixture = Path(__file__).parent.parent / "web" / "scripts" / "fixtures" / "token_parity.json"
+    assert fixture.exists(), (
+        "token parity fixture missing; run web/scripts/generate_token_parity_fixture.py"
+    )
+    data = json.loads(fixture.read_text(encoding="utf-8"))
+
+    assert data["meta"]["encoding"] == "cl100k_base"
+    # More than the 40 inputs the tokeniser was required to be checked against.
+    assert len(data["records"]) >= 40
+    for record in data["records"]:
+        assert {"name", "chars", "tokens", "text"} <= set(record), record["name"]
+        assert record["chars"] == len(record["text"]), record["name"]
+        assert isinstance(record["tokens"], int) and record["tokens"] >= 0, record["name"]
+
+
+def test_token_parity_with_python():
+    """The browser tokeniser must count exactly what Python's tiktoken counts.
+
+    Runs scripts/token_parity_check.cjs, which re-counts every fixture string with
+    js-tiktoken -- the module the web worker loads -- and requires the counts to be
+    identical. A count that cannot be produced is a failure, never an estimate.
+    """
+    web = Path(__file__).parent.parent / "web"
+    if shutil.which("node") is None:
+        pytest.skip("node is not available")
+
+    result = subprocess.run(
+        ["node", "scripts/token_parity_check.cjs"],
+        cwd=web,
+        capture_output=True,
+        text=True,
+        timeout=300,
+    )
+    assert result.returncode == 0, f"token parity harness failed:\n{result.stdout}\n{result.stderr}"
+    assert "0 failed" in result.stdout
+
+
+def test_no_estimate_in_token_panel():
+    """The token panel must never fall back to a character-count estimate.
+
+    The old placeholder divided the character count by four. Whatever the tokeniser
+    cannot produce is labelled unavailable instead, so the string must be gone.
+    """
+    src = Path(__file__).parent.parent / "web" / "src"
+    hits = [
+        str(p)
+        for p in src.rglob("*.ts*")
+        if "/4" in p.read_text(encoding="utf-8") and "token" in p.read_text(encoding="utf-8").lower()
+    ]
+    assert not hits, f"possible character-count token estimate in {hits}"
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

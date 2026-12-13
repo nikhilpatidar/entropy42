@@ -51,6 +51,7 @@ def free_port() -> int:
         s.bind(("127.0.0.1", 0))
         return s.getsockname()[1]
 
+
 VIEWPORTS = [
     ("mobile", 390, 844),
     ("tablet", 834, 1112),
@@ -201,12 +202,21 @@ class CDP:
         hidden textarea by hand leaves the editor deaf to key events, so the click is what
         makes typing work.
         """
+        # Pick a point on the text itself. Monaco paints its line-number and decoration
+        # margins inside .monaco-editor, and a click there scrolls without placing a caret,
+        # so the point has to hit-test against .view-lines rather than the editor box.
         box = self.evaluate(
             "(() => { const v = document.querySelector('.monaco-editor .view-lines');"
             " if (!v) throw new Error('no editor view');"
             " v.scrollIntoView({block: 'center', behavior: 'instant'});"
             " const r = v.getBoundingClientRect();"
-            " return { x: r.x + 12, y: r.y + 8 }; })()"
+            " const pts = [[r.x + 12, r.y + 8], [r.x + r.width / 2, r.y + r.height / 2],"
+            " [r.x + 12, r.y + 8 + 19], [r.x + r.width / 2, r.y + 40]];"
+            " for (const [x, y] of pts) {"
+            " if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) continue;"
+            " const hit = document.elementFromPoint(x, y);"
+            " if (hit && v.contains(hit)) return { x: x, y: y }; }"
+            " throw new Error('no clickable point on the editor text'); })()"
         )
         for kind in ("mousePressed", "mouseReleased"):
             self.send("Input.dispatchMouseEvent", {
