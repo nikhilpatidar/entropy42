@@ -85,3 +85,13 @@ At r = 1 row templates are cheapest on both models too (0.00317 / 0.00332 agains
   typed CSV 0.00768 cheapest, row_template 0.00986, group_defaults 0.00982, JSON 0.01063,
   OFFU V2 0.02454. The row-template advantage is therefore an input-price advantage that
   reverses once output tokens dominate.
+
+## Design note: the linear-walk quarter was replaced before any run
+
+The suite planned in `research/PROTOCOL_RESPONSE_POLICY.md` originally gave half its cases to
+the synthetic linear walk — the shape where typed CSV wins. That mix would have measured the
+candidates almost entirely on the one shape they cannot exploit. It was replaced with the
+E24-B 8/8/8 mix before any trial was collected, so `datasets/comprehension_cases.json` is 8
+linear-walk (delta), 8 sequential and 8 default-heavy cases, and the report files that mix
+as the one every number above was measured on. **No pilot run on the earlier mix exists**, and
+none is claimed.
