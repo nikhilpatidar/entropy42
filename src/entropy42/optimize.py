@@ -352,8 +352,12 @@ def compress(
     )
 
 
-def decompress(payload: str, *, format: str) -> Any:
+def decompress(payload: str, *, format: str | None = None) -> Any:
     """Decode a payload produced by :func:`compress` (or the CLI) back to its source.
+
+    ``format=None`` auto-detects from the payload's header, including the v0.1.0 grammars
+    (``@v2 ...`` and ``col:type`` typed CSV), so payloads written by older releases still
+    decode. With an explicit ``format`` the payload is decoded as that grammar.
 
     Experimental formats are accepted here: the format is named explicitly by the caller,
     and decoding an existing payload selects nothing on the caller's behalf.
@@ -365,6 +369,26 @@ def decompress(payload: str, *, format: str) -> Any:
     DecodeError
         If the payload is malformed for ``format`` and cannot be reconstructed.
     """
+    if format is None:
+        from entropy42.codecs import historical
+
+        detected = historical.detect_format(payload)
+        if detected in {"csv-v1", "offu_v2-v1"}:
+            try:
+                return historical.decode_historical(payload.rstrip("\n"))
+            except Exception as exc:
+                raise DecodeError(f"could not decode a v0.1.0 payload: {exc}") from exc
+        if detected == "csv-v2":
+            format = "csv"
+        elif detected == "offu_v2-v2":
+            format = "offu_v2"
+        elif detected == "json":
+            format = "json"
+        else:
+            raise FormatError(
+                "could not detect this payload's format from its header; pass format= explicitly"
+            )
+
     try:
         spec = get_spec(format)
     except ValueError as exc:

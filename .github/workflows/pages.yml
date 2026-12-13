@@ -4,8 +4,8 @@ on:
   push:
     branches: [master, main]
     paths:
-      - "site/**"
-      - "results/public/**"
+      - "web/**"
+      - "site/data/**"
       - "scripts/export_benchmark.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -30,20 +30,31 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
       - name: Regenerate benchmark data from the published artifacts
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev]"
           python scripts/export_benchmark.py
-      - name: Fail if the committed site data is stale
-        run: git diff --exit-code site/data/
-      - name: Build the wheel for the playground
+      - name: Fail if the committed data copies are stale
+        run: git diff --exit-code site/data/ web/public/data/ src/entropy42/data/
+      - name: Build the React application
         run: |
-          python -m pip install build
-          python -m build --wheel --outdir site/wheels
+          cd web
+          npm ci
+          npm run build
+      - name: Fail if web/dist is stale
+        run: git diff --exit-code web/dist/
+      - name: Publish web/dist as the site
+        run: |
+          touch web/dist/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: web/dist
       - id: deployment
         uses: actions/deploy-pages@v4

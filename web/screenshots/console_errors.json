@@ -3,16 +3,270 @@
  "pages_checked": 12,
  "screenshots": [
   "web/screenshots/mobile-home.png",
-  "web/screenshots/mobile-playground.png",
+  "screenshots/mobile-playground.png",
   "web/screenshots/mobile-benchmarks.png",
   "web/screenshots/mobile-docs.png",
   "web/screenshots/tablet-home.png",
-  "web/screenshots/tablet-playground.png",
+  "screenshots/tablet-playground.png",
   "web/screenshots/tablet-benchmarks.png",
   "web/screenshots/tablet-docs.png",
   "web/screenshots/desktop-home.png",
-  "web/screenshots/desktop-playground.png",
+  "screenshots/desktop-playground.png",
   "web/screenshots/desktop-benchmarks.png",
   "web/screenshots/desktop-docs.png"
+ ],
+ "interaction": [
+  {
+   "viewport": "mobile",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "mobile",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "mobile",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "mobile",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "mobile",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "mobile",
+   "check": "ratio",
+   "passed": true,
+   "detail": "ratio reads '1.018x'"
+  },
+  {
+   "viewport": "mobile",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": "Decoding this payload reproduces the input exactly, including value types."
+  },
+  {
+   "viewport": "mobile",
+   "check": "monaco-typing",
+   "passed": false,
+   "detail": "editor did not take the caret (focus is on 'underline-links')"
+  },
+  {
+   "viewport": "mobile",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "mobile",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "383 chars copied, payload=True answer=True"
+  },
+  {
+   "viewport": "mobile",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "mobile",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "mobile",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "mobile",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "tablet",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "tablet",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "tablet",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "tablet",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "tablet",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "tablet",
+   "check": "ratio",
+   "passed": true,
+   "detail": "ratio reads '1.018x'"
+  },
+  {
+   "viewport": "tablet",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": "Decoding this payload reproduces the input exactly, including value types."
+  },
+  {
+   "viewport": "tablet",
+   "check": "monaco-typing",
+   "passed": false,
+   "detail": "editor did not take the caret (focus is on 'underline-links')"
+  },
+  {
+   "viewport": "tablet",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "tablet",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "383 chars copied, payload=True answer=True"
+  },
+  {
+   "viewport": "tablet",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "tablet",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "tablet",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "tablet",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "desktop",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "desktop",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "desktop",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "desktop",
+   "check": "ratio",
+   "passed": true,
+   "detail": "ratio reads '1.018x'"
+  },
+  {
+   "viewport": "desktop",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": "Decoding this payload reproduces the input exactly, including value types."
+  },
+  {
+   "viewport": "desktop",
+   "check": "monaco-typing",
+   "passed": false,
+   "detail": "editor did not take the caret (focus is on 'underline-links')"
+  },
+  {
+   "viewport": "desktop",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "desktop",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "383 chars copied, payload=True answer=True"
+  },
+  {
+   "viewport": "desktop",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "desktop",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "desktop",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "desktop",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  }
  ]
 }

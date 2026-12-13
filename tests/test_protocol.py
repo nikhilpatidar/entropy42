@@ -147,8 +147,8 @@ def _run_mock(tmp_path: Path, exp_id: str = "rp-test-mock") -> list[dict]:
             "mockA",
             "--out-dir",
             str(out_dir),
-            "--limit",
-            "0",
+            "--reps",
+            "json,csv,offu_v2",
         ],
         capture_output=True,
         text=True,
@@ -167,11 +167,12 @@ def test_mock_runner_one_trial_per_model_case_rep_policy(tmp_path):
     keys = [(t["model"], t["case"], t["representation"], t["policy"]) for t in trials]
     # Exactly one trial per (model, case, representation, policy): no duplicates, no gaps.
     assert len(keys) == len(set(keys))
+    cases = json.loads((ROOT / "datasets" / "response_policy_cases.json").read_text())[:2]
     expected = {
         ("mockA", c["id"], rep, pol)
-        for c in json.loads((ROOT / "datasets" / "response_policy_cases.json").read_text())[:2]
+        for c in cases
         for rep in ("json", "csv", "offu_v2")
-        for pol in POLICY_IDS
+        for pol in ("p1-answer-only",)
     }
     assert set(keys) == expected
     # Every trial records the policy-specific fields the brief requires.

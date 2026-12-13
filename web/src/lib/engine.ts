@@ -1,6 +1,7 @@
 // Faithful TypeScript port of entropy42/codecs/tabular_v2.py
 // Supports TypedCSVv2 (csv) and OffuV2Strict (offu_v2) encode/decode.
 import { escape, splitRow } from './escape';
+import { parseJSONWithBigInt } from './bigintJson';
 
 const NL = '\n';
 const DELIM = '|';
@@ -18,6 +19,9 @@ export interface EncodeResult {
 function scalarType(v: unknown): string {
   if (v === null || v === undefined) return 'null';
   if (typeof v === 'boolean') return 'bool';
+  // BigInt arrives from the BigInt-preserving JSON reader for integers JavaScript cannot
+  // hold exactly; Python has no such split, an int is an int.
+  if (typeof v === 'bigint') return 'int';
   if (typeof v === 'number') return Number.isInteger(v) ? 'int' : 'float';
   if (typeof v === 'string') return 'str';
   throw new TypeError(`not a JSON scalar: ${typeof v}`);
@@ -41,10 +45,12 @@ function columnType(values: unknown[]): string {
 }
 
 // ---- Python repr() equivalent ----
-function pyRepr(v: number): string {
+function pyRepr(v: number | bigint): string {
+  if (typeof v === 'bigint') {
+    // Python renders an int as its exact decimal digits; BigInt.toString() does the same.
+    return v.toString();
+  }
   if (Number.isInteger(v)) {
-    // Python repr of an int is its decimal form; JS has no int/float split, and
-    // integers outside Number.MAX_SAFE_INTEGER are out of the fixture's scope.
     return v.toString();
   }
   // Python float repr: shortest round-trip digits, fixed notation unless the
@@ -81,10 +87,11 @@ function render(v: unknown, typ: string): string {
     if (t === 'str') return 's' + escape(String(v), DELIM);
     if (t === 'null') return '0~';
     if (t === 'bool') return v ? 't~' : 'f~';
-    return (t === 'int' ? 'i' : 'd') + '~' + pyRepr(v as number);
+    return (t === 'int' ? 'i' : 'd') + '~' + pyRepr(v as number | bigint);
   }
   if (v === null || v === undefined) return '';
   if (typeof v === 'boolean') return v ? 'true' : 'false';
+  if (typeof v === 'bigint') return v.toString();
   if (typeof v === 'number') return pyRepr(v);
   return escape(String(v), DELIM);
 }
@@ -131,6 +138,22 @@ function splitCells(line: string): string[] {
   return out;
 }
 
+const MAX_SAFE = BigInt(Number.MAX_SAFE_INTEGER);
+const MIN_SAFE = BigInt(Number.MIN_SAFE_INTEGER);
+
+/**
+ * Parse an integer cell the way Python's ``int()`` does: exactly, at any magnitude.
+ * Values JavaScript can hold exactly come back as numbers so the rest of the port keeps
+ * its ``number`` typing; anything larger becomes a BigInt rather than a rounded double.
+ */
+function parseIntCell(cell: string): number | bigint {
+  if (/^[+-]?[0-9]+$/.test(cell)) {
+    const n = BigInt(cell);
+    if (n > MAX_SAFE || n < MIN_SAFE) return n;
+  }
+  return parseInt(cell, 10);
+}
+
 // ---- _parse_cell / _parse ----
 function parseCell(token: string, typ: string): unknown {
   if (typ === 'str') {
@@ -150,7 +173,7 @@ function parse(cell: string, typ: string): unknown {
     if (tag === '0') return null;
     if (tag === 't') return true;
     if (tag === 'f') return false;
-    if (tag === 'i') return parseInt(body, 10);
+    if (tag === 'i') return parseIntCell(body);
     if (tag === 'd') return parseFloat(body);
     throw new Error(`unknown mixed type tag ${tag}`);
   }
@@ -167,7 +190,7 @@ function parse(cell: string, typ: string): unknown {
     if (cell === 'false') return false;
     throw new Error(`bad bool cell ${JSON.stringify(cell)}`);
   }
-  if (typ === 'int') return parseInt(cell, 10);
+  if (typ === 'int') return parseIntCell(cell);
   if (typ === 'float') return parseFloat(cell);
   throw new Error(`unknown column type ${JSON.stringify(typ)}`);
 }
@@ -177,6 +200,48 @@ function renderHeader(mark: string, doc: Record<string, unknown>[], types: Recor
   const cols = Object.keys(doc[0]);
   const parts = cols.map(c => `${percentEncode(escape(c, ' '))}=${types[c]}`);
   return mark + 'cls=' + parts.join(',');
+}
+
+function parseDeclarationValue(token: string, typ: string): unknown {
+  // Mirror Python: unquote, undo the cell escaping with the row splitter, then parse with the
+  // column type (a str column has no type tags; other columns must be re-rendered first).
+  const value = splitRow(decodeURIComponent(token), DELIM)[0];
+  if (typ === 'str') return value;
+  return parse(value, typ);
+}
+
+
+function declarationValue(v: unknown): string {
+  // One whitespace-free, '='-free declaration token: the *escaped* cell, percent-encoded.
+  // Escaping first is what makes the Python and TypeScript encoders byte-identical here.
+  const text =
+    v === null || v === undefined ? '' : typeof v === 'bigint' ? v.toString() : typeof v === 'number' ? numberText(v) : String(v);
+  return encodeURIComponent(escape(text, DELIM)).replace(
+    /[!'()*]/g,
+    c => '%' + c.charCodeAt(0).toString(16).toUpperCase(),
+  );
+}
+
+function numberText(v: number): string {
+  // Python's repr for floats that JS prints differently is handled by the row renderer;
+  // declaration values are mostly strings and integers, where String() matches repr().
+  return Number.isInteger(v) && Math.abs(v) < 1e21 ? String(v) : String(v);
+}
+
+function runSpans(values: unknown[], typ: string, base: string): string[] {
+  const spans: string[] = [];
+  let i = 0;
+  while (i < values.length) {
+    if (render(values[i], typ) === base) { i += 1; continue; }
+    let j = i;
+    while (j + 1 < values.length && render(values[j + 1], typ) === render(values[i], typ)) j += 1;
+    const start = i + 1;
+    const end = j + 1;
+    const val = declarationValue(values[i]);
+    spans.push(start === end ? `${start}=${val}` : `${start}-${end}=${val}`);
+    i = j + 1;
+  }
+  return spans;
 }
 
 function percentEncode(s: string): string {
@@ -339,27 +404,6 @@ function firstModalValue(values: unknown[], typ: string): string {
 // span value with the space delimiter. Reproduce that exactly: for cells that
 // need no escaping the double escape is an identity, but for quoted/backslash
 // cells it changes both the comparison and the emitted span.
-function computeRunsEncoded(encoded: string[], base: string): string[] {
-  const reEscape = (cell: string): string => escape(cell, DELIM);
-  const spans: string[] = [];
-  let i = 0;
-  while (i < encoded.length) {
-    if (reEscape(encoded[i]) === base) {
-      i += 1;
-      continue;
-    }
-    let j = i;
-    while (j + 1 < encoded.length && reEscape(encoded[j + 1]) === reEscape(encoded[i])) {
-      j += 1;
-    }
-    const start = i + 1;
-    const end = j + 1;
-    const val = escape(reEscape(encoded[i]), ' ');
-    spans.push(start === end ? `${start}=${val}` : `${start}-${end}=${val}`);
-    i = j + 1;
-  }
-  return spans;
-}
 
 function renderOffu(
   rows: Record<string, unknown>[],
@@ -367,7 +411,6 @@ function renderOffu(
   defaulted: Set<string>,
   encoded: Record<string, string[]>,
   modal: Record<string, string>,
-  runs: Record<string, string[]>,
 ): string {
   const cols = Object.keys(rows[0]);
   const active = cols.filter(c => defaulted.has(c));
@@ -377,12 +420,13 @@ function renderOffu(
     lines.push('cols ' + kept.map(c => escape(c, DELIM)).join(DELIM));
   }
   for (const c of active) {
-    const base = modal[c];
-    lines.push(`DEFAULT ${escape(c, ' ')}=${escape(base, ' ')}`);
+    lines.push(`DEFAULT ${escape(c, ' ')}=${declarationValue(modal[c])}`);
   }
   for (const c of active) {
-    const spans = runs[c];
-    if (spans && spans.length > 0) {
+    // Exception spans are rebuilt here from the typed values so each value is written as
+    // one percent-encoded declaration token, exactly as the Python encoder does.
+    const spans = runSpans(rows.map(r => r[c]), types[c], modal[c]);
+    if (spans.length > 0) {
       lines.push(`X ${escape(c, ' ')}: ` + spans.join(' '));
     }
   }
@@ -403,12 +447,10 @@ export function encodeOffuV2(doc: unknown, counter?: (s: string) => number): Enc
   for (const c of cols) modal[c] = firstModalValue(values[c], types[c]);
   const encoded: Record<string, string[]> = {};
   for (const c of cols) encoded[c] = values[c].map(v => render(v, types[c]));
-  const runData: Record<string, string[]> = {};
-  for (const c of cols) runData[c] = computeRunsEncoded(encoded[c], modal[c]);
 
   const cost = counter || ((s: string) => s.length);
   const defaulted = new Set<string>();
-  let best = renderOffu(rows, types, defaulted, encoded, modal, runData);
+  let best = renderOffu(rows, types, defaulted, encoded, modal);
   let bestCost = cost(best);
 
   const maxRounds = 12;
@@ -418,7 +460,7 @@ export function encodeOffuV2(doc: unknown, counter?: (s: string) => number): Enc
       if (defaulted.has(c)) continue;
       const candidate = new Set(defaulted);
       candidate.add(c);
-      const payload = renderOffu(rows, types, candidate, encoded, modal, runData);
+      const payload = renderOffu(rows, types, candidate, encoded, modal);
       const c2 = cost(payload);
       if (c2 < bestCost) {
         best = payload;
@@ -464,7 +506,7 @@ export function decodeOffuV2(payload: string): Record<string, unknown>[] {
       const val = rest.slice(eqIdx + 1);
       if (!cols.includes(c)) throw new Error(`DEFAULT names unknown column ${JSON.stringify(c)}`);
       if (c in defaulted) throw new Error(`duplicate DEFAULT for ${JSON.stringify(c)}`);
-      defaulted[c] = parseCell(val, types[c]);
+      defaulted[c] = parseDeclarationValue(val, types[c]);
     } else if (line.startsWith('X ')) {
       const rest = line.slice(2);
       const colonIdx = rest.indexOf(': ');
@@ -486,7 +528,7 @@ export function decodeOffuV2(payload: string): Record<string, unknown>[] {
           if (covered.has(idx)) throw new Error(`overlapping exception rows for ${JSON.stringify(c)}`);
           covered.add(idx);
         }
-        overrides.push({ col: c, lo, hi, value: parseCell(val, types[c]) });
+        overrides.push({ col: c, lo, hi, value: parseDeclarationValue(val, types[c]) });
       }
     } else if (line.startsWith('R ')) {
       const rest = line.slice(2);
@@ -538,7 +580,8 @@ export function decodeOffuV2(payload: string): Record<string, unknown>[] {
 // with repr() ("1e-05", "9999999999999998.0") while JSON.stringify uses its own
 // thresholds, and renders -0.0 as "-0.0" while JSON.stringify(-0) emits "0".
 // Serialize scalars Python-style so payloads match byte for byte.
-function pyJsonNumber(v: number): string {
+function pyJsonNumber(v: number | bigint): string {
+  if (typeof v === 'bigint') return v.toString();
   if (Object.is(v, -0)) return '-0.0';
   if (Number.isInteger(v)) return v.toString();
   return pyRepr(v);
@@ -547,6 +590,7 @@ function pyJsonNumber(v: number): string {
 function pyJson(value: unknown): string {
   if (value === null) return 'null';
   if (typeof value === 'boolean') return value ? 'true' : 'false';
+  if (typeof value === 'bigint') return value.toString();
   if (typeof value === 'number') return pyJsonNumber(value);
   if (typeof value === 'string') return JSON.stringify(value);
   if (Array.isArray(value)) return '[' + value.map(pyJson).join(',') + ']';
@@ -568,7 +612,9 @@ export function encodeMinifiedJSON(doc: unknown): EncodeResult {
 }
 
 export function decodeMinifiedJSON(payload: string): unknown {
-  return JSON.parse(payload);
+  // Not JSON.parse: that would round any integer above 2^53 and hand back a different
+  // number than the one that was encoded.
+  return parseJSONWithBigInt(payload);
 }
 
 // ---- is_flat_table ----
@@ -586,16 +632,36 @@ export function isFlatTable(doc: unknown): doc is Record<string, unknown>[] {
 }
 
 // ---- optimize (auto selector) ----
+
+// The prompt the research protocol puts a representation in. Ported from
+// entropy42/prompt.py so a token count reported here is the count that protocol measured.
+// Built by interpolation rather than by substituting into a template: a payload may
+// itself contain braces, and those must survive untouched.
+export function assemblePrompt(payload: string, legend: string, question: string): string {
+  const legendNote = legend ? `\nFormat explanation: ${legend}\n` : '';
+  return (
+    'You are given a dataset in a specific textual format.\n\n' +
+    '<data>\n' + payload + '\n</data>\n' +
+    legendNote + '\n' +
+    'Answer this question using only the data above.\n\n' +
+    'Question: ' + question + '\n\n' +
+    'Reply with reasoning (brief) and then a final line in exactly this form:\n' +
+    'ANSWER: <value>\n'
+  );
+}
+
 export interface OptimizeResult {
   format: string;
   payload: string;
   legend: string;
-  payload_tokens: number;
-  legend_tokens: number;
-  full_prompt_tokens: number;
-  input_tokens: number;
-  source_tokens: number;
-  ratio: number;
+  // Every token figure is null when it could not be measured -- a refusal, never a
+  // stand-in number. `measured` is true only when all of them are real cl100k counts.
+  payload_tokens: number | null;
+  legend_tokens: number | null;
+  full_prompt_tokens: number | null;
+  input_tokens: number | null;
+  source_tokens: number | null;
+  ratio: number | null;
   measured: boolean;
   selection: {
     strategy: string;
@@ -605,8 +671,8 @@ export interface OptimizeResult {
       format: string;
       available: boolean;
       exact_round_trip?: boolean;
-      payload_tokens?: number;
-      prompt_tokens?: number;
+      payload_tokens?: number | null;
+      prompt_tokens?: number | null;
       reason?: string;
     }>;
   };
@@ -619,6 +685,7 @@ export function strictEqual(a: unknown, b: unknown): boolean {
   if (a === null || b === null) return false;
   // Strict type check: booleans must not equal numbers
   if (typeof a !== typeof b) return false;
+  if (typeof a === 'bigint') return a === b;
   if (typeof a === 'number' && typeof b === 'number') {
     // -0 === 0 in JS but not in Python strict; treat as equal for practical purposes
     return a === b || (Object.is(a, -0) && Object.is(b, -0));
@@ -646,6 +713,26 @@ export function optimize(
 ): OptimizeResult {
   const fmt = options.format || 'auto';
   const counter = options.tokenizerCount || null;
+  // A count is only real if the tokenizer produced it; a refusal stays null.
+  let measuredAll = counter !== null;
+
+  const count = (text: string | null): number | null => {
+    if (!counter || text === null) return null;
+    const n = counter(text);
+    if (n === null) {
+      measuredAll = false;
+      return null;
+    }
+    return n;
+  };
+  // What a representation's prompt is: the assembled research prompt when a question was
+  // asked, otherwise the payload plus its legend.
+  const promptOf = (encoded: EncodeResult): string =>
+    options.question
+      ? assemblePrompt(encoded.payload, encoded.legend, options.question)
+      : encoded.legend
+        ? encoded.payload + '\n' + encoded.legend
+        : encoded.payload;
 
   if (fmt !== 'auto') {
     // Explicit format
@@ -668,28 +755,35 @@ export function optimize(
         throw new Error(`unknown format ${fmt}`);
     }
 
-    const sourceStr = JSON.stringify(data);
-    const sourceTokens = counter ? (counter(sourceStr) ?? 0) : 0;
-    const payloadTokens = counter ? (counter(encoded.payload) ?? 0) : 0;
-    const promptStr = options.question ? null : (encoded.legend ? encoded.payload + '\n' + encoded.legend : encoded.payload);
-    const inputTokens = counter ? (counter(promptStr!) ?? 0) : 0;
+    // The baseline every ratio is measured against is the minified JSON of the source,
+    // which is what the Python SDK counts (entropy42.optimize: source_tokens).
+    const sourceTokens = count(pyJson(data));
+    const payloadTokens = count(encoded.payload);
+    const legendTokens = encoded.legend ? count(encoded.legend) : 0;
+    const promptTokens = count(promptOf(encoded));
 
     return {
       format: fmt,
       payload: encoded.payload,
       legend: encoded.legend,
       payload_tokens: payloadTokens,
-      legend_tokens: encoded.legend && counter ? counter(encoded.legend) ?? 0 : 0,
-      full_prompt_tokens: inputTokens,
-      input_tokens: inputTokens,
+      legend_tokens: legendTokens,
+      full_prompt_tokens: promptTokens,
+      input_tokens: promptTokens,
       source_tokens: sourceTokens,
-      ratio: inputTokens ? sourceTokens / inputTokens : 0,
-      measured: !!counter,
+      ratio: promptTokens ? (sourceTokens ?? 0) / promptTokens : sourceTokens === null ? null : 0,
+      measured: measuredAll,
       selection: {
         strategy: 'explicit',
         winner: fmt,
         reason: `explicit format ${JSON.stringify(fmt)} requested`,
-        candidates: [{ format: fmt, available: true }],
+        candidates: [{
+          format: fmt,
+          available: true,
+          exact_round_trip: strictEqual(decoded, data),
+          payload_tokens: payloadTokens,
+          prompt_tokens: promptTokens,
+        }],
       },
       reconstructed: Array.isArray(decoded) ? decoded as Record<string, unknown>[] : null,
     };
@@ -701,12 +795,11 @@ export function optimize(
   }
 
   const rows = data as Record<string, unknown>[];
-  const sourceStr = JSON.stringify(rows);
-  const sourceTokens = counter ? counter(sourceStr) ?? 0 : 0;
+  const sourceTokens = count(encodeMinifiedJSON(rows).payload);
 
   const candidates: OptimizeResult['selection']['candidates'] = [];
   let bestName = '';
-  let bestTokens = Infinity;
+  let bestRank: number | null = null;
   let bestEncoded: EncodeResult | null = null;
 
   const formatsToTry: Array<{ name: string; encode: () => EncodeResult; decode: (p: string) => unknown }> = [
@@ -726,15 +819,14 @@ export function optimize(
         exact = false;
       }
 
-      const payloadTokens = counter ? counter(encoded.payload) ?? 0 : 0;
-      const promptStr = options.question
-        ? null
-        : (encoded.legend ? encoded.payload + '\n' + encoded.legend : encoded.payload);
-      const promptTokens = counter && promptStr ? counter(promptStr) ?? 0 : 0;
-      // Without a tokenizer the selector ranks by character cost (the same
-      // fallback the Python codec uses when no counter is configured); the UI
-      // reports token counts as unavailable rather than guessing.
-      const rankCost = counter && promptStr ? promptTokens : promptStr ? promptStr.length : 0;
+      const payloadTokens = count(encoded.payload);
+      const promptStr = promptOf(encoded);
+      const promptTokens = count(promptStr);
+      // With a real tokenizer the selector minimises prompt tokens, exactly as the Python
+      // SDK does. Without one it ranks by character cost -- the same fallback the Python
+      // codec uses when no counter is configured -- and reports the token figures as
+      // unavailable rather than guessing at them.
+      const rankCost = promptTokens ?? promptStr.length;
 
       candidates.push({
         format: f.name,
@@ -744,12 +836,10 @@ export function optimize(
         prompt_tokens: promptTokens,
       });
 
-      if (exact) {
-        if (rankCost < bestTokens) {
-          bestTokens = rankCost;
-          bestName = f.name;
-          bestEncoded = encoded;
-        }
+      if (exact && (bestRank === null || rankCost < bestRank)) {
+        bestRank = rankCost;
+        bestName = f.name;
+        bestEncoded = encoded;
       }
     } catch {
       candidates.push({
@@ -774,15 +864,20 @@ export function optimize(
     }
   })();
 
-  const payloadTokens = counter ? counter(bestEncoded.payload) ?? 0 : 0;
-  const promptStr = options.question
-    ? null
-    : (bestEncoded.legend ? bestEncoded.payload + '\n' + bestEncoded.legend : bestEncoded.payload);
-  const inputTokens = counter && promptStr ? counter(promptStr) ?? 0 : 0;
+  const payloadTokens = count(bestEncoded.payload);
+  const legendTokens = bestEncoded.legend ? count(bestEncoded.legend) : 0;
+  const inputTokens = count(promptOf(bestEncoded));
 
   const exactCandidates = candidates.filter(c => c.exact_round_trip);
-  const ranked = [...exactCandidates].sort((a, b) => (a.prompt_tokens || 0) - (b.prompt_tokens || 0));
-  let reason = `selected ${bestName}: lowest prompt tokens (${bestTokens}) among ${exactCandidates.length} exact-round-trip candidates`;
+  let reason: string;
+  if (bestRank !== null && inputTokens !== null) {
+    reason = `selected ${bestName}: lowest prompt tokens (${inputTokens}) among ${exactCandidates.length} exact-round-trip candidates`;
+  } else {
+    reason = `selected ${bestName}: lowest prompt cost among ${exactCandidates.length} exact-round-trip candidates (token counts unavailable)`;
+  }
+  const ranked = exactCandidates
+    .filter(c => c.prompt_tokens !== null && c.prompt_tokens !== undefined)
+    .sort((a, b) => (a.prompt_tokens as number) - (b.prompt_tokens as number));
   if (ranked.length > 1 && ranked[0].prompt_tokens === ranked[1].prompt_tokens) {
     reason += ' (tie broken by candidate order)';
   }
@@ -792,12 +887,12 @@ export function optimize(
     payload: bestEncoded.payload,
     legend: bestEncoded.legend,
     payload_tokens: payloadTokens,
-    legend_tokens: bestEncoded.legend && counter ? counter(bestEncoded.legend) ?? 0 : 0,
+    legend_tokens: legendTokens,
     full_prompt_tokens: inputTokens,
     input_tokens: inputTokens,
     source_tokens: sourceTokens,
-    ratio: inputTokens ? sourceTokens / inputTokens : 0,
-    measured: !!counter,
+    ratio: inputTokens ? (sourceTokens ?? 0) / inputTokens : sourceTokens === null ? null : 0,
+    measured: measuredAll,
     selection: {
       strategy: 'min-prompt-tokens-with-exact-round-trip',
       winner: bestName,

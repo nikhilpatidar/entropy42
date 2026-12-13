@@ -44,7 +44,8 @@ from entropy42.protocol import (
 from entropy42.tokenizers import get_counter
 
 # The representations every policy is applied to identically (registry strict variants).
-REPS = ("json", "csv", "offu_v2")
+REPS = ("json", "csv", "offu_v2", "toon", "row_template", "group_defaults")
+PROMPT_STYLE = "rp-v1"
 
 
 def _stored_encode(case: dict, rep: str) -> EncodeResult:
@@ -69,9 +70,15 @@ def _trial_record(
     does not depend on the historical single-question path.
     """
     from entropy42.evaluators.scoring import score
-    from entropy42.protocol import render
 
-    prompt = render(policy, enc.payload, enc.legend, case["question"])
+    if policy == "historical":
+        from entropy42.prompt import assemble_prompt
+
+        prompt = assemble_prompt(enc.payload, enc.legend, case["question"])
+    else:
+        from entropy42.protocol import render
+
+        prompt = render(policy, enc.payload, enc.legend, case["question"])
     prompt_tokens = counter.count(prompt)
     t0 = time.perf_counter()
     base = {
@@ -86,6 +93,7 @@ def _trial_record(
         "expected": case["answer"],
         "kind": case["kind"],
         "category": f"{case['family']}|{case['kind']}",
+        "train_family": rep in ("row_template", "group_defaults"),
     }
     try:
         resp = client.complete(prompt, max_tokens=max_tokens)
@@ -136,9 +144,11 @@ def main() -> int:
     ap.add_argument("--cases", default=str(ROOT / "datasets" / "response_policy_cases.json"))
     ap.add_argument("--budget", default="configs/prepaid_research.json")
     ap.add_argument("--models", default="deepseek-v4.1-flash-1017,Anthropic")
-    ap.add_argument("--policies", default=",".join(POLICY_IDS))
+    ap.add_argument("--policies", default="p1-answer-only")
     ap.add_argument("--reps", default=",".join(REPS))
-    ap.add_argument("--max-tokens", type=int, default=4096)
+    ap.add_argument("--prompt-style", default="response-policy", choices=["response-policy", "historical"],
+                    help="response-policy uses the rp-v1 templates; historical uses entropy42.prompt")
+    ap.add_argument("--max-tokens", type=int, default=8192)
     ap.add_argument("--seed", type=int, default=3141)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--exp-id", default="")

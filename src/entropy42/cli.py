@@ -103,11 +103,7 @@ def _cmd_decompress(args: argparse.Namespace) -> int:
             raise Entropy42Error(
                 "the header does not name a format: pass -f <format> to override it"
             )
-    if fmt is None:
-        raise Entropy42Error(
-            "no format given: pass -f <format> or use a file written by "
-            "`entropy42 compress` (which carries a # entropy42 header)"
-        )
+    # No format and no header: let the SDK detect it, including v0.1.0 payloads.
     decoded = decompress(raw, format=fmt)
     text = json.dumps(decoded, ensure_ascii=False, indent=2) + "\n"
     _write_output(args.output or "-", text)

@@ -10,6 +10,839 @@
  },
  "samples": [
   {
+   "name": "null_vs_string_null",
+   "data": [
+    {
+     "a": null
+    },
+    {
+     "a": "null"
+    },
+    {
+     "a": "x"
+    },
+    {
+     "a": "~"
+    },
+    {
+     "a": ""
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=a=str\na\n\"~\"\nnull\nx\n~\n\"\"",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=a=str\nR 1|\"~\"\nR 2|null\nR 3|x\nR 4|~\nR 5|\"\"",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"a\":null},{\"a\":\"null\"},{\"a\":\"x\"},{\"a\":\"~\"},{\"a\":\"\"}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "csv",
+    "payload": "@e42csv v=2 cls=a=str\na\n\"~\"\nnull\nx\n~\n\"\"",
+    "legend": "",
+    "payload_chars": 39,
+    "input_chars": 39,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 39,
+       "prompt_tokens": 39
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 56,
+       "prompt_tokens": 56
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 54,
+       "prompt_tokens": 54
+      }
+     ],
+     "winner": "csv",
+     "reason": "selected csv: lowest prompt tokens (39) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "mixed_column",
+   "data": [
+    {
+     "a": 1
+    },
+    {
+     "a": "x"
+    },
+    {
+     "a": null
+    },
+    {
+     "a": 2.5
+    },
+    {
+     "a": true
+    },
+    {
+     "a": "0~"
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=a=mixed\na\ni~1\nsx\n0~\nd~2.5\nt~\ns0~",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=a=mixed\nR 1|i~1\nR 2|sx\nR 3|0~\nR 4|d~2.5\nR 5|t~\nR 6|s0~",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"a\":1},{\"a\":\"x\"},{\"a\":null},{\"a\":2.5},{\"a\":true},{\"a\":\"0~\"}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "csv",
+    "payload": "@e42csv v=2 cls=a=mixed\na\ni~1\nsx\n0~\nd~2.5\nt~\ns0~",
+    "legend": "",
+    "payload_chars": 48,
+    "input_chars": 48,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 48,
+       "prompt_tokens": 48
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 69,
+       "prompt_tokens": 69
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 62,
+       "prompt_tokens": 62
+      }
+     ],
+     "winner": "csv",
+     "reason": "selected csv: lowest prompt tokens (48) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "delimiter_names",
+   "data": [
+    {
+     "a|b": 1,
+     "c,d": "x",
+     "e:f": true
+    },
+    {
+     "a|b": 2,
+     "c,d": "y",
+     "e:f": false
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=a%7Cb=int,c%2Cd=str,e%3Af=bool\n\"a|b\"|c,d|e:f\n1|x|true\n2|y|false",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=a%7Cb=int,c%2Cd=str,e%3Af=bool\nR 1|1|x|true\nR 2|2|y|false",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"a|b\":1,\"c,d\":\"x\",\"e:f\":true},{\"a|b\":2,\"c,d\":\"y\",\"e:f\":false}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "json",
+    "payload": "[{\"a|b\":1,\"c,d\":\"x\",\"e:f\":true},{\"a|b\":2,\"c,d\":\"y\",\"e:f\":false}]",
+    "legend": "",
+    "payload_chars": 64,
+    "input_chars": 64,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 79,
+       "prompt_tokens": 79
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 72,
+       "prompt_tokens": 72
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 64,
+       "prompt_tokens": 64
+      }
+     ],
+     "winner": "json",
+     "reason": "selected json: lowest prompt tokens (64) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "declaration_values",
+   "data": [
+    {
+     "id": 0,
+     "status": "a|b"
+    },
+    {
+     "id": 1,
+     "status": "a|b"
+    },
+    {
+     "id": 2,
+     "status": "a|b"
+    },
+    {
+     "id": 3,
+     "status": "a|b"
+    },
+    {
+     "id": 4,
+     "status": "a|b"
+    },
+    {
+     "id": 5,
+     "status": "ok"
+    },
+    {
+     "id": 6,
+     "status": "ok"
+    },
+    {
+     "id": 7,
+     "status": "ok"
+    },
+    {
+     "id": 8,
+     "status": "ok"
+    },
+    {
+     "id": 9,
+     "status": "ok"
+    },
+    {
+     "id": 10,
+     "status": "ok"
+    },
+    {
+     "id": 11,
+     "status": "ok"
+    },
+    {
+     "id": 12,
+     "status": "ok"
+    },
+    {
+     "id": 13,
+     "status": "ok"
+    },
+    {
+     "id": 14,
+     "status": "ok"
+    },
+    {
+     "id": 15,
+     "status": "ok"
+    },
+    {
+     "id": 16,
+     "status": "ok"
+    },
+    {
+     "id": 17,
+     "status": "ok"
+    },
+    {
+     "id": 18,
+     "status": "ok"
+    },
+    {
+     "id": 19,
+     "status": "ok"
+    },
+    {
+     "id": 20,
+     "status": "ok"
+    },
+    {
+     "id": 21,
+     "status": "ok"
+    },
+    {
+     "id": 22,
+     "status": "ok"
+    },
+    {
+     "id": 23,
+     "status": "ok"
+    },
+    {
+     "id": 24,
+     "status": "ok"
+    },
+    {
+     "id": 25,
+     "status": "ok"
+    },
+    {
+     "id": 26,
+     "status": "ok"
+    },
+    {
+     "id": 27,
+     "status": "ok"
+    },
+    {
+     "id": 28,
+     "status": "ok"
+    },
+    {
+     "id": 29,
+     "status": "ok"
+    },
+    {
+     "id": 30,
+     "status": "ok"
+    },
+    {
+     "id": 31,
+     "status": "ok"
+    },
+    {
+     "id": 32,
+     "status": "ok"
+    },
+    {
+     "id": 33,
+     "status": "ok"
+    },
+    {
+     "id": 34,
+     "status": "ok"
+    },
+    {
+     "id": 35,
+     "status": "ok"
+    },
+    {
+     "id": 36,
+     "status": "ok"
+    },
+    {
+     "id": 37,
+     "status": "ok"
+    },
+    {
+     "id": 38,
+     "status": "ok"
+    },
+    {
+     "id": 39,
+     "status": "ok"
+    },
+    {
+     "id": 40,
+     "status": "a|b"
+    },
+    {
+     "id": 41,
+     "status": "a|b"
+    },
+    {
+     "id": 42,
+     "status": "a|b"
+    },
+    {
+     "id": 43,
+     "status": "a|b"
+    },
+    {
+     "id": 44,
+     "status": "a|b"
+    },
+    {
+     "id": 45,
+     "status": "ok"
+    },
+    {
+     "id": 46,
+     "status": "ok"
+    },
+    {
+     "id": 47,
+     "status": "ok"
+    },
+    {
+     "id": 48,
+     "status": "ok"
+    },
+    {
+     "id": 49,
+     "status": "ok"
+    },
+    {
+     "id": 50,
+     "status": "ok"
+    },
+    {
+     "id": 51,
+     "status": "ok"
+    },
+    {
+     "id": 52,
+     "status": "ok"
+    },
+    {
+     "id": 53,
+     "status": "ok"
+    },
+    {
+     "id": 54,
+     "status": "ok"
+    },
+    {
+     "id": 55,
+     "status": "ok"
+    },
+    {
+     "id": 56,
+     "status": "ok"
+    },
+    {
+     "id": 57,
+     "status": "ok"
+    },
+    {
+     "id": 58,
+     "status": "ok"
+    },
+    {
+     "id": 59,
+     "status": "ok"
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=id=int,status=str\nid|status\n0|\"a|b\"\n1|\"a|b\"\n2|\"a|b\"\n3|\"a|b\"\n4|\"a|b\"\n5|ok\n6|ok\n7|ok\n8|ok\n9|ok\n10|ok\n11|ok\n12|ok\n13|ok\n14|ok\n15|ok\n16|ok\n17|ok\n18|ok\n19|ok\n20|ok\n21|ok\n22|ok\n23|ok\n24|ok\n25|ok\n26|ok\n27|ok\n28|ok\n29|ok\n30|ok\n31|ok\n32|ok\n33|ok\n34|ok\n35|ok\n36|ok\n37|ok\n38|ok\n39|ok\n40|\"a|b\"\n41|\"a|b\"\n42|\"a|b\"\n43|\"a|b\"\n44|\"a|b\"\n45|ok\n46|ok\n47|ok\n48|ok\n49|ok\n50|ok\n51|ok\n52|ok\n53|ok\n54|ok\n55|ok\n56|ok\n57|ok\n58|ok\n59|ok",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=id=int,status=str\ncols id\nDEFAULT status=ok\nX status: 1-5=%22a%7Cb%22 41-45=%22a%7Cb%22\nR 1|0\nR 2|1\nR 3|2\nR 4|3\nR 5|4\nR 6|5\nR 7|6\nR 8|7\nR 9|8\nR 10|9\nR 11|10\nR 12|11\nR 13|12\nR 14|13\nR 15|14\nR 16|15\nR 17|16\nR 18|17\nR 19|18\nR 20|19\nR 21|20\nR 22|21\nR 23|22\nR 24|23\nR 25|24\nR 26|25\nR 27|26\nR 28|27\nR 29|28\nR 30|29\nR 31|30\nR 32|31\nR 33|32\nR 34|33\nR 35|34\nR 36|35\nR 37|36\nR 38|37\nR 39|38\nR 40|39\nR 41|40\nR 42|41\nR 43|42\nR 44|43\nR 45|44\nR 46|45\nR 47|46\nR 48|47\nR 49|48\nR 50|49\nR 51|50\nR 52|51\nR 53|52\nR 54|53\nR 55|54\nR 56|55\nR 57|56\nR 58|57\nR 59|58\nR 60|59",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"id\":0,\"status\":\"a|b\"},{\"id\":1,\"status\":\"a|b\"},{\"id\":2,\"status\":\"a|b\"},{\"id\":3,\"status\":\"a|b\"},{\"id\":4,\"status\":\"a|b\"},{\"id\":5,\"status\":\"ok\"},{\"id\":6,\"status\":\"ok\"},{\"id\":7,\"status\":\"ok\"},{\"id\":8,\"status\":\"ok\"},{\"id\":9,\"status\":\"ok\"},{\"id\":10,\"status\":\"ok\"},{\"id\":11,\"status\":\"ok\"},{\"id\":12,\"status\":\"ok\"},{\"id\":13,\"status\":\"ok\"},{\"id\":14,\"status\":\"ok\"},{\"id\":15,\"status\":\"ok\"},{\"id\":16,\"status\":\"ok\"},{\"id\":17,\"status\":\"ok\"},{\"id\":18,\"status\":\"ok\"},{\"id\":19,\"status\":\"ok\"},{\"id\":20,\"status\":\"ok\"},{\"id\":21,\"status\":\"ok\"},{\"id\":22,\"status\":\"ok\"},{\"id\":23,\"status\":\"ok\"},{\"id\":24,\"status\":\"ok\"},{\"id\":25,\"status\":\"ok\"},{\"id\":26,\"status\":\"ok\"},{\"id\":27,\"status\":\"ok\"},{\"id\":28,\"status\":\"ok\"},{\"id\":29,\"status\":\"ok\"},{\"id\":30,\"status\":\"ok\"},{\"id\":31,\"status\":\"ok\"},{\"id\":32,\"status\":\"ok\"},{\"id\":33,\"status\":\"ok\"},{\"id\":34,\"status\":\"ok\"},{\"id\":35,\"status\":\"ok\"},{\"id\":36,\"status\":\"ok\"},{\"id\":37,\"status\":\"ok\"},{\"id\":38,\"status\":\"ok\"},{\"id\":39,\"status\":\"ok\"},{\"id\":40,\"status\":\"a|b\"},{\"id\":41,\"status\":\"a|b\"},{\"id\":42,\"status\":\"a|b\"},{\"id\":43,\"status\":\"a|b\"},{\"id\":44,\"status\":\"a|b\"},{\"id\":45,\"status\":\"ok\"},{\"id\":46,\"status\":\"ok\"},{\"id\":47,\"status\":\"ok\"},{\"id\":48,\"status\":\"ok\"},{\"id\":49,\"status\":\"ok\"},{\"id\":50,\"status\":\"ok\"},{\"id\":51,\"status\":\"ok\"},{\"id\":52,\"status\":\"ok\"},{\"id\":53,\"status\":\"ok\"},{\"id\":54,\"status\":\"ok\"},{\"id\":55,\"status\":\"ok\"},{\"id\":56,\"status\":\"ok\"},{\"id\":57,\"status\":\"ok\"},{\"id\":58,\"status\":\"ok\"},{\"id\":59,\"status\":\"ok\"}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "csv",
+    "payload": "@e42csv v=2 cls=id=int,status=str\nid|status\n0|\"a|b\"\n1|\"a|b\"\n2|\"a|b\"\n3|\"a|b\"\n4|\"a|b\"\n5|ok\n6|ok\n7|ok\n8|ok\n9|ok\n10|ok\n11|ok\n12|ok\n13|ok\n14|ok\n15|ok\n16|ok\n17|ok\n18|ok\n19|ok\n20|ok\n21|ok\n22|ok\n23|ok\n24|ok\n25|ok\n26|ok\n27|ok\n28|ok\n29|ok\n30|ok\n31|ok\n32|ok\n33|ok\n34|ok\n35|ok\n36|ok\n37|ok\n38|ok\n39|ok\n40|\"a|b\"\n41|\"a|b\"\n42|\"a|b\"\n43|\"a|b\"\n44|\"a|b\"\n45|ok\n46|ok\n47|ok\n48|ok\n49|ok\n50|ok\n51|ok\n52|ok\n53|ok\n54|ok\n55|ok\n56|ok\n57|ok\n58|ok\n59|ok",
+    "legend": "",
+    "payload_chars": 423,
+    "input_chars": 423,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 423,
+       "prompt_tokens": 423
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 563,
+       "prompt_tokens": 563
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 1441,
+       "prompt_tokens": 1441
+      }
+     ],
+     "winner": "csv",
+     "reason": "selected csv: lowest prompt tokens (423) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "spaced_declaration",
+   "data": [
+    {
+     "id": 0,
+     "status": "a b"
+    },
+    {
+     "id": 1,
+     "status": "a b"
+    },
+    {
+     "id": 2,
+     "status": "a b"
+    },
+    {
+     "id": 3,
+     "status": "a b"
+    },
+    {
+     "id": 4,
+     "status": "a b"
+    },
+    {
+     "id": 5,
+     "status": "ok"
+    },
+    {
+     "id": 6,
+     "status": "ok"
+    },
+    {
+     "id": 7,
+     "status": "ok"
+    },
+    {
+     "id": 8,
+     "status": "ok"
+    },
+    {
+     "id": 9,
+     "status": "ok"
+    },
+    {
+     "id": 10,
+     "status": "ok"
+    },
+    {
+     "id": 11,
+     "status": "ok"
+    },
+    {
+     "id": 12,
+     "status": "ok"
+    },
+    {
+     "id": 13,
+     "status": "ok"
+    },
+    {
+     "id": 14,
+     "status": "ok"
+    },
+    {
+     "id": 15,
+     "status": "ok"
+    },
+    {
+     "id": 16,
+     "status": "ok"
+    },
+    {
+     "id": 17,
+     "status": "ok"
+    },
+    {
+     "id": 18,
+     "status": "ok"
+    },
+    {
+     "id": 19,
+     "status": "ok"
+    },
+    {
+     "id": 20,
+     "status": "ok"
+    },
+    {
+     "id": 21,
+     "status": "ok"
+    },
+    {
+     "id": 22,
+     "status": "ok"
+    },
+    {
+     "id": 23,
+     "status": "ok"
+    },
+    {
+     "id": 24,
+     "status": "ok"
+    },
+    {
+     "id": 25,
+     "status": "ok"
+    },
+    {
+     "id": 26,
+     "status": "ok"
+    },
+    {
+     "id": 27,
+     "status": "ok"
+    },
+    {
+     "id": 28,
+     "status": "ok"
+    },
+    {
+     "id": 29,
+     "status": "ok"
+    },
+    {
+     "id": 30,
+     "status": "ok"
+    },
+    {
+     "id": 31,
+     "status": "ok"
+    },
+    {
+     "id": 32,
+     "status": "ok"
+    },
+    {
+     "id": 33,
+     "status": "ok"
+    },
+    {
+     "id": 34,
+     "status": "ok"
+    },
+    {
+     "id": 35,
+     "status": "ok"
+    },
+    {
+     "id": 36,
+     "status": "ok"
+    },
+    {
+     "id": 37,
+     "status": "ok"
+    },
+    {
+     "id": 38,
+     "status": "ok"
+    },
+    {
+     "id": 39,
+     "status": "ok"
+    },
+    {
+     "id": 40,
+     "status": "a b"
+    },
+    {
+     "id": 41,
+     "status": "a b"
+    },
+    {
+     "id": 42,
+     "status": "a b"
+    },
+    {
+     "id": 43,
+     "status": "a b"
+    },
+    {
+     "id": 44,
+     "status": "a b"
+    },
+    {
+     "id": 45,
+     "status": "ok"
+    },
+    {
+     "id": 46,
+     "status": "ok"
+    },
+    {
+     "id": 47,
+     "status": "ok"
+    },
+    {
+     "id": 48,
+     "status": "ok"
+    },
+    {
+     "id": 49,
+     "status": "ok"
+    },
+    {
+     "id": 50,
+     "status": "ok"
+    },
+    {
+     "id": 51,
+     "status": "ok"
+    },
+    {
+     "id": 52,
+     "status": "ok"
+    },
+    {
+     "id": 53,
+     "status": "ok"
+    },
+    {
+     "id": 54,
+     "status": "ok"
+    },
+    {
+     "id": 55,
+     "status": "ok"
+    },
+    {
+     "id": 56,
+     "status": "ok"
+    },
+    {
+     "id": 57,
+     "status": "ok"
+    },
+    {
+     "id": 58,
+     "status": "ok"
+    },
+    {
+     "id": 59,
+     "status": "ok"
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=id=int,status=str\nid|status\n0|a b\n1|a b\n2|a b\n3|a b\n4|a b\n5|ok\n6|ok\n7|ok\n8|ok\n9|ok\n10|ok\n11|ok\n12|ok\n13|ok\n14|ok\n15|ok\n16|ok\n17|ok\n18|ok\n19|ok\n20|ok\n21|ok\n22|ok\n23|ok\n24|ok\n25|ok\n26|ok\n27|ok\n28|ok\n29|ok\n30|ok\n31|ok\n32|ok\n33|ok\n34|ok\n35|ok\n36|ok\n37|ok\n38|ok\n39|ok\n40|a b\n41|a b\n42|a b\n43|a b\n44|a b\n45|ok\n46|ok\n47|ok\n48|ok\n49|ok\n50|ok\n51|ok\n52|ok\n53|ok\n54|ok\n55|ok\n56|ok\n57|ok\n58|ok\n59|ok",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=id=int,status=str\ncols id\nDEFAULT status=ok\nX status: 1-5=a%20b 41-45=a%20b\nR 1|0\nR 2|1\nR 3|2\nR 4|3\nR 5|4\nR 6|5\nR 7|6\nR 8|7\nR 9|8\nR 10|9\nR 11|10\nR 12|11\nR 13|12\nR 14|13\nR 15|14\nR 16|15\nR 17|16\nR 18|17\nR 19|18\nR 20|19\nR 21|20\nR 22|21\nR 23|22\nR 24|23\nR 25|24\nR 26|25\nR 27|26\nR 28|27\nR 29|28\nR 30|29\nR 31|30\nR 32|31\nR 33|32\nR 34|33\nR 35|34\nR 36|35\nR 37|36\nR 38|37\nR 39|38\nR 40|39\nR 41|40\nR 42|41\nR 43|42\nR 44|43\nR 45|44\nR 46|45\nR 47|46\nR 48|47\nR 49|48\nR 50|49\nR 51|50\nR 52|51\nR 53|52\nR 54|53\nR 55|54\nR 56|55\nR 57|56\nR 58|57\nR 59|58\nR 60|59",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"id\":0,\"status\":\"a b\"},{\"id\":1,\"status\":\"a b\"},{\"id\":2,\"status\":\"a b\"},{\"id\":3,\"status\":\"a b\"},{\"id\":4,\"status\":\"a b\"},{\"id\":5,\"status\":\"ok\"},{\"id\":6,\"status\":\"ok\"},{\"id\":7,\"status\":\"ok\"},{\"id\":8,\"status\":\"ok\"},{\"id\":9,\"status\":\"ok\"},{\"id\":10,\"status\":\"ok\"},{\"id\":11,\"status\":\"ok\"},{\"id\":12,\"status\":\"ok\"},{\"id\":13,\"status\":\"ok\"},{\"id\":14,\"status\":\"ok\"},{\"id\":15,\"status\":\"ok\"},{\"id\":16,\"status\":\"ok\"},{\"id\":17,\"status\":\"ok\"},{\"id\":18,\"status\":\"ok\"},{\"id\":19,\"status\":\"ok\"},{\"id\":20,\"status\":\"ok\"},{\"id\":21,\"status\":\"ok\"},{\"id\":22,\"status\":\"ok\"},{\"id\":23,\"status\":\"ok\"},{\"id\":24,\"status\":\"ok\"},{\"id\":25,\"status\":\"ok\"},{\"id\":26,\"status\":\"ok\"},{\"id\":27,\"status\":\"ok\"},{\"id\":28,\"status\":\"ok\"},{\"id\":29,\"status\":\"ok\"},{\"id\":30,\"status\":\"ok\"},{\"id\":31,\"status\":\"ok\"},{\"id\":32,\"status\":\"ok\"},{\"id\":33,\"status\":\"ok\"},{\"id\":34,\"status\":\"ok\"},{\"id\":35,\"status\":\"ok\"},{\"id\":36,\"status\":\"ok\"},{\"id\":37,\"status\":\"ok\"},{\"id\":38,\"status\":\"ok\"},{\"id\":39,\"status\":\"ok\"},{\"id\":40,\"status\":\"a b\"},{\"id\":41,\"status\":\"a b\"},{\"id\":42,\"status\":\"a b\"},{\"id\":43,\"status\":\"a b\"},{\"id\":44,\"status\":\"a b\"},{\"id\":45,\"status\":\"ok\"},{\"id\":46,\"status\":\"ok\"},{\"id\":47,\"status\":\"ok\"},{\"id\":48,\"status\":\"ok\"},{\"id\":49,\"status\":\"ok\"},{\"id\":50,\"status\":\"ok\"},{\"id\":51,\"status\":\"ok\"},{\"id\":52,\"status\":\"ok\"},{\"id\":53,\"status\":\"ok\"},{\"id\":54,\"status\":\"ok\"},{\"id\":55,\"status\":\"ok\"},{\"id\":56,\"status\":\"ok\"},{\"id\":57,\"status\":\"ok\"},{\"id\":58,\"status\":\"ok\"},{\"id\":59,\"status\":\"ok\"}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "csv",
+    "payload": "@e42csv v=2 cls=id=int,status=str\nid|status\n0|a b\n1|a b\n2|a b\n3|a b\n4|a b\n5|ok\n6|ok\n7|ok\n8|ok\n9|ok\n10|ok\n11|ok\n12|ok\n13|ok\n14|ok\n15|ok\n16|ok\n17|ok\n18|ok\n19|ok\n20|ok\n21|ok\n22|ok\n23|ok\n24|ok\n25|ok\n26|ok\n27|ok\n28|ok\n29|ok\n30|ok\n31|ok\n32|ok\n33|ok\n34|ok\n35|ok\n36|ok\n37|ok\n38|ok\n39|ok\n40|a b\n41|a b\n42|a b\n43|a b\n44|a b\n45|ok\n46|ok\n47|ok\n48|ok\n49|ok\n50|ok\n51|ok\n52|ok\n53|ok\n54|ok\n55|ok\n56|ok\n57|ok\n58|ok\n59|ok",
+    "legend": "",
+    "payload_chars": 403,
+    "input_chars": 403,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 403,
+       "prompt_tokens": 403
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 551,
+       "prompt_tokens": 551
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 1441,
+       "prompt_tokens": 1441
+      }
+     ],
+     "winner": "csv",
+     "reason": "selected csv: lowest prompt tokens (403) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
    "name": "basic",
    "data": [
     {
@@ -639,10 +1472,10 @@
      "round_trip_error": null
     },
     "offu_v2": {
-     "payload": "@e42v2 v=2 cls=plan=str,id=int\ncols id\nDEFAULT plan=premium_enterprise_annual\nX plan: 5=\"free tier\"\nR 1|0\nR 2|1\nR 3|2\nR 4|3\nR 5|4\nR 6|5\nR 7|6\nR 8|7\nR 9|8\nR 10|9",
+     "payload": "@e42v2 v=2 cls=plan=str,id=int\ncols id\nDEFAULT plan=premium_enterprise_annual\nX plan: 5=free%20tier\nR 1|0\nR 2|1\nR 3|2\nR 4|3\nR 5|4\nR 6|5\nR 7|6\nR 8|7\nR 9|8\nR 10|9",
      "legend": "",
-     "round_trip_ok": false,
-     "round_trip_error": "ValueError: unterminated quote"
+     "round_trip_ok": true,
+     "round_trip_error": null
     },
     "json": {
      "payload": "[{\"plan\":\"premium_enterprise_annual\",\"id\":0},{\"plan\":\"premium_enterprise_annual\",\"id\":1},{\"plan\":\"premium_enterprise_annual\",\"id\":2},{\"plan\":\"premium_enterprise_annual\",\"id\":3},{\"plan\":\"free tier\",\"id\":4},{\"plan\":\"premium_enterprise_annual\",\"id\":5},{\"plan\":\"premium_enterprise_annual\",\"id\":6},{\"plan\":\"premium_enterprise_annual\",\"id\":7},{\"plan\":\"premium_enterprise_annual\",\"id\":8},{\"plan\":\"premium_enterprise_annual\",\"id\":9}]",
@@ -652,11 +1485,11 @@
     }
    },
    "optimize": {
-    "format": "csv",
-    "payload": "@e42csv v=2 cls=plan=str,id=int\nplan|id\npremium_enterprise_annual|0\npremium_enterprise_annual|1\npremium_enterprise_annual|2\npremium_enterprise_annual|3\nfree tier|4\npremium_enterprise_annual|5\npremium_enterprise_annual|6\npremium_enterprise_annual|7\npremium_enterprise_annual|8\npremium_enterprise_annual|9",
+    "format": "offu_v2",
+    "payload": "@e42v2 v=2 cls=plan=str,id=int\ncols id\nDEFAULT plan=premium_enterprise_annual\nX plan: 5=free%20tier\nR 1|0\nR 2|1\nR 3|2\nR 4|3\nR 5|4\nR 6|5\nR 7|6\nR 8|7\nR 9|8\nR 10|9",
     "legend": "",
-    "payload_chars": 303,
-    "input_chars": 303,
+    "payload_chars": 160,
+    "input_chars": 160,
     "selection": {
      "strategy": "min-prompt-tokens-with-exact-round-trip",
      "question": null,
@@ -671,7 +1504,7 @@
       {
        "format": "offu_v2",
        "available": true,
-       "exact_round_trip": false,
+       "exact_round_trip": true,
        "payload_tokens": 160,
        "prompt_tokens": 160
       },
@@ -683,8 +1516,8 @@
        "prompt_tokens": 425
       }
      ],
-     "winner": "csv",
-     "reason": "selected csv: lowest prompt tokens (303) among 2 exact-round-trip candidates",
+     "winner": "offu_v2",
+     "reason": "selected offu_v2: lowest prompt tokens (160) among 3 exact-round-trip candidates",
      "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
     }
    }

@@ -58,6 +58,15 @@ def build_samples():
     def add(name, data):
         samples.append((name, data))
 
+    # Adversarial tables are the point of the fixture: a port that gets the easy tables right
+    # and the edge tables wrong would pass a parity check on the easy ones.
+    add("null_vs_string_null", [{"a": None}, {"a": "null"}, {"a": "x"}, {"a": "~"}, {"a": ""}])
+    add("mixed_column", [{"a": 1}, {"a": "x"}, {"a": None}, {"a": 2.5}, {"a": True}, {"a": "0~"}])
+    add("delimiter_names", [{"a|b": 1, "c,d": "x", "e:f": True}, {"a|b": 2, "c,d": "y", "e:f": False}])
+    add("declaration_values",
+        [{"id": i, "status": ("a|b" if i % 40 < 5 else "ok")} for i in range(60)])
+    add("spaced_declaration",
+        [{"id": i, "status": ("a b" if i % 40 < 5 else "ok")} for i in range(60)])
     add("basic", [
         {"id": 1, "name": "alice", "active": True},
         {"id": 2, "name": "bob", "active": False},

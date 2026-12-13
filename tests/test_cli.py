@@ -290,8 +290,8 @@ class TestErrors:
         assert "unknown format" in result.stderr
 
     def test_decompress_no_format_no_header(self):
-        # Payload without header and without -f.
+        # Payload without a recognisable header and without -f: refused with a clear message.
         result = run_cli("decompress", "-", stdin="some data")
         assert result.returncode == 2
         assert "error:" in result.stderr
-        assert "no format given" in result.stderr
+        assert "detect" in result.stderr
