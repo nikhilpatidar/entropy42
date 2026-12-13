@@ -1,40 +1,35 @@
 # Release work: file ownership
 
 Only the coordinator touches this file. Agents must not modify files outside their allocation
-and must not create files in another agent's directory.
+and must not create files in another agent's directory. Every agent runs tests with
+`.venv/bin/python -m pytest` and lints with `.venv/bin/python -m ruff check src tests`.
 
-## Shared foundation (final; do not modify)
-- `src/entropy42/prompt.py`, `src/entropy42/evaluators/comprehension.py` (imports the shared
-  prompt), `scripts/export_benchmark.py`, `site/data/benchmark.json`,
-  `site/data/families.json`.
+## Agent 3 — algorithms (candidates)
+- `src/entropy42/codecs/candidates.py` (new; registered separately from the public formats)
+- `scripts/bench_candidates.py` (offline round-trip + token benchmark)
+- `tests/test_candidates.py`
+- Do NOT edit `src/entropy42/registry.py` or `optimize.py`; propose registration to the coordinator.
 
-## SDK + CLI agent
-- `src/entropy42/optimize.py`, `src/entropy42/__init__.py` (only these exports may change),
-  `src/entropy42/registry.py`, `src/entropy42/cli.py`, `src/entropy42/errors.py`
-- `tests/test_sdk.py`, `tests/test_cli.py`
-- `pyproject.toml` (console-script entry and packaging only; coordinate the rest with the
-  coordinator)
+## Agent 4 — response-policy protocol
+- `research/PROTOCOL_RESPONSE_POLICY.md`
+- `src/entropy42/protocol/__init__.py`, `src/entropy42/protocol/prompts.py` (versioned templates)
+- `scripts/build_response_policy_suite.py`, `scripts/run_response_policy.py`,
+  `scripts/analyse_response_policy.py`
+- `tests/test_protocol.py`
+- Do NOT run live API calls unless the coordinator explicitly authorises; do not write to
+  `results/live/` without a coordinator-provided exp-id.
 
-## Website agent
-- `site/**` (everything except `site/data/benchmark.json` and `site/data/families.json`)
-- `tests/test_site_data.py`
-
-## Documentation agent
-- `README.md`, `docs/**` (except `docs/AUDIT.md`, `docs/SECURITY_AUDIT.md`),
-  `examples/**`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `CITATION.cff`
-  (CITATION without AI-assistant references), `.github/ISSUE_TEMPLATE/**`,
-  `.github/pull_request_template.md`
-
-## Audit agents
-- `docs/AUDIT.md` (research), `docs/SECURITY_AUDIT.md` (security/licensing)
+## Agent 5 — website
+- `web/**` (React/TS/Vite/Tailwind/Monaco app; `web/dist/` committed as the Pages artifact)
+- `web/public/data/*` is generated; read `site/data/benchmark.json`, never edit it
+- `tests/test_web_data.py`
+- Do NOT edit `src/` or `site/`.
 
 ## Coordinator only
-- `.github/workflows/**`, `LICENSE`, `.gitignore`, `OWNERS.md`, `results/` (sanitisation),
-  `.gitattributes`, release scripts, `entropy42.pub`/publishing.
+- `src/entropy42/optimize.py`, `registry.py`, `exact.py`, `codecs/tabular_v2.py`, `cli.py`
+- `scripts/export_benchmark.py`, `scripts/sanitize_artifacts.py`, `results/public/`
+- `README.md`, `docs/`, `.github/workflows/`, `.gitignore`, `LICENSE`, release scripts
+  and every push/deploy action.
 
-Rules for everyone:
-1. No AI-assistant attribution, co-author trailers or process notes anywhere.
-2. No absolute local paths or machine-specific directories in tracked files you write.
-3. No credentials, tokens or provider configuration.
-4. Do not run live API calls or experiment writers.
-5. Keep every new file ASCII-safe UTF-8 and targeted at Python 3.11+.
+Rules for everyone: no assistant attribution; no absolute local paths; no credentials; no
+live API calls; keep ASCII-safe UTF-8; Python target 3.11+, tests must stay green.
