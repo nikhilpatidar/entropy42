@@ -24,9 +24,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
-from entropy42.codecs.tabular_codecs import MinifiedJSON  # noqa: E402
-from entropy42.codecs.tabular_v2 import OffuV2Strict, TypedCSVv2  # noqa: E402
-from entropy42 import optimize as _optimize  # noqa: E402,F401  (loads the package)
+from entropy42 import optimize as _optimize  # noqa: F401  (loads the package)
+from entropy42.codecs.tabular_codecs import MinifiedJSON
+from entropy42.codecs.tabular_v2 import OffuV2Strict, TypedCSVv2
 
 # ``entropy42.optimize`` the attribute is the re-exported function; grab the module.
 opt_mod = sys.modules["entropy42.optimize"]

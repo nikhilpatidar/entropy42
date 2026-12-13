@@ -137,13 +137,8 @@ def test_dist_asset_urls_are_relative():
     assert 'src="./assets/' in html or "assets/" in html
 
 
-def test_engine_parity_with_python():
-    """The TypeScript engine must reproduce Python payloads byte for byte.
-
-    Compiles web/src/lib to CommonJS and runs scripts/parity_check.cjs, which
-    re-encodes every fixture sample with the TypeScript engine and compares
-    payloads, round-trip verdicts and auto-selection against the Python output.
-    """
+def _build_parity_modules():
+    """Compile web/src/lib to CommonJS so the Node harnesses can require it."""
     web = Path(__file__).parent.parent / "web"
     if shutil.which("node") is None:
         pytest.skip("node is not available")
@@ -160,6 +155,17 @@ def test_engine_parity_with_python():
     )
     build_dir = web / ".parity-build"
     (build_dir / "package.json").write_text('{"type":"commonjs"}', encoding="utf-8")
+    return web
+
+
+def test_engine_parity_with_python():
+    """The TypeScript engine must reproduce Python payloads byte for byte.
+
+    Compiles web/src/lib to CommonJS and runs scripts/parity_check.cjs, which
+    re-encodes every fixture sample with the TypeScript engine and compares
+    payloads, round-trip verdicts and auto-selection against the Python output.
+    """
+    web = _build_parity_modules()
 
     result = subprocess.run(
         ["node", "scripts/parity_check.cjs"],
@@ -169,6 +175,26 @@ def test_engine_parity_with_python():
         timeout=120,
     )
     assert result.returncode == 0, f"parity harness failed:\n{result.stdout}\n{result.stderr}"
+    assert "0 failed" in result.stdout
+
+
+def test_csv_parser_cases():
+    """The quote-aware CSV reader must handle the awkward shapes, not guess.
+
+    Runs scripts/csv_parser_check.cjs against the compiled parser: quoted fields
+    holding the delimiter, escaped quotes, embedded newlines, CRLF, empty fields,
+    a trailing newline, a byte-order mark, and ragged rows that must be reported.
+    """
+    web = _build_parity_modules()
+
+    result = subprocess.run(
+        ["node", "scripts/csv_parser_check.cjs"],
+        cwd=web,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert result.returncode == 0, f"csv harness failed:\n{result.stdout}\n{result.stderr}"
     assert "0 failed" in result.stdout
 
 

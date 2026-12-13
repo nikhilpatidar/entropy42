@@ -8,6 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+
 def check_build_exists():
     """Verify build output exists."""
     dist = Path("web/dist")

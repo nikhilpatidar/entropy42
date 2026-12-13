@@ -23,10 +23,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
-from entropy42.codecs.tabular_codecs import MinifiedJSON  # noqa: E402
-from entropy42.codecs.tabular_v2 import OffuV2Strict, TypedCSVv2  # noqa: E402
-from entropy42.prompt import assemble_prompt  # noqa: E402
-from entropy42.tokenizers import get_counter  # noqa: E402
+from entropy42.codecs.tabular_codecs import MinifiedJSON
+from entropy42.codecs.tabular_v2 import OffuV2Strict, TypedCSVv2
+from entropy42.prompt import assemble_prompt
+from entropy42.tokenizers import get_counter
 
 
 def payload_inputs() -> list[tuple[str, str]]:
