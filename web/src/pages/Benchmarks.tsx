@@ -13,6 +13,16 @@ interface BenchmarkData {
     title: string;
     note: string;
     store: string;
+    // Added by the exporter: what kind of evidence this experiment is, so a reader can tell a
+    // synthetic in-distribution run from an independent out-of-distribution one, and see which
+    // response policy was used and which codec grammar wrote the payloads.
+    design?: {
+      kind?: string;
+      policy?: string;
+      grammar?: string;
+      trained_arms?: string[];
+      evidenced?: string;
+    };
     n_trials: number;
     models: string[];
     conditions: string[];
@@ -236,6 +246,15 @@ export function BenchmarksPage() {
       <div className="mb-6 rounded-lg bg-zinc-900 border border-zinc-800 p-4">
         <h2 className="text-lg font-semibold text-zinc-100 mb-2">{experiment.title}</h2>
         <p className="text-sm text-zinc-400 mb-3">{experiment.note}</p>
+        {experiment.design && (
+          <div className="mb-3 flex flex-wrap gap-2 text-xs">
+            {Object.entries(experiment.design).map(([k, v]) => (
+              <span key={k} className="rounded border border-zinc-700 px-2 py-0.5 text-zinc-400">
+                <span className="text-zinc-500">{k}:</span> {Array.isArray(v) ? v.join(", ") : String(v)}
+              </span>
+            ))}
+          </div>
+        )}
         <div className="flex flex-wrap gap-4 text-xs text-zinc-500">
           <span>{experiment.n_trials} trials</span>
           <span>{conditions.length} conditions</span>

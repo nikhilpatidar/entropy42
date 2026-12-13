@@ -160,6 +160,39 @@ trailing spaces, `templates`/`DEFAULT`/`ROWS` look-alike strings as data), round
 - `scripts/bench_row_template_readable.py`: 32 fixtures, 0 refusals, 0 non-strict round-trips,
   measured with the real cl100k tokenizer.
 
+## Live comprehension test (answer-only, 192 trials)
+
+Run on the same 24 E25 cases with `p1-answer-only`, comparing JSON, typed CSV, the frozen
+`RowTemplate` and `ReadableRowTemplate` (`results/live/rp-rrt.trials.jsonl`, analysis
+`results/rp-rrt-analysis.json`).
+
+| model | representation | e2e | mean input | mean output | $/correct r=5 |
+|---|---|---|---|---|---|
+| deepseek | JSON | 24/24 | 6,967 | 74 | 0.00624 |
+| deepseek | typed CSV | 24/24 | 4,703 | 72 | 0.00407 |
+| deepseek | row_template (frozen) | 24/24 | 3,869 | **147** | **0.00375** |
+| deepseek | row_template_readable | **23/24** | 5,522 | **87** | 0.00541 |
+| qwen | JSON | 24/24 | 7,163 | 92 | 0.00649 |
+| qwen | typed CSV | 24/24 | 5,007 | 80 | 0.00407 |
+| qwen | row_template (frozen) | 23/24 | 4,064 | **128** | **0.00385** |
+| qwen | row_template_readable | 24/24 | 5,970 | **76** | 0.00514 |
+
+**The mechanism is confirmed.** Naming every field in every row — removing the two-hop code
+lookup — cut billed output tokens from 147 to 87 on deepseek and from 128 to 76 on qwen
+(below typed CSV's 72/80), with visible reasoning down from 235 to 147 and 168 to 111 chars.
+That is direct evidence that the frozen `RowTemplate`'s ~2x output overhead was the cost of the
+indirection, not of the question.
+
+**The trade is real and it is a loss.** The readable form repeats each templated field name in
+every row, so input tokens rise from 3,869 to 5,522 (deepseek) and from 4,064 to 5,970 (qwen);
+at r = 5 its cost per correct answer is 0.00541 (deepseek) and 0.00514 (qwen) — **above
+typed CSV (0.00407 both models) and above the frozen template**. It also answered 23/24 on
+deepseek and 24/24 on qwen, one case either way, which is ceiling noise. Reported honestly: the
+readable variant buys output tokens with input tokens and still loses on money at r = 5. At
+r = 50 it is cheaper than JSON and than the frozen template (0.00948/0.00858 readable against
+0.01037/0.00986 frozen, 0.00958/0.01063 JSON) but still dearer than typed CSV
+(0.00731/0.00768): the output saving matters only once output tokens dominate.
+
 ## Note on the live comprehension test
 
 This is a **new experimental variant**. The live comprehension test of the variant — measuring

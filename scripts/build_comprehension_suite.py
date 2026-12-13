@@ -33,12 +33,16 @@ from entropy42.exact import first_difference, strict_equal
 from entropy42.tokenizers import get_counter
 
 COUNTER = get_counter("cl100k")
+from entropy42.codecs.row_template_readable import ReadableRowTemplate  # noqa: E402
+
 BASE = {
     "json": MinifiedJSON(),
     "csv": TypedCSVv2(),
     "offu_v2": OffuV2Strict(COUNTER),
     "row_template": RowTemplate(COUNTER),
     "group_defaults": GroupDefaults(COUNTER),
+    # Variant tested for output-token overhead; added after the E25 run, tagged as trained.
+    "row_template_readable": ReadableRowTemplate(COUNTER),
 }
 
 
@@ -93,10 +97,10 @@ def main() -> int:
                 "payloads": pays,
             }
         )
-    out = ROOT / "datasets" / "comprehension_cases.json"
+    out = ROOT / "datasets" / "comprehension_cases_v2.json"
     out.write_text(json.dumps(cases, indent=1))
     h = hashlib.sha256(json.dumps(cases, sort_keys=True).encode()).hexdigest()[:12]
-    (ROOT / "datasets" / "comprehension_protocol_hash.txt").write_text(h + "\n")
+    (ROOT / "datasets" / "comprehension_protocol_hash_v2.txt").write_text(h + "\n")
     print(f"cases={len(cases)} hash={h} reps={sorted(cases[0]['payloads'])}")
     return 0
 
