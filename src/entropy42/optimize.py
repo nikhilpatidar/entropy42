@@ -57,6 +57,16 @@ class Result:
         count of the assembled research prompt; otherwise ``payload + "\\n" + legend``.
     payload_tokens:
         Token count of ``payload`` alone.
+    legend_tokens:
+        Token count of the legend alone (``0`` for every tabular codec; kept explicit so
+        callers never have to subtract).
+    full_prompt_tokens:
+        The complete model-ready prompt including its legend, whichever ``question`` was
+        supplied. This is the only count comparable across representations: the selector
+        minimises it.
+    measured:
+        ``False`` when the counts came from the conservative surrogate tokenizer rather
+        than a real encoding; a surrogate count must never be reported as measured.
     source_tokens:
         Token count of the minified JSON of the original data -- the fair baseline every
         ratio is measured against.
@@ -83,6 +93,9 @@ class Result:
     selection: dict[str, Any]
     experimental: bool
     tokenizer: str
+    legend_tokens: int = 0
+    full_prompt_tokens: int = 0
+    measured: bool = True
     question: str | None = field(default=None, compare=False)
 
     def to_dict(self) -> dict[str, Any]:
@@ -93,6 +106,9 @@ class Result:
             "legend": self.legend,
             "input_tokens": self.input_tokens,
             "payload_tokens": self.payload_tokens,
+            "legend_tokens": self.legend_tokens,
+            "full_prompt_tokens": self.full_prompt_tokens,
+            "measured": self.measured,
             "source_tokens": self.source_tokens,
             "ratio": self.ratio,
             "selection": self.selection,
@@ -109,9 +125,32 @@ def _resolve_counter(tokenizer: str) -> TokenCounter:
     try:
         return get_counter(tokenizer)
     except Exception as exc:
+        import os
+
+        if os.environ.get("ENTROPY42_ALLOW_SURROGATE") == "1":
+            # Explicit opt-in (browser sandbox): the counts are labelled surrogate.
+            from entropy42.tokenizers import surrogate_counter
+
+            return surrogate_counter(tokenizer)
         raise UnsupportedInputError(
-            f"tokenizer {tokenizer!r} is not available (tiktoken could not load it): {exc}"
+            f"tokenizer {tokenizer!r} is not available (tiktoken could not load it): {exc}. "
+            "Install it with `pip install 'entropy42[tokens]'`, or set "
+            "ENTROPY42_ALLOW_SURROGATE=1 to use the labelled character heuristic instead."
         ) from exc
+
+
+def _resolve_or_none(tokenizer: str) -> TokenCounter | None:
+    """The counter, or ``None`` when tiktoken and no surrogate opt-in is available."""
+    try:
+        return get_counter(tokenizer)
+    except Exception:
+        import os
+
+        if os.environ.get("ENTROPY42_ALLOW_SURROGATE") == "1":
+            from entropy42.tokenizers import surrogate_counter
+
+            return surrogate_counter(tokenizer)
+        return None
 
 
 def _validate_source(data: Any) -> Any:
@@ -272,7 +311,6 @@ def compress(
         If ``format`` is not an exposed format name, or is experimental and
         ``allow_experimental`` is false.
     """
-    counter = _resolve_counter(tokenizer)
     _validate_source(data)
 
     try:
@@ -290,8 +328,19 @@ def compress(
                 "accepts nested or non-tabular documents"
             )
 
-    encoded = _encode(spec, data, counter)
-    _require_round_trip(_make_codec(spec, counter), data, encoded, spec.name)
+    # Encode and verify *before* a tokenizer is needed: decoding an existing payload must
+    # not require a tokenizer, so an encode that cannot be priced still yields a valid,
+    # verified payload and an explicit "token counts unavailable" result.
+    codec = _make_codec(spec, None)
+    try:
+        encoded = codec.encode(data)
+    except ValueError as exc:
+        raise UnsupportedInputError(
+            f"format {spec.name!r} cannot encode this input: {exc}"
+        ) from exc
+    _require_round_trip(codec, data, encoded, spec.name)
+    counter = _resolve_or_none(tokenizer)
+    selection = _single_selection(spec, encoded, counter, question)
     return _build_result(
         spec=spec,
         data=data,
@@ -299,7 +348,7 @@ def compress(
         counter=counter,
         tokenizer=tokenizer,
         question=question,
-        selection=_single_selection(spec, encoded, counter, question),
+        selection=selection,
     )
 
 
@@ -324,7 +373,8 @@ def decompress(payload: str, *, format: str) -> Any:
     if not isinstance(payload, str):
         raise DecodeError(f"payload must be a string, got {type(payload).__name__}")
 
-    codec = _make_codec(spec, get_counter(DEFAULT_TOKENIZER))
+    # Decoding never needs a tokenizer: the codecs' decode paths take no counter.
+    codec = _make_codec(spec, None)
     try:
         return codec.decode(payload.rstrip("\n"))
     except Exception as exc:
@@ -525,20 +575,22 @@ def compare(
 def _single_selection(
     spec: FormatSpec,
     encoded: EncodeResult,
-    counter: TokenCounter,
+    counter: TokenCounter | None,
     question: str | None,
 ) -> dict[str, Any]:
+    if counter is None:
+        cells = {"format": spec.name, "available": True, "tokens": "unavailable"}
+    else:
+        cells = {
+            "format": spec.name,
+            "available": True,
+            "payload_tokens": counter.count(encoded.payload),
+            "prompt_tokens": _prompt_tokens(counter, encoded.payload, encoded.legend, question),
+        }
     return {
         "strategy": "explicit",
         "question": question,
-        "candidates": [
-            {
-                "format": spec.name,
-                "available": True,
-                "payload_tokens": counter.count(encoded.payload),
-                "prompt_tokens": _prompt_tokens(counter, encoded.payload, encoded.legend, question),
-            }
-        ],
+        "candidates": [cells],
         "winner": spec.name,
         "reason": f"explicit format {spec.name!r} requested",
     }
@@ -549,17 +601,25 @@ def _build_result(
     spec: FormatSpec,
     data: Any,
     encoded: EncodeResult,
-    counter: TokenCounter,
+    counter: TokenCounter | None,
     tokenizer: str,
     question: str | None,
     selection: dict[str, Any],
     source_tokens: int | None = None,
 ) -> Result:
-    payload_tokens = counter.count(encoded.payload)
-    input_tokens = _prompt_tokens(counter, encoded.payload, encoded.legend, question)
-    if source_tokens is None:
-        source_tokens = counter.count(MinifiedJSON().encode(data).payload)
-    ratio = source_tokens / input_tokens if input_tokens else 0.0
+    if counter is None:
+        payload_tokens = legend_tokens = input_tokens = 0
+        source_tokens = 0
+        ratio = 0.0
+        measured = False
+    else:
+        payload_tokens = counter.count(encoded.payload)
+        legend_tokens = counter.count(encoded.legend) if encoded.legend else 0
+        input_tokens = _prompt_tokens(counter, encoded.payload, encoded.legend, question)
+        if source_tokens is None:
+            source_tokens = counter.count(MinifiedJSON().encode(data).payload)
+        ratio = source_tokens / input_tokens if input_tokens else 0.0
+        measured = getattr(counter, "measured", True)
     return Result(
         format=spec.name,
         payload=encoded.payload,
@@ -571,5 +631,8 @@ def _build_result(
         selection=selection,
         experimental=spec.experimental,
         tokenizer=tokenizer,
+        legend_tokens=legend_tokens,
+        full_prompt_tokens=input_tokens,
+        measured=measured,
         question=question,
     )

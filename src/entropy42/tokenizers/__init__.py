@@ -29,6 +29,9 @@ class TiktokenCounter:
     family: str
     _enc: object
     measured: bool = True
+    # True only for the repository's conservative heuristic: such a counter must never be
+    # reported as a measured token count.
+    surrogate: bool = False
 
     def count(self, text: str) -> int:
         if not text:
@@ -70,6 +73,24 @@ def available_counter_aliases() -> list[str]:
         except Exception:
             continue
     return out
+
+
+class _ConservativeHeuristic:
+    """The documented surrogate: ~4 characters per token, flagged, never "measured".
+
+    Used only when ``ENTROPY42_ALLOW_SURROGATE=1`` is set and tiktoken cannot be imported
+    (e.g. a browser sandbox). Any result computed with it is marked ``measured=False`` and
+    ``surrogate=True`` so callers can refuse to present it as a token count.
+    """
+
+    def encode(self, text: str, disallowed_special: tuple = ()) -> list[int]:
+        return [0] * max(1, (len(text) + 3) // 4)
+
+
+def surrogate_counter(alias: str = "cl100k") -> TiktokenCounter:
+    return TiktokenCounter(
+        family=alias, _enc=_ConservativeHeuristic(), measured=False, surrogate=True
+    )
 
 
 def tokenizer_cache_dir() -> str | None:

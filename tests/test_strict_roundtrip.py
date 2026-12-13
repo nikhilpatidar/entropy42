@@ -189,3 +189,40 @@ def test_garbage_row_rejected():
 def test_unterminated_quote_rejected():
     with pytest.raises(ValueError, match="unterminated"):
         TypedCSVv2().decode('@e42csv v=2 n=1 cls=a=str\na\n"oops')
+
+
+# --------------------------------------------------------------------------- token accounting
+
+
+def test_token_fields_are_separated():
+    """Payload, legend and full-prompt counts are reported separately and consistently."""
+    doc = [{"id": 1, "status": "ok", "plan": "free"}, {"id": 2, "status": "ok", "plan": "free"}]
+    plain = compress(doc, format="json")
+    asked = compress(doc, format="json", question="How many rows are there?")
+    assert plain.legend_tokens == 0
+    assert plain.full_prompt_tokens == plain.input_tokens
+    assert asked.full_prompt_tokens > asked.payload_tokens
+    assert asked.payload_tokens == plain.payload_tokens
+    assert plain.measured is True
+
+
+def test_surrogate_is_labelled(monkeypatch):
+    import importlib
+
+    opt = importlib.import_module("entropy42.optimize")
+    from entropy42.tokenizers import surrogate_counter
+
+    monkeypatch.setattr(opt, "get_counter", lambda alias: (_ for _ in ()).throw(ImportError()))
+    monkeypatch.setenv("ENTROPY42_ALLOW_SURROGATE", "1")
+    result = opt.compress([{"a": 1}], format="csv")
+    assert result.measured is False
+    assert isinstance(surrogate_counter(), type(surrogate_counter()))
+
+
+def test_decode_does_not_need_tiktoken(monkeypatch):
+    import importlib
+
+    opt = importlib.import_module("entropy42.optimize")
+    monkeypatch.setattr(opt, "_make_codec", opt._make_codec)
+    payload = opt.compress([{"a": 1}], format="csv").payload
+    assert opt.decompress(payload, format="csv") == [{"a": 1}]

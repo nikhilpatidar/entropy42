@@ -381,18 +381,27 @@ class OffuV2Strict(_Typed):
         rows = self._check_table(doc)
         types = self._types(rows)
         cols = list(rows[0])
+        values = {c: [r[c] for r in rows] for c in cols}
+        # Column statistics are computed once; each round only re-renders with a new default
+        # set. The modal value of a column cannot change across rounds.
+        modal = {c: _first_modal_values(values[c], types[c]) for c in cols}
+        encoded = {c: [_render(v, types[c]) for v in values[c]] for c in cols}
+        runs = {c: _runs(encoded[c], modal[c]) for c in cols}
         defaulted: list[str] = []
-        # Greedily default columns whose modal value reduces the measured payload.
-        best = self._render(rows, types, defaulted)
+        best = self._render(rows, types, defaulted, values, modal, encoded, runs)
+        best_cost = self._cost(best)
         for _ in range(self.max_rounds):
             improved = False
             for c in cols:
                 if c in defaulted:
                     continue
                 candidate = [*defaulted, c]
-                payload = self._render(rows, types, sorted(candidate, key=cols.index))
-                if self._cost(payload) < self._cost(best):
-                    best, defaulted, improved = payload, candidate, True
+                payload = self._render(
+                    rows, types, sorted(candidate, key=cols.index), values, modal, encoded, runs
+                )
+                cost = self._cost(payload)
+                if cost < best_cost:
+                    best, best_cost, defaulted, improved = payload, cost, candidate, True
             if not improved:
                 break
         return EncodeResult(
@@ -401,7 +410,14 @@ class OffuV2Strict(_Typed):
         )
 
     def _render(
-        self, rows: list[dict[str, Any]], types: dict[str, str], defaulted: list[str]
+        self,
+        rows: list[dict[str, Any]],
+        types: dict[str, str],
+        defaulted: list[str],
+        values: dict[str, list[Any]] | None = None,
+        modal: dict[str, str] | None = None,
+        encoded: dict[str, list[str]] | None = None,
+        runs: dict[str, list[str]] | None = None,
     ) -> str:
         cols = list(rows[0])
         active = [c for c in cols if c in defaulted]
@@ -410,17 +426,22 @@ class OffuV2Strict(_Typed):
         if active:
             lines.append("cols " + DELIM.join(escape(c, DELIM) for c in kept))
         for c in active:
-            base = _first_modal(rows, c, types[c])
+            base = (modal or {}).get(c) or _first_modal(rows, c, types[c])
             lines.append(f"DEFAULT {escape(c, ' ')}={escape(base, ' ')}")
         for c in active:
-            base = _first_modal(rows, c, types[c])
-            spans = _runs([_render(r[c], types[c]) for r in rows], base)
+            spans = (runs or {}).get(c)
+            if spans is None:
+                base = (modal or {}).get(c) or _first_modal(rows, c, types[c])
+                col_values = values[c] if values else [r[c] for r in rows]
+                spans = _runs([_render(v, types[c]) for v in col_values], base)
             if spans:
                 lines.append(f"X {escape(c, ' ')}: " + " ".join(spans))
         # Columns defaulted but never overridden still need their DEFAULT line; a column with
         # no exceptions is the maximal win, and dropping it would force a per-row value.
         for i, r in enumerate(rows, start=1):
-            cells = DELIM.join(_render(r[c], types[c]) for c in kept)
+            cells = DELIM.join(
+                encoded[c][i - 1] if encoded else _render(r[c], types[c]) for c in kept
+            )
             lines.append(f"R {i}|{cells}" if kept else f"R {i}")
         return NL.join(lines)
 
@@ -488,6 +509,12 @@ class OffuV2Strict(_Typed):
             for r in rows:
                 r.setdefault(c, defaulted[c])
         return rows
+
+
+def _first_modal_values(values: list[Any], typ: str) -> str:
+    from collections import Counter
+
+    return Counter(_render(v, typ) for v in values).most_common(1)[0][0]
 
 
 def _first_modal(rows: list[dict[str, Any]], c: str, typ: str) -> Any:
