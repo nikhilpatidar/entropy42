@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import math
 import statistics
 import sys
 from pathlib import Path
@@ -112,9 +113,15 @@ def cost(r: dict, r_out: float) -> float:
     inp = r.get("input_tokens") or 0
     out = r.get("output_tokens") or 0
     cached = min(r.get("cached_input_tokens") or 0, inp)
-    # Round the per-trial cost so repeated sums are exactly reproducible (float addition is
-    # order-dependent otherwise, and the site data must regenerate byte-identically).
-    return round(((inp - cached) * 1.0 + cached * 0.1 + out * r_out) / 1e6, 9)
+    # Summation order is not stable across CPython versions (3.12 changed float ``sum``), so
+    # the aggregate uses ``math.fsum`` and rounds once; the site data must regenerate
+    # byte-identically under every supported interpreter.
+    return ((inp - cached) * 1.0 + cached * 0.1 + out * r_out) / 1e6
+
+
+def total_cost(rows: list[dict], r_out: float) -> float:
+    """Order-independent total cost of ``rows`` (exact summation, rounded once)."""
+    return round(math.fsum(cost(r, r_out) for r in rows), 9)
 
 
 def boot_ci(values: list[float], seed: int = 4242, n_boot: int = 1500) -> list[float] | None:
@@ -168,7 +175,7 @@ def summarise(recs: list[dict], models: list[str]) -> dict:
                     r["latency_ms"] for r in sub if r.get("latency_ms")), 1)
                     if any(r.get("latency_ms") for r in sub) else None),
                 "cost_per_correct": {
-                    str(x): (round(sum(cost(r, x) for r in sub) / succ, 6) if succ else None)
+                    str(x): (round(total_cost(sub, x) / succ, 6) if succ else None)
                     for x in RATIOS
                 },
                 # Same cost with provider-usage-carrying trials only in the numerator, still
@@ -176,8 +183,7 @@ def summarise(recs: list[dict], models: list[str]) -> dict:
                 # responses were billed without captured usage), so this column is a lower
                 # bound on the true bill, not an upper one.
                 "cost_per_correct_with_usage_only": {
-                    str(x): (round(sum(cost(r, x) for r in with_usage) / succ, 6)
-                             if succ else None)
+                    str(x): (round(total_cost(with_usage, x) / succ, 6) if succ else None)
                     for x in RATIOS
                 },
             }

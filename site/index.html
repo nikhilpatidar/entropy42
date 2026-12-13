@@ -110,7 +110,7 @@ async function loadHeadlineStats() {
     for (const k of expKeys) {
       totalTrials += d.experiments[k].n_trials || 0;
     }
-    document.getElementById('stat-total-trials').textContent = fmtNum(totalTrials, 0);
+    document.getElementById('stat-total-trials').textContent = totalTrials.toLocaleString();
     document.getElementById('stat-experiments').textContent = expKeys.length;
     document.getElementById('stat-models').textContent = Object.keys(d.models || {}).length;
 

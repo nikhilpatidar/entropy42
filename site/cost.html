@@ -82,7 +82,7 @@
       <li><strong>Output is not guaranteed to shrink.</strong> E22 showed that delta encoding increased output tokens by 2-3x versus explicit values despite reducing input tokens. The measured output figures above come from specific tasks; different questions will produce different output.</li>
       <li><strong>Cache coverage is provider-specific.</strong> The benchmarks were run without confirmed cache hits. If your provider charges full input price for all tokens (no cache), set cache coverage to 0%.</li>
       <li><strong>Missing usage records are excluded.</strong> Per-trial token counts are lower bounds on true consumption because some API calls returned no usage data. The actual bill may be slightly higher.</li>
-      <li><strong>The correct rate is your estimate.</strong> The E24-Selection selector achieved 100% end-to-end accuracy on its evaluation set (n=96 per condition per model), but this is a held-out benchmark result, not a guarantee on your data.</li>
+      <li><strong>The correct rate is your estimate.</strong> The E24-Selection selector reached 100% end-to-end accuracy on its evaluation cases (16 trials per condition per model), but that is a held-out benchmark result on synthetic tables, not a guarantee on your data.</li>
     </ul>
   </section>
 </main>
@@ -126,6 +126,7 @@ async function loadMeasured() {
     setLoading(measuredTableEl, 'Loading...');
     benchmarkData = await loadJSON('data/benchmark.json');
     renderMeasuredTable();
+    calculate();
   } catch (err) {
     showError(measuredTableEl, err.message);
   }
@@ -193,12 +194,12 @@ function calculate() {
   const conds = exp.conditions || ['csv', 'json', 'offu_v2', 'selector'];
 
   let html = '<table><thead><tr><th>Representation</th>'
-    + '<th class="num">Mean input tokens</th>'
-    + '<th class="num">Mean output tokens</th>'
-    + '<th class="num">Input cost/task</th>'
-    + '<th class="num">Output cost/task</th>'
-    + '<th class="num">Total cost/task</th>'
-    + `<th class="num">Total cost (${volume.toLocaleString()} tasks)</th>`
+    + '<th class="num">Mean input tokens <span class="status">(measured)</span></th>'
+    + '<th class="num">Mean output tokens <span class="status">(measured)</span></th>'
+    + '<th class="num">Input cost/task <span class="status">(estimated)</span></th>'
+    + '<th class="num">Output cost/task <span class="status">(estimated)</span></th>'
+    + '<th class="num">Total cost/task <span class="status">(estimated)</span></th>'
+    + `<th class="num">Total cost (${volume.toLocaleString()} tasks) <span class="status">(estimated)</span></th>`
     + '</tr></thead><tbody>';
 
   let bestCond = null, bestCost = Infinity;
@@ -248,7 +249,13 @@ function calculate() {
   comparisonTableEl.innerHTML = html;
 
   comparisonNoteEl.hidden = false;
-  comparisonNoteEl.innerHTML = `<strong>Note:</strong> Costs shown are in the price units you entered (e.g. if you entered prices in USD/M-tokens, results are USD). Output token figures are measured from E24-Selection held-out trials; your workload may differ. The selector representation is highlighted when it has the lowest input+output cost per task.`;
+  comparisonNoteEl.innerHTML =
+    '<strong>Measured versus estimated.</strong> The token columns are <em>measured</em>: they are ' +
+    'mean observed input and output tokens from the E24-Selection held-out trials, averaged across ' +
+    'both models. The cost columns are <em>estimated</em>: they price those measured token figures ' +
+    'at the rates you entered and scale them by your task volume. Only the correct rate is your ' +
+    'own assumption. Costs are in the units you entered (enter USD per million tokens for USD). ' +
+    'Your workload may consume different output tokens — see the limitations below.';
 }
 
 loadMeasured();

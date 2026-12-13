@@ -222,81 +222,139 @@ function renderCharts(rows) {
     return;
   }
 
-  // Group by experiment+model, show representations as groups
-  const groups = new Map();
+  // One chart set per experiment: representations on the x-axis, models as the series.
+  // Grouping by experiment keeps each chart readable — a single chart spanning every
+  // experiment and model at once collapses into unreadable hairlines.
+  const byExperiment = new Map();
   for (const r of rows) {
-    const key = r.expKey + ' / ' + r.model;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(r);
+    if (!byExperiment.has(r.expKey)) byExperiment.set(r.expKey, []);
+    byExperiment.get(r.expKey).push(r);
   }
 
-  // Chart definitions
-  const chartDefs = [
-    { id: 'chart-prompt-tokens', title: 'Mean prompt (input) tokens', field: 'mean_input_tokens', fmt: v => fmtNum(v, 0), label: 'Input tokens' },
-    { id: 'chart-output-tokens', title: 'Mean output tokens', field: 'mean_output_tokens', fmt: v => fmtNum(v, 1), label: 'Output tokens' },
-    { id: 'chart-e2e', title: 'End-to-end accuracy', field: 'e2e', fmt: v => fmtPct(v), label: 'E2E accuracy', ci: true },
-    { id: 'chart-latency', title: 'Mean latency (ms)', field: 'mean_latency_ms', fmt: v => fmtNum(v, 0), label: 'Latency (ms)' },
-  ];
+  const ratio = filterRatioEl.value;
 
-  for (const chartDef of chartDefs) {
-    const wrapper = document.createElement('div');
-    wrapper.className = 'chart-container';
-    wrapper.id = chartDef.id;
+  for (const [expKey, expRows] of byExperiment) {
+    const exp = benchmarkData.experiments[expKey];
+    const heading = document.createElement('h3');
+    heading.className = 'chart-section-title';
+    heading.textContent = expKey + ' — ' + (exp ? exp.title : '');
+    chartsContainer.appendChild(heading);
 
-    const titleEl = document.createElement('div');
-    titleEl.className = 'chart-title';
-    titleEl.textContent = chartDef.title;
-    wrapper.appendChild(titleEl);
+    if (exp && exp.note) {
+      const note = document.createElement('p');
+      note.className = 'field-hint';
+      note.style.marginBottom = '1rem';
+      note.textContent = exp.note;
+      chartsContainer.appendChild(note);
+    }
 
-    const chartDiv = document.createElement('div');
-    wrapper.appendChild(chartDiv);
-    chartsContainer.appendChild(wrapper);
+    const reps = [...new Set(expRows.map(r => r.cond))];
+    const models = [...new Set(expRows.map(r => r.model))];
 
-    // Build chart data
-    const groupKeys = Array.from(groups.keys());
-    const seriesNames = [];
-    const data = [];
-    const ciData = [];
+    const chartDefs = [
+      {
+        id: expKey + '-prompt-tokens',
+        title: 'Mean prompt (input) tokens',
+        field: 'mean_input_tokens',
+        fmt: v => fmtNum(v, 0),
+        label: 'Input tokens',
+      },
+      {
+        id: expKey + '-output-tokens',
+        title: 'Mean output tokens',
+        field: 'mean_output_tokens',
+        fmt: v => fmtNum(v, 1),
+        label: 'Output tokens',
+      },
+      {
+        id: expKey + '-e2e',
+        title: 'End-to-end accuracy (95% CI)',
+        field: 'e2e',
+        fmt: v => fmtPct(v),
+        label: 'E2E accuracy',
+        ci: true,
+      },
+      {
+        id: expKey + '-truncation',
+        title: 'Truncation rate',
+        field: 'truncations',
+        rate: true,
+        fmt: v => fmtPct(v),
+        label: 'Truncation rate',
+      },
+      {
+        id: expKey + '-latency',
+        title: 'Mean latency (ms)',
+        field: 'mean_latency_ms',
+        fmt: v => fmtNum(v, 0),
+        label: 'Latency (ms)',
+      },
+      {
+        id: expKey + '-cost',
+        title: 'Cost per correct answer at r=' + ratio,
+        field: 'cost_per_correct',
+        ratio: ratio,
+        fmt: v => v.toFixed(4),
+        label: 'Cost/correct',
+      },
+    ];
 
-    // For each experiment/model group, create one series
-    // We'll group by representation and show each experiment/model as a group
-    // Actually: groups = representations, series = experiment/model combos
-    // Let's restructure: for each representation, show all experiment/model combos
+    for (const chartDef of chartDefs) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'chart-container';
+      wrapper.id = chartDef.id;
 
-    const reps = [...new Set(rows.map(r => r.cond))];
-    const expModelKeys = [...new Set(rows.map(r => r.expKey + '/' + r.model))];
+      const titleEl = document.createElement('div');
+      titleEl.className = 'chart-title';
+      titleEl.textContent = chartDef.title;
+      wrapper.appendChild(titleEl);
 
-    const barData = reps.map(rep =>
-      expModelKeys.map(emk => {
-        const r = rows.find(x => x.cond === rep && (x.expKey + '/' + x.model) === emk);
-        return r ? r.cell[chartDef.field] : null;
-      })
-    );
+      const chartDiv = document.createElement('div');
+      wrapper.appendChild(chartDiv);
+      chartsContainer.appendChild(wrapper);
 
-    const barCI = chartDef.ci
-      ? reps.map(rep =>
-          expModelKeys.map(emk => {
-            const r = rows.find(x => x.cond === rep && (x.expKey + '/' + x.model) === emk);
-            return r && r.cell.e2e_ci ? r.cell.e2e_ci : null;
-          })
-        )
-      : null;
+      // data[repIndex][modelIndex]
+      const data = reps.map(rep =>
+        models.map(model => {
+          const r = expRows.find(x => x.cond === rep && x.model === model);
+          if (!r) return null;
+          const cell = r.cell;
+          if (chartDef.rate) {
+            // Truncation rate: truncations over the trials that cell ran.
+            const n = cell.n_trials || cell.n_cases || 0;
+            return n > 0 ? cell.truncations / n : null;
+          }
+          if (chartDef.ratio) {
+            const cpc = cell.cost_per_correct;
+            return cpc && cpc[chartDef.ratio] != null ? cpc[chartDef.ratio] : null;
+          }
+          return cell[chartDef.field] != null ? cell[chartDef.field] : null;
+        })
+      );
 
-    const chartOpts = {
-      title: chartDef.title,
-      desc: chartDef.title + ' by representation across experiment/model combinations.',
-      groups: reps,
-      series: expModelKeys,
-      data: barData,
-      yLabel: chartDef.label,
-      yFmt: chartDef.fmt,
-      ci: barCI,
-    };
+      const barCI = chartDef.ci
+        ? reps.map(rep =>
+            models.map(model => {
+              const r = expRows.find(x => x.cond === rep && x.model === model);
+              return r && r.cell.e2e_ci ? r.cell.e2e_ci : null;
+            })
+          )
+        : null;
 
-    try {
-      groupedBars(chartDiv, chartOpts);
-    } catch (e) {
-      chartDiv.innerHTML = `<p class="status">Chart rendering error: ${e.message}</p>`;
+      try {
+        groupedBars(chartDiv, {
+          title: chartDef.title,
+          desc: chartDef.title + ', by representation, for ' + expKey + '.',
+          groups: reps,
+          series: models,
+          data,
+          yLabel: chartDef.label,
+          yFmt: chartDef.fmt,
+          ci: barCI,
+        });
+      } catch (e) {
+        chartDiv.innerHTML = `<p class="status">Chart rendering error: ${e.message}</p>`;
+      }
     }
   }
 }

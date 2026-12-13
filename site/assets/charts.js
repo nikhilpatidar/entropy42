@@ -52,17 +52,20 @@ export function groupedBars(container, opts) {
   const W = container.clientWidth || 700;
   const PAD = { top: 20, right: 20, bottom: 60, left: 64 };
   const CHART_H = Math.max(180, Math.min(340, W * 0.45));
-  const H = CHART_H + PAD.top + PAD.bottom;
   const CW = W - PAD.left - PAD.right;
   const CH = CHART_H;
+  // Rotated category labels need more room beneath the axis.
+  const groupW0 = groups.length ? CW / groups.length : CW;
+  const rotate0 = groups.length > 6 || groupW0 < 64;
+  const H = CHART_H + PAD.top + (rotate0 ? 96 : PAD.bottom);
 
   // Compute scale
   let maxVal = 0;
-  data.forEach(row => row.forEach((v, si) => {
+  data.forEach((row, ri) => row.forEach((v, si) => {
     if (v === null || v === undefined) return;
     maxVal = Math.max(maxVal, v);
-    if (ci && ci[data.indexOf(row)] && ci[data.indexOf(row)][si]) {
-      maxVal = Math.max(maxVal, ci[data.indexOf(row)][si][1]);
+    if (ci && ci[ri] && ci[ri][si]) {
+      maxVal = Math.max(maxVal, ci[ri][si][1]);
     }
   }));
   if (maxVal === 0) maxVal = 1;
@@ -71,7 +74,11 @@ export function groupedBars(container, opts) {
   const nSeries = series.length;
   const groupW = CW / nGroups;
   const barPad = Math.max(2, groupW * 0.08);
-  const barW = (groupW - barPad * 2) / nSeries;
+  const barW = (nGroups * nSeries ? (groupW - barPad * 2) / nSeries : 0);
+  // A value label is only useful when it fits above its own bar.
+  const showValueLabels = nGroups === 0 || barW >= 26;
+  // Rotate the category labels once they get crowded.
+  const rotateLabels = nGroups > 6 || groupW < 64;
 
   const svg = svgEl('svg', {
     width: '100%', viewBox: `0 0 ${W} ${H}`,
@@ -162,24 +169,35 @@ export function groupedBars(container, opts) {
         }));
       }
 
-      // Value label
-      const vlbl = svgEl('text', {
-        x: barMidX(gi, si, x, barW), y: y - 3,
-        'text-anchor': 'middle', fill: LABEL_COLOR,
-        'font-size': '10', 'font-family': MONO,
-      });
-      vlbl.textContent = yFmt(v);
-      g.appendChild(vlbl);
+      // Value label, when the bar is wide enough for it to be legible. It sits above the
+      // CI whisker when there is one, so the error bar never crosses the text.
+      if (showValueLabels) {
+        let labelY = y - 3;
+        if (ci && ci[gi] && ci[gi][si]) {
+          labelY = Math.min(labelY, yScale(ci[gi][si][1]) - 4);
+        }
+        const vlbl = svgEl('text', {
+          x: barMidX(gi, si, x, barW), y: labelY,
+          'text-anchor': 'middle', fill: LABEL_COLOR,
+          'font-size': '10', 'font-family': MONO,
+        });
+        vlbl.textContent = yFmt(v);
+        g.appendChild(vlbl);
+      }
     });
 
     // X label
     const xlbl = svgEl('text', {
       x: groupX + (nSeries * barW) / 2,
       y: CH + 16,
-      'text-anchor': 'middle', fill: TEXT_COLOR,
+      'text-anchor': rotateLabels ? 'end' : 'middle',
+      fill: TEXT_COLOR,
       'font-size': '11', 'font-family': FONT,
     });
-    xlbl.textContent = groups[gi].length > 14 ? groups[gi].slice(0, 13) + '…' : groups[gi];
+    if (rotateLabels) {
+      xlbl.setAttribute('transform', `rotate(-35, ${groupX + (nSeries * barW) / 2}, ${CH + 16})`);
+    }
+    xlbl.textContent = groups[gi];
     g.appendChild(xlbl);
   });
 
