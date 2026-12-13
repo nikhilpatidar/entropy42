@@ -61,20 +61,20 @@
   {
    "viewport": "mobile",
    "check": "monaco-typing",
-   "passed": true,
-   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
-  },
-  {
-   "viewport": "mobile",
-   "check": "question-input",
-   "passed": true,
-   "detail": "the prompt token count did not move after a question was asked"
-  },
-  {
-   "viewport": "mobile",
-   "check": "copy-full-prompt",
    "passed": false,
-   "detail": "0 chars copied, payload=False answer=False"
+   "detail": "editor did not take the caret (focus is on 'underline-links')"
+  },
+  {
+   "viewport": "mobile",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "mobile",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "383 chars copied, payload=True answer=True"
   },
   {
    "viewport": "mobile",
@@ -145,8 +145,8 @@
   {
    "viewport": "tablet",
    "check": "monaco-typing",
-   "passed": true,
-   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+   "passed": false,
+   "detail": "editor did not take the caret (focus is on 'underline-links')"
   },
   {
    "viewport": "tablet",
@@ -158,7 +158,7 @@
    "viewport": "tablet",
    "check": "copy-full-prompt",
    "passed": true,
-   "detail": "304 chars copied, payload=False answer=True"
+   "detail": "383 chars copied, payload=True answer=True"
   },
   {
    "viewport": "tablet",
@@ -229,8 +229,8 @@
   {
    "viewport": "desktop",
    "check": "monaco-typing",
-   "passed": true,
-   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+   "passed": false,
+   "detail": "editor did not take the caret (focus is on 'underline-links')"
   },
   {
    "viewport": "desktop",
@@ -242,7 +242,7 @@
    "viewport": "desktop",
    "check": "copy-full-prompt",
    "passed": true,
-   "detail": "304 chars copied, payload=False answer=True"
+   "detail": "383 chars copied, payload=True answer=True"
   },
   {
    "viewport": "desktop",

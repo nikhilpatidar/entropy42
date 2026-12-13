@@ -160,25 +160,39 @@ class CDP:
     def click(self, selector):
         """A real mouse click, so buttons that need user activation work."""
         # Scroll it into view first: at 390px wide the buttons sit below the fold, and a
-        # click at an off-screen coordinate lands on nothing.
+        # click at an off-screen coordinate lands on nothing. The page asks for smooth
+        # scrolling, so the scroll is asked for instantly and the position is waited for --
+        # measuring mid-animation clicks a coordinate the button has already left.
         sel = json.dumps(selector)
         self.evaluate(
             f"(() => {{ const el = document.querySelector({sel});"
             f" if (!el) throw new Error('no element ' + {sel});"
-            f" el.scrollIntoView({{block: 'center'}}); return true; }})()"
+            f" el.scrollIntoView({{block: 'center', behavior: 'instant'}}); return true; }})()"
         )
-        time.sleep(0.2)
-        box = self.evaluate(
-            f"(() => {{ const el = document.querySelector({json.dumps(selector)});"
-            " if (!el) throw new Error('no element ' + " + json.dumps(selector) + ");"
-            " const r = el.getBoundingClientRect();"
-            " return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()"
-        )
+        box = self.wait_for_centre(sel)
         for kind in ("mousePressed", "mouseReleased"):
             self.send("Input.dispatchMouseEvent", {
                 "type": kind, "x": box["x"], "y": box["y"],
                 "button": "left", "clickCount": 1,
             })
+
+    def wait_for_centre(self, selector: str, timeout: float = 2.0) -> dict:
+        """The element's centre, once it has stopped moving."""
+        expr = (
+            f"(() => {{ const el = document.querySelector({selector});"
+            " if (!el) throw new Error('no element " + selector + "');"
+            " const r = el.getBoundingClientRect();"
+            " return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()"
+        )
+        deadline = time.time() + timeout
+        previous = None
+        while time.time() < deadline:
+            box = self.evaluate(expr)
+            if previous is not None and box == previous:
+                return box
+            previous = box
+            time.sleep(0.1)
+        return box
 
     def focus_monaco(self):
         """Click into the editor so Monaco's own input target has the caret.
@@ -187,11 +201,21 @@ class CDP:
         hidden textarea by hand leaves the editor deaf to key events, so the click is what
         makes typing work.
         """
+        # Pick a point that is really inside the editor: the top of the view can sit under a
+        # sticky header, and a click there lands on the header instead of the caret.
         box = self.evaluate(
             "(() => { const v = document.querySelector('.monaco-editor .view-lines');"
             " if (!v) throw new Error('no editor view');"
-            " const r = v.getBoundingClientRect();"
-            " return { x: r.x + 12, y: r.y + 8 }; })()"
+            " v.scrollIntoView({block: 'center', behavior: 'instant'});"
+            " const ed = document.querySelector('.monaco-editor');"
+            " const r = ed.getBoundingClientRect();"
+            " const pts = [[r.x + 12, r.y + 8], [r.x + r.width / 2, r.y + r.height / 2],"
+            " [r.x + 12, r.y + r.height - 8], [r.x + r.width / 2, r.y + r.height * 0.75]];"
+            " for (const [x, y] of pts) {"
+            " if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) continue;"
+            " const hit = document.elementFromPoint(x, y);"
+            " if (hit && ed.contains(hit)) return { x: x, y: y }; }"
+            " throw new Error('no clickable point inside the editor'); })()"
         )
         for kind in ("mousePressed", "mouseReleased"):
             self.send("Input.dispatchMouseEvent", {
@@ -442,8 +466,15 @@ def drive_playground(cdp, vp_name, base, report):
     # --- copy full prompt: payload, legend and question in one clipboard read ---
     try:
         cdp.click("[data-testid=\"copy-full-prompt\"]")
-        time.sleep(0.4)
-        clip = cdp.evaluate("navigator.clipboard.readText()", await_promise=True) or ""
+        # The write is asynchronous and refused outright while the document is not focused,
+        # so wait for the clipboard to hold the prompt rather than sampling it once.
+        clip = ""
+        deadline = time.time() + 3
+        while time.time() < deadline:
+            time.sleep(0.2)
+            clip = cdp.evaluate("navigator.clipboard.readText()", await_promise=True) or ""
+            if "How many users are active?" in clip:
+                break
         wanted = ("@e42csv" in clip or "ANSWER:" in clip) and "How many users are active?" in clip
         check("copy-full-prompt", wanted and len(clip) > 20,
               f"{len(clip)} chars copied, payload={'@e42csv' in clip} answer={'ANSWER:' in clip}")
