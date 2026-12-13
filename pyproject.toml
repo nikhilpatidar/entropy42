@@ -1,6 +1,6 @@
 [project]
 name = "entropy42"
-version = "0.2.0rc1"
+version = "0.2.0"
 description = "Lossless structured representations, measured on tokens, accuracy and cost"
 requires-python = ">=3.11"
 # Runtime: encoding and decoding only. Token counting needs tiktoken (an optional extra), so
