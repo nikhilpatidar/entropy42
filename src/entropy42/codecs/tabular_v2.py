@@ -189,10 +189,18 @@ def _split_cells(line: str) -> list[str]:
 
 
 def _parse_value_token(token: str, typ: str) -> Any:
-    """Parse a declaration value written by :func:`_token_value`."""
+    """Parse a declaration value written by :func:`_token_value`.
+
+    ``_token_value`` percent-encodes one *escaped* cell, so decoding is: unquote, then undo
+    the cell escaping with the same splitter rows use.
+    """
     from urllib.parse import unquote
 
-    return _parse(unquote(token), typ)
+    value = split_row(unquote(token), DELIM)[0]
+    if typ == "str":
+        # A str column has no type tags; the unquoted value is the whole value.
+        return value
+    return _parse(value, typ)
 
 
 def _parse_cell(token: str, typ: str) -> Any:
@@ -263,8 +271,9 @@ def _token_value(v: Any) -> str:
     """One whitespace-free, '='-free, quote-free token for a declaration value."""
     from urllib.parse import quote
 
-    # Raw text, percent-encoded: `_render` is for cells inside a row and would quote it twice.
-    text = "" if v is None else (repr(v) if isinstance(v, float) else str(v))
+    # The same escaping a row cell gets, then percent-encoded: the decoder unquotes and then
+    # parses with the column type, so the two stages compose.
+    text = escape("" if v is None else str(v), DELIM)
     return quote(text, safe="~_.-")
 
 
@@ -408,7 +417,7 @@ class OffuV2Strict(_Typed):
         # set. The modal value of a column cannot change across rounds.
         modal = {c: _first_modal_values(values[c], types[c]) for c in cols}
         encoded = {c: [_render(v, types[c]) for v in values[c]] for c in cols}
-        runs = {c: _runs(encoded[c], modal[c]) for c in cols}
+        runs = {c: _runs(encoded[c], modal[c], values[c], types[c]) for c in cols}
         defaulted: list[str] = []
         best = self._render(rows, types, defaulted, values, modal, encoded, runs)
         best_cost = self._cost(best)
@@ -455,7 +464,7 @@ class OffuV2Strict(_Typed):
             if spans is None:
                 base = (modal or {}).get(c) or _first_modal(rows, c, types[c])
                 col_values = values[c] if values else [r[c] for r in rows]
-                spans = _runs([_render(v, types[c]) for v in col_values], base)
+                spans = _runs([_render(v, types[c]) for v in col_values], base, col_values, types[c])
             if spans:
                 lines.append(f"X {_token(c)}: " + " ".join(spans))
         # Columns defaulted but never overridden still need their DEFAULT line; a column with
@@ -569,18 +578,26 @@ def _first_modal(rows: list[dict[str, Any]], c: str, typ: str) -> Any:
     return Counter(_render(r[c], typ) for r in rows).most_common(1)[0][0]
 
 
-def _runs(values: list[Any], base: str) -> list[str]:
+def _runs(encoded: list[str], base: str, raw: list[Any] | None = None,
+          typ: str = "str") -> list[str]:
+    """Runs of ``raw`` values that differ from the default, grouped by their encoded form.
+
+    ``encoded`` is the rendered column; ``raw`` supplies the unrendered value so a
+    declaration token escapes it exactly once.
+    """
     spans: list[str] = []
+    values = raw if raw is not None else encoded
     i = 0
     while i < len(values):
-        if _render(values[i], "str") == base:
+        if encoded[i] == base:
             i += 1
             continue
         j = i
-        while j + 1 < len(values) and _render(values[j + 1], "str") == _render(values[i], "str"):
+        while j + 1 < len(values) and encoded[j + 1] == encoded[i]:
             j += 1
         start, end = i + 1, j + 1
-        val = _token_value(values[i])
+        declared = _render(values[i], typ) if typ != "str" else values[i]
+        val = _token_value(declared)
         spans.append(f"{start}={val}" if start == end else f"{start}-{end}={val}")
         i = j + 1
     return spans

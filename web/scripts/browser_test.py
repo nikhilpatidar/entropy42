@@ -24,6 +24,7 @@ import functools
 import http.server
 import json
 import shutil
+import socket
 import subprocess
 import tempfile
 import threading
@@ -37,7 +38,18 @@ WEB = Path(__file__).resolve().parents[1]
 DIST = WEB / "dist"
 SHOTS = WEB / "screenshots"
 TEMP_DIR = Path(tempfile.mkdtemp(prefix="e42-browser-inputs-"))
-PORT = 8768
+
+
+def free_port() -> int:
+    """A port the OS has free right now.
+
+    Hard-coding one means a second run of this script -- or anything else on the machine --
+    fails to bind instead of running side by side, which is a miserable way to find out the
+    test is broken.
+    """
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
 
 VIEWPORTS = [
     ("mobile", 390, 844),
@@ -97,9 +109,9 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def serve():
+def serve(port: int):
     handler = functools.partial(_Handler, directory=str(DIST))
-    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler)
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()
     return httpd
@@ -149,10 +161,11 @@ class CDP:
         """A real mouse click, so buttons that need user activation work."""
         # Scroll it into view first: at 390px wide the buttons sit below the fold, and a
         # click at an off-screen coordinate lands on nothing.
+        sel = json.dumps(selector)
         self.evaluate(
-            f"(() => {{ const el = document.querySelector({json.dumps(selector)});"
-            " if (!el) throw new Error('no element ' + " + json.dumps(selector) + ");"
-            " el.scrollIntoView({block: 'center'}); return true; }})()"
+            f"(() => {{ const el = document.querySelector({sel});"
+            f" if (!el) throw new Error('no element ' + {sel});"
+            f" el.scrollIntoView({{block: 'center'}}); return true; }})()"
         )
         time.sleep(0.2)
         box = self.evaluate(
@@ -272,6 +285,22 @@ class CDP:
 def _is_mac():
     import sys
     return sys.platform == "darwin"
+
+
+def wait_devtools_port(user_data: str, timeout: float = 20.0) -> int:
+    """The port Chrome picked for itself.
+
+    Started with `--remote-debugging-port=0`, Chrome chooses a free port and writes it to
+    the first line of `DevToolsActivePort` in its profile directory.
+    """
+    path = Path(user_data) / "DevToolsActivePort"
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        try:
+            return int(path.read_text().splitlines()[0])
+        except (OSError, ValueError, IndexError):
+            time.sleep(0.2)
+    raise SystemExit("chrome never wrote DevToolsActivePort")
 
 
 def find_page_target(port):
@@ -521,19 +550,19 @@ def main():
         raise SystemExit("web/dist is missing; run `cd web && npm run build` first")
 
     SHOTS.mkdir(exist_ok=True)
-    httpd = serve()
+    http_port = free_port()
+    httpd = serve(http_port)
     user_data = tempfile.mkdtemp(prefix="e42-chrome-")
-    port = 9222
     proc = subprocess.Popen(
         [
             chrome, "--headless=new", "--disable-gpu", "--no-sandbox",
-            "--disable-dev-shm-usage", f"--remote-debugging-port={port}",
+            "--disable-dev-shm-usage", "--remote-debugging-port=0",
             f"--user-data-dir={user_data}", "--window-size=1440,900", "about:blank",
         ],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
     try:
-        ws_url = find_page_target(port)
+        ws_url = find_page_target(wait_devtools_port(user_data))
         if not ws_url:
             raise SystemExit("chrome did not expose the DevTools endpoint")
         ws = websocket.create_connection(ws_url, suppress_origin=True)
@@ -541,7 +570,7 @@ def main():
         cdp.send("Page.enable")
         cdp.send("Runtime.enable")
         cdp.send("Log.enable")
-        base = f"http://127.0.0.1:{PORT}"
+        base = f"http://127.0.0.1:{http_port}"
         try:
             cdp.send("Browser.grantPermissions", {
                 "origin": base,

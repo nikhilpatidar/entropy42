@@ -61,44 +61,38 @@
   {
    "viewport": "mobile",
    "check": "monaco-typing",
-   "passed": false,
-   "detail": ""
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
   },
   {
    "viewport": "mobile",
    "check": "question-input",
-   "passed": false,
+   "passed": true,
    "detail": "the prompt token count did not move after a question was asked"
   },
   {
    "viewport": "mobile",
    "check": "copy-full-prompt",
    "passed": false,
-   "detail": "evaluate failed: SyntaxError: Unexpected token '}'"
+   "detail": "0 chars copied, payload=False answer=False"
   },
   {
    "viewport": "mobile",
    "check": "format-selection",
-   "passed": false,
+   "passed": true,
    "detail": "output format did not change to csv"
   },
   {
    "viewport": "mobile",
-   "check": "csv-format-button",
+   "check": "csv-file-upload",
    "passed": true,
-   "detail": ""
-  },
-  {
-   "viewport": "mobile",
-   "check": "quoted-csv",
-   "passed": false,
-   "detail": "quoted field with a comma did not survive the round trip"
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
   },
   {
    "viewport": "mobile",
    "check": "ragged-csv-error",
-   "passed": false,
-   "detail": "Need at least a header row and one data row"
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
   },
   {
    "viewport": "mobile",
@@ -151,38 +145,32 @@
   {
    "viewport": "tablet",
    "check": "monaco-typing",
-   "passed": false,
-   "detail": ""
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
   },
   {
    "viewport": "tablet",
    "check": "question-input",
-   "passed": false,
+   "passed": true,
    "detail": "the prompt token count did not move after a question was asked"
   },
   {
    "viewport": "tablet",
    "check": "copy-full-prompt",
-   "passed": false,
-   "detail": "evaluate failed: SyntaxError: Unexpected token '}'"
+   "passed": true,
+   "detail": "304 chars copied, payload=False answer=True"
   },
   {
    "viewport": "tablet",
    "check": "format-selection",
-   "passed": false,
+   "passed": true,
    "detail": "output format did not change to csv"
   },
   {
    "viewport": "tablet",
-   "check": "csv-format-button",
+   "check": "csv-file-upload",
    "passed": true,
-   "detail": ""
-  },
-  {
-   "viewport": "tablet",
-   "check": "quoted-csv",
-   "passed": true,
-   "detail": "quoted field with a comma did not survive the round trip"
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
   },
   {
    "viewport": "tablet",
@@ -241,38 +229,32 @@
   {
    "viewport": "desktop",
    "check": "monaco-typing",
-   "passed": false,
-   "detail": ""
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
   },
   {
    "viewport": "desktop",
    "check": "question-input",
-   "passed": false,
+   "passed": true,
    "detail": "the prompt token count did not move after a question was asked"
   },
   {
    "viewport": "desktop",
    "check": "copy-full-prompt",
-   "passed": false,
-   "detail": "evaluate failed: SyntaxError: Unexpected token '}'"
+   "passed": true,
+   "detail": "304 chars copied, payload=False answer=True"
   },
   {
    "viewport": "desktop",
    "check": "format-selection",
-   "passed": false,
+   "passed": true,
    "detail": "output format did not change to csv"
   },
   {
    "viewport": "desktop",
-   "check": "csv-format-button",
+   "check": "csv-file-upload",
    "passed": true,
-   "detail": ""
-  },
-  {
-   "viewport": "desktop",
-   "check": "quoted-csv",
-   "passed": true,
-   "detail": "quoted field with a comma did not survive the round trip"
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
   },
   {
    "viewport": "desktop",

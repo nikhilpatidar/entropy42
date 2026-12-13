@@ -202,6 +202,48 @@ function renderHeader(mark: string, doc: Record<string, unknown>[], types: Recor
   return mark + 'cls=' + parts.join(',');
 }
 
+function parseDeclarationValue(token: string, typ: string): unknown {
+  // Mirror Python: unquote, undo the cell escaping with the row splitter, then parse with the
+  // column type (a str column has no type tags; other columns must be re-rendered first).
+  const value = splitRow(decodeURIComponent(token), DELIM)[0];
+  if (typ === 'str') return value;
+  return parse(value, typ);
+}
+
+
+function declarationValue(v: unknown): string {
+  // One whitespace-free, '='-free declaration token: the *escaped* cell, percent-encoded.
+  // Escaping first is what makes the Python and TypeScript encoders byte-identical here.
+  const text =
+    v === null || v === undefined ? '' : typeof v === 'bigint' ? v.toString() : typeof v === 'number' ? numberText(v) : String(v);
+  return encodeURIComponent(escape(text, DELIM)).replace(
+    /[!'()*]/g,
+    c => '%' + c.charCodeAt(0).toString(16).toUpperCase(),
+  );
+}
+
+function numberText(v: number): string {
+  // Python's repr for floats that JS prints differently is handled by the row renderer;
+  // declaration values are mostly strings and integers, where String() matches repr().
+  return Number.isInteger(v) && Math.abs(v) < 1e21 ? String(v) : String(v);
+}
+
+function runSpans(values: unknown[], typ: string, base: string): string[] {
+  const spans: string[] = [];
+  let i = 0;
+  while (i < values.length) {
+    if (render(values[i], typ) === base) { i += 1; continue; }
+    let j = i;
+    while (j + 1 < values.length && render(values[j + 1], typ) === render(values[i], typ)) j += 1;
+    const start = i + 1;
+    const end = j + 1;
+    const val = declarationValue(values[i]);
+    spans.push(start === end ? `${start}=${val}` : `${start}-${end}=${val}`);
+    i = j + 1;
+  }
+  return spans;
+}
+
 function percentEncode(s: string): string {
   // Match Python's urllib.parse.quote with safe="~_.-": letters, digits and
   // "_.-~" pass through; everything else becomes UTF-8 percent-encoding.
@@ -362,27 +404,6 @@ function firstModalValue(values: unknown[], typ: string): string {
 // span value with the space delimiter. Reproduce that exactly: for cells that
 // need no escaping the double escape is an identity, but for quoted/backslash
 // cells it changes both the comparison and the emitted span.
-function computeRunsEncoded(encoded: string[], base: string): string[] {
-  const reEscape = (cell: string): string => escape(cell, DELIM);
-  const spans: string[] = [];
-  let i = 0;
-  while (i < encoded.length) {
-    if (reEscape(encoded[i]) === base) {
-      i += 1;
-      continue;
-    }
-    let j = i;
-    while (j + 1 < encoded.length && reEscape(encoded[j + 1]) === reEscape(encoded[i])) {
-      j += 1;
-    }
-    const start = i + 1;
-    const end = j + 1;
-    const val = escape(reEscape(encoded[i]), ' ');
-    spans.push(start === end ? `${start}=${val}` : `${start}-${end}=${val}`);
-    i = j + 1;
-  }
-  return spans;
-}
 
 function renderOffu(
   rows: Record<string, unknown>[],
@@ -390,7 +411,6 @@ function renderOffu(
   defaulted: Set<string>,
   encoded: Record<string, string[]>,
   modal: Record<string, string>,
-  runs: Record<string, string[]>,
 ): string {
   const cols = Object.keys(rows[0]);
   const active = cols.filter(c => defaulted.has(c));
@@ -400,12 +420,13 @@ function renderOffu(
     lines.push('cols ' + kept.map(c => escape(c, DELIM)).join(DELIM));
   }
   for (const c of active) {
-    const base = modal[c];
-    lines.push(`DEFAULT ${escape(c, ' ')}=${escape(base, ' ')}`);
+    lines.push(`DEFAULT ${escape(c, ' ')}=${declarationValue(modal[c])}`);
   }
   for (const c of active) {
-    const spans = runs[c];
-    if (spans && spans.length > 0) {
+    // Exception spans are rebuilt here from the typed values so each value is written as
+    // one percent-encoded declaration token, exactly as the Python encoder does.
+    const spans = runSpans(rows.map(r => r[c]), types[c], modal[c]);
+    if (spans.length > 0) {
       lines.push(`X ${escape(c, ' ')}: ` + spans.join(' '));
     }
   }
@@ -426,12 +447,10 @@ export function encodeOffuV2(doc: unknown, counter?: (s: string) => number): Enc
   for (const c of cols) modal[c] = firstModalValue(values[c], types[c]);
   const encoded: Record<string, string[]> = {};
   for (const c of cols) encoded[c] = values[c].map(v => render(v, types[c]));
-  const runData: Record<string, string[]> = {};
-  for (const c of cols) runData[c] = computeRunsEncoded(encoded[c], modal[c]);
 
   const cost = counter || ((s: string) => s.length);
   const defaulted = new Set<string>();
-  let best = renderOffu(rows, types, defaulted, encoded, modal, runData);
+  let best = renderOffu(rows, types, defaulted, encoded, modal);
   let bestCost = cost(best);
 
   const maxRounds = 12;
@@ -441,7 +460,7 @@ export function encodeOffuV2(doc: unknown, counter?: (s: string) => number): Enc
       if (defaulted.has(c)) continue;
       const candidate = new Set(defaulted);
       candidate.add(c);
-      const payload = renderOffu(rows, types, candidate, encoded, modal, runData);
+      const payload = renderOffu(rows, types, candidate, encoded, modal);
       const c2 = cost(payload);
       if (c2 < bestCost) {
         best = payload;
@@ -487,7 +506,7 @@ export function decodeOffuV2(payload: string): Record<string, unknown>[] {
       const val = rest.slice(eqIdx + 1);
       if (!cols.includes(c)) throw new Error(`DEFAULT names unknown column ${JSON.stringify(c)}`);
       if (c in defaulted) throw new Error(`duplicate DEFAULT for ${JSON.stringify(c)}`);
-      defaulted[c] = parseCell(val, types[c]);
+      defaulted[c] = parseDeclarationValue(val, types[c]);
     } else if (line.startsWith('X ')) {
       const rest = line.slice(2);
       const colonIdx = rest.indexOf(': ');
@@ -509,7 +528,7 @@ export function decodeOffuV2(payload: string): Record<string, unknown>[] {
           if (covered.has(idx)) throw new Error(`overlapping exception rows for ${JSON.stringify(c)}`);
           covered.add(idx);
         }
-        overrides.push({ col: c, lo, hi, value: parseCell(val, types[c]) });
+        overrides.push({ col: c, lo, hi, value: parseDeclarationValue(val, types[c]) });
       }
     } else if (line.startsWith('R ')) {
       const rest = line.slice(2);
