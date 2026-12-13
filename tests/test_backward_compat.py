@@ -36,8 +36,8 @@ from entropy42.codecs.historical import (
     CSV_V2,
     JSON,
     MAX_ROWS,
-    OFFU_V2_V2,
     OFFU_V2_V1,
+    OFFU_V2_V2,
     UNKNOWN,
     HistoricalLimitError,
     NotHistoricalError,
@@ -46,6 +46,7 @@ from entropy42.codecs.historical import (
 )
 from entropy42.codecs.offu_v2 import OffuV2
 from entropy42.codecs.tabular_codecs import MinifiedJSON, TypedCSV
+from entropy42.errors import DecodeError
 from entropy42.exact import strict_equal
 
 # --------------------------------------------------------------------------- fixtures
@@ -249,6 +250,17 @@ def test_detector_classifies_grammar_v2():
         assert detect_format(payload) == expected, fmt
 
 
+def test_labelled_compact_table_is_recognised():
+    """``@name|col:type,...`` decodes: the label is joined with ``|``, columns stay comma."""
+    from entropy42.codecs.tabular_codecs import CompactTable
+
+    data = [{"id": 1, "s": "a|b"}, {"id": 2, "s": "c"}]
+    payload = CompactTable(label="users").encode(data).payload
+    assert payload.startswith("@users|")
+    assert detect_format(payload) == OFFU_V2_V1
+    assert strict_equal(decode_historical(payload), data)
+
+
 def test_detector_never_raises():
     """Detection routes a payload; the decoder produces the real failure."""
     for payload in ["", "   ", "\n\n", "garbage", "@unknown x=1", 42, None]:
@@ -262,7 +274,7 @@ def test_detection_does_not_validate_json():
     decoder, so a malformed document is still routed to the JSON path and fails there.
     """
     assert detect_format("{not json") == JSON
-    with pytest.raises(Exception):
+    with pytest.raises(DecodeError):
         entropy42.decompress("{not json", format="json")
 
 

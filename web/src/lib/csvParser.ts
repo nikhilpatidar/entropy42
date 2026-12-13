@@ -1,136 +1,174 @@
-// Quote-aware CSV/TSV parser that preserves large integers.
-// Does NOT split on commas naively; handles quoted fields with embedded delimiters,
-// newlines, and escaped quotes.
+// Quote-aware CSV/TSV reader.
+//
+// Fields are parsed by a state machine rather than by splitting on the delimiter, so a
+// quoted field may contain the delimiter, an escaped (""") quote, or a newline. Values are
+// typed by content: integers JavaScript can hold exactly become numbers, integers it cannot
+// become BigInt (never a rounded double), true/false become booleans, empty cells become
+// null. Anything ragged is reported, not skipped -- a silently dropped row is a wrong
+// answer, and the engine downstream would never know.
+
+export type CellValue = string | number | boolean | null | bigint;
 
 export interface ParseResult {
-  rows: Record<string, string | number | boolean | null>[];
+  rows: Record<string, CellValue>[];
   columns: string[];
   error: string | null;
 }
 
-export function parseDelimited(text: string, delimiter: string = ','): ParseResult {
-  const lines = splitLines(text);
-  if (lines.length < 2) {
-    return { rows: [], columns: [], error: 'Need at least a header row and one data row' };
-  }
-
-  const headerLine = lines[0];
-  const columns = parseRow(headerLine, delimiter);
-  if (columns.length === 0 || columns.some(c => c === '')) {
-    return { rows: [], columns: [], error: 'Invalid header: empty column names' };
-  }
-
-  const rows: Record<string, string | number | boolean | null>[] = [];
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line) continue; // skip empty lines
-    const cells = parseRow(line, delimiter);
-    if (cells.length !== columns.length) continue; // skip malformed rows
-    const row: Record<string, string | number | boolean | null> = {};
-    columns.forEach((col, j) => {
-      const raw = cells[j];
-      row[col] = inferType(raw);
-    });
-    rows.push(row);
-  }
-
-  return { rows, columns, error: rows.length === 0 ? 'No valid data rows parsed' : null };
+/** 1-based line number of the start of each parsed record, for error messages. */
+interface RawRecord {
+  cells: string[];
+  line: number;
 }
 
-function splitLines(text: string): string[] {
-  // Need to handle quoted fields that span multiple lines
-  const lines: string[] = [];
-  let current = '';
-  let inQuote = false;
-  let i = 0;
-  while (i < text.length) {
-    const ch = text[i];
-    if (ch === '"' && !inQuote) {
-      inQuote = true;
-      current += ch;
-    } else if (ch === '"' && inQuote) {
-      // Check for escaped quote
-      if (i + 1 < text.length && text[i + 1] === '"') {
-        current += '""';
-        i += 2;
-        continue;
-      }
-      inQuote = false;
-      current += ch;
-    } else if ((ch === '\n' || ch === '\r') && !inQuote) {
-      if (ch === '\r' && i + 1 < text.length && text[i + 1] === '\n') i++;
-      if (current.trim()) lines.push(current.trim());
-      current = '';
-    } else {
-      current += ch;
-    }
-    i++;
-  }
-  if (current.trim()) lines.push(current.trim());
-  return lines;
+interface ScanResult {
+  records: RawRecord[];
+  error: string | null;
 }
 
-function parseRow(line: string, delimiter: string): string[] {
-  const result: string[] = [];
+function scan(text: string, delimiter: string): ScanResult {
+  const records: RawRecord[] = [];
+  let cells: string[] = [];
+  let field = '';
+  let quoted = false;
+  let line = 1;
+  let lineStart = 1;
   let i = 0;
-  const n = line.length;
+  const n = text.length;
+
+  const endField = () => {
+    cells.push(field);
+    field = '';
+  };
+  const endRecord = () => {
+    endField();
+    records.push({ cells, line: lineStart });
+    cells = [];
+  };
 
   while (i < n) {
-    if (line[i] === '"') {
-      // Quoted field
-      i++; // skip opening quote
-      let field = '';
-      while (i < n) {
-        if (line[i] === '"') {
-          if (i + 1 < n && line[i + 1] === '"') {
-            field += '"';
-            i += 2;
-          } else {
-            i++; // skip closing quote
-            break;
-          }
-        } else {
-          field += line[i];
-          i++;
+    const ch = text[i];
+
+    if (quoted) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          field += '"';
+          i += 2;
+          continue;
         }
+        quoted = false;
+        i += 1;
+        // RFC 4180: nothing may follow a closing quote but the delimiter or a line break.
+        const next = text[i];
+        if (next !== undefined && next !== delimiter && next !== '\n' && next !== '\r') {
+          return {
+            records,
+            error: `line ${line}: unexpected ${JSON.stringify(next)} after a closing quote`,
+          };
+        }
+        continue;
       }
-      result.push(field);
-      // Skip delimiter after closing quote
-      if (i < n && line[i] === delimiter) i++;
-    } else {
-      // Unquoted field
-      let field = '';
-      while (i < n && line[i] !== delimiter) {
-        field += line[i];
-        i++;
-      }
-      result.push(field.trim());
-      if (i < n && line[i] === delimiter) i++;
+      if (ch === '\n') line += 1;
+      field += ch;
+      i += 1;
+      continue;
     }
+
+    if (ch === '"' && field === '') {
+      quoted = true;
+      i += 1;
+      continue;
+    }
+
+    if (ch === delimiter) {
+      endField();
+      i += 1;
+      continue;
+    }
+
+    if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i += 1;
+      endRecord();
+      line += 1;
+      lineStart = line;
+      i += 1;
+      continue;
+    }
+
+    field += ch;
+    i += 1;
   }
 
-  return result;
+  if (quoted) {
+    return { records, error: `line ${lineStart}: unterminated quoted field` };
+  }
+  // A trailing newline leaves nothing behind; anything else is a final record.
+  if (field !== '' || cells.length > 0) endRecord();
+
+  return { records, error: null };
 }
 
-function inferType(raw: string): string | number | boolean | null {
+function inferType(raw: string): CellValue {
   if (raw === '' || raw === 'null' || raw === 'None') return null;
   if (raw === 'true' || raw === 'True') return true;
   if (raw === 'false' || raw === 'False') return false;
 
-  // Check for large integers that exceed MAX_SAFE_INTEGER
-  if (/^-?\d+$/.test(raw)) {
+  // Integers: exact at any magnitude. JavaScript rounds anything past 2^53, so those stay
+  // BigInt and the engine round-trips them unchanged.
+  if (/^[+-]?[0-9]+$/.test(raw)) {
+    const n = BigInt(raw);
+    if (n > BigInt(Number.MAX_SAFE_INTEGER) || n < BigInt(Number.MIN_SAFE_INTEGER)) return n;
+    return Number(n);
+  }
+
+  if (/^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?$/.test(raw)) {
     const num = Number(raw);
-    if (Number.isSafeInteger(num)) return num;
-    // Large integer: store as string to preserve exact value
-    return raw;
+    if (Number.isFinite(num)) return num;
   }
 
-  // Floats
-  if (/^-?\d+\.?\d*([eE][+-]?\d+)?$/.test(raw) || /^-?\.\d+([eE][+-]?\d+)?$/.test(raw)) {
-    const num = parseFloat(raw);
-    if (isFinite(num)) return num;
-  }
-
-  // Default: string
   return raw;
+}
+
+export function parseDelimited(text: string, delimiter: string = ','): ParseResult {
+  // A UTF-8 byte-order mark would otherwise become part of the first column's name.
+  const body = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+  const { records, error } = scan(body, delimiter);
+  if (error) return { rows: [], columns: [], error };
+
+  // Blank lines carry no data; drop them before the header is chosen.
+  const kept = records.filter(r => !(r.cells.length === 1 && r.cells[0] === ''));
+  if (kept.length < 2) {
+    return { rows: [], columns: [], error: 'Need at least a header row and one data row' };
+  }
+
+  const columns = kept[0].cells.map(c => c.trim());
+  if (columns.some(c => c === '')) {
+    return { rows: [], columns: [], error: 'Invalid header: empty column names' };
+  }
+  const seen = new Set<string>();
+  for (const c of columns) {
+    if (seen.has(c)) {
+      return { rows: [], columns: [], error: `duplicate column name ${JSON.stringify(c)}` };
+    }
+    seen.add(c);
+  }
+
+  const rows: Record<string, CellValue>[] = [];
+  for (let k = 1; k < kept.length; k++) {
+    const rec = kept[k];
+    if (rec.cells.length !== columns.length) {
+      return {
+        rows: [],
+        columns: [],
+        error: `line ${rec.line}: row has ${rec.cells.length} fields, but the header has ${columns.length}`,
+      };
+    }
+    const row: Record<string, CellValue> = {};
+    columns.forEach((col, j) => {
+      row[col] = inferType(rec.cells[j].trim());
+    });
+    rows.push(row);
+  }
+
+  return { rows, columns, error: null };
 }

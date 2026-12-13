@@ -176,8 +176,9 @@ def detect_format(payload: str) -> str:
 
     head = stripped.split("\n", 1)[0]
     if head.startswith("@"):
-        # A labelled compact table (`@name|col:type,...`) is the v1 fallback family too.
-        if "|" in head and _split_typed_header(head.partition("|")[2], "|") is not None:
+        # A labelled compact table (`@name|col:type,...`) joins the label with `|` but keeps
+        # the column list comma-separated, so the part after the label is still a comma header.
+        if "|" in head and _split_typed_header(head.partition("|")[2], ",") is not None:
             return OFFU_V2_V1
         return UNKNOWN
     return _classify_bare_header(payload) or UNKNOWN

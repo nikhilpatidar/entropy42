@@ -74,6 +74,17 @@ async function main() {
     ok();
   }
 
+  // The refusal guard must let every countable shape through and must stop the shapes
+  // that are quadratic in js-tiktoken (a long single-character run) before they hang the
+  // worker. Both halves matter: a guard that refuses everything would label real counts
+  // "unavailable", and one that refuses nothing would freeze the page.
+  if (guard.tokenizeRefusal('x'.repeat(5000))) ok();
+  else fail('guard', 'guard accepted a 5000-character single-letter run (would take ~1.8 s)');
+  if (!guard.tokenizeRefusal('a'.repeat(500))) ok();
+  else fail('guard', 'guard refused a 500-character run');
+  if (guard.MAX_TOKENIZE_CHARS === 200000 && guard.MAX_BUDGET === 15000000) ok();
+  else fail('guard', `cap constants changed: ${guard.MAX_TOKENIZE_CHARS}/${guard.MAX_BUDGET}`);
+
   console.log(`\ntoken parity: ${checks} checks passed, ${failures} failed (${counted} inputs re-counted)`);
   return failures === 0 ? 0 : 1;
 }
