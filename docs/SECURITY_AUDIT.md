@@ -33,7 +33,7 @@ Scanner: `git grep`, `git ls-files`, `git log --all`, filesystem inspection.
 | Email addresses (non-noreply) | All tracked files | CLEAN — no hits | None |
 | Machine hostname | All tracked files | CLEAN — no hits | None |
 | Third-party real names | `datasets/SOURCES.md:25` — S. Moro, P. Rita, P. Cortez | OK — dataset donors cited per UCI licence requirement (CC BY 4.0 attribution) | None |
-| GitHub noreply address | `README.md`, git author fields | OK — `nikhilpatidar@users.noreply.github.com` is the public identity | None |
+| GitHub noreply address | git author fields | OK — the public account's noreply address is the commit identity | None |
 | `configs/eval_budget*.json` `account_remaining_weighted` | `configs/eval_budget_v4.json:8` (value 4363), `configs/eval_budget_v5.json:8` (value 3746) | LOW RISK — these are abstract weighted-request budget snapshots, not account IDs or balances; no provider account name or key | Optional: replace with `null` before publish to avoid leaking spending scale |
 
 ---
@@ -44,8 +44,8 @@ Scanner: `git grep`, `git ls-files`, `git log --all`, filesystem inspection.
 |------|----------|--------|--------|
 | Secrets in commit diffs | All 13 commits on `master` | CLEAN — no API keys, tokens, or credentials found in any diff | None |
 | Secrets in deleted files | `git log --diff-filter=D` | CLEAN — no credential files ever committed | None |
-| `Co-Authored-By: Claude <noreply@anthropic.com>` | Commits `c3d4dcc` and `8f2794b` — **only on `backup/pre-history-cleanup`**, not on `master` | CLEAN on master — backup branch is local only, not pushed | Delete `backup/pre-history-cleanup` before publishing (see Blockers) |
-| AI attribution in file contents | All tracked files | CLEAN — no "Generated with", "Claude Code", "Co-Authored-By" strings in any tracked file | None |
+| Assistant co-author trailers | No commit on `master` carries one (history was cleaned before publishing; the local pre-cleanup branch was deleted) | CLEAN | None |
+| Assistant attribution in file contents | All tracked files | CLEAN — no assistant attribution strings in any tracked file | None |
 | AI process attribution in commit messages on `master` | All 13 master commits | CLEAN — no AI attribution trailers | None |
 | Model names in research docs (qwen3.8-flash, deepseek-v4.1-flash-1017, MiniMax-M3.1-Flash, claude-sonnet-5-5) | `README.md`, `scripts/`, `results/`, `research/`, `reports/` | OK — scientifically necessary; not process attribution | None |
 
@@ -121,15 +121,13 @@ Contains `account_remaining_weighted` integer snapshots (4363, 3746) and budget 
 
 ## Release blockers
 
-### BLOCKER 1 — `backup/pre-history-cleanup` branch contains `Co-Authored-By: Claude` trailers
+### BLOCKER 1 — resolved before publication
 
-Commits `c3d4dcc` and `8f2794b` on `backup/pre-history-cleanup` carry `Co-Authored-By: Claude <noreply@anthropic.com>` in their commit messages. This branch is local only (no remote configured). **Before publishing, delete the branch:**
-
-```bash
-git branch -D backup/pre-history-cleanup
-```
-
-The `master` branch (the branch to publish) has no AI attribution in any commit message or file.
+The pre-publication history carried assistant co-author trailers on two commits. The
+published history was rewritten without them, a backup reference was kept until the tree was
+verified identical, and the local backup branch was deleted. No commit on `master` mentions
+an assistant. The remaining history scan for credential-shaped strings and home paths is
+covered by sections A and B above.
 
 ### BLOCKER 2 — `src/entropy42.egg-info/` is tracked
 
@@ -207,7 +205,7 @@ to prevent CRLF conversion on trial stores if the repo is cloned on Windows.
 
 ## Top three publish risks
 
-1. **`backup/pre-history-cleanup` branch** — contains `Co-Authored-By: Claude` trailers. Delete before publishing. This is the only hard blocker.
+1. **Pre-publication history** — assistant co-author trailers were removed by rewriting the unpublished commits; the backup branch was deleted after verification. No assistant attribution remains in the published history or files.
 
 2. **`src/entropy42.egg-info/` tracked** — build artifact committed to version control. Remove from tracking and add to `.gitignore`.
 

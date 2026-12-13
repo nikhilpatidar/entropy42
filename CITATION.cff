@@ -16,7 +16,7 @@ abstract: >
   composed hybrid carriers, implicit reconstruction primitives (delta, RLE, offsets) and
   frame-of-reference representations all lose accuracy.
 authors:
-  - name: Nikhil Patidar
+  - name: Narayan Patidar
     github-username: nikhilpatidar
 license: MIT
 repository-code: "https://github.com/nikhilpatidar/entropy42"
