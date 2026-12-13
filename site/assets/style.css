@@ -524,6 +524,31 @@ dd { font-size: 0.875rem; color: var(--text-muted); }
   #site-nav { padding: 0 1rem; }
   .nav-links a { padding: 0.3rem 0.4rem; font-size: 0.8125rem; }
 }
+
+/* Very narrow screens: stack the brand above a full-width, horizontally scrollable nav row
+   instead of letting the nav clips the last link off-screen. */
+@media (max-width: 560px) {
+  #site-nav { height: auto; display: block; }
+  #site-nav .nav-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 0.5rem 0;
+  }
+  .nav-brand { margin-right: 0; justify-content: flex-start; }
+  .nav-links {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { white-space: nowrap; padding: 0.4rem 0.55rem; }
+  main { padding-top: 1.5rem; }
+  pre, code { font-size: 0.75rem; }
+  table { font-size: 0.78rem; }
+}
 @media (max-width: 380px) {
   .stat-grid { grid-template-columns: 1fr; }
   .btn-group { flex-direction: column; }
