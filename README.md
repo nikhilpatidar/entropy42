@@ -44,7 +44,7 @@ Entropy42 requires Python 3.11+. It is not published on PyPI; install from sourc
 git clone https://github.com/nikhilpatidar/entropy42.git
 cd entropy42
 python -m venv .venv
-.venv/bin/pip install -e .
+.venv/bin/pip install -e ".[tokens]"   # encoding/decoding need no extras
 ```
 
 ## Quickstart
@@ -63,7 +63,7 @@ result = optimize(data, format="auto")
 print(f"Format chosen:  {result.format}")
 print(f"Input tokens:   {result.input_tokens}")
 print(f"Source tokens:  {result.source_tokens}")
-print(f"Ratio:          {result.ratio:.3f}")  # >1 = cheaper than minified JSON
+print(f"Ratio:          {result.ratio:.3f}")  # source_tokens / prompt_tokens; >1 = cheaper
 print(f"Experimental:   {result.experimental}")
 
 # Verify round-trip
@@ -115,7 +115,7 @@ src/entropy42/
   registry.py      Codec name-to-class mapping
   prompt.py        Shared prompt template for comprehension evaluation
 scripts/           Experiment runners, benchmark exporter
-tests/             Unit and property-based tests (290+)
+tests/             Unit and property-based tests (450)
 results/           Trial stores (JSONL), reconciled analyses
 reports/           Experiment reports (E20--E24)
 site/              Static website with benchmark explorer

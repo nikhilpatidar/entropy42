@@ -273,13 +273,7 @@ def test_decode_rejects_an_unknown_column():
 
 
 def test_decode_rejects_a_duplicate_declaration():
-    payload = (
-        "@e42gd v=1 n=2 cls=a=str\n"
-        "DEFAULT a=ok\n"
-        "DEFAULT a=retry\n"
-        "ROWS ordered\n"
-        "ok\nretry\n"
-    )
+    payload = "@e42gd v=1 n=2 cls=a=str\nDEFAULT a=ok\nDEFAULT a=retry\nROWS ordered\nok\nretry\n"
     with pytest.raises(ValueError, match="duplicate"):
         GroupedDefaults().decode(payload)
 
@@ -325,14 +319,20 @@ def test_a_multi_column_key_is_handled_deterministically():
     ``tier`` is a function of the *pair* (region, plan), so neither column alone determines
     it: a one-column key cannot group it, and a two-column key can.
     """
-    tier_of = {("north", "free"): "gold", ("north", "premium"): "silver",
-               ("south", "free"): "bronze", ("south", "premium"): "gold"}
+    tier_of = {
+        ("north", "free"): "gold",
+        ("north", "premium"): "silver",
+        ("south", "free"): "bronze",
+        ("south", "premium"): "gold",
+    }
     doc = []
     i = 0
     for region in ("north", "south"):
         for plan in ("free", "premium"):
             for _ in range(40):
-                doc.append({"region": region, "plan": plan, "tier": tier_of[(region, plan)], "v": i})
+                doc.append(
+                    {"region": region, "plan": plan, "tier": tier_of[(region, plan)], "v": i}
+                )
                 i += 1
     codec = GroupDefaults(keys=["region", "plan"])
     payloads = {codec.encode(doc).payload for _ in range(3)}
@@ -443,5 +443,7 @@ def test_no_candidate_is_worse_than_typed_csv_by_more_than_its_declared_overhead
     for cls in CANDIDATES:
         codec = cls(counter)
         payload = codec.encode(doc).payload
-        assert counter.count(payload) <= baseline, f"{cls.__name__} inflated an incompressible table"
+        assert counter.count(payload) <= baseline, (
+            f"{cls.__name__} inflated an incompressible table"
+        )
         assert strict_equal(codec.decode(payload), doc)

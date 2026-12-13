@@ -6,6 +6,7 @@ Covers the four things the brief requires:
   * the protocol hash is stable
   * the mock runner produces one trial per (model, case, representation, policy) without network
 """
+
 from __future__ import annotations
 
 import json
@@ -40,16 +41,14 @@ def test_p0_is_byte_identical_to_legacy_template():
 
 def test_p0_assemble_matches_legacy_assemble_prompt():
     # Rendering p0 must reproduce exactly what entropy42.prompt.assemble_prompt produces.
-    assert (
-        assemble("p0-historical", PAYLOAD, LEGEND, QUESTION)
-        == legacy.assemble_prompt(PAYLOAD, LEGEND, QUESTION)
+    assert assemble("p0-historical", PAYLOAD, LEGEND, QUESTION) == legacy.assemble_prompt(
+        PAYLOAD, LEGEND, QUESTION
     )
 
 
 def test_p0_assemble_matches_legacy_assemble_prompt_without_legend():
-    assert (
-        assemble("p0-historical", PAYLOAD, "", QUESTION)
-        == legacy.assemble_prompt(PAYLOAD, "", QUESTION)
+    assert assemble("p0-historical", PAYLOAD, "", QUESTION) == legacy.assemble_prompt(
+        PAYLOAD, "", QUESTION
     )
 
 
@@ -165,9 +164,7 @@ def _run_mock(tmp_path: Path, exp_id: str = "rp-test-mock") -> list[dict]:
 def test_mock_runner_one_trial_per_model_case_rep_policy(tmp_path):
     trials = _run_mock(tmp_path)
     assert trials, "mock runner produced no trials"
-    keys = [
-        (t["model"], t["case"], t["representation"], t["policy"]) for t in trials
-    ]
+    keys = [(t["model"], t["case"], t["representation"], t["policy"]) for t in trials]
     # Exactly one trial per (model, case, representation, policy): no duplicates, no gaps.
     assert len(keys) == len(set(keys))
     expected = {

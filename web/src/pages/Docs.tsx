@@ -18,7 +18,7 @@ const SECTIONS: DocSection[] = [
 {`git clone https://github.com/nikhilpatidar/entropy42.git
 cd entropy42
 python -m venv .venv
-.venv/bin/pip install -e .`}
+.venv/bin/pip install -e ".[tokens]"`}
           </pre>
         </div>
       </div>

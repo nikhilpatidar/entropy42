@@ -159,7 +159,7 @@ export function HomePage() {
         <CodeBlock language="bash">{`git clone https://github.com/nikhilpatidar/entropy42.git
 cd entropy42
 python -m venv .venv
-.venv/bin/pip install -e .`}</CodeBlock>
+.venv/bin/pip install -e ".[tokens]"`}</CodeBlock>
         <p className="text-zinc-400 mt-6 mb-4">Then compress and decompress:</p>
         <CodeBlock language="python">{`from entropy42 import optimize, decompress
 

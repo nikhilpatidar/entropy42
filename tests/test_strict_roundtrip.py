@@ -147,8 +147,13 @@ def test_non_tabular_goes_to_json_only():
 
 
 def test_row_limit_before_expansion():
+    # The row count is data (the body), not a declared number, so a hostile body is what the
+    # limit must stop: 100,001 row lines must raise rather than allocate 100,001 dicts.
+    limits = TypedCSVv2().limits
+    header = "@e42csv v=2 cls=a=int\na\n"
+    payload = header + "1\n" * (limits.max_rows + 1)
     with pytest.raises(ValueError, match="exceeds the limit"):
-        TypedCSVv2().decode("@e42csv v=2 n=100000000 cls=a=int\na\n1")
+        TypedCSVv2().decode(payload)
 
 
 def test_duplicate_default_rejected():
@@ -158,37 +163,38 @@ def test_duplicate_default_rejected():
 
 def test_exception_out_of_range_rejected():
     with pytest.raises(ValueError, match="out of bounds"):
-        OffuV2Strict().decode("@e42v2 v=2 n=2 cls=a=int\nDEFAULT a=1\nX a: 9=2\nR 1|1\nR 2|1")
+        OffuV2Strict().decode("@e42v2 v=2 cls=a=int\nDEFAULT a=1\nX a: 9=2\nR 1|1\nR 2|1")
 
 
 def test_overlapping_exception_rejected():
     with pytest.raises(ValueError, match="duplicate row"):
-        OffuV2Strict().decode("@e42v2 v=2 n=2 cls=a=int\nR 1|1\nR 1|2\nR 2|2")
+        OffuV2Strict().decode("@e42v2 v=2 cls=a=int\nR 1|1\nR 1|2\nR 2|2")
 
 
 def test_missing_rows_rejected():
-    with pytest.raises(ValueError, match="expected 2 rows"):
-        OffuV2Strict().decode("@e42v2 v=2 n=2 cls=a=int\nR 1|1")
+    # Rows 1 and 3 exist but 2 does not: indices must be contiguous, so this is refused.
+    with pytest.raises(ValueError, match="contiguous"):
+        OffuV2Strict().decode("@e42v2 v=2 cls=a=int\nR 1|1\nR 3|1")
 
 
 def test_unknown_column_rejected():
     with pytest.raises(ValueError, match="unknown column"):
-        OffuV2Strict().decode("@e42v2 v=2 n=1 cls=a=int\nDEFAULT b=1\nR 1|1")
+        OffuV2Strict().decode("@e42v2 v=2 cls=a=int\nDEFAULT b=1\nR 1|1")
 
 
 def test_bad_type_tag_rejected():
     with pytest.raises(ValueError, match="bad cls spec|unknown column type"):
-        TypedCSVv2().decode("@e42csv v=2 n=1 cls=a=string\na\nx")
+        TypedCSVv2().decode("@e42csv v=2 cls=a=string\na\nx")
 
 
 def test_garbage_row_rejected():
     with pytest.raises(ValueError):
-        TypedCSVv2().decode("@e42csv v=2 n=2 cls=a=int\na\n1\nx")
+        TypedCSVv2().decode("@e42csv v=2 cls=a=int\na\n1\nx")
 
 
 def test_unterminated_quote_rejected():
     with pytest.raises(ValueError, match="unterminated"):
-        TypedCSVv2().decode('@e42csv v=2 n=1 cls=a=str\na\n"oops')
+        TypedCSVv2().decode('@e42csv v=2 cls=a=str\na\n"oops')
 
 
 # --------------------------------------------------------------------------- token accounting

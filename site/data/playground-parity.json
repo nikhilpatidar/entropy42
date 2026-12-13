@@ -23,7 +23,7 @@
   }
  ],
  "format": "csv",
- "payload": "@e42csv v=2 n=4 cls=id=int,status=str,plan=str\nid|status|plan\n1|ok|free\n2|ok|free\n3|failed|free\n4|ok|premium",
+ "payload": "@e42csv v=2 cls=id=int,status=str,plan=str\nid|status|plan\n1|ok|free\n2|ok|free\n3|failed|free\n4|ok|premium",
  "roundtrip": "pass",
  "note": "The playground runs the packaged Python wheel in Pyodide; this record is the exact payload it produced, checked against the local package."
 }

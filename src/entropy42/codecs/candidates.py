@@ -198,7 +198,7 @@ def _group_runs(values: list[str], idxs: list[int], base: str) -> list[str]:
     return spans
 
 
-def _parse_spans(rest: str, n: int) -> list[tuple[int, int, str]]:
+def _parse_spans(rest: str, n: int | None) -> list[tuple[int, int, str]]:
     """Parse ``start[-end]=value`` items out of an exception list.
 
     Items are separated by single spaces and a value never contains one (see
@@ -218,7 +218,9 @@ def _parse_spans(rest: str, n: int) -> list[tuple[int, int, str]]:
             hi = int(hi_s) if hi_s else lo
         except ValueError as exc:
             raise ValueError(f"exception range {span!r} is not a row range") from exc
-        if lo < 1 or hi > n or lo > hi:
+        if lo < 1 or lo > hi:
+            raise ValueError(f"exception range {span!r} is not a valid range")
+        if n is not None and hi > n:
             raise ValueError(f"exception range {span!r} is out of bounds for {n} rows")
         out.append((lo, hi, val))
     return out
@@ -251,20 +253,33 @@ def _row_index(text: str, n: int) -> int:
         idx = int(text)
     except ValueError as exc:
         raise ValueError(f"row index {text!r} is not an integer") from exc
-    if not 1 <= idx <= n:
+    if idx < 1:
+        raise ValueError(f"row index {idx} is not positive")
+    if n is not None and idx > n:
         raise ValueError(f"row index {idx} out of range for {n} rows")
     return idx
 
 
-def _decode_rows(lines: list[str], mark: str, limits: Limits) -> tuple[int, dict[str, str], list[str]]:
+def _decode_rows(
+    lines: list[str], mark: str, limits: Limits
+) -> tuple[int | None, dict[str, str], list[str]]:
     if not lines:
         raise ValueError("empty payload")
     n, types, cols = parse_header(lines[0], mark)
-    limits.check_rows(n)
+    if n is not None:
+        limits.check_rows(n)
     return n, types, cols
 
 
-def _finish(rows: list[dict[str, Any]], cols: list[str], n: int, seen: set[int]) -> list[dict[str, Any]]:
+def _finish(
+    rows: list[dict[str, Any]], cols: list[str], n: int | None, seen: set[int]
+) -> list[dict[str, Any]]:
+    # The header no longer declares a row count; the row bodies are the count, so the limit
+    # is applied to what was actually decoded.
+    if n is None:
+        n = max(seen, default=0)
+        if sorted(seen) != list(range(1, n + 1)):
+            raise ValueError("row indices are not contiguous")
     if len(seen) != n:
         raise ValueError(f"expected {n} rows, found {len(seen)}")
     out = []
@@ -421,20 +436,25 @@ class GroupedDefaults(_Candidate):
                     indexed = True
         lines.append(_rows_marker(indexed))
         for i in range(len(ctx["rows"])):
-            cells = [codes[c][encoded[c][i]] if assign[c] == SET else encoded[c][i] for c in in_rows]
+            cells = [
+                codes[c][encoded[c][i]] if assign[c] == SET else encoded[c][i] for c in in_rows
+            ]
             lines.append(_row_line(i + 1, cells, indexed))
         return NL.join(lines)
 
     def decode(self, payload: str) -> list[dict[str, Any]]:
         self.limits.check_payload(payload)
         lines = payload.split(NL)
+        # The header declares no row count; the body does. Collect rows first.
         n, types, cols = _decode_rows(lines, self.mark, self.limits)
         in_rows = list(cols)
         sets: dict[str, list[Any]] = {}
         codes: dict[str, dict[str, str]] = {}
         defaults: dict[str, Any] = {}
-        rows: list[dict[str, Any]] = [{} for _ in range(n)]
+        body: list[tuple[int, list[str]]] = []
+        overrides: list[tuple[str, int, int, Any]] = []
         seen: set[int] = set()
+        ordered_next = 1
         indexed = True
         for line in lines[1:]:
             if line == "ROWS indexed":
@@ -474,28 +494,53 @@ class GroupedDefaults(_Candidate):
                 c = _untoken(name)
                 if c not in defaults:
                     raise ValueError(f"exception for non-defaulted column {c!r}")
-                for lo, hi, val in _parse_spans(rest, n):
-                    value = _declared(val, types[c])
-                    for idx in range(lo, hi + 1):
-                        rows[idx - 1][c] = value
+                for lo, hi, val in _parse_spans(rest, None):
+                    overrides.append((c, lo, hi, _declared(val, types[c])))
             else:
-                idx, cells = _take_rows(line, n, seen, indexed)
-                if len(cells) != len(in_rows):
-                    raise ValueError(f"row {idx} has {len(cells)} cells for {len(in_rows)} columns")
-                for c, cell in zip(in_rows, cells, strict=True):
-                    if c in codes:
-                        if cell not in codes[c]:
-                            raise ValueError(f"row {idx}: {cell!r} is not a code of column {c!r}")
-                        rows[idx - 1][c] = _canonical(codes[c][cell], types[c])
-                    else:
-                        rows[idx - 1][c] = _parse_cell(cell, types[c])
+                idx, cells = _split_row(line, None, indexed)
+                if indexed:
+                    if idx in seen:
+                        raise ValueError(f"duplicate row {idx}")
+                    seen.add(idx)
+                else:
+                    if len(body) >= self.limits.max_rows:
+                        raise ValueError("more row lines than the limit")
+                    idx = ordered_next
+                    ordered_next += 1
+                    seen.add(idx)
+                body.append((idx, cells))
+        n = max(seen, default=0)
+        self.limits.check_rows(n)
+        if len(seen) != n:
+            raise ValueError(f"row indices are not contiguous (found {len(seen)} of {n})")
+        rows: list[dict[str, Any]] = [{} for _ in range(n)]
+        for c, lo, hi, value in overrides:
+            if hi > n:
+                raise ValueError(f"exception range {lo}-{hi} is out of bounds for {n} rows")
+            for idx in range(lo, hi + 1):
+                rows.setdefault(idx, {})[c] = value
+        for idx, cells in body:
+            if len(cells) != len(in_rows):
+                raise ValueError(f"row {idx} has {len(cells)} cells for {len(in_rows)} columns")
+            for c, cell in zip(in_rows, cells, strict=True):
+                if c in codes:
+                    if cell not in codes[c]:
+                        raise ValueError(f"row {idx}: {cell!r} is not a code of column {c!r}")
+                    rows[idx - 1][c] = _canonical(codes[c][cell], types[c])
+                else:
+                    rows[idx - 1][c] = _parse_cell(cell, types[c])
         for c, value in defaults.items():
-            for r in rows:
-                r.setdefault(c, value)
+            if c is None:  # a key-wide default applies to every column not otherwise set
+                for r in rows:
+                    for col in cols:
+                        r.setdefault(col, value)
+            else:
+                for r in rows:
+                    r.setdefault(c, value)
         return _finish(rows, cols, n, seen)
 
 
-def _split_row(body: str, n: int, indexed: bool = True) -> tuple[int, list[str]]:
+def _split_row(body: str, n: int | None, indexed: bool = True) -> tuple[int, list[str]]:
     """Split one ``R`` line into its row index and its quoted cells.
 
     With ``indexed=False`` the rows carry no index: they appear in order and the decoder
@@ -520,7 +565,11 @@ def _row_line(i: int, cells: list[str], indexed: bool) -> str:
     what a plain typed-CSV row does. The index is paid for exactly when an exception names a
     row, and then it is the row's first field.
     """
-    body = f"{i}|" + DELIM.join(cells) if indexed and cells else (str(i) if indexed else DELIM.join(cells))
+    body = (
+        f"{i}|" + DELIM.join(cells)
+        if indexed and cells
+        else (str(i) if indexed else DELIM.join(cells))
+    )
     if not body:
         raise ValueError("a row must carry at least one column")
     if _MARKER.match(body):
@@ -546,18 +595,17 @@ def _rows_marker(indexed: bool) -> str:
     return "ROWS indexed" if indexed else "ROWS ordered"
 
 
-def _take_rows(line: str, n: int, seen: set[int], indexed: bool) -> tuple[int, list[str]]:
-    """Consume one row line, numbering it when the payload carries no index."""
+def _take_rows(line: str, n: int | None, seen: set[int], indexed: bool) -> tuple[int, list[str]]:
+    """Consume one row line, numbering it from 1 when the payload carries no index."""
     idx, cells = _split_row(line, n, indexed)
     if indexed:
         if idx in seen:
             raise ValueError(f"duplicate row {idx}")
         seen.add(idx)
         return idx, cells
-    if len(seen) >= n:
-        raise ValueError(f"payload declares {n} rows but has more row lines")
-    seen.add(len(seen) + 1)
-    return len(seen), cells
+    idx = len(seen) + 1
+    seen.add(idx)
+    return idx, cells
 
 
 # --------------------------------------------------------------------------- 2. GroupDefaults
@@ -629,7 +677,9 @@ class GroupDefaults(_Candidate):
             if len(set(self.keys)) != len(self.keys):
                 raise ValueError(f"key columns repeat: {self.keys}")
             if len(self.keys) >= len(cols):
-                raise ValueError("a key cannot cover every column: nothing would be left to default")
+                raise ValueError(
+                    "a key cannot cover every column: nothing would be left to default"
+                )
             if len(self.keys) > self.max_group_columns:
                 raise ValueError(f"a key may cover at most {self.max_group_columns} columns")
             return list(self.keys)
@@ -688,13 +738,14 @@ class GroupDefaults(_Candidate):
     def decode(self, payload: str) -> list[dict[str, Any]]:
         self.limits.check_payload(payload)
         lines = payload.split(NL)
+        # The header declares no row count; the body does. Collect rows first.
         n, types, cols = _decode_rows(lines, self.mark, self.limits)
         in_rows = list(cols)
         keys: list[str] = []
         gdefs: dict[tuple[Any, ...], dict[str, Any]] = {}
         gexc: list[tuple[tuple[Any, ...], str, str]] = []
         grouped: set[str] | None = None
-        rows: list[dict[str, Any]] = [{} for _ in range(n)]
+        body: list[tuple[int, list[str]]] = []
         seen: set[int] = set()
         indexed = True
         for line in lines[1:]:
@@ -714,8 +765,6 @@ class GroupDefaults(_Candidate):
                     raise ValueError("GROUP must name distinct columns")
                 if any(k not in cols for k in keys):
                     raise ValueError("GROUP names a column absent from the header")
-                if len(keys) > len(cols):
-                    raise ValueError("GROUP cannot cover every column")
             elif line.startswith("GDEF "):
                 if not keys:
                     raise ValueError("GDEF before GROUP")
@@ -757,18 +806,22 @@ class GroupDefaults(_Candidate):
                     raise ValueError(f"GX line {line[:40]!r} does not name a column")
                 if c not in (grouped or ()):
                     raise ValueError(f"GX for non-defaulted column {c!r}")
-                # Applied after the rows are known: a group's members are its rows.
                 gexc.append((_decode_key(keypart, keys, types), c, items))
             else:
                 idx, cells = _take_rows(line, n, seen, indexed)
-                if len(cells) != len(in_rows):
-                    raise ValueError(f"row {idx} has {len(cells)} cells for {len(in_rows)} columns")
-                for c, cell in zip(in_rows, cells, strict=True):
-                    rows[idx - 1][c] = _parse_cell(cell, types[c])
+                body.append((idx, cells))
+        n = max(seen, default=0)
+        self.limits.check_rows(n)
+        if sorted(seen) != list(range(1, n + 1)):
+            raise ValueError("row indices are not contiguous")
+        rows: list[dict[str, Any]] = [{} for _ in range(n)]
+        for idx, cells in body:
+            if len(cells) != len(in_rows):
+                raise ValueError(f"row {idx} has {len(cells)} cells for {len(in_rows)} columns")
+            for c, cell in zip(in_rows, cells, strict=True):
+                rows[idx - 1][c] = _parse_cell(cell, types[c])
         if gdefs and not keys:
             raise ValueError("payload declares group defaults but no GROUP")
-        if len(seen) != n:
-            raise ValueError(f"expected {n} rows, found {len(seen)}")
         members = _group_indices_decoded(rows, keys)
         for key, declared in gdefs.items():
             idxs = members.get(key)
@@ -944,9 +997,12 @@ class RowTemplate(_Candidate):
         tpl_keys: list[str] = []
         rest: list[str] | None = None
         code_of: dict[str, list[Any]] = {}
-        rows: list[dict[str, Any]] = [{} for _ in range(n)]
+        body: list[tuple[int, list[str]]] = []
+        overrides: list[tuple[str, int, int, Any]] = []
         seen: set[int] = set()
+        ordered_next = 1
         indexed = True
+        body_rows: list[tuple[int, list[str]]] = []
         for line in lines[1:]:
             if line == "ROWS indexed":
                 indexed = True
@@ -982,27 +1038,30 @@ class RowTemplate(_Candidate):
                 ]
             else:
                 idx, cells = _take_rows(line, n, seen, indexed)
-                if not tpl_keys:
-                    # Plain row-aligned form: every column is in the row, no template code.
-                    row_cols = rest if rest is not None else cols
-                    if len(cells) != len(row_cols):
-                        raise ValueError(
-                            f"row {idx} has {len(cells)} cells, expected {len(row_cols)}"
-                        )
-                    for c, cell in zip(row_cols, cells, strict=True):
-                        rows[idx - 1][c] = _parse_cell(cell, types[c])
-                    continue
-                row_cols = rest if rest is not None else [c for c in cols if c not in tpl_keys]
-                if len(cells) != 1 + len(row_cols):
-                    raise ValueError(
-                        f"row {idx} has {len(cells)} cells, expected {1 + len(row_cols)}"
-                    )
-                if cells[0] not in code_of:
-                    raise ValueError(f"row {idx}: {cells[0]!r} is not a declared template code")
-                for c, cell in zip(row_cols, cells[1:], strict=True):
+                body_rows.append((idx, cells))
+        n = max(seen, default=0)
+        self.limits.check_rows(n)
+        if sorted(seen) != list(range(1, n + 1)):
+            raise ValueError("row indices are not contiguous")
+        rows: list[dict[str, Any]] = [{} for _ in range(n)]
+        row_cols = rest if rest is not None else cols
+        for idx, cells in body_rows:
+            if not tpl_keys:
+                if len(cells) != len(row_cols):
+                    raise ValueError(f"row {idx} has {len(cells)} cells, expected {len(row_cols)}")
+                for c, cell in zip(row_cols, cells, strict=True):
                     rows[idx - 1][c] = _parse_cell(cell, types[c])
-                for c, value in zip(tpl_keys, code_of[cells[0]], strict=True):
-                    rows[idx - 1][c] = value
+                continue
+            if len(row_cols) == len(cols):
+                row_cols = [c for c in cols if c not in tpl_keys]
+            if len(cells) != 1 + len(row_cols):
+                raise ValueError(f"row {idx} has {len(cells)} cells, expected {1 + len(row_cols)}")
+            if cells[0] not in code_of:
+                raise ValueError(f"row {idx}: {cells[0]!r} is not a declared template code")
+            for c, cell in zip(row_cols, cells[1:], strict=True):
+                rows[idx - 1][c] = _parse_cell(cell, types[c])
+            for c, value in zip(tpl_keys, code_of[cells[0]], strict=True):
+                rows[idx - 1][c] = value
         if tpl_keys and not code_of:
             raise ValueError("payload declares template columns but no template")
         if code_of and not tpl_keys:
@@ -1040,7 +1099,8 @@ class SparseExceptions(_Candidate):
             ctx, {c: [EXPLICIT, DEFAULT] for c in cols}, lambda a: self._render(ctx, a)
         )
         return EncodeResult(
-            payload=payload, meta={"strategies": {c: assign[c] for c in cols}, "n_rows": len(ctx["rows"])}
+            payload=payload,
+            meta={"strategies": {c: assign[c] for c in cols}, "n_rows": len(ctx["rows"])},
         )
 
     def _render(self, ctx: dict[str, Any], assign: dict[str, str]) -> str:
@@ -1069,7 +1129,7 @@ class SparseExceptions(_Candidate):
         n, types, cols = _decode_rows(lines, self.mark, self.limits)
         defaults: dict[str, Any] = {}
         overrides: dict[str, dict[int, Any]] = {}
-        rows: list[dict[str, Any]] = [{} for _ in range(n)]
+        body: list[tuple[int, list[str]]] = []
         seen: set[int] = set()
         indexed = True
         for line in lines[1:]:
@@ -1084,19 +1144,21 @@ class SparseExceptions(_Candidate):
                 if set(in_rows) != set(cols):
                     raise ValueError("sparse exceptions keep every column in its row")
             elif line.startswith("E "):
-                body = line[2:]
-                if ": " in body:
-                    name, _, rest = body.partition(": ")
+                body_text = line[2:]
+                if ": " in body_text:
+                    name, _, rest = body_text.partition(": ")
                     c = _untoken(name)
-                    if c not in defaults:
-                        raise ValueError(f"exception for non-defaulted column {c!r}")
+                    if c not in cols:
+                        raise ValueError(f"E names unknown column {c!r}")
                     target = overrides.setdefault(c, {})
-                    for lo, hi, val in _parse_spans(rest, n):
+                    for lo, hi, val in _parse_spans(rest, None):
                         value = _declared(val, types[c])
                         for idx in range(lo, hi + 1):
+                            if idx in target:
+                                raise ValueError(f"duplicate exception for row {idx} in {c!r}")
                             target[idx] = value
                 else:
-                    name, eq, val = body.partition("=")
+                    name, eq, val = body_text.partition("=")
                     if not eq:
                         raise ValueError(f"malformed E line {line[:40]!r}")
                     c = _untoken(name)
@@ -1107,16 +1169,24 @@ class SparseExceptions(_Candidate):
                     defaults[c] = _declared(val, types[c])
             else:
                 idx, cells = _take_rows(line, n, seen, indexed)
-                if len(cells) != len(cols):
-                    raise ValueError(f"row {idx} has {len(cells)} cells for {len(cols)} columns")
-                for c, cell in zip(cols, cells, strict=True):
-                    rows[idx - 1][c] = _parse_cell(cell, types[c])
+                body.append((idx, cells))
+        n = max(seen, default=0)
+        self.limits.check_rows(n)
+        if sorted(seen) != list(range(1, n + 1)):
+            raise ValueError("row indices are not contiguous")
+        for c, target in overrides.items():
+            for idx in target:
+                if idx > n:
+                    raise ValueError(f"exception row {idx} is out of bounds for {n} rows")
+        rows: list[dict[str, Any]] = [dict(defaults) for _ in range(n)]
+        for idx, cells in body:
+            if len(cells) != len(cols):
+                raise ValueError(f"row {idx} has {len(cells)} cells for {len(cols)} columns")
+            for c, cell in zip(cols, cells, strict=True):
+                rows[idx - 1][c] = _parse_cell(cell, types[c])
         for c, target in overrides.items():
             for idx, value in target.items():
                 rows[idx - 1][c] = value
-        for c, value in defaults.items():
-            for r in rows:
-                r.setdefault(c, value)
         return _finish(rows, cols, n, seen)
 
 

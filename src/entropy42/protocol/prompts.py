@@ -123,9 +123,7 @@ def _policy_p2() -> Policy:
 
 
 #: Registry in protocol order. p3 is deliberately absent: see UNAVAILABLE.
-PROTOCOLS: dict[str, Policy] = {
-    p.policy_id: p for p in (_policy_p0(), _policy_p1(), _policy_p2())
-}
+PROTOCOLS: dict[str, Policy] = {p.policy_id: p for p in (_policy_p0(), _policy_p1(), _policy_p2())}
 
 #: Policies this protocol runs, in the order the analysis reports them.
 POLICY_IDS: tuple[str, ...] = tuple(PROTOCOLS)

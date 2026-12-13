@@ -110,7 +110,7 @@
   <section class="section" aria-labelledby="python-inv">
     <h2 id="python-inv">Equivalent Python invocation</h2>
     <p>The same operation from the command line, using the released package:</p>
-    <pre id="python-invocation"><code>pip install entropy42
+    <pre id="python-invocation"><code>git clone https://github.com/nikhilpatidar/entropy42.git && cd entropy42 && python -m venv .venv && .venv/bin/pip install -e ".[tokens]"
 entropy42 optimize data.json --question "How many users are suspended?"</code></pre>
   </section>
 
@@ -230,7 +230,7 @@ async function init() {
       '<strong>Wheel not yet published in this build.</strong> The playground runs the real ' +
       '<code>entropy42</code> Python package, and the packaged wheel is not available at ' +
       '<code>' + escapeHtml(WHEEL_PATH) + '</code> (' + escapeHtml(err.message) + '). No results ' +
-      'are simulated. Install the package locally instead: <code>pip install entropy42</code>.'
+      'are simulated. Install the package locally instead: <code>git clone https://github.com/nikhilpatidar/entropy42.git && cd entropy42 && python -m venv .venv && .venv/bin/pip install -e ".[tokens]"</code>.'
     );
     return;
   }
@@ -312,7 +312,7 @@ sys.modules["tiktoken"] = _shim
       'browser sandbox. Token counts, prompt token counts and the token-based ratio are left ' +
       'blank rather than estimated. Byte and character counts below are exact, and the ' +
       'round-trip check is a real comparison of Python objects performed by the package. To get ' +
-      'token counts, install the package locally: <code>pip install entropy42</code>.';
+      'token counts, install the package locally: <code>git clone https://github.com/nikhilpatidar/entropy42.git && cd entropy42 && python -m venv .venv && .venv/bin/pip install -e ".[tokens]"</code>.';
   } else {
     tokenNoteOkEl.hidden = false;
   }
@@ -529,7 +529,7 @@ function renderResult(result, minifiedText, requestedFormat, question) {
   const fmtArg = requestedFormat === 'auto' ? '' : ' --format ' + requestedFormat;
   const qArg = question ? ' --question ' + JSON.stringify(question) : '';
   pythonInvEl.textContent =
-    'pip install entropy42\n' +
+    'git clone https://github.com/nikhilpatidar/entropy42.git && cd entropy42 && python -m venv .venv && .venv/bin/pip install -e ".[tokens]"\n' +
     'entropy42 optimize data.json' + qArg + '\n' +
     '# or with an explicit format:\n' +
     'entropy42 compress data.json' + fmtArg + ' -o data.e42';

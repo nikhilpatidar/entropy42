@@ -3,7 +3,8 @@
 ## Requirements
 
 - Python 3.11 or later
-- No system-level dependencies beyond a C compiler for `tiktoken`
+- No system-level dependencies beyond a C compiler for `tiktoken` (only needed for the
+  `tokens` extra)
 
 ## From source
 
@@ -13,22 +14,27 @@ Entropy42 is not published on PyPI yet. Install from the repository:
 git clone https://github.com/nikhilpatidar/entropy42.git
 cd entropy42
 python -m venv .venv
-.venv/bin/pip install -e .
+.venv/bin/pip install -e ".[tokens]"
 ```
+
+Encoding and decoding need no tokenizer. Token counting needs the `tokens` extra
+(`tiktoken`); without it, `compress`/`decompress` still work and results report
+`measured = False` with zero counts.
 
 For development (includes test dependencies):
 
 ```bash
-.venv/bin/pip install -e ".[dev]"
+.venv/bin/pip install -e ".[dev,tokens]"
 ```
 
 ## Dependencies
 
-Runtime:
+Runtime: **none**. The package encodes and decodes losslessly with the standard library only.
 
-- `tiktoken>=0.7.0` -- token counting (OpenAI encodings)
-- `numpy>=1.26` -- numerical operations
-- `scipy>=1.11` -- statistical tests
+Optional extras:
+
+- `tokens` -- `tiktoken>=0.7.0` for token counts (OpenAI encodings)
+- `research` -- `numpy`, `scipy` for the research scripts and statistics
 
 Development:
 

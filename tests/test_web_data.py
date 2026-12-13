@@ -4,6 +4,7 @@ Verifies that benchmark.json is correctly copied to web/public/data/,
 that the build output exists with relative asset URLs, and that the
 TypeScript codec engine matches Python-generated payloads (parity fixture).
 """
+
 import json
 import shutil
 import subprocess
@@ -112,7 +113,9 @@ def test_price_model_structure():
 def test_engine_parity_fixture_exists():
     """The Python-generated engine parity fixture must exist and be coherent."""
     fixture = Path(__file__).parent.parent / "web" / "scripts" / "fixtures" / "engine_parity.json"
-    assert fixture.exists(), "engine parity fixture missing; run web/scripts/generate_parity_fixture.py"
+    assert fixture.exists(), (
+        "engine parity fixture missing; run web/scripts/generate_parity_fixture.py"
+    )
     data = json.loads(fixture.read_text(encoding="utf-8"))
 
     assert len(data["samples"]) >= 10
@@ -128,7 +131,9 @@ def test_dist_asset_urls_are_relative():
     """GitHub Pages assets must be referenced with relative URLs."""
     index = Path(__file__).parent.parent / "web" / "dist" / "index.html"
     html = index.read_text(encoding="utf-8")
-    assert "/entropy42/assets/" not in html, "dist/index.html contains absolute /entropy42/ asset URLs"
+    assert "/entropy42/assets/" not in html, (
+        "dist/index.html contains absolute /entropy42/ asset URLs"
+    )
     assert 'src="./assets/' in html or "assets/" in html
 
 
@@ -148,14 +153,20 @@ def test_engine_parity_with_python():
 
     subprocess.run(
         [str(tsc), "-p", "scripts/tsconfig.parity.json"],
-        cwd=web, check=True, capture_output=True, timeout=120,
+        cwd=web,
+        check=True,
+        capture_output=True,
+        timeout=120,
     )
     build_dir = web / ".parity-build"
     (build_dir / "package.json").write_text('{"type":"commonjs"}', encoding="utf-8")
 
     result = subprocess.run(
         ["node", "scripts/parity_check.cjs"],
-        cwd=web, capture_output=True, text=True, timeout=120,
+        cwd=web,
+        capture_output=True,
+        text=True,
+        timeout=120,
     )
     assert result.returncode == 0, f"parity harness failed:\n{result.stdout}\n{result.stderr}"
     assert "0 failed" in result.stdout

@@ -253,8 +253,9 @@ def _untoken(t: str) -> str:
 
 
 def render_header(mark: str, doc: list[dict[str, Any]], types: dict[str, str]) -> str:
+    # The row count is implied by the rows themselves, so the header only declares columns.
     parts = [f"{_token(c)}={types[c]}" for c in doc[0]]
-    return mark + f"n={len(doc)} cls=" + ",".join(parts)
+    return mark + "cls=" + ",".join(parts)
 
 
 def parse_header(line: str, mark: str) -> tuple[int, dict[str, str], list[str]]:
@@ -279,8 +280,8 @@ def parse_header(line: str, mark: str) -> tuple[int, dict[str, str], list[str]]:
                 cls[c] = t
         else:
             raise ValueError(f"bad header field {part!r}")
-    if n is None or not cls:
-        raise ValueError("missing n= or cls=")
+    if not cls:
+        raise ValueError("missing cls=")
     return n, cls, list(cls)
 
 
@@ -336,15 +337,14 @@ class TypedCSVv2(_Typed):
         self.limits.check_payload(payload)
         lines = payload.split(NL)
         n, types, cols = parse_header(lines[0], self.mark)
-        self.limits.check_rows(n)
         if len(lines) < 2:
             raise ValueError("missing column-name row")
         header_cols = split_row(lines[1], DELIM)
         if len(header_cols) != len(cols):
             raise ValueError("column-name row disagrees with the header")
         body = lines[2:]
-        if len(body) != n:
-            raise ValueError(f"expected {n} rows, found {len(body)}")
+        # The row count is whatever the body holds; the limit is enforced on it directly.
+        self.limits.check_rows(len(body))
         out = []
         for line in body:
             cells = _split_cells(line)
@@ -448,12 +448,13 @@ class OffuV2Strict(_Typed):
     def decode(self, payload: str) -> list[dict[str, Any]]:
         self.limits.check_payload(payload)
         lines = payload.split(NL)
-        n, types, cols = parse_header(lines[0], self.mark)
-        self.limits.check_rows(n)
-        defaulted: dict[str, str] = {}
+        _n, types, cols = parse_header(lines[0], self.mark)
+        defaulted: dict[str, Any] = {}
         kept = list(cols)
-        rows: list[dict[str, Any]] = [{} for _ in range(n)]
-        seen: set[int] = set()
+        overrides: dict[str, list[tuple[int, int, Any]]] = {}
+        # Body rows are read first so the row count is data, never a declared number a
+        # hostile payload could inflate.
+        bodies: dict[int, list[str]] = {}
         for line in lines[1:]:
             if line.startswith("cols "):
                 kept = [_untoken(t) for t in _split_cells(line[5:])]
@@ -470,8 +471,12 @@ class OffuV2Strict(_Typed):
             elif line.startswith("X "):
                 c, _, rest = line[2:].partition(": ")
                 c = _unescape_token(c)
-                if c not in defaulted:
-                    raise ValueError(f"exception for non-defaulted column {c!r}")
+                if c not in cols:
+                    raise ValueError(f"exception for unknown column {c!r}")
+                if c in overrides:
+                    raise ValueError(f"duplicate exception list for {c!r}")
+                spans: list[tuple[int, int, Any]] = []
+                covered: set[int] = set()
                 for item in rest.split(" "):
                     if not item:
                         continue
@@ -479,11 +484,16 @@ class OffuV2Strict(_Typed):
                     lo_s, _, hi_s = rng.partition("-")
                     lo = int(lo_s)
                     hi = int(hi_s) if hi_s else lo
-                    if lo < 1 or hi > n or lo > hi:
+                    if lo < 1 or lo > hi:
                         raise ValueError(f"exception range out of bounds: {rng!r}")
-                    value = _parse_cell(val, types[c])
-                    for idx in range(lo, hi + 1):
-                        rows[idx - 1][c] = value
+                    overlap = covered & set(range(lo, hi + 1))
+                    if overlap:
+                        raise ValueError(
+                            f"overlapping exception rows for {c!r}: {sorted(overlap)[:3]}"
+                        )
+                    covered.update(range(lo, hi + 1))
+                    spans.append((lo, hi, _parse_cell(val, types[c])))
+                overrides[c] = spans
             elif line.startswith("R "):
                 body = line[2:]
                 if "|" in body:
@@ -492,22 +502,36 @@ class OffuV2Strict(_Typed):
                 else:
                     idx_s, cells = body, []
                 idx = int(idx_s)
-                if not 1 <= idx <= n:
+                if idx < 1:
                     raise ValueError(f"row index {idx} out of range")
-                if idx in seen:
+                if idx in bodies:
                     raise ValueError(f"duplicate row {idx}")
-                seen.add(idx)
-                if len(cells) != len(kept):
-                    raise ValueError(f"row {idx} has {len(cells)} cells for {len(kept)} columns")
-                for c, cell in zip(kept, cells, strict=True):
-                    rows[idx - 1][c] = _parse(cell, types[c])
+                bodies[idx] = cells
             else:
                 raise ValueError(f"unexpected line {line[:40]!r}")
-        if seen and len(seen) != n:
-            raise ValueError(f"expected {n} rows, found {len(seen)}")
-        for c in defaulted:
-            for r in rows:
-                r.setdefault(c, defaulted[c])
+        n = max(bodies, default=0)
+        self.limits.check_rows(n)
+        if sorted(bodies) != list(range(1, n + 1)):
+            missing = sorted(set(range(1, n + 1)) - set(bodies))[:3]
+            raise ValueError(f"row indices are not contiguous; missing {missing}")
+        rows: list[dict[str, Any]] = []
+        for idx in range(1, n + 1):
+            cells = bodies[idx]
+            if len(cells) != len(kept):
+                raise ValueError(f"row {idx} has {len(cells)} cells for {len(kept)} columns")
+            row = {c: _parse_cell(cell, types[c]) for c, cell in zip(kept, cells, strict=True)}
+            for c, value in defaulted.items():
+                row.setdefault(c, value)
+            for c, spans in overrides.items():
+                for lo, hi, value in spans:
+                    if hi > n:
+                        raise ValueError(f"exception range {lo}-{hi} is out of bounds for {n} rows")
+                    if lo <= idx <= hi:
+                        row[c] = value
+            for c in cols:
+                if c not in row:
+                    raise ValueError(f"row {idx} is missing column {c!r}")
+            rows.append({c: row[c] for c in cols})
         return rows
 
 
