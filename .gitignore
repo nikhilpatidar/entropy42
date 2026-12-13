@@ -22,3 +22,7 @@ build/
 *.egg-info/
 *.whl
 .ruff_cache/
+
+# Web build inputs (web/dist is the committed Pages artifact)
+node_modules/
+web/node_modules/

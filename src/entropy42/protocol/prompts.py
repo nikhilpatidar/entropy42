@@ -62,7 +62,7 @@ P2_STRUCTURED = _HISTORICAL_FRAME + (
     "computation;\n"
     '  "answer": the answer, as a string.\n'
     "No other keys, no commentary, no code fences.\n"
-    'Example shape: {"reason": "...", "answer": "..."}\n'
+    'Example shape: {{"reason": "...", "answer": "..."}}\n'
 )
 
 # p3 is not a policy in this protocol; the documented reason lives in UNAVAILABLE below and

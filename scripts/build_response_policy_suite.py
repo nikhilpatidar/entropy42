@@ -25,7 +25,6 @@ Writes datasets/response_policy_cases.json and datasets/response_policy_protocol
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import random
 import statistics
@@ -35,11 +34,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from entropy42.datasets import bank_marketing  # noqa: E402
-from entropy42.datasets.synthetic import FAMILIES  # noqa: E402
-from entropy42.registry import get_spec  # noqa: E402
-from entropy42.protocol import PROTOCOL_HASH, PROTOCOL_VERSION, protocol_hash  # noqa: E402
-from entropy42.tokenizers import get_counter  # noqa: E402
+from entropy42.datasets import bank_marketing
+from entropy42.datasets.synthetic import FAMILIES
+from entropy42.protocol import PROTOCOL_HASH, PROTOCOL_VERSION, protocol_hash
+from entropy42.registry import get_spec
+from entropy42.tokenizers import get_counter
 
 COUNTER = get_counter("cl100k")
 
@@ -156,34 +155,41 @@ def _q_retrieve(doc, rng):
 
 
 def _q_set(doc, rng):
-    """Set answer: which keys satisfy a predicate (exercises the `set` kind)."""
+    """Set answer: which keys satisfy a predicate (exercises the `set` kind).
+
+    The threshold is chosen so a small, bounded set of rows lies above it, so the answer is a
+    short list rather than the whole table. If a column cannot produce such a split the case is
+    rejected and the caller falls back.
+    """
     cols = [c for c in doc[0] if c not in ("id", "step")]
     key = "id" if "id" in doc[0] else "step"
     numeric = [c for c in cols if all(isinstance(r[c], (int, float)) for r in doc)]
     if not numeric:
         return None
-    col = rng.choice(numeric)
-    vals = sorted(r[col] for r in doc)
-    if len(vals) < 4:
-        return None
-    thr = vals[rng.randrange(1, len(vals) - 1)]
-    hits = [doc[i][key] for i, r in enumerate(doc) if r[col] > thr]
-    if not (1 <= len(hits) <= 6):
-        return None
-    return (
-        f"List the {key} values of every row whose {col} is greater than {thr}, ascending, "
-        f"comma-separated.",
-        ",".join(str(h) for h in sorted(hits)),
-        "set",
-    )
+    rng.shuffle(numeric)
+    for col in numeric:
+        vals = sorted(r[col] for r in doc)
+        if len(set(vals)) < 4:
+            continue
+        # Try thresholds that leave 1-6 rows above them; scan distinct values from the top.
+        distinct = sorted(set(vals), reverse=True)
+        for k in range(1, min(7, len(distinct))):
+            thr = distinct[k - 1]
+            hits = [doc[i][key] for i, r in enumerate(doc) if r[col] > thr]
+            if 1 <= len(hits) <= 6:
+                return (
+                    f"List the {key} values of every row whose {col} is greater than {thr}, "
+                    "ascending, comma-separated.",
+                    ",".join(str(h) for h in sorted(hits)),
+                    "set",
+                )
+    return None
 
 
 BUILDERS = {"count": _q_count, "diff": _q_diff, "retrieve": _q_retrieve}
-# A set question is offered on some retrieve/count cases so all three kinds appear.
-SET_PROB = 0.25
 
 
-def _make(family, seed):
+def _make(family, seed, want_set=False):
     rng = random.Random(seed * 104729 + 7)
     if family == "count":
         fam = rng.choice(["users_defaults", "event_log", "cat_lookup", "numeric_grid"])
@@ -198,26 +204,32 @@ def _make(family, seed):
         params = {"n": n, "seed": seed}
         builder = _q_diff
     else:  # retrieve
-        fam = rng.choice(["cat_lookup", "agent_state", "incompressible"])
-        if fam == "agent_state":
-            n = rng.choice([150, 220, 300])
-            doc = FAMILIES[fam](n_steps=n, seed=seed).doc
-            params = {"n_steps": n, "seed": seed}
-        else:
-            n = rng.choice([300, 450, 600])
+        if want_set:
+            # A set question needs a numeric column; incompressible has none.
+            fam = rng.choice(["cat_lookup", "numeric_grid"])
+            n = rng.choice([300, 450])
             doc = FAMILIES[fam](n=n, seed=seed).doc
             params = {"n": n, "seed": seed}
-        builder = _q_retrieve
+            builder = _q_set
+        else:
+            fam = rng.choice(["cat_lookup", "agent_state", "incompressible"])
+            if fam == "agent_state":
+                n = rng.choice([150, 220, 300])
+                doc = FAMILIES[fam](n_steps=n, seed=seed).doc
+                params = {"n_steps": n, "seed": seed}
+            else:
+                n = rng.choice([300, 450, 600])
+                doc = FAMILIES[fam](n=n, seed=seed).doc
+                params = {"n": n, "seed": seed}
+            builder = _q_retrieve
 
     q = builder(doc, rng)
+    if q is None and want_set:
+        # A column that cannot produce a small set falls back to a retrieval question.
+        q = _q_retrieve(doc, rng)
     if q is None:
         return None
     question, answer, kind = q
-    if rng.random() < SET_PROB:
-        sq = _q_set(doc, rng)
-        if sq is not None:
-            # Replace rather than add, so one case still has exactly one question.
-            question, answer, kind = sq
     payloads = _payloads(doc)
     if payloads is None:
         return None
@@ -280,7 +292,10 @@ def main() -> int:
         made, seed = 0, SEED_START
         while made < want and seed < SEED_START + 2000:
             seed += 1
-            c = _make(family, seed)
+            # Every 4th retrieve case is a set question, so the suite carries all three
+            # answer kinds (numeric / exact / set) deterministically rather than by chance.
+            want_set = family == "retrieve" and made % 4 == 3
+            c = _make(family, seed, want_set=want_set)
             if c is None:
                 continue
             made += 1
