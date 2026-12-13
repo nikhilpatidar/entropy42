@@ -43,7 +43,7 @@ def nav_pages() -> list[str]:
 def test_page_exists_and_has_main(page):
     text = (SITE / page).read_text(encoding="utf-8")
     assert "<main" in text and "</main>" in text
-    assert "Co-Authored-" + "By" not in text and "Generated " + "with" not in text
+    assert "Co-Authored-By" not in text and "Generated with" not in text
 
 
 @pytest.mark.parametrize("page", ALL_PAGES)
@@ -111,16 +111,16 @@ def test_no_absolute_asset_paths(page):
 def test_no_absolute_local_paths(page):
     """No absolute filesystem paths leak into the published pages."""
     text = (SITE / page).read_text(encoding="utf-8")
-    assert "/" + "home/" not in text, page
+    assert "/home/" not in text, page
     assert "/" + "Users/" not in text, page
 
 
 def test_no_absolute_paths_in_assets():
     """The shared JS and CSS modules are free of absolute filesystem paths."""
     for path in (SITE / "assets").glob("*.js"):
-        assert "/" + "home/" not in path.read_text(encoding="utf-8"), path.name
+        assert "/home/" not in path.read_text(encoding="utf-8"), path.name
     for path in (SITE / "assets").glob("*.css"):
-        assert "/" + "home/" not in path.read_text(encoding="utf-8"), path.name
+        assert "/home/" not in path.read_text(encoding="utf-8"), path.name
 
 
 def test_site_ships_robots_and_nojekyll():

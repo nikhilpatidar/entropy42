@@ -290,7 +290,6 @@ def paired_report(trials: list[Trial], baseline: str = "csv") -> list[dict[str, 
     for t in trials:
         if t.error or t.truncated:
             continue
-            continue
         per.setdefault(t.condition, {})[(t.dataset, t.question)] = t.correct
     if baseline not in per:
         return []
