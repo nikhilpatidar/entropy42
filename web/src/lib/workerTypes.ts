@@ -43,6 +43,9 @@ export interface OptimizeResultMessage {
   format: string;
   payload: string;
   legend: string;
+  /** Payload, legend and question assembled into what a model would actually be sent.
+   *  This is the string the `full prompt` token figure counts. */
+  prompt: string;
   /** True only when every figure below is a real cl100k count. */
   measured: boolean;
   tokenizer: TokenizerStatus;

@@ -5,7 +5,7 @@
 // not in the page) and are checked against the Python tiktoken package by
 // scripts/token_parity_check.cjs. A count that cannot be produced is reported as null and
 // the UI labels it unavailable; nothing here ever substitutes an estimate.
-import { optimize } from '../lib/engine';
+import { optimize, assemblePrompt } from '../lib/engine';
 import { parseDelimited } from '../lib/csvParser';
 import { parseJSONWithBigInt } from '../lib/bigintJson';
 import { ensureTokenizer, makeCounter, tokenizerStatus, tokenizerLoadError } from '../lib/tokenizer';
@@ -27,7 +27,7 @@ function parseInput(input: string, inputFormat: InputFormat): unknown {
   return parsed.rows;
 }
 
-async function handle(req: Extract<WorkerRequest, { type: 'optimize' }>): Promise<void> {
+async function handle(req: Extract<WorkerInbound, { type: 'optimize' }>): Promise<void> {
   const encoder = await ensureTokenizer();
   if (!encoder) {
     post({
@@ -57,6 +57,13 @@ async function handle(req: Extract<WorkerRequest, { type: 'optimize' }>): Promis
     format: result.format,
     payload: result.payload,
     legend: result.legend,
+    // The same string the engine counted for `full_prompt_tokens`, so the figure the page
+    // shows and the text the copy button hands over are one and the same.
+    prompt: req.question
+      ? assemblePrompt(result.payload, result.legend, req.question)
+      : result.legend
+        ? `${result.payload}\n${result.legend}`
+        : result.payload,
     measured: result.measured,
     tokenizer: 'ready',
     tokens: {

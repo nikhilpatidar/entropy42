@@ -1,48 +1,5 @@
 {
- "console_errors": [
-  {
-   "viewport": "mobile",
-   "check": "monaco-rendered",
-   "passed": true,
-   "detail": "",
-   "page": "playground"
-  },
-  {
-   "viewport": "mobile",
-   "check": "auto-optimise",
-   "passed": false,
-   "detail": "no result panel within 20 s",
-   "page": "playground"
-  },
-  {
-   "viewport": "tablet",
-   "check": "monaco-rendered",
-   "passed": true,
-   "detail": "",
-   "page": "playground"
-  },
-  {
-   "viewport": "tablet",
-   "check": "auto-optimise",
-   "passed": false,
-   "detail": "no result panel within 20 s",
-   "page": "playground"
-  },
-  {
-   "viewport": "desktop",
-   "check": "monaco-rendered",
-   "passed": true,
-   "detail": "",
-   "page": "playground"
-  },
-  {
-   "viewport": "desktop",
-   "check": "auto-optimise",
-   "passed": false,
-   "detail": "no result panel within 20 s",
-   "page": "playground"
-  }
- ],
+ "console_errors": [],
  "pages_checked": 12,
  "screenshots": [
   "web/screenshots/mobile-home.png",
@@ -58,5 +15,276 @@
   "web/screenshots/desktop-benchmarks.png",
   "web/screenshots/desktop-docs.png"
  ],
- "interaction": []
+ "interaction": [
+  {
+   "viewport": "mobile",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "mobile",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "mobile",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "mobile",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "mobile",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "mobile",
+   "check": "ratio",
+   "passed": true,
+   "detail": "ratio reads '1.018x'"
+  },
+  {
+   "viewport": "mobile",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": "Decoding this payload reproduces the input exactly, including value types."
+  },
+  {
+   "viewport": "mobile",
+   "check": "monaco-typing",
+   "passed": false,
+   "detail": ""
+  },
+  {
+   "viewport": "mobile",
+   "check": "question-input",
+   "passed": false,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "mobile",
+   "check": "copy-full-prompt",
+   "passed": false,
+   "detail": "evaluate failed: SyntaxError: Unexpected token '}'"
+  },
+  {
+   "viewport": "mobile",
+   "check": "format-selection",
+   "passed": false,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "mobile",
+   "check": "csv-format-button",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "mobile",
+   "check": "quoted-csv",
+   "passed": false,
+   "detail": "quoted field with a comma did not survive the round trip"
+  },
+  {
+   "viewport": "mobile",
+   "check": "ragged-csv-error",
+   "passed": false,
+   "detail": "Need at least a header row and one data row"
+  },
+  {
+   "viewport": "mobile",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "tablet",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "tablet",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "tablet",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "tablet",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "tablet",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "tablet",
+   "check": "ratio",
+   "passed": true,
+   "detail": "ratio reads '1.018x'"
+  },
+  {
+   "viewport": "tablet",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": "Decoding this payload reproduces the input exactly, including value types."
+  },
+  {
+   "viewport": "tablet",
+   "check": "monaco-typing",
+   "passed": false,
+   "detail": ""
+  },
+  {
+   "viewport": "tablet",
+   "check": "question-input",
+   "passed": false,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "tablet",
+   "check": "copy-full-prompt",
+   "passed": false,
+   "detail": "evaluate failed: SyntaxError: Unexpected token '}'"
+  },
+  {
+   "viewport": "tablet",
+   "check": "format-selection",
+   "passed": false,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "tablet",
+   "check": "csv-format-button",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "tablet",
+   "check": "quoted-csv",
+   "passed": true,
+   "detail": "quoted field with a comma did not survive the round trip"
+  },
+  {
+   "viewport": "tablet",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "tablet",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "desktop",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "desktop",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "desktop",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "desktop",
+   "check": "ratio",
+   "passed": true,
+   "detail": "ratio reads '1.018x'"
+  },
+  {
+   "viewport": "desktop",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": "Decoding this payload reproduces the input exactly, including value types."
+  },
+  {
+   "viewport": "desktop",
+   "check": "monaco-typing",
+   "passed": false,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop",
+   "check": "question-input",
+   "passed": false,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "desktop",
+   "check": "copy-full-prompt",
+   "passed": false,
+   "detail": "evaluate failed: SyntaxError: Unexpected token '}'"
+  },
+  {
+   "viewport": "desktop",
+   "check": "format-selection",
+   "passed": false,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "desktop",
+   "check": "csv-format-button",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop",
+   "check": "quoted-csv",
+   "passed": true,
+   "detail": "quoted field with a comma did not survive the round trip"
+  },
+  {
+   "viewport": "desktop",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "desktop",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  }
+ ]
 }

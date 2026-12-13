@@ -34,6 +34,20 @@ export function CodeEditor({ value, language, onChange, height = 320, label }: C
   const onChangeRef = useRef(onChange);
   const narrow = useNarrow();
   onChangeRef.current = onChange;
+  // Set while the component writes the model itself, so that write is not reported back as
+  // a user edit.
+  const selfWrite = useRef(false);
+
+  // Monaco joins a model's lines with the editor's end-of-line sequence, which it detects
+  // from the content: paste a CSV whose lines end in CRLF and every line break -- including
+  // one inside a quoted field -- comes back as CRLF, quietly changing the data. Asking for
+  // LF explicitly keeps the round trip honest, whatever the pasted file used.
+  const readValue = (editor: monaco.editor.IStandaloneCodeEditor): string => {
+    const model = editor.getModel();
+    return model
+      ? model.getValue(monaco.editor.EndOfLinePreference.LF)
+      : editor.getValue();
+  };
 
   // Create once. Everything that depends on props is applied by the effects below, so
   // typing is never interrupted by a re-render.
@@ -58,7 +72,8 @@ export function CodeEditor({ value, language, onChange, height = 320, label }: C
     });
     editorRef.current = editor;
     editor.onDidChangeModelContent(() => {
-      onChangeRef.current(editor.getValue());
+      if (selfWrite.current) return;
+      onChangeRef.current(readValue(editor));
     });
     return () => {
       editor.dispose();
@@ -72,13 +87,16 @@ export function CodeEditor({ value, language, onChange, height = 320, label }: C
     if (model) monaco.editor.setModelLanguage(model, language === 'json' ? 'json' : 'plaintext');
   }, [language]);
 
-  // External changes (example datasets, file upload) replace the buffer; the user's own
-  // typing leaves `value` in step already, so this is a no-op then.
+  // External changes (example datasets, file upload) replace the buffer. The editor's own
+  // write is not fed back: it normalises line endings, so an uploaded file would otherwise
+  // come back with different text than the one the user chose.
   useEffect(() => {
     const editor = editorRef.current;
     if (!editor) return;
-    if (editor.getValue() === value) return;
+    if (readValue(editor) === value) return;
+    selfWrite.current = true;
     editor.setValue(value);
+    selfWrite.current = false;
   }, [value]);
 
   // Narrow screens: no line-number gutter, smaller type, wrapped lines.

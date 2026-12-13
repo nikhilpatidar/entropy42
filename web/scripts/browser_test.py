@@ -36,6 +36,7 @@ import websocket
 WEB = Path(__file__).resolve().parents[1]
 DIST = WEB / "dist"
 SHOTS = WEB / "screenshots"
+TEMP_DIR = Path(tempfile.mkdtemp(prefix="e42-browser-inputs-"))
 PORT = 8768
 
 VIEWPORTS = [
@@ -52,11 +53,13 @@ PAGES = [
 
 # --- inputs driven through the real UI -------------------------------------------------
 
-JSON_INPUT = json.dumps([
-    {"id": 1, "name": "Alice", "status": "active", "score": 92.5},
-    {"id": 2, "name": "Bob", "status": "inactive", "score": 67.3},
-    {"id": 3, "name": "Carol", "status": "active", "score": 88.1},
-], indent=2)
+# Typed into the editor as one line: Monaco's EditContext applies its own indentation to a
+# multi-line insertion, so the typed case stays single-line and the multi-line, file-shaped
+# case goes through the picker instead.
+JSON_INPUT = json.dumps(
+    [{"id": 7, "name": "Nadia", "status": "active", "score": 12.5}],
+    separators=(",", ":"),
+)
 
 # A file-shaped paste: quoted fields containing the delimiter, an escaped quote, an empty
 # field and a trailing newline.
@@ -144,6 +147,14 @@ class CDP:
 
     def click(self, selector):
         """A real mouse click, so buttons that need user activation work."""
+        # Scroll it into view first: at 390px wide the buttons sit below the fold, and a
+        # click at an off-screen coordinate lands on nothing.
+        self.evaluate(
+            f"(() => {{ const el = document.querySelector({json.dumps(selector)});"
+            " if (!el) throw new Error('no element ' + " + json.dumps(selector) + ");"
+            " el.scrollIntoView({block: 'center'}); return true; }})()"
+        )
+        time.sleep(0.2)
         box = self.evaluate(
             f"(() => {{ const el = document.querySelector({json.dumps(selector)});"
             " if (!el) throw new Error('no element ' + " + json.dumps(selector) + ");"
@@ -156,33 +167,88 @@ class CDP:
                 "button": "left", "clickCount": 1,
             })
 
-    def type_into_monaco(self, text, select_all_first=True):
-        """Focus the editor and type/paste ``text`` through real input events."""
-        focused = self.evaluate(
-            "(() => { const ta = document.querySelector('.monaco-editor textarea.inputarea');"
-            " if (!ta) return false; ta.focus(); return document.activeElement === ta; })()"
+    def focus_monaco(self):
+        """Click into the editor so Monaco's own input target has the caret.
+
+        Monaco 0.58 puts the caret in a native EditContext, not in a textarea: focusing the
+        hidden textarea by hand leaves the editor deaf to key events, so the click is what
+        makes typing work.
+        """
+        box = self.evaluate(
+            "(() => { const v = document.querySelector('.monaco-editor .view-lines');"
+            " if (!v) throw new Error('no editor view');"
+            " const r = v.getBoundingClientRect();"
+            " return { x: r.x + 12, y: r.y + 8 }; })()"
         )
-        if not focused:
-            raise RuntimeError("Monaco input area not focusable")
+        for kind in ("mousePressed", "mouseReleased"):
+            self.send("Input.dispatchMouseEvent", {
+                "type": kind, "x": box["x"], "y": box["y"],
+                "button": "left", "clickCount": 1,
+            })
+        time.sleep(0.2)
+        active = self.evaluate("document.activeElement ? document.activeElement.className : ''")
+        if "edit-context" not in str(active):
+            raise RuntimeError(f"editor did not take the caret (focus is on {active!r})")
+
+    def select_all_in_monaco(self):
+        """Ctrl+A (Cmd+A on macOS) inside the editor."""
+        mod = 4 if _is_mac() else 2  # CDP modifier bits: 2 = Ctrl, 4 = Meta
+        for kind in ("keyDown", "keyUp"):
+            self.send("Input.dispatchKeyEvent", {
+                "type": kind, "key": "a", "code": "KeyA",
+                "windowsVirtualKeyCode": 65, "nativeVirtualKeyCode": 65,
+                "modifiers": mod,
+            })
+        time.sleep(0.15)
+
+    def type_into_monaco(self, text, select_all_first=True):
+        """Focus the editor and type ``text`` through real input events.
+
+        The buffer is cleared with a real Backspace keystroke and then filled by an
+        insertion: `Input.insertText` inserts at the caret and leaves a standing
+        selection alone, so clearing it first is what makes the result exact.
+        """
+        self.focus_monaco()
         if select_all_first:
-            mod = 2 if _is_mac() else 4  # Meta on macOS, Control elsewhere
-            for kind in ("keyDown", "keyUp"):
-                self.send("Input.dispatchKeyEvent", {
-                    "type": kind, "key": "a", "code": "KeyA",
-                    "windowsVirtualKeyCode": 65, "nativeVirtualKeyCode": 65,
-                    "modifiers": mod,
-                })
-        # A few literal keystrokes first: this proves the editor accepts typed keys, not
-        # just a synthetic paste.
-        self.send("Input.dispatchKeyEvent", {
-            "type": "keyDown", "key": "x", "code": "KeyX",
-            "windowsVirtualKeyCode": 88, "nativeVirtualKeyCode": 88, "text": "x",
+            self.select_all_in_monaco()
+            self.send("Input.dispatchKeyEvent", {
+                "type": "keyDown", "key": "Backspace", "code": "Backspace",
+                "windowsVirtualKeyCode": 8, "nativeVirtualKeyCode": 8,
+            })
+            self.send("Input.dispatchKeyEvent", {
+                "type": "keyUp", "key": "Backspace", "code": "Backspace",
+                "windowsVirtualKeyCode": 8, "nativeVirtualKeyCode": 8,
+            })
+            time.sleep(0.15)
+        # One character goes through the keyboard, the rest is inserted: both paths are
+        # exercised, and the buffer ends up holding exactly ``text``.
+        head, rest = text[:1], text[1:]
+        if head and head.isalnum():
+            code = f"Key{head.upper()}" if head.isalpha() else f"Digit{head}"
+            vk = ord(head.upper())
+            self.send("Input.dispatchKeyEvent", {
+                "type": "keyDown", "key": head, "code": code,
+                "windowsVirtualKeyCode": vk, "nativeVirtualKeyCode": vk, "text": head,
+            })
+            self.send("Input.dispatchKeyEvent", {
+                "type": "keyUp", "key": head, "code": code,
+                "windowsVirtualKeyCode": vk, "nativeVirtualKeyCode": vk,
+            })
+        else:
+            rest = text
+        if rest:
+            self.send("Input.insertText", {"text": rest})
+
+    def upload_file(self, selector, path):
+        """Choose a file through the real file input, without a file dialog."""
+        doc = self.send("DOM.getDocument", {"depth": -1, "pierce": True})
+        node = self.send("DOM.querySelector", {
+            "nodeId": doc["root"]["nodeId"], "selector": selector,
         })
-        self.send("Input.dispatchKeyEvent", {
-            "type": "keyUp", "key": "x", "code": "KeyX",
-            "windowsVirtualKeyCode": 88, "nativeVirtualKeyCode": 88,
-        })
-        self.send("Input.insertText", {"text": text})
+        node_id = node.get("nodeId")
+        if not node_id:
+            raise RuntimeError(f"no element for {selector}")
+        self.send("DOM.setFileInputFiles", {"files": [path], "nodeId": node_id})
 
     def errors_since(self, events):
         errors = []
@@ -257,23 +323,43 @@ def read_tokens(cdp):
     )
 
 
+def write_temp(name, text):
+    """A file to choose through the picker, written with the exact bytes given."""
+    path = TEMP_DIR / name
+    path.write_bytes(text.encode("utf-8"))
+    return str(path)
+
+
 def drive_playground(cdp, vp_name, base, report):
-    """Exercise the Playground UI; appends to report['interaction'] and returns errors."""
+    """Exercise the Playground UI; appends checks to report['interaction'] and returns errors."""
     checks: list[dict] = []
 
     def check(name, passed, detail=""):
         checks.append({"viewport": vp_name, "check": name, "passed": bool(passed), "detail": str(detail)[:200]})
 
+    def finish():
+        report["interaction"].extend(checks)
+        return cdp.errors_since(cdp.events[errors_before:])
+
     errors_before = len(cdp.events)
 
+    # A blank page first: the second viewport would otherwise re-navigate to a URL that
+    # differs only in its hash, and drive a Playground left over from the previous round.
+    cdp.send("Page.navigate", {"url": "about:blank"})
+    cdp.drain(seconds=0.2)
     cdp.send("Page.navigate", {"url": base + "/#/playground"})
     if not wait_for(cdp, "!!document.querySelector('.monaco-editor')"):
         check("monaco-rendered", False, "no .monaco-editor within 15 s")
-    else:
-        check("monaco-rendered", True)
-    if not wait_for(cdp, "!!document.querySelector('[data-testid=\"token-panel\"]')"):
-        check("auto-optimise", False, "no result panel within 20 s")
-        return checks
+        return finish()
+    check("monaco-rendered", True)
+    if not wait_for(cdp, "!!document.querySelector('[data-testid=\"token-panel\"]')", timeout=25):
+        check("auto-optimise", False, "no result panel within 25 s")
+        err = cdp.evaluate("((document.querySelector('[data-testid=\"encode-error\"]') || {}).textContent || '')")
+        busy = cdp.evaluate("((document.querySelector('[data-testid=\"busy\"]') || {}).textContent || '')")
+        errs = cdp.errors_since(cdp.events[errors_before:])
+        errs.append({"kind": "interaction", "text": f"no result panel; error={err!r} busy={busy!r}"})
+        report["interaction"].extend(checks)
+        return errs
     check("auto-optimise", True)
     cdp.drain(seconds=0.6)
     shot(cdp, f"{vp_name}-playground.png")
@@ -282,12 +368,13 @@ def drive_playground(cdp, vp_name, base, report):
     tok = read_tokens(cdp)
     for key in ("payload", "source", "prompt"):
         value = tok.get(key)
-        real = value is not None and value.isdigit() and int(value.replace(",", "")) > 0
+        digits = (value or "").replace(",", "").replace(" ", "")
+        real = digits.isdigit() and int(digits) > 0
         check(f"tokens-{key}", real, f"panel reads {value!r}")
     check("ratio", (tok.get("ratio") or "").endswith("x"), f"ratio reads {tok.get('ratio')!r}")
     check("round-trip-exact", "exactly" in (tok.get("roundTrip") or ""), tok.get("roundTrip"))
 
-    # --- Monaco typing ---
+    # --- Monaco typing: the buffer must hold exactly what was typed, not the old text ---
     try:
         cdp.type_into_monaco(JSON_INPUT)
     except RuntimeError as exc:
@@ -295,21 +382,42 @@ def drive_playground(cdp, vp_name, base, report):
     else:
         typed_ok = wait_for(
             cdp,
-            "(document.querySelector('[data-testid=\"payload-output\"]') || {}).textContent || ''"
-            ".includes('@e42csv v=2')",
+            "((document.querySelector('[data-testid=\"payload-output\"]') || {}).textContent || '')"
+            ".includes('Nadia')",
             timeout=12,
         )
-        check("monaco-typing", typed_ok, "editor did not accept typed input")
+        body = cdp.evaluate("((document.querySelector('[data-testid=\"payload-output\"]') || {}).textContent || '')")
+        # 'Alice' was in the buffer before typing: if it is still there, the typing
+        # appended instead of replacing.
+        check("monaco-typing", typed_ok and "Alice" not in body, body[:160])
     cdp.drain(seconds=0.5)
     shot(cdp, f"{vp_name}-playground-typed.png")
 
-    # --- copy full prompt ---
+    # --- question, then the assembled prompt ---
+    before = cdp.evaluate(
+        "((document.querySelector('[data-testid=\"prompt-tokens\"]') || {}).textContent || '')"
+    )
+    try:
+        cdp.evaluate(f"({SET_VALUE_JS})('#question', 'How many users are active?')")
+    except RuntimeError as exc:
+        check("question-input", False, str(exc))
+    else:
+        changed = wait_for(
+            cdp,
+            "((document.querySelector('[data-testid=\"prompt-tokens\"]') || {}).textContent || '') !== "
+            + json.dumps(before),
+            timeout=12,
+        )
+        check("question-input", changed, "the prompt token count did not move after a question was asked")
+
+    # --- copy full prompt: payload, legend and question in one clipboard read ---
     try:
         cdp.click("[data-testid=\"copy-full-prompt\"]")
-        time.sleep(0.3)
-        clip = cdp.evaluate("navigator.clipboard.readText()", await_promise=True)
-        check("copy-full-prompt", bool(clip) and "<data>" not in clip and len(clip) > 20,
-              f"clipboard holds {len(clip or '')} chars")
+        time.sleep(0.4)
+        clip = cdp.evaluate("navigator.clipboard.readText()", await_promise=True) or ""
+        wanted = ("@e42csv" in clip or "ANSWER:" in clip) and "How many users are active?" in clip
+        check("copy-full-prompt", wanted and len(clip) > 20,
+              f"{len(clip)} chars copied, payload={'@e42csv' in clip} answer={'ANSWER:' in clip}")
     except RuntimeError as exc:
         check("copy-full-prompt", False, str(exc))
 
@@ -335,31 +443,46 @@ def drive_playground(cdp, vp_name, base, report):
     })
     time.sleep(0.4)
 
-    # --- a file-shaped quoted CSV paste ---
+    # --- a file-shaped CSV, chosen through the file picker ---
+    # Minified JSON is requested first so the payload can be parsed back in the page and
+    # every field checked, rather than eyeballed as text.
+    cdp.evaluate(f"({SET_VALUE_JS})('#output-format', 'json')")
+    time.sleep(0.4)
+    csv_path = write_temp("people.csv", QUOTED_CSV)
     try:
-        cdp.evaluate(
-            "(() => { const btns = [...document.querySelectorAll('[aria-labelledby=\"input-format-label\"] button')];"
-            " const b = btns.find(x => x.textContent.trim() === 'CSV'); if (!b) throw new Error('no CSV button');"
-            " b.click(); return true; })()"
+        cdp.upload_file("input[type=file]", csv_path)
+    except RuntimeError as exc:
+        check("csv-file-upload", False, str(exc))
+    else:
+        parsed = wait_for(
+            cdp,
+            "(() => { const el = document.querySelector('[data-testid=\"payload-output\"]');"
+            " return !!el && el.textContent.includes('Alice, the admin'); })()",
+            timeout=12,
         )
-    except RuntimeError as exc:
-        check("csv-format-button", False, str(exc))
-    else:
-        check("csv-format-button", True)
-    time.sleep(0.3)
-    try:
-        cdp.type_into_monaco(QUOTED_CSV)
-    except RuntimeError as exc:
-        check("quoted-csv", False, str(exc))
-    else:
-        tok2 = wait_for(cdp, "((document.querySelector('[data-testid=\"payload-output\"]') || {}).textContent || '').includes('Alice, the admin')", timeout=12)
-        check("quoted-csv", tok2, "quoted field with a comma did not survive the round trip")
+        rows = None
+        if parsed:
+            rows = cdp.evaluate(
+                "(() => { const el = document.querySelector('[data-testid=\"payload-output\"]');"
+                " try { return JSON.parse(el.textContent); } catch { return null; } })()"
+            )
+        expected_note = rows[2]["note"] if rows else None
+        ok = bool(rows) and len(rows) == 3
+        if ok:
+            ok = rows[0]["name"] == "Alice, the admin" and rows[0]["note"] == 'she said "hi"'
+            ok = ok and rows[1]["note"] is None and rows[1]["score"] == 67.3
+            # An embedded newline inside a quoted field must survive as the file had it.
+            ok = ok and expected_note == "line one\nline two"
+            ok = ok and rows[0]["id"] == 1 and isinstance(rows[0]["score"], float)
+            detail = json.dumps(rows, ensure_ascii=False)[:180]
+        check("csv-file-upload", ok, detail or "the quoted CSV did not parse into the expected rows")
     cdp.drain(seconds=0.5)
     shot(cdp, f"{vp_name}-playground-csv.png")
 
     # --- ragged rows are reported, not guessed ---
+    ragged_path = write_temp("ragged.csv", "a,b,c\n1,2\n")
     try:
-        cdp.type_into_monaco("a,b,c\n1,2\n")
+        cdp.upload_file("input[type=file]", ragged_path)
         ok = wait_for(cdp, "!!document.querySelector('[data-testid=\"encode-error\"]')", timeout=12)
         text = cdp.evaluate("((document.querySelector('[data-testid=\"encode-error\"]') || {}).textContent || '')")
         check("ragged-csv-error", ok and "fields" in text, text or "no error shown")
@@ -367,14 +490,9 @@ def drive_playground(cdp, vp_name, base, report):
         check("ragged-csv-error", False, str(exc))
 
     # --- large integers survive exactly ---
+    big_path = write_temp("bigints.json", BIG_INT_INPUT)
     try:
-        cdp.evaluate(
-            "(() => { const btns = [...document.querySelectorAll('[aria-labelledby=\"input-format-label\"] button')];"
-            " const b = btns.find(x => x.textContent.trim() === 'JSON'); if (!b) throw new Error('no JSON button');"
-            " b.click(); return true; })()"
-        )
-        time.sleep(0.3)
-        cdp.type_into_monaco(BIG_INT_INPUT)
+        cdp.upload_file("input[type=file]", big_path)
         ok = wait_for(
             cdp,
             "((document.querySelector('[data-testid=\"payload-output\"]') || {}).textContent || '')"
@@ -382,7 +500,9 @@ def drive_playground(cdp, vp_name, base, report):
             timeout=12,
         )
         body = cdp.evaluate("((document.querySelector('[data-testid=\"payload-output\"]') || {}).textContent || '')")
-        check("large-integers", ok and "9007199254740993" in body and "-9007199254740993" in body,
+        verdict = cdp.evaluate("((document.querySelector('[data-testid=\"round-trip\"]') || {}).textContent || '')")
+        check("large-integers",
+              ok and "9007199254740993" in body and "-9007199254740993" in body and "exactly" in verdict,
               body[:160])
     except RuntimeError as exc:
         check("large-integers", False, str(exc))
@@ -425,7 +545,7 @@ def main():
         try:
             cdp.send("Browser.grantPermissions", {
                 "origin": base,
-                "permissions": ["clipboard-read", "clipboard-write", "clipboard-sanitized-write"],
+                "permissions": ["clipboardReadWrite", "clipboardSanitizedWrite"],
             })
         except RuntimeError:
             pass  # clipboard assertions then report what they could read

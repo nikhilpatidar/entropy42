@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { CodeEditor } from '../components/CodeEditor';
 import { EncoderClient } from '../lib/encodeClient';
 import type { InputFormat, OptimizeResultMessage, OutputFormat } from '../lib/workerTypes';
@@ -126,10 +126,8 @@ export function PlaygroundPage() {
     URL.revokeObjectURL(url);
   };
 
-  const fullPrompt = useMemo(
-    () => (result ? result.payload + (result.legend ? '\n' + result.legend : '') : ''),
-    [result],
-  );
+  // The worker assembles it, so the copied text and the counted tokens always agree.
+  const fullPrompt = result?.prompt ?? '';
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
