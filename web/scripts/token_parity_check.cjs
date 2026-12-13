@@ -17,6 +17,12 @@
  *   node scripts/token_parity_check.cjs
  */
 'use strict';
+const _fs = require('fs');
+// The project is an ES-module package; the CommonJS build needs its own package scope.
+_fs.writeFileSync(
+  require('path').join(__dirname, '..', '.parity-build', 'package.json'),
+  '{"type":"commonjs"}',
+);
 const fs = require('fs');
 const path = require('path');
 
