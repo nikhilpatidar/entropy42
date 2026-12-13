@@ -68,7 +68,6 @@ export function PlaygroundPage() {
       getClient()
         .send({
           type: 'optimize',
-          id: 0,
           input,
           inputFormat,
           format: outputFormat,

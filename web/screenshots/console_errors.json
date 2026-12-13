@@ -1,18 +1,62 @@
 {
- "console_errors": [],
+ "console_errors": [
+  {
+   "viewport": "mobile",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": "",
+   "page": "playground"
+  },
+  {
+   "viewport": "mobile",
+   "check": "auto-optimise",
+   "passed": false,
+   "detail": "no result panel within 20 s",
+   "page": "playground"
+  },
+  {
+   "viewport": "tablet",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": "",
+   "page": "playground"
+  },
+  {
+   "viewport": "tablet",
+   "check": "auto-optimise",
+   "passed": false,
+   "detail": "no result panel within 20 s",
+   "page": "playground"
+  },
+  {
+   "viewport": "desktop",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": "",
+   "page": "playground"
+  },
+  {
+   "viewport": "desktop",
+   "check": "auto-optimise",
+   "passed": false,
+   "detail": "no result panel within 20 s",
+   "page": "playground"
+  }
+ ],
  "pages_checked": 12,
  "screenshots": [
   "web/screenshots/mobile-home.png",
-  "web/screenshots/mobile-playground.png",
+  "screenshots/mobile-playground.png",
   "web/screenshots/mobile-benchmarks.png",
   "web/screenshots/mobile-docs.png",
   "web/screenshots/tablet-home.png",
-  "web/screenshots/tablet-playground.png",
+  "screenshots/tablet-playground.png",
   "web/screenshots/tablet-benchmarks.png",
   "web/screenshots/tablet-docs.png",
   "web/screenshots/desktop-home.png",
-  "web/screenshots/desktop-playground.png",
+  "screenshots/desktop-playground.png",
   "web/screenshots/desktop-benchmarks.png",
   "web/screenshots/desktop-docs.png"
- ]
+ ],
+ "interaction": []
 }

@@ -8,9 +8,9 @@ export type InputFormat = 'json' | 'csv' | 'tsv';
 export type OutputFormat = 'auto' | 'csv' | 'offu_v2' | 'json';
 export type TokenizerStatus = 'idle' | 'loading' | 'ready' | 'unavailable';
 
+/** What the page asks for. The client stamps `id` before the message reaches the worker. */
 export interface OptimizeRequest {
   type: 'optimize';
-  id: number;
   input: string;
   inputFormat: InputFormat;
   format: OutputFormat;
@@ -21,7 +21,11 @@ export interface WarmupRequest {
   type: 'warmup';
 }
 
-export type WorkerRequest = OptimizeRequest | WarmupRequest;
+/** Page-facing request, before the client assigns its id. */
+export type EncodeRequest = OptimizeRequest | WarmupRequest;
+
+/** The same request as it travels: every optimize carries the id its reply echoes. */
+export type WorkerInbound = (OptimizeRequest & { id: number }) | WarmupRequest;
 
 export interface CandidateView {
   format: string;

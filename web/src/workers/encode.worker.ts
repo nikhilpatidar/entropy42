@@ -9,7 +9,7 @@ import { optimize } from '../lib/engine';
 import { parseDelimited } from '../lib/csvParser';
 import { parseJSONWithBigInt } from '../lib/bigintJson';
 import { ensureTokenizer, makeCounter, tokenizerStatus, tokenizerLoadError } from '../lib/tokenizer';
-import type { InputFormat, WorkerRequest, WorkerResponse } from '../lib/workerTypes';
+import type { InputFormat, WorkerInbound, WorkerResponse } from '../lib/workerTypes';
 
 const post = (msg: WorkerResponse) => {
   (self as unknown as { postMessage(m: WorkerResponse): void }).postMessage(msg);
@@ -88,7 +88,7 @@ async function handle(req: Extract<WorkerRequest, { type: 'optimize' }>): Promis
   });
 }
 
-self.onmessage = (e: MessageEvent<WorkerRequest>) => {
+self.onmessage = (e: MessageEvent<WorkerInbound>) => {
   const req = e.data;
   if (req.type === 'warmup') {
     void ensureTokenizer().then(() => {

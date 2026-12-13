@@ -4,7 +4,7 @@
 // worker's answer. Requests are numbered so a late reply to a superseded request cannot
 // overwrite a newer result on screen.
 import EncodeWorker from '../workers/encode.worker?worker';
-import type { ErrorMessage, OptimizeResultMessage, WorkerRequest, WorkerResponse } from './workerTypes';
+import type { EncodeRequest, ErrorMessage, OptimizeResultMessage, WorkerResponse } from './workerTypes';
 
 export type EncodeReply = OptimizeResultMessage | ErrorMessage;
 
@@ -28,14 +28,14 @@ export class EncoderClient {
   }
 
   /** Send a request and resolve with its reply. */
-  send(req: WorkerRequest): Promise<EncodeReply | null> {
+  send(req: EncodeRequest): Promise<EncodeReply | null> {
     if (req.type === 'warmup') {
       this.worker.postMessage(req);
       return Promise.resolve(null);
     }
     const id = this.nextId++;
     this.latestId = id;
-    this.worker.postMessage(req);
+    this.worker.postMessage({ ...req, id });
     return new Promise(resolve => {
       this.pending.set(id, resolve);
     });
