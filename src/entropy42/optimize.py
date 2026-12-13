@@ -115,9 +115,14 @@ def _resolve_counter(tokenizer: str) -> TokenCounter:
 
 
 def _validate_source(data: Any) -> Any:
-    """Reject input that is not JSON-serialisable, with a clear message."""
+    """Reject input that is not JSON-serialisable, with a clear message.
+
+    Non-finite floats are refused explicitly: ``json.dumps`` accepts ``NaN``/``Infinity`` by
+    default and no representation here promises to round-trip them.
+    """
+    _reject_non_finite(data)
     try:
-        json.dumps(data, ensure_ascii=False)
+        json.dumps(data, ensure_ascii=False, allow_nan=False)
     except (TypeError, ValueError) as exc:
         raise UnsupportedInputError(
             f"input is not JSON-serialisable ({exc}); Entropy42 encodes JSON-compatible "
@@ -125,6 +130,23 @@ def _validate_source(data: Any) -> Any:
         ) from exc
     _reject_non_string_keys(data)
     return data
+
+
+def _reject_non_finite(data: Any, path: str = "data") -> None:
+    """Refuse NaN and +/-infinity anywhere in the document, before any codec sees it."""
+    import math as _math
+
+    if isinstance(data, float) and not _math.isfinite(data):
+        raise UnsupportedInputError(
+            f"{path} is {data!r}; non-finite numbers are not supported because no lossless "
+            "representation here promises to round-trip them"
+        )
+    if isinstance(data, dict):
+        for k, v in data.items():
+            _reject_non_finite(v, f"{path}[{k!r}]")
+    elif isinstance(data, list):
+        for i, v in enumerate(data):
+            _reject_non_finite(v, f"{path}[{i}]")
 
 
 def _reject_non_string_keys(data: Any, path: str = "data") -> None:
@@ -175,11 +197,31 @@ def _encode(spec: FormatSpec, data: Any, counter: TokenCounter) -> EncodeResult:
 
 
 def _round_trips(codec: Codec, data: Any, encoded: EncodeResult) -> bool:
-    """True iff decoding ``encoded.payload`` reproduces ``data`` exactly."""
+    """True iff decoding ``encoded.payload`` reproduces ``data`` with identical types.
+
+    Uses :func:`entropy42.exact.strict_equal`, not ``==``: ``True == 1`` and ``1 == 1.0``,
+    so plain equality cannot certify a lossless transform.
+    """
+    from entropy42.exact import strict_equal
+
     try:
-        return codec.decode(encoded.payload) == data
+        return strict_equal(codec.decode(encoded.payload), data)
     except Exception:
         return False
+
+
+def _require_round_trip(codec: Codec, data: Any, encoded: EncodeResult, name: str) -> None:
+    """Refuse to return a payload that does not reconstruct the input exactly."""
+    from entropy42.exact import first_difference
+
+    try:
+        decoded = codec.decode(encoded.payload)
+    except Exception as exc:
+        raise DecodeError(f"{name}: cannot decode its own payload ({exc})") from exc
+    if not _round_trips(codec, data, encoded):
+        raise DecodeError(
+            f"{name} does not reconstruct the input exactly: {first_difference(decoded, data)}"
+        )
 
 
 def _prompt_tokens(counter: TokenCounter, payload: str, legend: str, question: str | None) -> int:
@@ -249,6 +291,7 @@ def compress(
             )
 
     encoded = _encode(spec, data, counter)
+    _require_round_trip(_make_codec(spec, counter), data, encoded, spec.name)
     return _build_result(
         spec=spec,
         data=data,

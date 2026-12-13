@@ -1,14 +1,29 @@
 {
-  "generated_by": "headless Chrome CDP against the served site, with the packaged wheel",
-  "input": [
-    {"id": 1, "status": "ok", "plan": "free"},
-    {"id": 2, "status": "ok", "plan": "free"},
-    {"id": 3, "status": "failed", "plan": "free"},
-    {"id": 4, "status": "ok", "plan": "premium"}
-  ],
-  "format": "csv",
-  "payload": "id:int,status:str,plan:str\n1,ok,free\n2,ok,free\n3,failed,free\n4,ok,premium",
-  "roundtrip": "pass",
-  "python_reference": "python -c \"from entropy42 import optimize; r=optimize([...]); print(r.format, repr(r.payload))\"",
-  "note": "The playground runs the packaged Python wheel in Pyodide; this record is the exact payload it produced, checked against the local package."
+ "generated_by": "headless Chrome CDP against the served site, with the packaged wheel",
+ "input": [
+  {
+   "id": 1,
+   "status": "ok",
+   "plan": "free"
+  },
+  {
+   "id": 2,
+   "status": "ok",
+   "plan": "free"
+  },
+  {
+   "id": 3,
+   "status": "failed",
+   "plan": "free"
+  },
+  {
+   "id": 4,
+   "status": "ok",
+   "plan": "premium"
+  }
+ ],
+ "format": "csv",
+ "payload": "@e42csv v=2 n=4 cls=id=int,status=str,plan=str\nid|status|plan\n1|ok|free\n2|ok|free\n3|failed|free\n4|ok|premium",
+ "roundtrip": "pass",
+ "note": "The playground runs the packaged Python wheel in Pyodide; this record is the exact payload it produced, checked against the local package."
 }

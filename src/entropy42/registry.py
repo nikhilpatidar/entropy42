@@ -30,9 +30,8 @@ from typing import Any
 from entropy42.codecs.base import Codec
 from entropy42.codecs.cic import CIC
 from entropy42.codecs.lossless_codecs import DeltaCodec, DictCodec, RLECodec
-from entropy42.codecs.offu_v2 import OffuV2
 from entropy42.codecs.offu_v3 import OffuV3
-from entropy42.codecs.tabular_codecs import CompactTable, MinifiedJSON, TypedCSV
+from entropy42.codecs.tabular_codecs import CompactTable, MinifiedJSON
 
 
 @dataclass(frozen=True)
@@ -46,7 +45,11 @@ class FormatSpec:
 
 
 def _typed_csv(_: Any) -> Codec:
-    return TypedCSV()
+    # Grammar v2: strict types and quoted column names. The historical TypedCSV stays
+    # importable for the E20-E24 artifacts but is not a public format.
+    from entropy42.codecs.tabular_v2 import TypedCSVv2
+
+    return TypedCSVv2()
 
 
 def _minified_json(_: Any) -> Codec:
@@ -54,9 +57,11 @@ def _minified_json(_: Any) -> Codec:
 
 
 def _offu_v2(counter: Any) -> Codec:
-    # OffuV2 prices its defaulting with a real tokenizer, so hand it the counter the
-    # caller selected; without one it falls back to cl100k internally.
-    return OffuV2(counter=counter)
+    # Grammar v2: OffuV2Strict prices its defaulting with a real tokenizer, so hand it the
+    # counter the caller selected. The historical OffuV2 remains for the E20-E24 artifacts.
+    from entropy42.codecs.tabular_v2 import OffuV2Strict
+
+    return OffuV2Strict(counter=counter)
 
 
 def _offu_v3(counter: Any) -> Codec:

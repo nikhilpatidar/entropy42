@@ -3,6 +3,7 @@
 Guards the two failure modes that broke the site during the release: pages that link to a
 missing file, and data that drifts from the trial stores it claims to summarise.
 """
+
 from __future__ import annotations
 
 import json
@@ -15,8 +16,14 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-PAGES = ["index.html", "playground.html", "benchmarks.html", "cost.html", "research.html",
-         "docs.html"]
+PAGES = [
+    "index.html",
+    "playground.html",
+    "benchmarks.html",
+    "cost.html",
+    "research.html",
+    "docs.html",
+]
 
 # Every page that ships to GitHub Pages, including the error document.
 ALL_PAGES = PAGES + ["404.html"]
@@ -139,12 +146,21 @@ def test_benchmark_data_matches_public_stores():
     """Rerun the exporter and compare: the committed site data must not drift."""
     out = ROOT / "results" / "public" / "_check_benchmark.json"
     subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "export_benchmark.py"),
-         "--out", str(out), "--families-out", str(ROOT / "results" / "public" / "_check_fam.json")],
-        check=True, capture_output=True)
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "export_benchmark.py"),
+            "--out",
+            str(out),
+            "--families-out",
+            str(ROOT / "results" / "public" / "_check_fam.json"),
+        ],
+        check=True,
+        capture_output=True,
+    )
     try:
         assert json.loads(out.read_text()) == json.loads(
-            (SITE / "data" / "benchmark.json").read_text())
+            (SITE / "data" / "benchmark.json").read_text()
+        )
     finally:
         out.unlink(missing_ok=True)
         (ROOT / "results" / "public" / "_check_fam.json").unlink(missing_ok=True)

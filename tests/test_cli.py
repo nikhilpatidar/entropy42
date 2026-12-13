@@ -100,7 +100,7 @@ class TestCompress:
         result = run_cli("compress", str(sample_file), "-f", "csv")
         assert result.returncode == 0
         assert result.stdout.startswith("# entropy42 v0.1.0 format=csv")
-        assert "id:int,name:str,status:str" in result.stdout
+        assert "cls=id=int,name=str,status=str" in result.stdout
 
     def test_compress_to_file(self, sample_file, output_file):
         result = run_cli("compress", str(sample_file), "-f", "csv", "-o", str(output_file))
@@ -156,7 +156,7 @@ class TestDecompress:
 
     def test_decompress_with_override(self):
         # Payload without a header, but with -f.
-        payload = "id:int,name:str\n1,Ann\n2,Bo"
+        payload = "@e42csv v=2 n=2 cls=id=int,name=str\nid|name\n1|Ann\n2|Bo"
         result = run_cli("decompress", "-", "-f", "csv", stdin=payload)
         assert result.returncode == 0
         data = json.loads(result.stdout)
@@ -164,7 +164,7 @@ class TestDecompress:
 
     def test_decompress_tolerates_trailing_newline(self):
         # Text files end with a newline; the payload must still decode.
-        payload = "id:int,name:str\n1,Ann\n2,Bo\n"
+        payload = "@e42csv v=2 n=2 cls=id=int,name=str\nid|name\n1|Ann\n2|Bo\n"
         result = run_cli("decompress", "-", "-f", "csv", stdin=payload)
         assert result.returncode == 0
         assert len(json.loads(result.stdout)) == 2
