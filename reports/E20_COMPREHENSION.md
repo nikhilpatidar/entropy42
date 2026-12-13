@@ -238,7 +238,7 @@ treat the estimates as confirmatory for large effects and exploratory for differ
 - **Payload compression (A): supported.** CIC is the smallest lossless encoding tested
   (E17: mean 0.322 of minified JSON vs 0.457–0.785 for competitors).
 - **End-to-end efficiency (B): partially supported, with a caveat.** CIC consumes ~4× fewer
-  provider tokens per successful task than JSON (C metric 5,663 vs 14,302) and ~40% fewer than
+  provider tokens per successful task than JSON (C metric 5,675 vs 14,231) and ~40% fewer than
   CSV, but it succeeds less often; on mutually successful cases (metric B) it is not cheaper
   than OFFU V2, because it spends more output tokens.
 - **Reasoning advantage (C): not supported.** CIC is significantly *less* accurate than JSON

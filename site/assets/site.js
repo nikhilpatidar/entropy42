@@ -1,4 +1,4 @@
-// Entropy42 — shared nav, footer, and utilities
+// Entropy42 - shared nav, footer, and utilities
 // Injects #site-nav and #site-footer into every page.
 
 const NAV_LINKS = [
@@ -65,7 +65,7 @@ function buildFooter() {
   footer.id = 'site-footer';
   footer.setAttribute('role', 'contentinfo');
   footer.innerHTML = `
-    <p>Entropy42 — open-source research on LLM information optimisation.
+    <p>Entropy42 - open-source research on LLM information optimisation.
     <a href="https://github.com/nikhilpatidar/entropy42" rel="noopener">Source on GitHub</a>.
     MIT licensed.</p>
   `;
@@ -86,7 +86,7 @@ export async function loadJSON(relPath) {
  * Format a number for display.
  */
 export function fmtNum(v, decimals = 2) {
-  if (v === null || v === undefined) return '—';
+  if (v === null || v === undefined) return '-';
   if (typeof v !== 'number') return String(v);
   if (Math.abs(v) >= 1e6) return (v / 1e6).toFixed(1) + 'M';
   if (Math.abs(v) >= 1000) return (v / 1000).toFixed(1) + 'k';
@@ -97,7 +97,7 @@ export function fmtNum(v, decimals = 2) {
  * Format a percentage.
  */
 export function fmtPct(v, decimals = 1) {
-  if (v === null || v === undefined) return '—';
+  if (v === null || v === undefined) return '-';
   return (v * 100).toFixed(decimals) + '%';
 }
 

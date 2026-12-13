@@ -38,8 +38,8 @@ committed and serve as the integrity check: if a case file changes, the hash cha
 E24-B ran in two processes, and the suite builder was edited between them. Two corrections
 were applied and are documented in `reports/E24B_PRIMITIVES.md`:
 
-1. **Legend exposure.** 8 OFFU V2 trials (4 cases x 2 models) were transmitted without the
-   legend. The remaining 408 carried the full payload+legend prompt. Every trial's
+1. **Legend exposure.** 8 OFFU V2 trials across 7 distinct cases (only dict-01 ran on both
+   models) were transmitted without the legend. The remaining 408 carried the full payload+legend prompt. Every trial's
    transmitted prompt is reconstructed deterministically from the stored payload, legend and
    question, and matched against the attempt log's `sha256(prompt)`. All 416 reconstruct to
    an actual attempt.

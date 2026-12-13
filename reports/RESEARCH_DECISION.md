@@ -112,7 +112,7 @@ requires, per the brief, a new frozen protocol. We do not implement it here.
 
 ## Phase IX update (2026-12-13): E24-A/B and the frozen selector
 
-E24-A showed that **row alignment, not compression, carries comprehension**: full-row,
+E24-A provides evidence (not a controlled causal test) that **row alignment, rather than compression alone, carries the comprehension signal** on these tables: full-row,
 4-row-block and defaults-with-exceptions layouts answer every case, while bare column lists
 and periodic anchors lose accumulation questions. E24-B then tested the primitives inside a
 row-aligned carrier against typed CSV on 24 fresh cases.
@@ -162,7 +162,7 @@ in output tokens, which dominate realistic price ratios.
 - Synthetic schemas, one instruction template, two relay endpoints whose served identity is
   unverified (`reports/RELAY_METADATA.md`), relative rather than vendor prices. **Cost bounds:**
   reported cache tokens (15.9% of input in E24-B) are deducted at the cached rate, so the cold
-  price is an *upper* bound where caching happened unreported; conversely responses that were
+  price is an *upper* bound wherever the remaining 84% of input was cached unreported; conversely responses that were
   billed without captured usage are missing from the numerator, so every token total is a
   *lower* bound by at most those responses. Both effects exist, point in opposite directions, and
   are not additive; the absolute cost figures are therefore reported as approximate, and the
@@ -171,7 +171,7 @@ in output tokens, which dominate realistic price ratios.
 - E24-B ran with two mid-run recording changes; all observations were reconciled against the
   transmitted prompts (`results/e24b_reconciled.json`), but the run is not a pristine frozen
   protocol and is described as such.
-- The selector's rules were fixed from E24-B, which shares one of its table families with the
+- The selector's rules were fixed from E24-B, which shares all three of its structural table families with the
   evaluation; a production selector should be re-validated on real schemas.
 
 ### Independently supported findings

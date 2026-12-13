@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Entropy42 cost calculator — three-term model: uncached input, cached input, output price.">
-  <title>Cost Calculator — Entropy42</title>
+  <meta name="description" content="Entropy42 cost calculator - three-term model: uncached input, cached input, output price.">
+  <title>Cost Calculator - Entropy42</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,2 30,10 30,22 16,30 2,22 2,10' stroke='%232dd4bf' stroke-width='2' fill='none'/><polygon points='16,8 24,12.5 24,19.5 16,24 8,19.5 8,12.5' fill='%230f766e' opacity='0.7'/></svg>" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -152,14 +152,14 @@ function renderMeasuredTable() {
       for (const cond of sec.conditions) {
         const c = exp.summary[model][cond];
         if (!c) continue;
-        const ciStr = c.e2e_ci ? `[${c.e2e_ci[0].toFixed(3)}, ${c.e2e_ci[1].toFixed(3)}]` : '—';
+        const ciStr = c.e2e_ci ? `[${c.e2e_ci[0].toFixed(3)}, ${c.e2e_ci[1].toFixed(3)}]` : '-';
         html += `<tr>
           <td>${sec.label}</td>
           <td>${model}</td>
           <td>${cond}</td>
-          <td class="num">${c.mean_input_tokens != null ? fmtNum(c.mean_input_tokens, 0) : '—'}</td>
-          <td class="num">${c.mean_output_tokens != null ? fmtNum(c.mean_output_tokens, 1) : '—'}</td>
-          <td class="num">${c.e2e != null ? fmtPct(c.e2e) : '—'}</td>
+          <td class="num">${c.mean_input_tokens != null ? fmtNum(c.mean_input_tokens, 0) : '-'}</td>
+          <td class="num">${c.mean_output_tokens != null ? fmtNum(c.mean_output_tokens, 1) : '-'}</td>
+          <td class="num">${c.e2e != null ? fmtPct(c.e2e) : '-'}</td>
           <td class="num">${ciStr}</td>
         </tr>`;
       }
@@ -255,7 +255,7 @@ function calculate() {
     'both models. The cost columns are <em>estimated</em>: they price those measured token figures ' +
     'at the rates you entered and scale them by your task volume. Only the correct rate is your ' +
     'own assumption. Costs are in the units you entered (enter USD per million tokens for USD). ' +
-    'Your workload may consume different output tokens — see the limitations below.';
+    'Your workload may consume different output tokens - see the limitations below.';
 }
 
 loadMeasured();

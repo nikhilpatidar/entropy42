@@ -11,8 +11,8 @@ E24-B was run in two processes. During the run the suite builder was edited twic
 
 Neither edit changed the *documents* or the *questions*: every trial's question and expected
 answer match the final suite exactly (asserted below). What changed is the reconstructed
-prompt string for 2 OFFU V2 trials (legend dropped) and the meaning of the recorded
-``payload_tokens`` for 318 trials (the second shim).
+prompt string for 8 OFFU V2 trials (legend dropped; 7 distinct cases) and the meaning of the
+recorded ``payload_tokens`` for 106 trials (the second shim).
 
 This script rebuilds, deterministically, the prompt each trial was sent (the attempt log
 holds ``sha256(prompt)`` for every HTTP attempt) and reports:

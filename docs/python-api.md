@@ -20,7 +20,7 @@ fewest prompt tokens.
 - `data` -- a list of dicts (flat scalar table).
 - `format` -- `"auto"` (default) for the selector, or a specific format name.
 - `tokenizer` -- tiktoken encoding name (default `"cl100k"`).
-- `question` -- optional; currently unused, reserved for future query-aware selection.
+- `question` -- optional. When given, `input_tokens` is the token count of the full comprehension prompt (`entropy42.prompt.assemble_prompt(payload, legend, question)`), so representation costs are comparable for a specific query; the selection itself still minimises prompt tokens and does not use the question to predict accuracy.
 
 **Returns:** a `Result` object.
 

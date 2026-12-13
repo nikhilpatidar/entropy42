@@ -46,7 +46,8 @@ E24-B ran in two processes, and the suite builder was edited between them. This 
 in full rather than papered over:
 
 1. **Legend.** For a while the builder dropped the OFFU V2 legend from the payload. **8
-   trials** (4 cases × 2 models) were transmitted without it; the remaining 408 carried the
+   trials** (8 trials across 7 distinct cases; only dict-01 ran on both models) were
+   transmitted without it; the remaining 408 carried the
    full payload+legend prompt. Every trial's transmitted prompt is reconstructed
    deterministically from the stored payload, legend and question, and matched against the
    attempt log's `sha256(prompt)` — all 416 reconstruct to an actual attempt
@@ -71,7 +72,7 @@ value; they are included as billed and flagged in the reconciled file.
 
 ## Results — end-to-end success (correct AND not truncated AND not errored)
 
-| representation | deepseek e2e (24) | qwen e2e (24) | mean input tok | mean output tok | $/correct r=5 (ds / qw) |
+| representation | deepseek-v4.1-flash-1017 e2e (24) | qwen3.8-flash e2e (24) | mean input tok | mean output tok | $/correct r=5 (deepseek / qwen) |
 |---|---|---|---|---|---|
 | **offu_v2** | **1.000** [1.000,1.000] | **1.000** [1.000,1.000] | 4,312 / 4,115 | 252 / 215 | **0.0048 / 0.0045** |
 | **csv** | **1.000** | **1.000** | 5,331 / 5,108 | 323 / 240 | 0.0059 / 0.0055 |
@@ -92,9 +93,9 @@ Per family (e2e / 8), both models identical except where marked:
 
 | family | json | csv | offu_v2 | explicit | baseline | variants | hybrid |
 |---|---|---|---|---|---|---|---|
-| dict | 8/8 | 8/8 | 8/8 | 8/8 | 2/8 (ds), 3/8 (qw) | inv 8/8, runs 8/8, refs 7/8 (ds) / 8/8 | 6/8 |
+| dict | 8/8 | 8/8 | 8/8 | 8/8 | 2/8 (deepseek-v4.1-flash-1017), 3/8 (qwen3.8-flash) | inv 8/8, runs 8/8, refs 7/8 (deepseek-v4.1-flash-1017) / 8/8 | 6/8 |
 | seq | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | formula 8/8, anchor 8/8 | 2/8 |
-| delta | 8/8 | 8/8 | 8/8 | 8/8 | 3/8 (ds), 1/8 (qw) | offsets 0/8, for8 3/8, resid 6/8 (ds) / 8/8 | 1/8 |
+| delta | 8/8 | 8/8 | 8/8 | 8/8 | 3/8 (deepseek-v4.1-flash-1017), 1/8 (qwen3.8-flash) | offsets 0/8, for8 3/8, resid 6/8 (deepseek-v4.1-flash-1017) / 8/8 | 1/8 |
 
 ## Paired contrasts vs CSV (case-clustered bootstrap, 2,000 resamples, seed 2413)
 
@@ -102,8 +103,8 @@ Cost per correct, matched on the cases where both representations are e2e:
 
 | representation | n | Δ$/correct r=5 | 95% CI | cheaper on |
 |---|---|---|---|---|
-| **offu_v2 (deepseek)** | 24 | **−0.0012** | [−0.0025, +0.0003] | 13/24 |
-| **offu_v2 (qwen)** | 24 | **−0.0010** | [−0.0017, −0.0005] | 15/24 |
+| **offu_v2 (deepseek-v4.1-flash-1017)** | 24 | **−0.0012** | [−0.0025, +0.0003] | 13/24 |
+| **offu_v2 (qwen3.8-flash)** | 24 | **−0.0010** | [−0.0017, −0.0005] | 15/24 |
 | json | 24 | +0.0025 / +0.0035 | [+0.0017,+0.0034] / [+0.0024,+0.0048] | 2/24 |
 | explicit | 24 | +0.0026 / +0.0034 | [+0.0019,+0.0033] / [+0.0024,+0.0046] | 2/24 / 0/24 |
 | inv | 8 | +0.0003 / +0.0022 | [−0.0021,+0.0026] / [+0.0009,+0.0035] | 4/8 / 2/8 |
@@ -117,10 +118,10 @@ Cost per correct, matched on the cases where both representations are e2e:
 | baseline | 13 / 12 | +0.0047 / +0.0047 | [+0.0016,+0.0084] / [+0.0020,+0.0080] | 2/13 / 0/12 |
 
 **Only OFFU V2 is cheaper than CSV at equal accuracy.** Its advantage is significant on
-qwen and marginal on deepseek at r = 5; it grows with the output/input ratio (r = 50:
+qwen3.8-flash and marginal on deepseek-v4.1-flash-1017 at r = 5; it grows with the output/input ratio (r = 50:
 −0.0043 and −0.0021) because OFFU V2's advantage is mostly input. Every other arm's
 interval excludes zero in the *wrong* direction at r = 5 on at least one model, except
-inv (deepseek, [−0.0021,+0.0026]) and hybrid (both models, intervals straddling zero while
+inv (deepseek-v4.1-flash-1017, [−0.0021,+0.0026]) and hybrid (both models, intervals straddling zero while
 its accuracy is far below CSV's).
 
 ## Input and output savings, separately
@@ -129,19 +130,31 @@ Matched cases where both representations are e2e (mean per case; negative = chea
 
 | representation | cases | prompt (design) | provider input | provider output | total billed |
 |---|---|---|---|---|---|
-| offu_v2 (ds) | 24 | −929 | **−1,019** | **−71** | −1,089 |
-| offu_v2 (qw) | 24 | −940 | **−994** | **−25** | −1,018 |
-| json | 24 | +2,703 | +2,763 | −53 | +2,710 |
-| explicit | 24 | +2,856 | +2,626 | −16 | +2,610 |
-| formula | 8 | +1,786 | +1,458 | +111 | +1,570 |
-| inv | 8 | +2,527 | +2,546 | −394 | +2,152 |
-| runs | 8 | +3,330 | +3,267 | +301 | +3,568 |
-| refs | 7 | +2,908 | +2,522 | +13 | +2,535 |
-| anchor | 8 | +2,451 | +2,340 | +129 | +2,469 |
-| resid | 6 | +839 | +694 | +514 | +1,208 |
-| for8 | 3 | +1,208 | +629 | +1,453 | +2,082 |
-| hybrid | 9 | −666 | **−1,047** | **+686** | −361 |
-| baseline | 13 | +1,513 | +999 | +725 | +1,724 |
+| offu_v2 (deepseek-v4.1-flash-1017) | 24 | −929 | **−1,019** | **−71** | −1,089 |
+| offu_v2 (qwen3.8-flash) | 24 | −940 | **−994** | **−25** | −1,018 |
+| json (deepseek-v4.1-flash-1017) | 24 | +2,703 | +2,763 | −53 | +2,710 |
+| json (qwen3.8-flash) | 24 | +2,703 | +3,202 | +115 | +3,317 |
+| explicit (deepseek-v4.1-flash-1017) | 24 | +2,856 | +2,626 | −16 | +2,610 |
+| explicit (qwen3.8-flash) | 24 | +2,856 | +2,915 | +150 | +3,066 |
+| formula (deepseek-v4.1-flash-1017) | 8 | +1,786 | +1,458 | +111 | +1,570 |
+| formula (qwen3.8-flash) | 8 | +1,786 | +1,785 | +82 | +1,868 |
+| inv (deepseek-v4.1-flash-1017) | 8 | +2,527 | +2,546 | −394 | +2,152 |
+| inv (qwen3.8-flash) | 8 | +2,527 | +2,438 | −2 | +2,435 |
+| runs (deepseek-v4.1-flash-1017) | 8 | +3,330 | +3,267 | +301 | +3,568 |
+| runs (qwen3.8-flash) | 8 | +3,330 | +3,159 | −4 | +3,155 |
+| refs (deepseek-v4.1-flash-1017) | 7 | +2,908 | +2,522 | +13 | +2,535 |
+| refs (qwen3.8-flash) | 8 | +3,110 | +2,588 | +512 | +3,100 |
+| anchor (deepseek-v4.1-flash-1017) | 8 | +2,451 | +2,340 | +129 | +2,469 |
+| anchor (qwen3.8-flash) | 8 | +2,451 | +2,558 | +208 | +2,766 |
+| resid (deepseek-v4.1-flash-1017) | 6 | +839 | +694 | +514 | +1,208 |
+| resid (qwen3.8-flash) | 8 | +839 | +948 | +604 | +1,552 |
+| for8 (deepseek-v4.1-flash-1017) | 3 | +1,208 | +629 | +1,453 | +2,082 |
+| for8 (qwen3.8-flash) | 3 | +1,633 | +1,922 | +2,754 | +4,676 |
+| hybrid (deepseek-v4.1-flash-1017) | 9 | −666 | **−1,047** | **+686** | −361 |
+| hybrid (qwen3.8-flash) | 9 | −666 | **−949** | **+902** | −47 |
+| baseline (deepseek-v4.1-flash-1017) | 13 | +1,513 | +999 | +725 | +1,724 |
+| baseline (qwen3.8-flash) | 12 | +1,705 | +1,477 | +622 | +2,099 |
+| offsets (both) | 0 | — | — | — | (no joint successes) |
 
 OFFU V2 is the only representation that saves **both** input and output tokens on both
 models. Every primitive variant is *more* expensive than CSV on input, and the only ones
@@ -155,25 +168,25 @@ token is billed at the input price.
 
 | model | repr | r=1 | r=2 | r=5 | r=10 | r=20 | r=50 |
 |---|---|---|---|---|---|---|---|
-| ds | **offu_v2** | **0.0038** | **0.0040** | **0.0048** | **0.0060** | **0.0086** | **0.0161** |
-| ds | csv | 0.0047 | 0.0050 | 0.0059 | 0.0076 | 0.0108 | 0.0205 |
-| ds | json | 0.0074 | 0.0077 | 0.0085 | 0.0098 | 0.0125 | 0.0207 |
-| ds | explicit | 0.0073 | 0.0076 | 0.0085 | 0.0101 | 0.0131 | 0.0223 |
-| ds | formula | 0.0064 | 0.0066 | 0.0072 | 0.0082 | 0.0102 | 0.0163 |
-| ds | inv | 0.0085 | 0.0089 | 0.0101 | 0.0121 | 0.0161 | 0.0282 |
-| ds | resid | 0.0056 | 0.0069 | 0.0108 | 0.0172 | 0.0302 | 0.0689 |
-| ds | hybrid | 0.0109 | 0.0153 | 0.0283 | 0.0501 | 0.0935 | 0.2239 |
-| qw | **offu_v2** | **0.0036** | **0.0039** | **0.0045** | **0.0056** | **0.0077** | **0.0142** |
-| qw | csv | 0.0046 | 0.0048 | 0.0055 | 0.0067 | 0.0091 | 0.0163 |
-| qw | json | 0.0077 | 0.0080 | 0.0091 | 0.0108 | 0.0144 | 0.0250 |
-| qw | explicit | 0.0074 | 0.0078 | 0.0089 | 0.0109 | 0.0148 | 0.0265 |
-| qw | formula | 0.0064 | 0.0065 | 0.0071 | 0.0080 | 0.0099 | 0.0154 |
-| qw | inv | 0.0086 | 0.0091 | 0.0107 | 0.0133 | 0.0185 | 0.0341 |
-| qw | resid | 0.0038 | 0.0045 | 0.0066 | 0.0101 | 0.0171 | 0.0381 |
-| qw | hybrid | 0.0114 | 0.0159 | 0.0292 | 0.0513 | 0.0957 | 0.2288 |
+| deepseek-v4.1-flash-1017 | **offu_v2** | **0.0038** | **0.0040** | **0.0048** | **0.0060** | **0.0086** | **0.0161** |
+| deepseek-v4.1-flash-1017 | csv | 0.0047 | 0.0050 | 0.0059 | 0.0076 | 0.0108 | 0.0205 |
+| deepseek-v4.1-flash-1017 | json | 0.0074 | 0.0077 | 0.0085 | 0.0098 | 0.0125 | 0.0207 |
+| deepseek-v4.1-flash-1017 | explicit | 0.0073 | 0.0076 | 0.0085 | 0.0101 | 0.0131 | 0.0223 |
+| deepseek-v4.1-flash-1017 | formula | 0.0064 | 0.0066 | 0.0072 | 0.0082 | 0.0102 | 0.0163 |
+| deepseek-v4.1-flash-1017 | inv | 0.0085 | 0.0089 | 0.0101 | 0.0121 | 0.0161 | 0.0282 |
+| deepseek-v4.1-flash-1017 | resid | 0.0056 | 0.0069 | 0.0108 | 0.0172 | 0.0302 | 0.0689 |
+| deepseek-v4.1-flash-1017 | hybrid | 0.0109 | 0.0153 | 0.0283 | 0.0501 | 0.0935 | 0.2239 |
+| qwen3.8-flash | **offu_v2** | **0.0036** | **0.0039** | **0.0045** | **0.0056** | **0.0077** | **0.0142** |
+| qwen3.8-flash | csv | 0.0046 | 0.0048 | 0.0055 | 0.0067 | 0.0091 | 0.0163 |
+| qwen3.8-flash | json | 0.0077 | 0.0080 | 0.0091 | 0.0108 | 0.0144 | 0.0250 |
+| qwen3.8-flash | explicit | 0.0074 | 0.0078 | 0.0089 | 0.0109 | 0.0148 | 0.0265 |
+| qwen3.8-flash | formula | 0.0064 | 0.0065 | 0.0071 | 0.0080 | 0.0099 | 0.0154 |
+| qwen3.8-flash | inv | 0.0086 | 0.0091 | 0.0107 | 0.0133 | 0.0185 | 0.0341 |
+| qwen3.8-flash | resid | 0.0038 | 0.0045 | 0.0066 | 0.0101 | 0.0171 | 0.0381 |
+| qwen3.8-flash | hybrid | 0.0114 | 0.0159 | 0.0292 | 0.0513 | 0.0957 | 0.2288 |
 
-At r = 1 the only arm cheaper than CSV is OFFU V2 (and, on qwen, resid, 0.0038 vs 0.0046,
-but resid is at 8/8 only on qwen and costs 0.0261 more per correct on deepseek at r = 50).
+At r = 1 the only arm cheaper than CSV is OFFU V2 (and, on qwen3.8-flash, resid, 0.0038 vs 0.0046,
+but resid is at 8/8 only on qwen3.8-flash; at r = 50 it costs +0.0484 per correct on deepseek-v4.1-flash-1017 and +0.0217 on qwen3.8-flash).
 The ordering of the *new primitives* is not stable across the interval — at r = 5, formula
 and anchor sit between CSV and JSON, while at r = 50 formula drops below CSV on both models
 and at r = 1 OFFU V2 alone stays below CSV on both. The one invariant is that **OFFU V2
@@ -213,40 +226,43 @@ Neither dominates by construction, so these figures are approximations, not boun
 | truncations | 33 (14 hybrid + 19 others) |
 | errors | 25 (16 hybrid + 9 others, all `content is NoneType` at `finish_reason='length'`) |
 
-No trial was dropped. Failed-attempt usage is included in every per-arm total; cost per
-correct divides *all* billed attempts of the arm by its e2e successes.
+No trial was dropped. Usage from failed attempts that the provider reported (the 33 truncated
+responses) is included in every per-arm total; the 25 usage-less error responses were billed but
+carry no captured tokens, so they are counted in the e2e denominator only and every token total
+is a lower bound by at most those responses. Cost per correct divides all recorded tokens of an
+arm by its e2e successes.
 
 ## Findings
 
 **1. CSV is beaten, but only by OFFU V2.** At 24/24 accuracy on both models, OFFU V2
-costs 18–19% less per correct answer than typed CSV at r = 5 (0.0048 vs 0.0059 deepseek;
-0.0045 vs 0.0055 qwen), and its point estimate is cheaper at every ratio in
+costs 18–19% less per correct answer than typed CSV at r = 5 (0.0048 vs 0.0059 deepseek-v4.1-flash-1017;
+0.0045 vs 0.0055 qwen3.8-flash), and its point estimate is cheaper at every ratio in
 {1, 2, 5, 10, 20, 50} (13–22% across the interval). The
 saving is both input (−1,019 / −994 tokens per case) and output (−71 / −25). This is the
 first representation in the project that beats CSV on monetary cost at equal accuracy.
 It is **conditional on table structure**: at r ≤ 10 OFFU V2 wins on default-heavy tables
 (dict 0.72–0.78× CSV, seq 0.73–0.79×) and *loses* on the linear delta walk (1.11–1.15×
-deepseek, 0.94–0.99× qwen), where CSV's compact digits are already optimal. A deployment
+deepseek-v4.1-flash-1017, 0.94–0.99× qwen3.8-flash), where CSV's compact digits are already optimal. A deployment
 should select per table, not adopt OFFU V2 globally.
 
 **2. None of the new primitives beats CSV.** Inverted dictionaries, grouped ranges and
 semantic references (dict family) preserve accuracy — inv/runs 8/8 on both models, refs
-7/8 on deepseek — but cost *more* per correct than CSV (+0.0003 to +0.0054 depending on arm and model) because the
+7/8 on deepseek-v4.1-flash-1017 — but cost *more* per correct than CSV (+0.0003 to +0.0054 depending on arm and model) because the
 index stream that replaces a two-token categorical value is itself several tokens per row.
 Explicit formulas and periodic anchors (seq family) also preserve 8/8, and formula is the
-cheapest non-OFFU alternative at r = 5 (0.0071–0.0072), still 0.0013–0.0017 above CSV —
-though at r = 50 formula falls *below* CSV (0.0163 vs 0.0205 deepseek, 0.0154 vs 0.0163
-qwen), so it becomes the cheap choice only when output is 50× input.
+cheapest non-OFFU alternative at r = 5 (0.0071–0.0072), still +0.0012 (deepseek-v4.1-flash-1017) / +0.0016 (qwen3.8-flash) above CSV —
+though at r = 50 formula falls *below* CSV (0.0163 vs 0.0205 deepseek-v4.1-flash-1017, 0.0154 vs 0.0163
+qwen3.8-flash), so it becomes the cheap choice only when output is 50× input.
 Independent offsets, frame-of-reference and formula-plus-residual (delta family) are the
 worst: offsets answers **0/8** on both models (the model must reconstruct an absolute value
 from a base plus a per-row offset and fails), for8 3/8 with 1,408 mean output tokens, and
-resid 6/8 (deepseek) / 8/8 (qwen) at 0.0030–0.0034 above CSV. **Reconstruction cost lands
+resid 6/8 (deepseek-v4.1-flash-1017) / 8/8 (qwen3.8-flash) at 0.0030–0.0034 above CSV. **Reconstruction cost lands
 in output tokens**, which is why these arms are expensive at r ≥ 5 even when their prompts
 are smaller.
 
 **3. Per-column evidence does not compose into a whole-table carrier.** The two
 carrier arms are the cleanest negative result. `baseline` (one CIC primitive in the hybrid
-carrier) drops to 13/24 (deepseek) and 12/24 (qwen) e2e — a single omitted column with a
+carrier) drops to 13/24 (deepseek-v4.1-flash-1017) and 12/24 (qwen3.8-flash) e2e — a single omitted column with a
 positional index stream is enough to lose half the cases — while `hybrid`, which omits
 *every* column with the per-column cheapest supported primitive, reaches only 9/24 on both
 models (30 of its 48 trials ended truncated or errored, 62%). The failures are the same accumulation questions that

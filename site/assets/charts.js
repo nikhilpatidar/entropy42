@@ -1,4 +1,4 @@
-// Entropy42 — SVG chart helpers
+// Entropy42 - SVG chart helpers
 // Grouped bars and dot plots with accessible titles/desc. No external dependencies.
 
 const COLORS = [
@@ -20,7 +20,7 @@ function svgEl(tag, attrs = {}) {
 }
 
 function fmt(v) {
-  if (v === null || v === undefined) return '—';
+  if (v === null || v === undefined) return '-';
   if (typeof v !== 'number') return String(v);
   if (Math.abs(v) >= 1000) return (v / 1000).toFixed(1) + 'k';
   if (Number.isInteger(v)) return String(v);
@@ -358,7 +358,7 @@ export function dotPlot(container, opts) {
       'text-anchor': 'end', fill: LABEL_COLOR,
       'font-size': '11', 'font-family': FONT,
     });
-    lbl.textContent = grp.length > 16 ? grp.slice(0, 15) + '…' : grp;
+    lbl.textContent = grp.length > 16 ? grp.slice(0, 15) + '...' : grp;
     svg.appendChild(lbl);
   });
 

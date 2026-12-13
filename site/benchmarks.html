@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Entropy42 benchmarks — per-experiment, per-model, per-representation results from the artifact data.">
-  <title>Benchmarks — Entropy42</title>
+  <meta name="description" content="Entropy42 benchmarks - per-experiment, per-model, per-representation results from the artifact data.">
+  <title>Benchmarks - Entropy42</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,2 30,10 30,22 16,30 2,22 2,10' stroke='%232dd4bf' stroke-width='2' fill='none'/><polygon points='16,8 24,12.5 24,19.5 16,24 8,19.5 8,12.5' fill='%230f766e' opacity='0.7'/></svg>" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -111,7 +111,7 @@ function populateFilters() {
   exps.forEach(k => {
     const opt = document.createElement('option');
     opt.value = k;
-    opt.textContent = k + ' — ' + (benchmarkData.experiments[k].title || k);
+    opt.textContent = k + ' - ' + (benchmarkData.experiments[k].title || k);
     filterExpEl.appendChild(opt);
   });
 
@@ -192,22 +192,22 @@ function renderTable(rows) {
 
   for (const { expKey, model, cond, cell } of rows) {
     const cpc = cell.cost_per_correct ? cell.cost_per_correct[ratio] : null;
-    const ciStr = cell.e2e_ci ? fmtCI(cell.e2e_ci) : '—';
+    const ciStr = cell.e2e_ci ? fmtCI(cell.e2e_ci) : '-';
     html += `<tr>
       <td>${expKey}</td>
       <td>${model}</td>
       <td>${cond}</td>
-      <td class="num">${cell.n_trials != null ? cell.n_trials : '—'}</td>
-      <td class="num">${cell.e2e != null ? fmtPct(cell.e2e) : '—'}</td>
+      <td class="num">${cell.n_trials != null ? cell.n_trials : '-'}</td>
+      <td class="num">${cell.e2e != null ? fmtPct(cell.e2e) : '-'}</td>
       <td class="num">${ciStr}</td>
-      <td class="num">${cell.conditional_accuracy != null ? fmtPct(cell.conditional_accuracy) : '—'}</td>
-      <td class="num">${cell.mean_input_tokens != null ? fmtNum(cell.mean_input_tokens, 0) : '—'}</td>
-      <td class="num">${cell.mean_output_tokens != null ? fmtNum(cell.mean_output_tokens, 1) : '—'}</td>
-      <td class="num">${cell.mean_latency_ms != null ? fmtNum(cell.mean_latency_ms, 0) : '—'}</td>
-      <td class="num${cell.truncations > 0 ? ' warn' : ''}">${cell.truncations != null ? cell.truncations : '—'}</td>
-      <td class="num${cell.errors > 0 ? ' bad' : ''}">${cell.errors != null ? cell.errors : '—'}</td>
-      <td class="num">${cell.n_missing_usage != null ? cell.n_missing_usage : '—'}</td>
-      <td class="num">${cpc != null ? cpc.toFixed(4) : '—'}</td>
+      <td class="num">${cell.conditional_accuracy != null ? fmtPct(cell.conditional_accuracy) : '-'}</td>
+      <td class="num">${cell.mean_input_tokens != null ? fmtNum(cell.mean_input_tokens, 0) : '-'}</td>
+      <td class="num">${cell.mean_output_tokens != null ? fmtNum(cell.mean_output_tokens, 1) : '-'}</td>
+      <td class="num">${cell.mean_latency_ms != null ? fmtNum(cell.mean_latency_ms, 0) : '-'}</td>
+      <td class="num${cell.truncations > 0 ? ' warn' : ''}">${cell.truncations != null ? cell.truncations : '-'}</td>
+      <td class="num${cell.errors > 0 ? ' bad' : ''}">${cell.errors != null ? cell.errors : '-'}</td>
+      <td class="num">${cell.n_missing_usage != null ? cell.n_missing_usage : '-'}</td>
+      <td class="num">${cpc != null ? cpc.toFixed(4) : '-'}</td>
     </tr>`;
   }
   html += '</tbody></table></div>';
@@ -223,7 +223,7 @@ function renderCharts(rows) {
   }
 
   // One chart set per experiment: representations on the x-axis, models as the series.
-  // Grouping by experiment keeps each chart readable — a single chart spanning every
+  // Grouping by experiment keeps each chart readable - a single chart spanning every
   // experiment and model at once collapses into unreadable hairlines.
   const byExperiment = new Map();
   for (const r of rows) {
@@ -237,7 +237,7 @@ function renderCharts(rows) {
     const exp = benchmarkData.experiments[expKey];
     const heading = document.createElement('h3');
     heading.className = 'chart-section-title';
-    heading.textContent = expKey + ' — ' + (exp ? exp.title : '');
+    heading.textContent = expKey + ' - ' + (exp ? exp.title : '');
     chartsContainer.appendChild(heading);
 
     if (exp && exp.note) {
@@ -374,13 +374,13 @@ function renderBilled() {
     const billed = exp.billed;
     html += `<tr>
       <td>${expKey}</td>
-      <td class="num">${exp.n_trials != null ? exp.n_trials : '—'}</td>
-      <td class="num">${billed ? billed.attempts : '—'}</td>
-      <td class="num">${billed ? billed.outcomes : '—'}</td>
-      <td class="num">${billed ? billed.retries : '—'}</td>
-      <td class="num">${billed ? billed.billed_input_tokens.toLocaleString() : '—'}</td>
-      <td class="num">${billed ? billed.billed_output_tokens.toLocaleString() : '—'}</td>
-      <td class="num">${billed ? billed.reported_cached_input_tokens.toLocaleString() : '—'}</td>
+      <td class="num">${exp.n_trials != null ? exp.n_trials : '-'}</td>
+      <td class="num">${billed ? billed.attempts : '-'}</td>
+      <td class="num">${billed ? billed.outcomes : '-'}</td>
+      <td class="num">${billed ? billed.retries : '-'}</td>
+      <td class="num">${billed ? billed.billed_input_tokens.toLocaleString() : '-'}</td>
+      <td class="num">${billed ? billed.billed_output_tokens.toLocaleString() : '-'}</td>
+      <td class="num">${billed ? billed.reported_cached_input_tokens.toLocaleString() : '-'}</td>
     </tr>`;
   }
   html += '</tbody></table></div>';

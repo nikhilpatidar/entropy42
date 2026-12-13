@@ -49,8 +49,8 @@ representations × 2 models. No trial was re-run selectively; every scheduled tr
 | semantic | 0.917 | [0.833, 0.979] | 0.978 | 1 | 2 |
 | cic_explicit | **0.312** | [0.188, 0.438] | 0.938 | 19 | 13 |
 
-qwen is at the ceiling on the **default-heavy** and **event_log** families, where four
-representations score 1.000; magnitude claims there are unidentified. It is **not** at the
+qwen is at the ceiling on the **default-heavy** and **event_log** families, where three
+representations (json, csv, toon) score 1.000; magnitude claims there are unidentified. It is **not** at the
 ceiling on the negative controls, and the family split below shows why pooling hid a real
 difference.
 
@@ -115,7 +115,7 @@ E23 makes the penalty *far smaller* on default-heavy tables, not zero.
 **2. CIC-explicit is dramatically worse, and the mechanism is not token count.**
 CIC-explicit rewrites every column as `raw` literals. Prompts are *smaller* than JSON's
 (e.g. 2,730 vs 6,902 tokens at n = 300), yet E2E drops to 0.33 (deepseek) and 0.31 (qwen),
-with 25 and 20 trials respectively ending in an output-cap truncation-or-error (6 trunc + 7
+with 13 (deepseek: 6 truncations + 7 errors) and 32 (qwen: 19 + 13) trials respectively ending in an output-cap truncation-or-error (6 trunc + 7
 err on deepseek; 19 trunc + 13 err on qwen) — the models loop ("I'm continuing to count…")
 until they hit the 8,192-token output cap. Inspection shows why: `raw` columns are a bare
 space-separated value list **with no row boundaries and no cross-column alignment**, so the
@@ -198,8 +198,8 @@ The pre-repair file is preserved as `results/live/checkpoints/e23-v1.json.pre-re
   finding 1 is adopted retrospectively from the Phase IX brief; with 48 cases this study could
   only detect a large difference, and its intervals are consistent with anywhere from a
   6 pp gain to a 15 pp loss for CIC. E24 is powered for a specified margin.
-- **qwen is at the ceiling** on the default-heavy and event_log families (four
-  representations at 1.000), so magnitude claims there are unidentified.
+- **qwen is at the ceiling** on the default-heavy and event_log families (json, csv, toon at 1.000; six
+  representations on the combined default-heavy and event_log families), so magnitude claims there are unidentified.
 - Two relay endpoints with unverified model identity (same caveat as E20). A qwen probe
   mentioned a "system message"; Phase IX §1 checks whether the relay injects one, but E23's
   results were obtained without that check.

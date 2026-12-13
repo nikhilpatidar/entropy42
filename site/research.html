@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Entropy42 research — methodology and findings for experiments E20 through E24.">
-  <title>Research — Entropy42</title>
+  <meta name="description" content="Entropy42 research - methodology and findings for experiments E20 through E24.">
+  <title>Research - Entropy42</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,2 30,10 30,22 16,30 2,22 2,10' stroke='%232dd4bf' stroke-width='2' fill='none'/><polygon points='16,8 24,12.5 24,19.5 16,24 8,19.5 8,12.5' fill='%230f766e' opacity='0.7'/></svg>" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -17,13 +17,13 @@
 
   <section class="section" aria-labelledby="method">
     <h2 id="method">Methodology</h2>
-    <p>Every experiment follows the same protocol: a frozen question template, held-out cases with seeded tables, a fixed temperature, and a fixed output cap. The unit of analysis is an independent (table, question) case — no table is shared between cases, and every scheduled trial is present in the artifact. No trial was re-run selectively.</p>
+    <p>Every experiment follows the same protocol: a frozen question template, held-out cases with seeded tables, a fixed temperature, and a fixed output cap. The unit of analysis is an independent (table, question) case - no table is shared between cases, and every scheduled trial is present in the artifact. No trial was re-run selectively.</p>
     <p>Two metrics are reported. <strong>Conditional accuracy</strong> is correctness among non-truncated, non-errored, parsed answers. <strong>End-to-end success</strong> requires correctness <em>and</em> no truncation <em>and</em> no error, over all scheduled trials. Truncations and errors count as end-to-end failures and are never counted as wrong answers. End-to-end success is the primary metric.</p>
     <p>Confidence intervals are case-cluster bootstrap: cases, not trials, are the resampling unit, so the interval reflects the uncertainty from resampling the question population rather than the trial count.</p>
   </section>
 
   <section class="section" aria-labelledby="e20">
-    <h2 id="e20">E20 — Comprehension across seven representations</h2>
+    <h2 id="e20">E20 - Comprehension across seven representations</h2>
     <p>1,680 trials = 120 independent held-out cases x 7 representations x 2 models, over five synthetic tabular families. Every representation is lossless and decode-verified before the trials run. A separate verification gate confirmed that all 840 payload/answer cells round-trip exactly and that no answer leaks into the payload.</p>
     <p><strong>Finding:</strong> minified JSON has the highest end-to-end accuracy on both models, but it also has by far the largest input cost. CIC is cheaper than JSON but not cheaper than CSV or TOON at equal accuracy. ONTO is markedly worse than everything else on both models.</p>
     <p><strong>Negative:</strong> ONTO's low accuracy is a real cost, not a wash. It has the highest truncation count of any representation.</p>
@@ -31,24 +31,24 @@
   </section>
 
   <section class="section" aria-labelledby="e21">
-    <h2 id="e21">E21 — Scaling of payload cost with table size</h2>
+    <h2 id="e21">E21 - Scaling of payload cost with table size</h2>
     <p>265 trials = 53 buildable specs x 5 representations x 1 model, across table sizes from 30 to 3,000 rows. Sixteen prepared specs were not runnable: six had zero exception density, which crashes the generator, and ten had 10,000 rows, which would have exceeded the study's 100,000-token prompt guard for the explicit formats. Both are recorded in the report rather than silently dropped.</p>
-    <p><strong>Finding:</strong> the cost gap widens with table size. At 3,000 rows the complete prompt is 50,192 tokens for minified JSON and 3,186 for CIC — a capacity observation, not an accuracy result. CIC is 5/5 on every density from 0.1% to 10% while every other representation loses at least one case somewhere in that range.</p>
+    <p><strong>Finding:</strong> the cost gap widens with table size. At 3,000 rows the complete prompt is 50,192 tokens for minified JSON and 3,186 for CIC - a capacity observation, not an accuracy result. CIC is 5/5 on every density from 0.1% to 10% while every other representation loses at least one case somewhere in that range.</p>
     <p><strong>Limitation:</strong> the two formats are not compared as accuracy results at 3,000 rows, because the study's design treats that as a capacity boundary.</p>
     <p><a href="https://github.com/nikhilpatidar/entropy42/blob/master/reports/E21_SCALING.md">Report: E21_SCALING.md</a></p>
   </section>
 
   <section class="section" aria-labelledby="e22">
-    <h2 id="e22">E22 — Controlled primitive interventions</h2>
+    <h2 id="e22">E22 - Controlled primitive interventions</h2>
     <p>288 trials. Each case carries two payloads that are byte-identical except for one column's line: the implicit encoding the optimiser chose, versus the explicit raw value list. Header, legend, every other column, and the question are unchanged. This isolates a single primitive rather than comparing whole formats.</p>
     <p><strong>Finding:</strong> three interventions survive a Holm family-wise correction at alpha = 0.05. Implicit default-exception encoding is <strong>+0.833</strong> paired accuracy over explicit values, run-length encoding is <strong>+0.375</strong>, and delta encoding is <strong>-0.417</strong>. Two interventions (dictionary, sequence) have confidence intervals that include zero, so the report does not describe them as harmful.</p>
-    <p><strong>Cost finding:</strong> default-exception and RLE are cheaper per correct answer at every price ratio tested. Delta encoding is 2-3.8x more expensive because it is both less accurate and more output-heavy — compressing the input made the model spend more output tokens reconstructing the sequence.</p>
+    <p><strong>Cost finding:</strong> default-exception and RLE are cheaper per correct answer at every price ratio tested. Delta encoding is 2-3.8x more expensive because it is both less accurate and more output-heavy - compressing the input made the model spend more output tokens reconstructing the sequence.</p>
     <p><strong>Negative:</strong> this is the clearest evidence in the campaign that smaller input does not imply smaller output or cheaper total cost.</p>
     <p><a href="https://github.com/nikhilpatidar/entropy42/blob/master/reports/E22_INTERVENTIONS.md">Report: E22_INTERVENTIONS.md</a></p>
   </section>
 
   <section class="section" aria-labelledby="e23">
-    <h2 id="e23">E23 — Replication on fresh seeds</h2>
+    <h2 id="e23">E23 - Replication on fresh seeds</h2>
     <p>672 scheduled trials on a fresh seed set, repeating the E20 comparison. 119 duplicated calls were deduplicated out of the store but preserved in <code>archive/</code>; they were billed by the provider and are excluded from these totals, so every token figure here is a lower bound on the true bill.</p>
     <p><strong>Finding:</strong> the E20 ordering largely reproduces. Pooled across both models, CSV is the cheapest format per correct answer at cold prices, followed by TOON and OFFU v2. CIC is cheaper than JSON but not cheaper than CSV, TOON, or OFFU v2. The per-model order shifts: DeepSeek's cheapest arm is the semantic codec, Anthropic's is CSV or TOON. No arm dominates both models.</p>
     <p><strong>Limitation:</strong> the relay does not report a prompt-cache breakdown, so cached input is zero in every cell. The "warm" column prices all input at the cache rate as an optimistic bound, not a measured hit rate.</p>
@@ -56,7 +56,7 @@
   </section>
 
   <section class="section" aria-labelledby="e24">
-    <h2 id="e24">E24 — Layout, primitives, and the selector</h2>
+    <h2 id="e24">E24 - Layout, primitives, and the selector</h2>
     <p><strong>E24-A (row alignment):</strong> 192 attempts across six layout candidates. The row-oriented layouts (defaults-rows, row-blocks-4, row-explicit, structural) all reach end-to-end accuracy of 1.0 on the evaluation cases, at similar input cost. The column-list layout is cheapest on input but slightly less accurate.</p>
     <p><strong>E24-B (primitive variants):</strong> 421 billed attempts across fourteen conditions including a hybrid candidate. The hybrid candidate reached only 0.375 end-to-end accuracy with roughly 2,445 mean output tokens, against 1.0 accuracy and 215-355 output tokens for CSV, JSON, and OFFU v2. This is a decisive negative: the hybrid's compact input bought a large output-token penalty that outweighed it.</p>
     <p><strong>E24-Selection (the evaluated selector):</strong> 128 trials (16 fresh-schema cases x 4 representations x 2 models) served by 96 billed HTTP attempts, including a per-table selector frozen before any held-out trial. The selector matches the best single representation's accuracy on both models while using fewer input tokens than every single representation on both endpoints, and it needs no encoding legend in the prompt.</p>
@@ -117,11 +117,11 @@
     <h2 id="artifacts">Artifacts and audit</h2>
     <p>Raw per-trial records, the frozen protocol hashes, and the analysis scripts are all in the repository. The research audit reviews the claims in this page against the underlying artifacts.</p>
     <ul>
-      <li><a href="https://github.com/nikhilpatidar/entropy42/tree/master/reports">All experiment reports</a> — per-experiment markdown with designs, audits, and results.</li>
-      <li><a href="https://github.com/nikhilpatidar/entropy42/blob/master/docs/AUDIT.md">Research audit</a> — independent review of claims, methods, and artifact consistency.</li>
-      <li><a href="https://github.com/nikhilpatidar/entropy42/blob/master/docs/REPRODUCTION.md">Reproduction guide</a> — how to regenerate the artifacts.</li>
-      <li><a href="https://github.com/nikhilpatidar/entropy42/blob/master/reports/RELAY_METADATA.md">Relay metadata</a> — what the relay does and does not report.</li>
-      <li><a href="https://github.com/nikhilpatidar/entropy42/tree/master/datasets">Datasets</a> — case sets and their protocol hashes.</li>
+      <li><a href="https://github.com/nikhilpatidar/entropy42/tree/master/reports">All experiment reports</a> - per-experiment markdown with designs, audits, and results.</li>
+      <li><a href="https://github.com/nikhilpatidar/entropy42/blob/master/docs/AUDIT.md">Research audit</a> - independent review of claims, methods, and artifact consistency.</li>
+      <li><a href="https://github.com/nikhilpatidar/entropy42/blob/master/docs/REPRODUCTION.md">Reproduction guide</a> - how to regenerate the artifacts.</li>
+      <li><a href="https://github.com/nikhilpatidar/entropy42/blob/master/reports/RELAY_METADATA.md">Relay metadata</a> - what the relay does and does not report.</li>
+      <li><a href="https://github.com/nikhilpatidar/entropy42/tree/master/datasets">Datasets</a> - case sets and their protocol hashes.</li>
     </ul>
   </section>
 </main>

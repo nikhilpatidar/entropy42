@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Entropy42 playground — encode structured data using the Python package in the browser via Pyodide.">
-  <title>Playground — Entropy42</title>
+  <meta name="description" content="Entropy42 playground - encode structured data using the Python package in the browser via Pyodide.">
+  <title>Playground - Entropy42</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,2 30,10 30,22 16,30 2,22 2,10' stroke='%232dd4bf' stroke-width='2' fill='none'/><polygon points='16,8 24,12.5 24,19.5 16,24 8,19.5 8,12.5' fill='%230f766e' opacity='0.7'/></svg>" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -12,7 +12,7 @@
 <main>
   <div class="page-header">
     <h1>Playground</h1>
-    <p>Encode structured data using the Entropy42 Python package. All processing runs in your browser — no data leaves this page.</p>
+    <p>Encode structured data using the Entropy42 Python package. All processing runs in your browser - no data leaves this page.</p>
   </div>
 
   <div id="runtime-status" class="alert alert-info" role="status" aria-live="polite">
@@ -72,11 +72,11 @@
           <span id="original-meta" class="status"></span>
         </div>
         <div class="pane-body">
-          <pre id="original-display" aria-label="Original data">—</pre>
+          <pre id="original-display" aria-label="Original data">-</pre>
         </div>
         <div class="result-row">
-          <span>Bytes: <strong id="orig-bytes">—</strong></span>
-          <span>Characters: <strong id="orig-chars">—</strong></span>
+          <span>Bytes: <strong id="orig-bytes">-</strong></span>
+          <span>Characters: <strong id="orig-chars">-</strong></span>
         </div>
       </div>
       <div class="pane">
@@ -85,17 +85,17 @@
           <span id="format-badge"></span>
         </div>
         <div class="pane-body">
-          <pre id="encoded-display" aria-label="Encoded payload">—</pre>
+          <pre id="encoded-display" aria-label="Encoded payload">-</pre>
         </div>
         <div class="result-row" aria-live="polite">
-          <span>Bytes: <strong id="enc-bytes">—</strong></span>
-          <span>Characters: <strong id="enc-chars">—</strong></span>
-          <span>Bytes vs minified JSON: <strong id="enc-ratio" class="ratio-badge">—</strong></span>
+          <span>Bytes: <strong id="enc-bytes">-</strong></span>
+          <span>Characters: <strong id="enc-chars">-</strong></span>
+          <span>Bytes vs minified JSON: <strong id="enc-ratio" class="ratio-badge">-</strong></span>
         </div>
         <div class="result-row" aria-live="polite">
-          <span>Payload tokens: <strong id="enc-tokens">—</strong></span>
-          <span>Prompt tokens: <strong id="prompt-tokens">—</strong></span>
-          <span>Reconstructed exactly: <strong id="roundtrip-badge">—</strong></span>
+          <span>Payload tokens: <strong id="enc-tokens">-</strong></span>
+          <span>Prompt tokens: <strong id="prompt-tokens">-</strong></span>
+          <span>Reconstructed exactly: <strong id="roundtrip-badge">-</strong></span>
         </div>
       </div>
     </div>
@@ -104,7 +104,7 @@
   <section class="section" aria-labelledby="token-note">
     <h2 id="token-note">Token counting</h2>
     <div id="token-note-body" class="alert alert-warn" role="note" hidden></div>
-    <p id="token-note-ok" hidden>Token counts below are measured with the <code>cl100k</code> tokenizer by the installed Python package — the same measurement path the research artifacts use.</p>
+    <p id="token-note-ok" hidden>Token counts below are measured with the <code>cl100k</code> tokenizer by the installed Python package - the same measurement path the research artifacts use.</p>
   </section>
 
   <section class="section" aria-labelledby="python-inv">
@@ -361,8 +361,7 @@ function parseInput(text) {
 btnEncode.addEventListener('click', async () => {
   encodeErrorEl.hidden = true;
   lastResult = null;
-  btnCopy.disabled = true;
-  btnDownload.disabled = true;
+  clearResult();
 
   let data;
   try {
@@ -469,6 +468,22 @@ json.dumps(out)
   return JSON.parse(raw);
 }
 
+// Clears the output panes so a previous run's payload and verdicts cannot be
+// read as the current result.
+function clearResult() {
+  encodedDisplayEl.textContent = '-';
+  formatBadgeEl.innerHTML = '';
+  encBytesEl.textContent = '-';
+  encCharsEl.textContent = '-';
+  encRatioEl.textContent = '-';
+  encTokensEl.textContent = '-';
+  promptTokensEl.textContent = '-';
+  roundtripEl.innerHTML = '<span class="badge fail">no result</span>';
+  pythonInvEl.textContent = '';
+  btnCopy.disabled = true;
+  btnDownload.disabled = true;
+}
+
 function renderResult(result, minifiedText, requestedFormat, question) {
   if (result.error) {
     encodeErrorEl.textContent = result.error;
@@ -489,7 +504,7 @@ function renderResult(result, minifiedText, requestedFormat, question) {
     encTokensEl.textContent = result.payload_tokens.toLocaleString();
     promptTokensEl.textContent = result.prompt_tokens != null
       ? result.prompt_tokens.toLocaleString()
-      : '—';
+      : '-';
   } else {
     encTokensEl.textContent = 'unavailable';
     promptTokensEl.textContent = 'unavailable';
@@ -570,7 +585,7 @@ json.dumps(lines)
              escapeHtml(fmt) + '</li>';
     }).join('');
     div.innerHTML =
-      '<strong>Self-check</strong> — a known 3-row, 4-column table encoded and then decoded ' +
+      '<strong>Self-check</strong> - a known 3-row, 4-column table encoded and then decoded ' +
       'with the package, comparing the reconstructed Python objects against the original:' +
       '<ul style="margin-top:0.5rem">' + items + '</ul>';
     document.getElementById('output').before(div);

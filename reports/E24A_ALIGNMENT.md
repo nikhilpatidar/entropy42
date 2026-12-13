@@ -60,8 +60,7 @@ for these layouts), not evidence of parity at scale.
 
 ## Findings
 
-**1. Row-preserving layouts answer every case; row-dropping layouts do not.** Both
-failures under B and C are the same two cases (event_log run counting, users_defaults
+**1. Row-preserving layouts answer every case; row-dropping layouts do not.** C fails three cases where B fails two (event_log run counting, users_defaults
 premium-set listing), i.e. queries that require accumulating across many rows. Bare column lists (B) and sparse anchors (C) lose the row correspondence; every
 layout that keeps one complete row per line (A, D) or reconstructs rows from a stated
 default (E, F) answers 16/16. This is the first controlled confirmation of the mechanism
@@ -91,7 +90,7 @@ is the measured cost. Cost per correct = (all billed tokens for the arm) ÷ (e2e
 | model | arm | in tok | out tok | in/succ | out/succ | $/correct | Δ vs A (matched, n) | mean latency ms |
 |---|---|---|---|---|---|---|---|---|
 | deepseek | A | 3,496 | 250 | 3,496 | 250 | 0.0047 | — | 5,302 |
-| deepseek | B | 2,787 | 911 | 3,186 | 1,041 | 0.0081 | in −692, out +437 (14) | 9,299 |
+| deepseek | B | 2,787 | 911 | 3,186 | 1,041 | 0.0084 | in −692, out +437 (14) | 9,299 |
 | deepseek | C | 2,840 | 1,263 | 3,495 | 1,554 | 0.0113 | in −470, out +721 (13) | 14,534 |
 | deepseek | D | 3,617 | 290 | 3,617 | 290 | 0.0051 | in +120, out +40 (16) | 5,631 |
 | deepseek | E | 3,397 | 242 | 3,397 | 242 | 0.0046 | in −100, out −8 (16) | 16,181 |
@@ -100,13 +99,13 @@ is the measured cost. Cost per correct = (all billed tokens for the arm) ÷ (e2e
 | qwen | B | 2,891 | 961 | 3,304 | 1,098 | 0.0088 | in −506, out +467 (14) | 10,457 |
 | qwen | C | 3,035 | 1,433 | 3,738 | 1,765 | 0.0126 | in −404, out +929 (13) | 15,779 |
 | qwen | D | 3,666 | 298 | 3,666 | 298 | 0.0052 | in +229, out +20 (16) | 5,711 |
-| qwen | E | 3,391 | 258 | 3,391 | 258 | 0.0046 | in −46, out −21 (16) | 4,976 |
+| qwen | E | 3,391 | 258 | 3,391 | 258 | 0.0047 | in −46, out −21 (16) | 4,976 |
 | qwen | F | 3,501 | 301 | 3,501 | 301 | 0.0050 | in +64, out +22 (16) | 6,216 |
 
 - **A, D, E, F are within 10% of each other on cost per correct answer.** No layout beats
-  full rows by more than 0.0001 units; E is cheapest on both models (0.0046).
-- **B and C cost 1.7–2.8× A per correct answer** despite smaller prompts: the prompt saving
-  is roughly 40% of the output penalty at r = 5, and both lose a case.
+  full rows by more than 0.0001 units; E is cheapest on deepseek (0.0046) and within 0.0002 of the cheapest on qwen (0.0047 vs A's 0.0048).
+- **B and C cost 1.79×–2.63× A per correct answer** despite smaller prompts: the prompt saving
+  is 32% (B) / 13% (C) of the output penalty at r = 5, and both lose a case.
 - **Latency shows one clear cost of anchoring**: C takes 2.7–3.0× A's wall time
   (14.5 s vs 5.3 s on deepseek), consistent with a longer output stream. E's deepseek
   latency (16.2 s) is one case (e24a-00) and not reproduced on qwen (5.0 s); with n = 16

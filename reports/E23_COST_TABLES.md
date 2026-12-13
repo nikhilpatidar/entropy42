@@ -1,7 +1,7 @@
 # E23 — per-format tokens and cost per correct task
 
 Artifact: `results/live/e23-v1.trials.jsonl` (672 scheduled trials, 643 surviving records with
-reported usage, 29 output-cap responses). Script: `scripts/cost_table_e23.py`; machine-readable
+reported usage, 29 usage-less error records (28 length-cap + 1 HTTP 429); 37 responses in total hit the output cap). Script: `scripts/cost_table_e23.py`; machine-readable
 output `results/e23-cost-table.json`.
 
 Cost model (Phase IX brief, verbatim):

@@ -115,7 +115,7 @@ src/entropy42/
   registry.py      Codec name-to-class mapping
   prompt.py        Shared prompt template for comprehension evaluation
 scripts/           Experiment runners, benchmark exporter
-tests/             Unit and property-based tests (158+ tests)
+tests/             Unit and property-based tests (290+)
 results/           Trial stores (JSONL), reconciled analyses
 reports/           Experiment reports (E20--E24)
 site/              Static website with benchmark explorer
@@ -135,10 +135,11 @@ CIC is cheaper per completion than JSON but less accurate (paired -0.133 [-0.217
 deepseek). OFFU V2 and typed CSV are cheaper and more accurate than CIC.
 
 **E23** (672 trials, 48 fresh cases x 7 representations x 2 models): Reproduces E20 on fresh
-seeds. `cic_explicit` (all columns raw) collapses to 0.33/0.31, confirming that row alignment,
-not compression, carries comprehension.
+seeds. `cic_explicit` (all columns raw) collapses to 0.33/0.31 while its prompts are smaller than
+JSON's, which is consistent with row alignment carrying the comprehension signal; the experiment
+is consistent with that mechanism but does not isolate it.
 
-**E24-B** (416 trials, 24 cases x 14 representations x 2 models): OFFU V2 is the only
+**E24-B** (416 trials; 24 cases x 8--9 representations per case x 2 models): OFFU V2 is the only
 representation cheaper than typed CSV per correct answer at equal accuracy (r=5: 0.0048 vs
 0.0059 deepseek, 0.0045 vs 0.0055 qwen), conditional on default-structured tables. Every new
 primitive variant (inverted dict, grouped ranges, offsets, frame-of-reference) costs more.
@@ -184,13 +185,17 @@ The following were tested and **not supported**:
 - **Synthetic tables.** All evaluation uses synthetic schemas with one instruction template.
 - **Two relay endpoints** with unverified served identity (the relay could route to any
   backend; see `reports/RELAY_METADATA.md`).
-- **Missing usage.** Failed requests have no reported usage; token totals are lower bounds.
-- **Relative prices.** Cost figures use relative units, not vendor prices. Cache coverage is
-  ~16%, so absolute costs are upper bounds.
+- **Missing usage.** 25 of the E24-B responses (and smaller counts elsewhere) were billed
+  without captured usage; every token total is a *lower* bound by at most those responses.
+- **Relative prices.** Cost figures use relative units, not vendor prices. 15.9% of E24-B
+  input was reported as cached and is priced at the cached rate; wherever the remaining 84%
+  was cached unreported the cold price is an *upper* bound for those tokens. The two effects
+  point in opposite directions; absolute costs are approximations and only the rankings are
+  supported.
 
 ## Reproducibility
 
-All benchmark numbers are traceable to trial stores under `results/live/` and are exported by:
+All benchmark numbers are traceable to the published trial stores under `results/public/` and are exported by:
 
 ```bash
 .venv/bin/python scripts/export_benchmark.py
