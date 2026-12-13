@@ -120,12 +120,13 @@ async function loadHeadlineStats() {
     // Selector table from E24-Selection
     const e24s = d.experiments['E24-Selection'];
     if (e24s && e24s.summary) {
-      let html = '<table><thead><tr><th>Model</th><th>Representation</th><th class="num">E2E accuracy</th><th class="num">95% CI</th><th class="num">Mean input tokens</th><th class="num">Mean output tokens</th></tr></thead><tbody>';
+      let html = '<table><thead><tr><th>Model</th><th>Representation</th><th class="num">E2E accuracy</th><th class="num">95% CI</th><th class="num">Mean input tokens</th><th class="num">Mean output tokens</th><th class="num">Cost/correct r=5</th></tr></thead><tbody>';
       for (const model of Object.keys(e24s.summary)) {
         for (const cond of Object.keys(e24s.summary[model])) {
           const c = e24s.summary[model][cond];
           const isSelector = cond === 'selector';
           const cls = isSelector ? ' class="best"' : '';
+          const cpc = c.cost_per_correct ? c.cost_per_correct['5'] : null;
           html += `<tr>
             <td>${model}</td>
             <td${cls}>${cond}</td>
@@ -133,6 +134,7 @@ async function loadHeadlineStats() {
             <td class="num">${c.e2e_ci ? fmtCI(c.e2e_ci) : '—'}</td>
             <td class="num">${c.mean_input_tokens != null ? fmtNum(c.mean_input_tokens, 0) : '—'}</td>
             <td class="num">${c.mean_output_tokens != null ? fmtNum(c.mean_output_tokens, 1) : '—'}</td>
+            <td class="num">${cpc != null ? cpc.toFixed(4) : '—'}</td>
           </tr>`;
         }
       }

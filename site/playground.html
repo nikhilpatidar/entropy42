@@ -137,6 +137,14 @@ const WHEEL_URL = new URL(WHEEL_PATH, document.baseURI).href;
 // prompt token count, and OFFU v2 chooses its defaults by measured token cost.
 const TOKENIZER_DEPENDENT = new Set(['auto', 'offu_v2']);
 
+// A small default table so the Encode button works on first visit.
+const SAMPLE_DATA = JSON.stringify([
+  { id: 1, status: "ok", plan: "free" },
+  { id: 2, status: "ok", plan: "free" },
+  { id: 3, status: "failed", plan: "free" },
+  { id: 4, status: "ok", plan: "premium" },
+]);
+
 let pyodide = null;
 let tokenizerAvailable = false;
 let lastResult = null;
@@ -318,6 +326,7 @@ sys.modules["tiktoken"] = _shim
   }
   formatEl.value = 'csv';
 
+  if (!dataEl.value.trim()) dataEl.value = SAMPLE_DATA;
   btnEncode.disabled = false;
   btnSelfCheck.disabled = false;
 }

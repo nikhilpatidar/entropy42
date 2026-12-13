@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nikhilpatidar.github.io/entropy42/sitemap.xml
