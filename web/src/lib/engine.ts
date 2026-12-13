@@ -176,7 +176,7 @@ function parse(cell: string, typ: string): unknown {
 function renderHeader(mark: string, doc: Record<string, unknown>[], types: Record<string, string>): string {
   const cols = Object.keys(doc[0]);
   const parts = cols.map(c => `${percentEncode(escape(c, ' '))}=${types[c]}`);
-  return mark + `n=${doc.length} cls=` + parts.join(',');
+  return mark + 'cls=' + parts.join(',');
 }
 
 function percentEncode(s: string): string {
@@ -213,15 +213,12 @@ function unescapeToken(t: string): string {
   return t.startsWith('"') ? splitRow(t, ' ')[0] : t;
 }
 
-function parseHeader(line: string, mark: string): { n: number; types: Record<string, string>; cols: string[] } {
+function parseHeader(line: string, mark: string): { types: Record<string, string>; cols: string[] } {
   if (!line.startsWith(mark)) throw new Error(`missing ${mark.trim()} header`);
   const rest = line.slice(mark.length);
-  let n: number | null = null;
   const cls: Record<string, string> = {};
   for (const part of rest.split(' ')) {
-    if (part.startsWith('n=')) {
-      n = parseInt(part.slice(2), 10);
-    } else if (part.startsWith('cls=')) {
+    if (part.startsWith('cls=')) {
       for (const spec of part.slice(4).split(',')) {
         const eqIdx = spec.indexOf('=');
         if (eqIdx === -1) throw new Error(`bad cls spec ${JSON.stringify(spec)}`);
@@ -235,8 +232,8 @@ function parseHeader(line: string, mark: string): { n: number; types: Record<str
       throw new Error(`bad header field ${JSON.stringify(part)}`);
     }
   }
-  if (n === null || Object.keys(cls).length === 0) throw new Error('missing n= or cls=');
-  return { n, types: cls, cols: Object.keys(cls) };
+  if (Object.keys(cls).length === 0) throw new Error('missing cls=');
+  return { types: cls, cols: Object.keys(cls) };
 }
 
 // ---- check table ----
@@ -286,12 +283,13 @@ export function encodeTypedCSV(doc: unknown): EncodeResult {
 
 export function decodeTypedCSV(payload: string): Record<string, unknown>[] {
   const lines = payload.split(NL);
-  const { n, types, cols } = parseHeader(lines[0], CSV_MARK);
+  const { types, cols } = parseHeader(lines[0], CSV_MARK);
   if (lines.length < 2) throw new Error('missing column-name row');
   const headerCols = splitRow(lines[1], DELIM);
   if (headerCols.length !== cols.length) throw new Error('column-name row disagrees with the header');
   const body = lines.slice(2);
-  if (body.length !== n) throw new Error(`expected ${n} rows, found ${body.length}`);
+  // The row count is the body itself (the header declares none).
+  if (body.length === 0) throw new Error('payload has no rows');
   return body.map(line => {
     const cells = splitCells(line);
     if (cells.length !== cols.length) throw new Error(`row has ${cells.length} cells for ${cols.length} columns`);
@@ -441,18 +439,21 @@ export function encodeOffuV2(doc: unknown, counter?: (s: string) => number): Enc
 }
 
 export function decodeOffuV2(payload: string): Record<string, unknown>[] {
+  // The header declares no row count: collect the body first, then build the rows, so no
+  // declared number can allocate anything and overrides are validated against the real
+  // count (the same order the Python decoder uses).
   const lines = payload.split(NL);
-  const { n, types, cols } = parseHeader(lines[0], V2_MARK);
+  const { types, cols } = parseHeader(lines[0], V2_MARK);
   const defaulted: Record<string, unknown> = {};
   let kept = [...cols];
-  const rows: Record<string, unknown>[] = Array.from({ length: n }, () => ({}));
+  const body: Array<{ idx: number; cells: string[] }> = [];
+  const overrides: Array<{ col: string; lo: number; hi: number; value: unknown }> = [];
   const seen = new Set<number>();
 
   for (let li = 1; li < lines.length; li++) {
     const line = lines[li];
     if (line.startsWith('cols ')) {
-      const tokens = splitCells(line.slice(5));
-      kept = tokens.map(unescapeToken);
+      kept = splitCells(line.slice(5)).map(unescapeToken);
       for (const c of kept) {
         if (!cols.includes(c)) throw new Error(`'cols' names a column absent from the header`);
       }
@@ -468,53 +469,66 @@ export function decodeOffuV2(payload: string): Record<string, unknown>[] {
       const rest = line.slice(2);
       const colonIdx = rest.indexOf(': ');
       const c = unescapeToken(rest.slice(0, colonIdx));
-      if (!(c in defaulted)) throw new Error(`exception for non-defaulted column ${JSON.stringify(c)}`);
-      const rangeStr = rest.slice(colonIdx + 2);
-      for (const item of rangeStr.split(' ')) {
+      if (!cols.includes(c)) throw new Error(`exception for unknown column ${JSON.stringify(c)}`);
+      const covered = new Set<number>();
+      for (const item of rest.slice(colonIdx + 2).split(' ')) {
         if (!item) continue;
         const eqIdx2 = item.indexOf('=');
         const rng = item.slice(0, eqIdx2);
         const val = item.slice(eqIdx2 + 1);
-        // Python's rng.partition("-"): no dash means lo == hi == the whole range
         const dashIdx = rng.indexOf('-');
         const lo_s = dashIdx === -1 ? rng : rng.slice(0, dashIdx);
         const hi_s = dashIdx === -1 ? '' : rng.slice(dashIdx + 1);
         const lo = parseInt(lo_s, 10);
         const hi = hi_s ? parseInt(hi_s, 10) : lo;
-        if (lo < 1 || hi > n || lo > hi) throw new Error(`exception range out of bounds: ${JSON.stringify(rng)}`);
-        const value = parseCell(val, types[c]);
+        if (!(lo >= 1) || lo > hi) throw new Error(`exception range is not valid: ${JSON.stringify(rng)}`);
         for (let idx = lo; idx <= hi; idx++) {
-          rows[idx - 1][c] = value;
+          if (covered.has(idx)) throw new Error(`overlapping exception rows for ${JSON.stringify(c)}`);
+          covered.add(idx);
         }
+        overrides.push({ col: c, lo, hi, value: parseCell(val, types[c]) });
       }
     } else if (line.startsWith('R ')) {
-      const body = line.slice(2);
+      const rest = line.slice(2);
       let idxStr: string;
       let cells: string[];
-      const pipeIdx = body.indexOf('|');
+      const pipeIdx = rest.indexOf('|');
       if (pipeIdx !== -1) {
-        idxStr = body.slice(0, pipeIdx);
-        cells = splitCells(body.slice(pipeIdx + 1));
+        idxStr = rest.slice(0, pipeIdx);
+        cells = splitCells(rest.slice(pipeIdx + 1));
       } else {
-        idxStr = body;
+        idxStr = rest;
         cells = [];
       }
       const idx = parseInt(idxStr, 10);
-      if (idx < 1 || idx > n) throw new Error(`row index ${idx} out of range`);
+      if (idx < 1) throw new Error(`row index ${idx} out of range`);
       if (seen.has(idx)) throw new Error(`duplicate row ${idx}`);
       seen.add(idx);
-      if (cells.length !== kept.length) throw new Error(`row ${idx} has ${cells.length} cells for ${kept.length} columns`);
-      kept.forEach((c, i) => { rows[idx - 1][c] = parse(cells[i], types[c]); });
+      body.push({ idx, cells });
     } else {
       throw new Error(`unexpected line ${JSON.stringify(line.slice(0, 40))}`);
     }
   }
-  if (seen.size > 0 && seen.size !== n) throw new Error(`expected ${n} rows, found ${seen.size}`);
-  // Fill defaults
+  const n = seen.size ? Math.max(...seen) : 0;
+  for (let i = 1; i <= n; i++) {
+    if (!seen.has(i)) throw new Error('row indices are not contiguous');
+  }
+  for (const o of overrides) {
+    if (o.hi > n) throw new Error(`exception range ${o.lo}-${o.hi} is out of bounds for ${n} rows`);
+    if (!(o.col in defaulted)) throw new Error(`exception for non-defaulted column ${JSON.stringify(o.col)}`);
+  }
+  const rows: Record<string, unknown>[] = Array.from({ length: n }, () => ({}));
+  for (const { idx, cells } of body) {
+    if (cells.length !== kept.length) throw new Error(`row ${idx} has ${cells.length} cells for ${kept.length} columns`);
+    kept.forEach((c, i) => { rows[idx - 1][c] = parse(cells[i], types[c]); });
+  }
   for (const [c, val] of Object.entries(defaulted)) {
     for (const r of rows) {
       if (!(c in r)) r[c] = val;
     }
+  }
+  for (const o of overrides) {
+    for (let idx = o.lo; idx <= o.hi; idx++) rows[idx - 1][o.col] = o.value;
   }
   return rows;
 }
