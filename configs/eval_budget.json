@@ -1,0 +1,11 @@
+{
+  "model": "claude-opus-5-5",
+  "max_requests": 200,
+  "max_input_tokens": 600000,
+  "max_output_tokens": 100000,
+  "max_spend_usd": 5.0,
+  "price_per_mtok_input": 15.0,
+  "price_per_mtok_output": 75.0,
+  "confirmed_by_user": true,
+  "note": "Phase III authorisation, 2026-12-10: <=144 scheduled trials, <=200 requests incl. retries, <=600k input tokens, <=100k output tokens, <=$5. Prices assumed Opus-class because the endpoint is a relay; if actual prices are lower, the ledger stops earlier than necessary, never later. No automatic purchases or cap increases."
+}

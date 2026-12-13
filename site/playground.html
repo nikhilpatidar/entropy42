@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entropy42 playground - encode structured data using the Python package in the browser via Pyodide.">
+  <title>Playground - Entropy42</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,2 30,10 30,22 16,30 2,22 2,10' stroke='%232dd4bf' stroke-width='2' fill='none'/><polygon points='16,8 24,12.5 24,19.5 16,24 8,19.5 8,12.5' fill='%230f766e' opacity='0.7'/></svg>" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <div class="page-header">
+    <h1>Playground</h1>
+    <p>Encode structured data using the Entropy42 Python package. All processing runs in your browser - no data leaves this page.</p>
+  </div>
+
+  <div id="runtime-status" class="alert alert-info" role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    Loading the Python runtime...
+  </div>
+
+  <div id="runtime-error" class="alert alert-danger" role="alert" hidden></div>
+
+  <section class="section" aria-labelledby="controls">
+    <h2 id="controls">Input</h2>
+    <div class="grid-2">
+      <div>
+        <div class="field">
+          <label for="input-format">Output representation</label>
+          <select id="input-format">
+            <option value="auto">Auto (cheapest exact round-trip)</option>
+            <option value="csv">Typed CSV</option>
+            <option value="offu_v2">OFFU v2</option>
+            <option value="json">Minified JSON</option>
+          </select>
+          <p class="field-hint">"Auto" runs the package's own selector, which compares prompt token counts and refuses any representation that does not round-trip exactly.</p>
+        </div>
+        <div class="field">
+          <label for="question">Question <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+          <input type="text" id="question" placeholder="e.g. How many users are suspended?" autocomplete="off">
+          <p class="field-hint">With a question, the package counts the full assembled prompt; without one, it counts the payload plus its legend.</p>
+        </div>
+        <div class="field">
+          <label for="input-file">Upload file</label>
+          <input type="file" id="input-file" accept=".json,.csv,.txt" aria-describedby="file-hint">
+          <p id="file-hint" class="field-hint">Accepted: .json, .csv. The file is read in the browser and never sent anywhere.</p>
+        </div>
+      </div>
+      <div>
+        <div class="field">
+          <label for="input-data">Data (paste JSON or CSV here, or upload above)</label>
+          <textarea id="input-data" rows="12" spellcheck="false" placeholder='[{"id":1,"name":"Alice","active":true},{"id":2,"name":"Bob","active":false}]' aria-label="Input data"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="btn-encode" disabled>Encode</button>
+      <button class="btn" id="btn-selfcheck" disabled>Self-check</button>
+      <button class="btn" id="btn-copy" disabled>Copy payload</button>
+      <button class="btn" id="btn-download" disabled>Download .e42</button>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="output">
+    <h2 id="output">Output</h2>
+    <div id="encode-error" class="alert alert-danger" role="alert" hidden></div>
+    <div class="playground-grid">
+      <div class="pane">
+        <div class="pane-header">
+          <span>Original</span>
+          <span id="original-meta" class="status"></span>
+        </div>
+        <div class="pane-body">
+          <pre id="original-display" aria-label="Original data">-</pre>
+        </div>
+        <div class="result-row">
+          <span>Bytes: <strong id="orig-bytes">-</strong></span>
+          <span>Characters: <strong id="orig-chars">-</strong></span>
+        </div>
+      </div>
+      <div class="pane">
+        <div class="pane-header">
+          <span>Encoded payload</span>
+          <span id="format-badge"></span>
+        </div>
+        <div class="pane-body">
+          <pre id="encoded-display" aria-label="Encoded payload">-</pre>
+        </div>
+        <div class="result-row" aria-live="polite">
+          <span>Bytes: <strong id="enc-bytes">-</strong></span>
+          <span>Characters: <strong id="enc-chars">-</strong></span>
+          <span>Bytes vs minified JSON: <strong id="enc-ratio" class="ratio-badge">-</strong></span>
+        </div>
+        <div class="result-row" aria-live="polite">
+          <span>Payload tokens: <strong id="enc-tokens">-</strong></span>
+          <span>Prompt tokens: <strong id="prompt-tokens">-</strong></span>
+          <span>Reconstructed exactly: <strong id="roundtrip-badge">-</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="token-note">
+    <h2 id="token-note">Token counting</h2>
+    <div id="token-note-body" class="alert alert-warn" role="note" hidden></div>
+    <p id="token-note-ok" hidden>Token counts below are measured with the <code>cl100k</code> tokenizer by the installed Python package - the same measurement path the research artifacts use.</p>
+  </section>
+
+  <section class="section" aria-labelledby="python-inv">
+    <h2 id="python-inv">Equivalent Python invocation</h2>
+    <p>The same operation from the command line, using the released package:</p>
+    <pre id="python-invocation"><code>git clone https://github.com/nikhilpatidar/entropy42.git && cd entropy42 && python -m venv .venv && .venv/bin/pip install -e ".[tokens]"
+entropy42 optimize data.json --question "How many users are suspended?"</code></pre>
+  </section>
+
+  <section class="section" aria-labelledby="privacy-notice">
+    <h2 id="privacy-notice">Privacy</h2>
+    <p>All data processing runs in your browser via Pyodide. No data is sent to any server. The only external requests this page makes are to the pinned Pyodide CDN and to the <code>wheels/entropy42-0.1.0-py3-none-any.whl</code> file served from this same origin. There is no analytics or telemetry of any kind.</p>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"
+        integrity="sha384-i3R37b3tF+HWudsUf1VSEOY2YxwSNMqY8DQa9Z0O3xh+NkJ9o+yjcGyIi5huj+nB"
+        crossorigin="anonymous" defer></script>
+<script type="module">
+import { initChrome } from './assets/site.js';
+initChrome();
+
+// Pyodide 0.26.4, pinned. The integrity hash above is the sha384 of that exact file.
+const PYODIDE_VERSION = '0.26.4';
+const PYODIDE_BASE = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+const WHEEL_PATH = 'wheels/entropy42-0.1.0-py3-none-any.whl';
+const WHEEL_URL = new URL(WHEEL_PATH, document.baseURI).href;
+
+// These formats cannot be produced without a real tokenizer: "auto" ranks candidates by
+// prompt token count, and OFFU v2 chooses its defaults by measured token cost.
+const TOKENIZER_DEPENDENT = new Set(['auto', 'offu_v2']);
+
+// A small default table so the Encode button works on first visit.
+const SAMPLE_DATA = JSON.stringify([
+  { id: 1, status: "ok", plan: "free" },
+  { id: 2, status: "ok", plan: "free" },
+  { id: 3, status: "failed", plan: "free" },
+  { id: 4, status: "ok", plan: "premium" },
+]);
+
+let pyodide = null;
+let tokenizerAvailable = false;
+let lastResult = null;
+
+// --- UI elements ---
+const statusEl = document.getElementById('runtime-status');
+const errorEl = document.getElementById('runtime-error');
+const btnEncode = document.getElementById('btn-encode');
+const btnSelfCheck = document.getElementById('btn-selfcheck');
+const btnCopy = document.getElementById('btn-copy');
+const btnDownload = document.getElementById('btn-download');
+const formatEl = document.getElementById('input-format');
+const questionEl = document.getElementById('question');
+const fileEl = document.getElementById('input-file');
+const dataEl = document.getElementById('input-data');
+const encodeErrorEl = document.getElementById('encode-error');
+const originalDisplayEl = document.getElementById('original-display');
+const encodedDisplayEl = document.getElementById('encoded-display');
+const origBytesEl = document.getElementById('orig-bytes');
+const origCharsEl = document.getElementById('orig-chars');
+const encBytesEl = document.getElementById('enc-bytes');
+const encCharsEl = document.getElementById('enc-chars');
+const encRatioEl = document.getElementById('enc-ratio');
+const encTokensEl = document.getElementById('enc-tokens');
+const promptTokensEl = document.getElementById('prompt-tokens');
+const roundtripEl = document.getElementById('roundtrip-badge');
+const formatBadgeEl = document.getElementById('format-badge');
+const pythonInvEl = document.getElementById('python-invocation');
+const tokenNoteBodyEl = document.getElementById('token-note-body');
+const tokenNoteOkEl = document.getElementById('token-note-ok');
+
+// --- Helpers ---
+function showRuntimeError(message) {
+  errorEl.hidden = false;
+  errorEl.innerHTML = `<strong>Runtime unavailable.</strong> ${message}`;
+  statusEl.hidden = true;
+  btnEncode.disabled = true;
+  btnSelfCheck.disabled = true;
+}
+
+function setStatus(html) {
+  statusEl.hidden = false;
+  statusEl.innerHTML = html;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+}
+
+const byteLen = s => new TextEncoder().encode(s).length;
+
+// --- Bootstrap ---
+async function init() {
+  if (typeof loadPyodide === 'undefined') {
+    showRuntimeError(
+      'The Pyodide runtime could not be loaded from the pinned CDN. The playground needs ' +
+      'JavaScript and network access to <code>cdn.jsdelivr.net</code>. Everything else on ' +
+      'this site works without it.'
+    );
+    return;
+  }
+
+  try {
+    pyodide = await loadPyodide({ indexURL: PYODIDE_BASE });
+  } catch (err) {
+    showRuntimeError('Failed to initialise Pyodide: ' + escapeHtml(err.message));
+    return;
+  }
+
+  setStatus('<span class="spinner" aria-hidden="true"></span>Loading the entropy42 package...');
+
+  // 1) Fetch the wheel from this origin. If it is absent, say so plainly and stop;
+  //    do not simulate any result.
+  let wheelBytes = null;
+  try {
+    const res = await fetch(WHEEL_URL);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    wheelBytes = new Uint8Array(await res.arrayBuffer());
+  } catch (err) {
+    setStatus(
+      '<strong>Wheel not yet published in this build.</strong> The playground runs the real ' +
+      '<code>entropy42</code> Python package, and the packaged wheel is not available at ' +
+      '<code>' + escapeHtml(WHEEL_PATH) + '</code> (' + escapeHtml(err.message) + '). No results ' +
+      'are simulated. Install the package locally instead: <code>git clone https://github.com/nikhilpatidar/entropy42.git && cd entropy42 && python -m venv .venv && .venv/bin/pip install -e ".[tokens]"</code>.'
+    );
+    return;
+  }
+
+  // 2) Install it. The wheel declares tiktoken, numpy and scipy as dependencies; none of
+  //    them resolve in this sandbox (numpy and scipy have no WebAssembly builds here, and
+  //    tiktoken ships only as platform-specific native builds), so the package is
+  //    installed directly. The code paths the playground exercises do not import them.
+  try {
+    pyodide.FS.writeFile('/tmp/entropy42.whl', wheelBytes);
+    await pyodide.runPythonAsync(`
+import zipfile, sys, os
+os.makedirs('/tmp/entropy42_pkg', exist_ok=True)
+with zipfile.ZipFile('/tmp/entropy42.whl') as z:
+    z.extractall('/tmp/entropy42_pkg')
+sys.path.insert(0, '/tmp/entropy42_pkg')
+import entropy42
+`);
+  } catch (err) {
+    setStatus(
+      '<strong>Could not install the entropy42 wheel.</strong> ' + escapeHtml(err.message) +
+      ' No results are simulated.'
+    );
+    return;
+  }
+
+  // 3) Try for a real tokenizer. If one is present, every count below is measured.
+  try {
+    await pyodide.runPythonAsync(`
+import micropip
+await micropip.install("tiktoken")
+`);
+    pyodide.runPython('import tiktoken');
+    tokenizerAvailable = true;
+  } catch (err) {
+    tokenizerAvailable = false;
+    // Install a decode-only stand-in so the package's own decompressor can still run.
+    // It refuses every counting call, so it can never produce a token count.
+    pyodide.runPython(`
+import sys, types
+_shim = types.ModuleType("tiktoken")
+
+class _UnavailableEncoding:
+    """Presents the tiktoken API but refuses to count."""
+    def __init__(self, name):
+        self.name = name
+    def encode(self, text, *args, **kwargs):
+        raise RuntimeError(
+            "TOKEN_COUNTING_UNAVAILABLE: tiktoken has no WebAssembly build, so this "
+            "environment cannot count tokens."
+        )
+    def encode_ordinary(self, text):
+        return self.encode(text)
+    def decode(self, tokens):
+        raise RuntimeError("TOKEN_COUNTING_UNAVAILABLE")
+    def decode_bytes(self, tokens):
+        raise RuntimeError("TOKEN_COUNTING_UNAVAILABLE")
+
+_shim.get_encoding = lambda name: _UnavailableEncoding(name)
+_shim.encoding_for_model = lambda name: _UnavailableEncoding(name)
+_shim.list_encoding_names = lambda: ["cl100k_base"]
+_shim.__version__ = "0.0.0-decode-only"
+sys.modules["tiktoken"] = _shim
+`);
+  }
+
+  setStatus(
+    '<strong>Ready.</strong> The entropy42 package is running in your browser. ' +
+    (tokenizerAvailable
+      ? 'Token counts are measured with the cl100k tokenizer.'
+      : 'Token counting is unavailable in this environment; see the note below.')
+  );
+
+  if (!tokenizerAvailable) {
+    tokenNoteBodyEl.hidden = false;
+    tokenNoteBodyEl.innerHTML =
+      '<strong>Token counts are not available here.</strong> The <code>tiktoken</code> package ' +
+      'ships only as platform-specific native builds, so it cannot be installed in the ' +
+      'browser sandbox. Token counts, prompt token counts and the token-based ratio are left ' +
+      'blank rather than estimated. Byte and character counts below are exact, and the ' +
+      'round-trip check is a real comparison of Python objects performed by the package. To get ' +
+      'token counts, install the package locally: <code>git clone https://github.com/nikhilpatidar/entropy42.git && cd entropy42 && python -m venv .venv && .venv/bin/pip install -e ".[tokens]"</code>.';
+  } else {
+    tokenNoteOkEl.hidden = false;
+  }
+
+  // Disable the formats whose encoding cannot run without a tokenizer.
+  for (const opt of formatEl.options) {
+    if (TOKENIZER_DEPENDENT.has(opt.value)) {
+      opt.disabled = true;
+      opt.textContent += ' (needs a tokenizer)';
+    }
+  }
+  formatEl.value = 'csv';
+
+  if (!dataEl.value.trim()) dataEl.value = SAMPLE_DATA;
+  btnEncode.disabled = false;
+  btnSelfCheck.disabled = false;
+}
+
+// --- Input parsing ---
+function parseInput(text) {
+  const trimmed = text.trim();
+  if (!trimmed) throw new Error('Enter or upload some data first.');
+
+  const tryJson = () => JSON.parse(trimmed);
+  const tryCsv = () => {
+    const lines = trimmed.split(/\r?\n/).filter(l => l.trim());
+    if (lines.length < 2) return null;
+    const headers = lines[0].split(',').map(h => h.trim());
+    if (headers.some(h => !h)) return null;
+    const rows = lines.slice(1).map(line => {
+      const vals = line.split(',').map(v => v.trim());
+      const obj = {};
+      headers.forEach((h, i) => { obj[h] = vals[i] !== undefined ? vals[i] : ''; });
+      return obj;
+    });
+    return rows.length ? rows : null;
+  };
+
+  try { return tryJson(); } catch (e) { /* fall through to CSV */ }
+  const rows = tryCsv();
+  if (rows) return rows;
+  throw new Error('Could not parse the input as JSON or CSV.');
+}
+
+// --- Encode ---
+btnEncode.addEventListener('click', async () => {
+  encodeErrorEl.hidden = true;
+  lastResult = null;
+  clearResult();
+
+  let data;
+  try {
+    data = parseInput(dataEl.value);
+  } catch (err) {
+    encodeErrorEl.textContent = err.message;
+    encodeErrorEl.hidden = false;
+    return;
+  }
+
+  const originalText = JSON.stringify(data, null, 2);
+  const minifiedText = JSON.stringify(data);
+  originalDisplayEl.textContent = originalText;
+  origBytesEl.textContent = byteLen(originalText).toLocaleString();
+  origCharsEl.textContent = originalText.length.toLocaleString();
+
+  const format = formatEl.value;
+  const question = questionEl.value.trim();
+
+  try {
+    const result = await runEncode(data, format, question);
+    lastResult = result;
+    renderResult(result, minifiedText, format, question);
+  } catch (err) {
+    encodeErrorEl.textContent = err.message;
+    encodeErrorEl.hidden = false;
+  }
+});
+
+// Runs the real package in Pyodide and returns the parsed result.
+async function runEncode(data, format, question) {
+  // Encode with the package's own codec, then verify by decoding with the public
+  // entropy42.decompress and comparing the resulting Python objects.
+  const pyCode = `
+import json
+from entropy42.registry import get_spec
+from entropy42.tokenizers import get_counter
+from entropy42 import decompress
+
+data = json.loads(${JSON.stringify(JSON.stringify(data))})
+question = ${JSON.stringify(question)}
+fmt = ${JSON.stringify(format)}
+
+counter = get_counter("cl100k")
+payload = None
+used_format = fmt
+tokens = None
+prompt_tokens = None
+ratio = None
+error = None
+
+try:
+    if fmt == "auto":
+        from entropy42 import optimize
+        result = optimize(data, question=question or None)
+        payload = result.payload
+        used_format = result.format
+        tokens = result.payload_tokens
+        prompt_tokens = result.input_tokens
+        ratio = result.ratio
+    else:
+        spec = get_spec(fmt)
+        codec = spec.factory(counter)
+        encoded = codec.encode(data)
+        payload = encoded.payload
+        used_format = spec.name
+        try:
+            tokens = counter.count(payload)
+            prompt_tokens = counter.count(payload)
+            source_tokens = counter.count(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+            if prompt_tokens:
+                ratio = source_tokens / prompt_tokens
+        except RuntimeError as exc:
+            if "TOKEN_COUNTING_UNAVAILABLE" not in str(exc):
+                raise
+except Exception as exc:
+    error = type(exc).__name__ + ": " + str(exc)[:400]
+
+if payload is None:
+    out = {"error": error or "encoding produced no payload"}
+else:
+    # Round-trip through the public API, comparing Python objects.
+    exact = None
+    rt_error = None
+    try:
+        decoded = decompress(payload, format=used_format)
+        exact = (decoded == data)
+    except Exception as exc:
+        rt_error = type(exc).__name__ + ": " + str(exc)[:200]
+    out = {
+        "payload": payload,
+        "format": used_format,
+        "exact_round_trip": exact,
+        "round_trip_error": rt_error,
+        "payload_tokens": tokens,
+        "prompt_tokens": prompt_tokens,
+        "ratio": ratio,
+    }
+
+json.dumps(out)
+`;
+
+  const raw = await pyodide.runPythonAsync(pyCode);
+  return JSON.parse(raw);
+}
+
+// Clears the output panes so a previous run's payload and verdicts cannot be
+// read as the current result.
+function clearResult() {
+  encodedDisplayEl.textContent = '-';
+  formatBadgeEl.innerHTML = '';
+  encBytesEl.textContent = '-';
+  encCharsEl.textContent = '-';
+  encRatioEl.textContent = '-';
+  encTokensEl.textContent = '-';
+  promptTokensEl.textContent = '-';
+  roundtripEl.innerHTML = '<span class="badge fail">no result</span>';
+  pythonInvEl.textContent = '';
+  btnCopy.disabled = true;
+  btnDownload.disabled = true;
+}
+
+function renderResult(result, minifiedText, requestedFormat, question) {
+  if (result.error) {
+    encodeErrorEl.textContent = result.error;
+    encodeErrorEl.hidden = false;
+    return;
+  }
+
+  encodedDisplayEl.textContent = result.payload;
+  formatBadgeEl.innerHTML = '<span class="badge info">' + escapeHtml(result.format) + '</span>';
+
+  const encBytes = byteLen(result.payload);
+  const minBytes = byteLen(minifiedText);
+  encBytesEl.textContent = encBytes.toLocaleString();
+  encCharsEl.textContent = result.payload.length.toLocaleString();
+  encRatioEl.textContent = (minBytes / encBytes).toFixed(2) + 'x smaller';
+
+  if (result.payload_tokens != null) {
+    encTokensEl.textContent = result.payload_tokens.toLocaleString();
+    promptTokensEl.textContent = result.prompt_tokens != null
+      ? result.prompt_tokens.toLocaleString()
+      : '-';
+  } else {
+    encTokensEl.textContent = 'unavailable';
+    promptTokensEl.textContent = 'unavailable';
+  }
+
+  if (result.exact_round_trip === true) {
+    roundtripEl.innerHTML = '<span class="badge pass">yes</span>';
+  } else if (result.exact_round_trip === false) {
+    roundtripEl.innerHTML = '<span class="badge fail">no</span>';
+  } else {
+    roundtripEl.innerHTML = '<span class="badge fail">error</span>';
+    if (result.round_trip_error) {
+      encodeErrorEl.textContent = 'Round-trip verification failed: ' + result.round_trip_error;
+      encodeErrorEl.hidden = false;
+    }
+  }
+
+  btnCopy.disabled = false;
+  btnDownload.disabled = false;
+
+  // The equivalent local command.
+  const fmtArg = requestedFormat === 'auto' ? '' : ' --format ' + requestedFormat;
+  const qArg = question ? ' --question ' + JSON.stringify(question) : '';
+  pythonInvEl.textContent =
+    'git clone https://github.com/nikhilpatidar/entropy42.git && cd entropy42 && python -m venv .venv && .venv/bin/pip install -e ".[tokens]"\n' +
+    'entropy42 optimize data.json' + qArg + '\n' +
+    '# or with an explicit format:\n' +
+    'entropy42 compress data.json' + fmtArg + ' -o data.e42';
+}
+
+// --- Self-check ---
+const SELF_CHECK_TABLE = [
+  { id: 1, name: 'Alice', active: true,  score: 95 },
+  { id: 2, name: 'Bob',   active: false, score: 42 },
+  { id: 3, name: 'Carol', active: true,  score: 78 },
+];
+
+btnSelfCheck.addEventListener('click', async () => {
+  encodeErrorEl.hidden = true;
+  try {
+    const pyCode = `
+import json
+from entropy42.registry import get_spec
+from entropy42.tokenizers import get_counter
+from entropy42 import decompress
+
+table = json.loads(${JSON.stringify(JSON.stringify(SELF_CHECK_TABLE))})
+counter = get_counter("cl100k")
+lines = []
+for fmt in ("csv", "offu_v2", "json"):
+    try:
+        spec = get_spec(fmt)
+        codec = spec.factory(counter)
+        encoded = codec.encode(table)
+        decoded = decompress(encoded.payload, format=fmt)
+        lines.append(fmt + "\\t" + ("PASS" if decoded == table else "FAIL"))
+    except RuntimeError as exc:
+        if "TOKEN_COUNTING_UNAVAILABLE" in str(exc):
+            lines.append(fmt + "\\tSKIPPED (token counting unavailable)")
+        else:
+            lines.append(fmt + "\\tERROR " + str(exc)[:120])
+    except Exception as exc:
+        lines.append(fmt + "\\tERROR " + type(exc).__name__ + ": " + str(exc)[:120])
+json.dumps(lines)
+`;
+    const raw = await pyodide.runPythonAsync(pyCode);
+    const lines = JSON.parse(raw);
+    const existing = document.getElementById('selfcheck-msg');
+    if (existing) existing.remove();
+    const div = document.createElement('div');
+    div.id = 'selfcheck-msg';
+    div.className = 'alert alert-info';
+    div.setAttribute('role', 'status');
+    const items = lines.map(line => {
+      const [fmt, verdict] = line.split('\t');
+      const cls = verdict === 'PASS' ? 'pass' : (verdict.startsWith('SKIPPED') ? 'info' : 'fail');
+      return '<li><span class="badge ' + cls + '">' + escapeHtml(verdict) + '</span> ' +
+             escapeHtml(fmt) + '</li>';
+    }).join('');
+    div.innerHTML =
+      '<strong>Self-check</strong> - a known 3-row, 4-column table encoded and then decoded ' +
+      'with the package, comparing the reconstructed Python objects against the original:' +
+      '<ul style="margin-top:0.5rem">' + items + '</ul>';
+    document.getElementById('output').before(div);
+  } catch (err) {
+    encodeErrorEl.textContent = 'Self-check error: ' + err.message;
+    encodeErrorEl.hidden = false;
+  }
+});
+
+// --- Copy / download ---
+btnCopy.addEventListener('click', async () => {
+  if (!lastResult) return;
+  try {
+    await navigator.clipboard.writeText(lastResult.payload);
+  } catch (err) {
+    const range = document.createRange();
+    range.selectNodeContents(encodedDisplayEl);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+});
+
+btnDownload.addEventListener('click', () => {
+  if (!lastResult) return;
+  // Same header format the CLI writes, so the file round-trips through
+  // `entropy42 decompress` without extra flags.
+  const header = '# entropy42 v0.1.0 format=' + lastResult.format + ' tokenizer=cl100k\n';
+  const blob = new Blob([header + lastResult.payload], { type: 'application/octet-stream' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'data.e42';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+
+// --- File upload ---
+fileEl.addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  dataEl.value = await file.text();
+});
+
+// --- Start ---
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>

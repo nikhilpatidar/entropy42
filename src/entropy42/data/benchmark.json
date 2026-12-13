@@ -1,0 +1,2919 @@
+{
+ "generator": "scripts/export_benchmark.py",
+ "price_model": {
+  "input": 1.0,
+  "cached_input_fraction": 0.1,
+  "output_ratios": [
+   1,
+   2,
+   5,
+   10,
+   20,
+   50
+  ],
+  "formula": "((in - cached) * p_in + cached * p_cache + out * p_out) / correct",
+  "note": "Relative units per million tokens; not vendor prices. Absolute dollar equivalents are lower bounds: responses billed without captured usage are counted as failures with zero recorded tokens."
+ },
+ "models": {
+  "deepseek-v4.1-flash-1017": {
+   "label": "deepseek-v4.1-flash-1017",
+   "identity_verified": false
+  },
+  "qwen3.8-flash": {
+   "label": "qwen3.8-flash",
+   "identity_verified": false
+  }
+ },
+ "experiments": {
+  "E20": {
+   "title": "Comprehension across seven representations",
+   "note": "1,680 trials = 120 cases x 7 representations x 2 models on synthetic tabular families. CIC is cheaper than JSON but not cheaper than CSV or TOON at equal accuracy; parallel primitives (delta, RLE) lose accuracy.",
+   "store": "results/public/trial_stores/e20-main-v1.trials.jsonl",
+   "n_trials": 1680,
+   "models": [
+    "deepseek-v4.1-flash-1017",
+    "qwen3.8-flash"
+   ],
+   "conditions": [
+    "cic",
+    "csv",
+    "json",
+    "jton",
+    "offu_v2",
+    "onto",
+    "toon"
+   ],
+   "datasets": [
+    "agent_state",
+    "cat_lookup",
+    "event_log",
+    "numeric_grid",
+    "users_defaults"
+   ],
+   "billed": null,
+   "summary": {
+    "deepseek-v4.1-flash-1017": {
+     "cic": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.6417,
+      "e2e_ci": [
+       0.55,
+       0.725
+      ],
+      "conditional_accuracy": 0.6696,
+      "truncations": 3,
+      "errors": 2,
+      "n_missing_usage": 2,
+      "mean_input_tokens": 2934.5,
+      "mean_output_tokens": 687.6,
+      "mean_latency_ms": 13656.6,
+      "cost_per_correct": {
+       "1": 0.005551,
+       "2": 0.006604,
+       "5": 0.009765,
+       "10": 0.015034,
+       "20": 0.02557,
+       "50": 0.05718
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.005551,
+       "2": 0.006604,
+       "5": 0.009765,
+       "10": 0.015034,
+       "20": 0.02557,
+       "50": 0.05718
+      }
+     },
+     "csv": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.7417,
+      "e2e_ci": [
+       0.6583,
+       0.825
+      ],
+      "conditional_accuracy": 0.7672,
+      "truncations": 3,
+      "errors": 1,
+      "n_missing_usage": 1,
+      "mean_input_tokens": 6352.1,
+      "mean_output_tokens": 420.7,
+      "mean_latency_ms": 10870.7,
+      "cost_per_correct": {
+       "1": 0.009056,
+       "2": 0.009618,
+       "5": 0.011306,
+       "10": 0.014118,
+       "20": 0.019743,
+       "50": 0.036617
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.009056,
+       "2": 0.009618,
+       "5": 0.011306,
+       "10": 0.014118,
+       "20": 0.019743,
+       "50": 0.036617
+      }
+     },
+     "json": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.775,
+      "e2e_ci": [
+       0.7,
+       0.8417
+      ],
+      "conditional_accuracy": 0.7815,
+      "truncations": 0,
+      "errors": 1,
+      "n_missing_usage": 1,
+      "mean_input_tokens": 11205.5,
+      "mean_output_tokens": 257.5,
+      "mean_latency_ms": 11266.3,
+      "cost_per_correct": {
+       "1": 0.014668,
+       "2": 0.014997,
+       "5": 0.015986,
+       "10": 0.017634,
+       "20": 0.020929,
+       "50": 0.030815
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.014668,
+       "2": 0.014997,
+       "5": 0.015986,
+       "10": 0.017634,
+       "20": 0.020929,
+       "50": 0.030815
+      }
+     },
+     "jton": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.7667,
+      "e2e_ci": [
+       0.6917,
+       0.8417
+      ],
+      "conditional_accuracy": 0.7797,
+      "truncations": 0,
+      "errors": 2,
+      "n_missing_usage": 2,
+      "mean_input_tokens": 8718.8,
+      "mean_output_tokens": 208.9,
+      "mean_latency_ms": 10149.6,
+      "cost_per_correct": {
+       "1": 0.011451,
+       "2": 0.011719,
+       "5": 0.012523,
+       "10": 0.013862,
+       "20": 0.016542,
+       "50": 0.024581
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.011451,
+       "2": 0.011719,
+       "5": 0.012523,
+       "10": 0.013862,
+       "20": 0.016542,
+       "50": 0.024581
+      }
+     },
+     "offu_v2": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.725,
+      "e2e_ci": [
+       0.6333,
+       0.8
+      ],
+      "conditional_accuracy": 0.7909,
+      "truncations": 2,
+      "errors": 8,
+      "n_missing_usage": 8,
+      "mean_input_tokens": 3298.7,
+      "mean_output_tokens": 396.2,
+      "mean_latency_ms": 13497.4,
+      "cost_per_correct": {
+       "1": 0.004757,
+       "2": 0.005267,
+       "5": 0.006797,
+       "10": 0.009347,
+       "20": 0.014447,
+       "50": 0.029748
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004757,
+       "2": 0.005267,
+       "5": 0.006797,
+       "10": 0.009347,
+       "20": 0.014447,
+       "50": 0.029748
+      }
+     },
+     "onto": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.3167,
+      "e2e_ci": [
+       0.2333,
+       0.4
+      ],
+      "conditional_accuracy": 0.3619,
+      "truncations": 11,
+      "errors": 4,
+      "n_missing_usage": 4,
+      "mean_input_tokens": 6940.0,
+      "mean_output_tokens": 1054.2,
+      "mean_latency_ms": 15806.9,
+      "cost_per_correct": {
+       "1": 0.024403,
+       "2": 0.027621,
+       "5": 0.037275,
+       "10": 0.053365,
+       "20": 0.085545,
+       "50": 0.182084
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.024403,
+       "2": 0.027621,
+       "5": 0.037275,
+       "10": 0.053365,
+       "20": 0.085545,
+       "50": 0.182084
+      }
+     },
+     "toon": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.7417,
+      "e2e_ci": [
+       0.6667,
+       0.8167
+      ],
+      "conditional_accuracy": 0.7479,
+      "truncations": 0,
+      "errors": 1,
+      "n_missing_usage": 1,
+      "mean_input_tokens": 7535.7,
+      "mean_output_tokens": 186.1,
+      "mean_latency_ms": 9662.5,
+      "cost_per_correct": {
+       "1": 0.010325,
+       "2": 0.010574,
+       "5": 0.01132,
+       "10": 0.012564,
+       "20": 0.015053,
+       "50": 0.022519
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.010325,
+       "2": 0.010574,
+       "5": 0.01132,
+       "10": 0.012564,
+       "20": 0.015053,
+       "50": 0.022519
+      }
+     }
+    },
+    "qwen3.8-flash": {
+     "cic": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.65,
+      "e2e_ci": [
+       0.5583,
+       0.7333
+      ],
+      "conditional_accuracy": 0.7091,
+      "truncations": 7,
+      "errors": 3,
+      "n_missing_usage": 3,
+      "mean_input_tokens": 2791.6,
+      "mean_output_tokens": 1073.5,
+      "mean_latency_ms": 15636.1,
+      "cost_per_correct": {
+       "1": 0.005798,
+       "2": 0.007408,
+       "5": 0.012238,
+       "10": 0.020289,
+       "20": 0.036391,
+       "50": 0.084696
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.005798,
+       "2": 0.007408,
+       "5": 0.012238,
+       "10": 0.020289,
+       "20": 0.036391,
+       "50": 0.084696
+      }
+     },
+     "csv": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.7833,
+      "e2e_ci": [
+       0.7083,
+       0.8583
+      ],
+      "conditional_accuracy": 0.7899,
+      "truncations": 1,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 6287.2,
+      "mean_output_tokens": 395.3,
+      "mean_latency_ms": 10475.1,
+      "cost_per_correct": {
+       "1": 0.008531,
+       "2": 0.009035,
+       "5": 0.010549,
+       "10": 0.013072,
+       "20": 0.018118,
+       "50": 0.033255
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.008531,
+       "2": 0.009035,
+       "5": 0.010549,
+       "10": 0.013072,
+       "20": 0.018118,
+       "50": 0.033255
+      }
+     },
+     "json": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.8167,
+      "e2e_ci": [
+       0.75,
+       0.8833
+      ],
+      "conditional_accuracy": 0.8305,
+      "truncations": 1,
+      "errors": 1,
+      "n_missing_usage": 1,
+      "mean_input_tokens": 11013.5,
+      "mean_output_tokens": 365.1,
+      "mean_latency_ms": 11722.1,
+      "cost_per_correct": {
+       "1": 0.013817,
+       "2": 0.01426,
+       "5": 0.01559,
+       "10": 0.017807,
+       "20": 0.02224,
+       "50": 0.03554
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.013817,
+       "2": 0.01426,
+       "5": 0.01559,
+       "10": 0.017807,
+       "20": 0.02224,
+       "50": 0.03554
+      }
+     },
+     "jton": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.7667,
+      "e2e_ci": [
+       0.6917,
+       0.8417
+      ],
+      "conditional_accuracy": 0.7667,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 8748.3,
+      "mean_output_tokens": 186.8,
+      "mean_latency_ms": 9460.5,
+      "cost_per_correct": {
+       "1": 0.011654,
+       "2": 0.011898,
+       "5": 0.012629,
+       "10": 0.013847,
+       "20": 0.016284,
+       "50": 0.023593
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.011654,
+       "2": 0.011898,
+       "5": 0.012629,
+       "10": 0.013847,
+       "20": 0.016284,
+       "50": 0.023593
+      }
+     },
+     "offu_v2": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.725,
+      "e2e_ci": [
+       0.65,
+       0.8
+      ],
+      "conditional_accuracy": 0.7632,
+      "truncations": 3,
+      "errors": 3,
+      "n_missing_usage": 3,
+      "mean_input_tokens": 3394.9,
+      "mean_output_tokens": 498.6,
+      "mean_latency_ms": 11707.8,
+      "cost_per_correct": {
+       "1": 0.005236,
+       "2": 0.005907,
+       "5": 0.007918,
+       "10": 0.01127,
+       "20": 0.017975,
+       "50": 0.03809
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.005236,
+       "2": 0.005907,
+       "5": 0.007918,
+       "10": 0.01127,
+       "20": 0.017975,
+       "50": 0.03809
+      }
+     },
+     "onto": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.35,
+      "e2e_ci": [
+       0.2667,
+       0.4417
+      ],
+      "conditional_accuracy": 0.3925,
+      "truncations": 9,
+      "errors": 4,
+      "n_missing_usage": 4,
+      "mean_input_tokens": 6823.3,
+      "mean_output_tokens": 990.4,
+      "mean_latency_ms": 16125.0,
+      "cost_per_correct": {
+       "1": 0.021581,
+       "2": 0.024316,
+       "5": 0.032522,
+       "10": 0.046199,
+       "20": 0.073553,
+       "50": 0.155614
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.021581,
+       "2": 0.024316,
+       "5": 0.032522,
+       "10": 0.046199,
+       "20": 0.073553,
+       "50": 0.155614
+      }
+     },
+     "toon": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.7833,
+      "e2e_ci": [
+       0.7083,
+       0.8583
+      ],
+      "conditional_accuracy": 0.7899,
+      "truncations": 1,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 7409.8,
+      "mean_output_tokens": 255.5,
+      "mean_latency_ms": 9112.3,
+      "cost_per_correct": {
+       "1": 0.009785,
+       "2": 0.010112,
+       "5": 0.01109,
+       "10": 0.01272,
+       "20": 0.015982,
+       "50": 0.025765
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.009785,
+       "2": 0.010112,
+       "5": 0.01109,
+       "10": 0.01272,
+       "20": 0.015982,
+       "50": 0.025765
+      }
+     }
+    }
+   }
+  },
+  "E21": {
+   "title": "Scaling of payload cost with table size",
+   "note": "265 trials on a single model over n = 30 to 3,000. Payload growth is linear for every representation; CIC's advantage over JSON widens with n.",
+   "store": "results/public/trial_stores/e21-v1.trials.jsonl",
+   "n_trials": 265,
+   "models": [
+    "deepseek-v4.1-flash-1017"
+   ],
+   "conditions": [
+    "cic",
+    "csv",
+    "json",
+    "onto",
+    "toon"
+   ],
+   "datasets": [
+    "users"
+   ],
+   "billed": null,
+   "summary": {
+    "deepseek-v4.1-flash-1017": {
+     "cic": {
+      "n_trials": 53,
+      "n_cases": 53,
+      "e2e": 0.8679,
+      "e2e_ci": [
+       0.7736,
+       0.9434
+      ],
+      "conditional_accuracy": 0.8846,
+      "truncations": 1,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 2710.5,
+      "mean_output_tokens": 379.9,
+      "mean_latency_ms": 7979.9,
+      "cost_per_correct": {
+       "1": 0.003561,
+       "2": 0.003998,
+       "5": 0.005311,
+       "10": 0.0075,
+       "20": 0.011876,
+       "50": 0.025007
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003561,
+       "2": 0.003998,
+       "5": 0.005311,
+       "10": 0.0075,
+       "20": 0.011876,
+       "50": 0.025007
+      }
+     },
+     "csv": {
+      "n_trials": 53,
+      "n_cases": 53,
+      "e2e": 0.8302,
+      "e2e_ci": [
+       0.717,
+       0.9245
+      ],
+      "conditional_accuracy": 0.8302,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 10140.4,
+      "mean_output_tokens": 277.3,
+      "mean_latency_ms": 8110.9,
+      "cost_per_correct": {
+       "1": 0.012549,
+       "2": 0.012883,
+       "5": 0.013885,
+       "10": 0.015555,
+       "20": 0.018896,
+       "50": 0.028918
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.012549,
+       "2": 0.012883,
+       "5": 0.013885,
+       "10": 0.015555,
+       "20": 0.018896,
+       "50": 0.028918
+      }
+     },
+     "json": {
+      "n_trials": 53,
+      "n_cases": 53,
+      "e2e": 0.7925,
+      "e2e_ci": [
+       0.6792,
+       0.8868
+      ],
+      "conditional_accuracy": 0.7925,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 19717.6,
+      "mean_output_tokens": 370.4,
+      "mean_latency_ms": 10451.8,
+      "cost_per_correct": {
+       "1": 0.025349,
+       "2": 0.025817,
+       "5": 0.027219,
+       "10": 0.029556,
+       "20": 0.034231,
+       "50": 0.048254
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.025349,
+       "2": 0.025817,
+       "5": 0.027219,
+       "10": 0.029556,
+       "20": 0.034231,
+       "50": 0.048254
+      }
+     },
+     "onto": {
+      "n_trials": 53,
+      "n_cases": 53,
+      "e2e": 0.4717,
+      "e2e_ci": [
+       0.3396,
+       0.6038
+      ],
+      "conditional_accuracy": 0.5435,
+      "truncations": 7,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 11233.8,
+      "mean_output_tokens": 1220,
+      "mean_latency_ms": 13599.1,
+      "cost_per_correct": {
+       "1": 0.026402,
+       "2": 0.028989,
+       "5": 0.036748,
+       "10": 0.04968,
+       "20": 0.075544,
+       "50": 0.153136
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.026402,
+       "2": 0.028989,
+       "5": 0.036748,
+       "10": 0.04968,
+       "20": 0.075544,
+       "50": 0.153136
+      }
+     },
+     "toon": {
+      "n_trials": 53,
+      "n_cases": 53,
+      "e2e": 0.8491,
+      "e2e_ci": [
+       0.7547,
+       0.9434
+      ],
+      "conditional_accuracy": 0.8491,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 12246.1,
+      "mean_output_tokens": 325.4,
+      "mean_latency_ms": 8592.3,
+      "cost_per_correct": {
+       "1": 0.014806,
+       "2": 0.01519,
+       "5": 0.01634,
+       "10": 0.018256,
+       "20": 0.022089,
+       "50": 0.033588
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.014806,
+       "2": 0.01519,
+       "5": 0.01634,
+       "10": 0.018256,
+       "20": 0.022089,
+       "50": 0.033588
+      }
+     }
+    }
+   }
+  },
+  "E22": {
+   "title": "Primitive ablation inside CIC",
+   "note": "288 trials isolating CIC primitives. Defaults-with-exceptions (deflt) are the only primitive that keeps accuracy; delta and RLE cost 13-17 percentage points.",
+   "store": "results/public/trial_stores/e22-v1.trials.jsonl",
+   "n_trials": 288,
+   "models": [
+    "deepseek-v4.1-flash-1017",
+    "qwen3.8-flash"
+   ],
+   "conditions": [
+    "cic"
+   ],
+   "datasets": [
+    "agent_state",
+    "event_log",
+    "users_defaults"
+   ],
+   "billed": null,
+   "summary": {
+    "deepseek-v4.1-flash-1017": {
+     "cic": {
+      "n_trials": 144,
+      "n_cases": 72,
+      "e2e": 0.5903,
+      "e2e_ci": [
+       0.5139,
+       0.6667
+      ],
+      "conditional_accuracy": 0.6391,
+      "truncations": 5,
+      "errors": 6,
+      "n_missing_usage": 6,
+      "mean_input_tokens": 2757.4,
+      "mean_output_tokens": 1004.3,
+      "mean_latency_ms": 14522.7,
+      "cost_per_correct": {
+       "1": 0.006107,
+       "2": 0.007738,
+       "5": 0.01263,
+       "10": 0.020782,
+       "20": 0.037088,
+       "50": 0.086006
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.006107,
+       "2": 0.007738,
+       "5": 0.01263,
+       "10": 0.020782,
+       "20": 0.037088,
+       "50": 0.086006
+      }
+     }
+    },
+    "qwen3.8-flash": {
+     "cic": {
+      "n_trials": 144,
+      "n_cases": 72,
+      "e2e": 0.5972,
+      "e2e_ci": [
+       0.5139,
+       0.6806
+      ],
+      "conditional_accuracy": 0.6324,
+      "truncations": 4,
+      "errors": 4,
+      "n_missing_usage": 4,
+      "mean_input_tokens": 2721.4,
+      "mean_output_tokens": 1036.2,
+      "mean_latency_ms": 16206.1,
+      "cost_per_correct": {
+       "1": 0.006117,
+       "2": 0.007804,
+       "5": 0.012865,
+       "10": 0.021299,
+       "20": 0.038167,
+       "50": 0.088773
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.006117,
+       "2": 0.007804,
+       "5": 0.012865,
+       "10": 0.021299,
+       "20": 0.038167,
+       "50": 0.088773
+      }
+     }
+    }
+   }
+  },
+  "E23": {
+   "title": "Replication on fresh seeds (seven representations)",
+   "note": "672 trials = 48 fresh cases x 7 representations x 2 models. Reproduces E20: CIC beats JSON on tokens, not CSV. cic_explicit (all columns raw) collapses to 0.33.",
+   "store": "results/public/trial_stores/e23-v1.trials.jsonl",
+   "n_trials": 672,
+   "models": [
+    "deepseek-v4.1-flash-1017",
+    "qwen3.8-flash"
+   ],
+   "conditions": [
+    "cic",
+    "cic_explicit",
+    "csv",
+    "json",
+    "offu_v2",
+    "semantic",
+    "toon"
+   ],
+   "datasets": [
+    "cat_lookup",
+    "event_log",
+    "numeric_grid",
+    "users_defaults"
+   ],
+   "billed": null,
+   "summary": {
+    "deepseek-v4.1-flash-1017": {
+     "cic": {
+      "n_trials": 48,
+      "n_cases": 48,
+      "e2e": 0.7708,
+      "e2e_ci": [
+       0.6458,
+       0.875
+      ],
+      "conditional_accuracy": 0.8605,
+      "truncations": 4,
+      "errors": 1,
+      "n_missing_usage": 1,
+      "mean_input_tokens": 2665.3,
+      "mean_output_tokens": 1046.5,
+      "mean_latency_ms": 13257.3,
+      "cost_per_correct": {
+       "1": 0.004715,
+       "2": 0.006044,
+       "5": 0.010032,
+       "10": 0.016679,
+       "20": 0.029973,
+       "50": 0.069853
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004715,
+       "2": 0.006044,
+       "5": 0.010032,
+       "10": 0.016679,
+       "20": 0.029973,
+       "50": 0.069853
+      }
+     },
+     "cic_explicit": {
+      "n_trials": 48,
+      "n_cases": 48,
+      "e2e": 0.3333,
+      "e2e_ci": [
+       0.2083,
+       0.4583
+      ],
+      "conditional_accuracy": 0.4571,
+      "truncations": 6,
+      "errors": 7,
+      "n_missing_usage": 7,
+      "mean_input_tokens": 4499.7,
+      "mean_output_tokens": 1702.2,
+      "mean_latency_ms": 31335.0,
+      "cost_per_correct": {
+       "1": 0.015892,
+       "2": 0.020254,
+       "5": 0.03334,
+       "10": 0.055149,
+       "20": 0.098768,
+       "50": 0.229624
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.015892,
+       "2": 0.020254,
+       "5": 0.03334,
+       "10": 0.055149,
+       "20": 0.098768,
+       "50": 0.229624
+      }
+     },
+     "csv": {
+      "n_trials": 48,
+      "n_cases": 48,
+      "e2e": 0.75,
+      "e2e_ci": [
+       0.625,
+       0.875
+      ],
+      "conditional_accuracy": 0.75,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5109.8,
+      "mean_output_tokens": 264.6,
+      "mean_latency_ms": 8648.6,
+      "cost_per_correct": {
+       "1": 0.007166,
+       "2": 0.007519,
+       "5": 0.008577,
+       "10": 0.010342,
+       "20": 0.01387,
+       "50": 0.024456
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.007166,
+       "2": 0.007519,
+       "5": 0.008577,
+       "10": 0.010342,
+       "20": 0.01387,
+       "50": 0.024456
+      }
+     },
+     "json": {
+      "n_trials": 48,
+      "n_cases": 48,
+      "e2e": 0.75,
+      "e2e_ci": [
+       0.625,
+       0.875
+      ],
+      "conditional_accuracy": 0.766,
+      "truncations": 0,
+      "errors": 1,
+      "n_missing_usage": 1,
+      "mean_input_tokens": 8370.9,
+      "mean_output_tokens": 275.8,
+      "mean_latency_ms": 13029.0,
+      "cost_per_correct": {
+       "1": 0.011289,
+       "2": 0.011649,
+       "5": 0.012729,
+       "10": 0.014529,
+       "20": 0.018129,
+       "50": 0.02893
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.011289,
+       "2": 0.011649,
+       "5": 0.012729,
+       "10": 0.014529,
+       "20": 0.018129,
+       "50": 0.02893
+      }
+     },
+     "offu_v2": {
+      "n_trials": 48,
+      "n_cases": 48,
+      "e2e": 0.7708,
+      "e2e_ci": [
+       0.6458,
+       0.8958
+      ],
+      "conditional_accuracy": 0.8222,
+      "truncations": 3,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 2746.8,
+      "mean_output_tokens": 913,
+      "mean_latency_ms": 12986.3,
+      "cost_per_correct": {
+       "1": 0.004748,
+       "2": 0.005932,
+       "5": 0.009486,
+       "10": 0.015408,
+       "20": 0.027252,
+       "50": 0.062785
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004748,
+       "2": 0.005932,
+       "5": 0.009486,
+       "10": 0.015408,
+       "20": 0.027252,
+       "50": 0.062785
+      }
+     },
+     "semantic": {
+      "n_trials": 48,
+      "n_cases": 48,
+      "e2e": 0.7708,
+      "e2e_ci": [
+       0.6458,
+       0.8958
+      ],
+      "conditional_accuracy": 0.881,
+      "truncations": 2,
+      "errors": 4,
+      "n_missing_usage": 4,
+      "mean_input_tokens": 2725.9,
+      "mean_output_tokens": 835.5,
+      "mean_latency_ms": 15287.7,
+      "cost_per_correct": {
+       "1": 0.004235,
+       "2": 0.005229,
+       "5": 0.00821,
+       "10": 0.013178,
+       "20": 0.023114,
+       "50": 0.052921
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004235,
+       "2": 0.005229,
+       "5": 0.00821,
+       "10": 0.013178,
+       "20": 0.023114,
+       "50": 0.052921
+      }
+     },
+     "toon": {
+      "n_trials": 48,
+      "n_cases": 48,
+      "e2e": 0.8125,
+      "e2e_ci": [
+       0.7083,
+       0.9167
+      ],
+      "conditional_accuracy": 0.8125,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5672.1,
+      "mean_output_tokens": 367.5,
+      "mean_latency_ms": 8766.7,
+      "cost_per_correct": {
+       "1": 0.007433,
+       "2": 0.007886,
+       "5": 0.009243,
+       "10": 0.011504,
+       "20": 0.016028,
+       "50": 0.029598
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.007433,
+       "2": 0.007886,
+       "5": 0.009243,
+       "10": 0.011504,
+       "20": 0.016028,
+       "50": 0.029598
+      }
+     }
+    },
+    "qwen3.8-flash": {
+     "cic": {
+      "n_trials": 48,
+      "n_cases": 48,
+      "e2e": 0.9375,
+      "e2e_ci": [
+       0.8542,
+       1
+      ],
+      "conditional_accuracy": 0.9783,
+      "truncations": 1,
+      "errors": 1,
+      "n_missing_usage": 1,
+      "mean_input_tokens": 2621.3,
+      "mean_output_tokens": 1519.4,
+      "mean_latency_ms": 25989.2,
+      "cost_per_correct": {
+       "1": 0.004325,
+       "2": 0.005912,
+       "5": 0.010672,
+       "10": 0.018607,
+       "20": 0.034476,
+       "50": 0.082083
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004325,
+       "2": 0.005912,
+       "5": 0.010672,
+       "10": 0.018607,
+       "20": 0.034476,
+       "50": 0.082083
+      }
+     },
+     "cic_explicit": {
+      "n_trials": 48,
+      "n_cases": 48,
+      "e2e": 0.3125,
+      "e2e_ci": [
+       0.1875,
+       0.4375
+      ],
+      "conditional_accuracy": 0.9375,
+      "truncations": 19,
+      "errors": 13,
+      "n_missing_usage": 13,
+      "mean_input_tokens": 4218.4,
+      "mean_output_tokens": 6171.3,
+      "mean_latency_ms": 52214.4,
+      "cost_per_correct": {
+       "1": 0.024243,
+       "2": 0.038642,
+       "5": 0.081842,
+       "10": 0.15384,
+       "20": 0.297838,
+       "50": 0.72983
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.024243,
+       "2": 0.038642,
+       "5": 0.081842,
+       "10": 0.15384,
+       "20": 0.297838,
+       "50": 0.72983
+      }
+     },
+     "csv": {
+      "n_trials": 48,
+      "n_cases": 48,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4925.7,
+      "mean_output_tokens": 730.2,
+      "mean_latency_ms": 18305.2,
+      "cost_per_correct": {
+       "1": 0.005656,
+       "2": 0.006386,
+       "5": 0.008576,
+       "10": 0.012227,
+       "20": 0.019529,
+       "50": 0.041434
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.005656,
+       "2": 0.006386,
+       "5": 0.008576,
+       "10": 0.012227,
+       "20": 0.019529,
+       "50": 0.041434
+      }
+     },
+     "json": {
+      "n_trials": 48,
+      "n_cases": 48,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 8378.6,
+      "mean_output_tokens": 671.0,
+      "mean_latency_ms": 14083.6,
+      "cost_per_correct": {
+       "1": 0.00905,
+       "2": 0.009721,
+       "5": 0.011733,
+       "10": 0.015088,
+       "20": 0.021798,
+       "50": 0.041927
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.00905,
+       "2": 0.009721,
+       "5": 0.011733,
+       "10": 0.015088,
+       "20": 0.021798,
+       "50": 0.041927
+      }
+     },
+     "offu_v2": {
+      "n_trials": 48,
+      "n_cases": 48,
+      "e2e": 0.9792,
+      "e2e_ci": [
+       0.9375,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 1,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 2830.6,
+      "mean_output_tokens": 1225.8,
+      "mean_latency_ms": 14441.9,
+      "cost_per_correct": {
+       "1": 0.004143,
+       "2": 0.005394,
+       "5": 0.00915,
+       "10": 0.015409,
+       "20": 0.027927,
+       "50": 0.065482
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004143,
+       "2": 0.005394,
+       "5": 0.00915,
+       "10": 0.015409,
+       "20": 0.027927,
+       "50": 0.065482
+      }
+     },
+     "semantic": {
+      "n_trials": 48,
+      "n_cases": 48,
+      "e2e": 0.9167,
+      "e2e_ci": [
+       0.8333,
+       0.9792
+      ],
+      "conditional_accuracy": 0.9778,
+      "truncations": 1,
+      "errors": 2,
+      "n_missing_usage": 2,
+      "mean_input_tokens": 2972.6,
+      "mean_output_tokens": 1278.8,
+      "mean_latency_ms": 17067.6,
+      "cost_per_correct": {
+       "1": 0.004445,
+       "2": 0.005782,
+       "5": 0.009792,
+       "10": 0.016477,
+       "20": 0.029847,
+       "50": 0.069955
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004445,
+       "2": 0.005782,
+       "5": 0.009792,
+       "10": 0.016477,
+       "20": 0.029847,
+       "50": 0.069955
+      }
+     },
+     "toon": {
+      "n_trials": 48,
+      "n_cases": 48,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5517.2,
+      "mean_output_tokens": 765.2,
+      "mean_latency_ms": 11707.4,
+      "cost_per_correct": {
+       "1": 0.006282,
+       "2": 0.007048,
+       "5": 0.009343,
+       "10": 0.013169,
+       "20": 0.020821,
+       "50": 0.043777
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.006282,
+       "2": 0.007048,
+       "5": 0.009343,
+       "10": 0.013169,
+       "20": 0.020821,
+       "50": 0.043777
+      }
+     }
+    }
+   }
+  },
+  "E24-A": {
+   "title": "Row-alignment layout experiment",
+   "note": "192 trials = 16 cases x 6 layouts x 2 models of identical values. Row-preserving layouts answer every case; bare column lists and periodic anchors lose accumulation questions.",
+   "store": "results/public/trial_stores/e24a-v1.trials.jsonl",
+   "n_trials": 192,
+   "models": [
+    "deepseek-v4.1-flash-1017",
+    "qwen3.8-flash"
+   ],
+   "conditions": [
+    "col_anchor8",
+    "col_lists",
+    "defaults_rows",
+    "row_blocks4",
+    "row_explicit",
+    "structural"
+   ],
+   "datasets": [
+    "agent_state",
+    "cat_lookup",
+    "event_log",
+    "numeric_grid",
+    "users_defaults"
+   ],
+   "billed": {
+    "attempts": 192,
+    "outcomes": 192,
+    "retries": 0,
+    "billed_input_tokens": 632181,
+    "billed_output_tokens": 108188,
+    "reported_cached_input_tokens": 0
+   },
+   "summary": {
+    "deepseek-v4.1-flash-1017": {
+     "col_anchor8": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 0.8125,
+      "e2e_ci": [
+       0.625,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 2,
+      "errors": 1,
+      "n_missing_usage": 1,
+      "mean_input_tokens": 3029.5,
+      "mean_output_tokens": 1347.6,
+      "mean_latency_ms": 14534.0,
+      "cost_per_correct": {
+       "1": 0.00505,
+       "2": 0.006605,
+       "5": 0.01127,
+       "10": 0.019045,
+       "20": 0.034594,
+       "50": 0.081242
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.00505,
+       "2": 0.006605,
+       "5": 0.01127,
+       "10": 0.019045,
+       "20": 0.034594,
+       "50": 0.081242
+      }
+     },
+     "col_lists": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 0.875,
+      "e2e_ci": [
+       0.6875,
+       1
+      ],
+      "conditional_accuracy": 0.9333,
+      "truncations": 1,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 2787.1,
+      "mean_output_tokens": 910.6,
+      "mean_latency_ms": 9298.7,
+      "cost_per_correct": {
+       "1": 0.004226,
+       "2": 0.005267,
+       "5": 0.008389,
+       "10": 0.013592,
+       "20": 0.023998,
+       "50": 0.055217
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004226,
+       "2": 0.005267,
+       "5": 0.008389,
+       "10": 0.013592,
+       "20": 0.023998,
+       "50": 0.055217
+      }
+     },
+     "defaults_rows": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3396.8,
+      "mean_output_tokens": 242.3,
+      "mean_latency_ms": 16181.4,
+      "cost_per_correct": {
+       "1": 0.003639,
+       "2": 0.003881,
+       "5": 0.004608,
+       "10": 0.00582,
+       "20": 0.008243,
+       "50": 0.015512
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003639,
+       "2": 0.003881,
+       "5": 0.004608,
+       "10": 0.00582,
+       "20": 0.008243,
+       "50": 0.015512
+      }
+     },
+     "row_blocks4": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3617,
+      "mean_output_tokens": 290.2,
+      "mean_latency_ms": 5631.2,
+      "cost_per_correct": {
+       "1": 0.003907,
+       "2": 0.004197,
+       "5": 0.005068,
+       "10": 0.006519,
+       "20": 0.009421,
+       "50": 0.018126
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003907,
+       "2": 0.004197,
+       "5": 0.005068,
+       "10": 0.006519,
+       "20": 0.009421,
+       "50": 0.018126
+      }
+     },
+     "row_explicit": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3496.5,
+      "mean_output_tokens": 250.3,
+      "mean_latency_ms": 5302.2,
+      "cost_per_correct": {
+       "1": 0.003747,
+       "2": 0.003997,
+       "5": 0.004748,
+       "10": 0.006,
+       "20": 0.008503,
+       "50": 0.016012
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003747,
+       "2": 0.003997,
+       "5": 0.004748,
+       "10": 0.006,
+       "20": 0.008503,
+       "50": 0.016012
+      }
+     },
+     "structural": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3452.2,
+      "mean_output_tokens": 275.8,
+      "mean_latency_ms": 5224.7,
+      "cost_per_correct": {
+       "1": 0.003728,
+       "2": 0.004004,
+       "5": 0.004831,
+       "10": 0.00621,
+       "20": 0.008968,
+       "50": 0.017243
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003728,
+       "2": 0.004004,
+       "5": 0.004831,
+       "10": 0.00621,
+       "20": 0.008968,
+       "50": 0.017243
+      }
+     }
+    },
+    "qwen3.8-flash": {
+     "col_anchor8": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 0.8125,
+      "e2e_ci": [
+       0.625,
+       1
+      ],
+      "conditional_accuracy": 0.8667,
+      "truncations": 1,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3035.1,
+      "mean_output_tokens": 1433,
+      "mean_latency_ms": 15779.3,
+      "cost_per_correct": {
+       "1": 0.005499,
+       "2": 0.007263,
+       "5": 0.012554,
+       "10": 0.021372,
+       "20": 0.039009,
+       "50": 0.09192
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.005499,
+       "2": 0.007263,
+       "5": 0.012554,
+       "10": 0.021372,
+       "20": 0.039009,
+       "50": 0.09192
+      }
+     },
+     "col_lists": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 0.875,
+      "e2e_ci": [
+       0.6875,
+       1
+      ],
+      "conditional_accuracy": 0.9333,
+      "truncations": 1,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 2890.6,
+      "mean_output_tokens": 961.2,
+      "mean_latency_ms": 10457.4,
+      "cost_per_correct": {
+       "1": 0.004402,
+       "2": 0.005501,
+       "5": 0.008796,
+       "10": 0.014289,
+       "20": 0.025274,
+       "50": 0.058229
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004402,
+       "2": 0.005501,
+       "5": 0.008796,
+       "10": 0.014289,
+       "20": 0.025274,
+       "50": 0.058229
+      }
+     },
+     "defaults_rows": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3390.9,
+      "mean_output_tokens": 257.8,
+      "mean_latency_ms": 4976.1,
+      "cost_per_correct": {
+       "1": 0.003649,
+       "2": 0.003907,
+       "5": 0.00468,
+       "10": 0.005969,
+       "20": 0.008547,
+       "50": 0.016282
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003649,
+       "2": 0.003907,
+       "5": 0.00468,
+       "10": 0.005969,
+       "20": 0.008547,
+       "50": 0.016282
+      }
+     },
+     "row_blocks4": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3666.2,
+      "mean_output_tokens": 297.9,
+      "mean_latency_ms": 5710.9,
+      "cost_per_correct": {
+       "1": 0.003964,
+       "2": 0.004262,
+       "5": 0.005156,
+       "10": 0.006646,
+       "20": 0.009625,
+       "50": 0.018563
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003964,
+       "2": 0.004262,
+       "5": 0.005156,
+       "10": 0.006646,
+       "20": 0.009625,
+       "50": 0.018563
+      }
+     },
+     "row_explicit": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3437.2,
+      "mean_output_tokens": 278.4,
+      "mean_latency_ms": 5279.0,
+      "cost_per_correct": {
+       "1": 0.003716,
+       "2": 0.003994,
+       "5": 0.004829,
+       "10": 0.006221,
+       "20": 0.009005,
+       "50": 0.017356
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003716,
+       "2": 0.003994,
+       "5": 0.004829,
+       "10": 0.006221,
+       "20": 0.009005,
+       "50": 0.017356
+      }
+     },
+     "structural": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3501.4,
+      "mean_output_tokens": 300.9,
+      "mean_latency_ms": 6216.3,
+      "cost_per_correct": {
+       "1": 0.003802,
+       "2": 0.004103,
+       "5": 0.005006,
+       "10": 0.00651,
+       "20": 0.009519,
+       "50": 0.018545
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003802,
+       "2": 0.004103,
+       "5": 0.005006,
+       "10": 0.00651,
+       "20": 0.009519,
+       "50": 0.018545
+      }
+     }
+    }
+   }
+  },
+  "E24-B": {
+   "title": "Primitive variants and the hybrid candidate",
+   "note": "416 trials = 24 cases x (baselines + primitive variants + hybrid) x 2 models. OFFU V2 is the only representation cheaper than typed CSV per correct answer, and only on default-structured tables. See reports/E24B_PRIMITIVES.md.",
+   "store": "results/public/trial_stores/e24b-v1.trials.jsonl",
+   "n_trials": 416,
+   "models": [
+    "deepseek-v4.1-flash-1017",
+    "qwen3.8-flash"
+   ],
+   "conditions": [
+    "anchor",
+    "baseline",
+    "csv",
+    "explicit",
+    "for8",
+    "formula",
+    "hybrid",
+    "inv",
+    "json",
+    "offsets",
+    "offu_v2",
+    "refs",
+    "resid",
+    "runs"
+   ],
+   "datasets": [
+    "agent_state",
+    "event_log",
+    "synthetic_linear_walk",
+    "users_defaults"
+   ],
+   "billed": {
+    "attempts": 421,
+    "outcomes": 420,
+    "retries": 4,
+    "billed_input_tokens": 2584917,
+    "billed_output_tokens": 307634,
+    "reported_cached_input_tokens": 410112
+   },
+   "summary": {
+    "deepseek-v4.1-flash-1017": {
+     "anchor": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 8206.9,
+      "mean_output_tokens": 220.1,
+      "mean_latency_ms": 5010.4,
+      "cost_per_correct": {
+       "1": 0.007045,
+       "2": 0.007265,
+       "5": 0.007925,
+       "10": 0.009026,
+       "20": 0.011227,
+       "50": 0.017831
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.007045,
+       "2": 0.007265,
+       "5": 0.007925,
+       "10": 0.009026,
+       "20": 0.011227,
+       "50": 0.017831
+      }
+     },
+     "baseline": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 0.5417,
+      "e2e_ci": [
+       0.3333,
+       0.75
+      ],
+      "conditional_accuracy": 0.9286,
+      "truncations": 6,
+      "errors": 4,
+      "n_missing_usage": 4,
+      "mean_input_tokens": 7340.5,
+      "mean_output_tokens": 1860.2,
+      "mean_latency_ms": 30684.3,
+      "cost_per_correct": {
+       "1": 0.012666,
+       "2": 0.015528,
+       "5": 0.024113,
+       "10": 0.038422,
+       "20": 0.06704,
+       "50": 0.152893
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.012666,
+       "2": 0.015528,
+       "5": 0.024113,
+       "10": 0.038422,
+       "20": 0.06704,
+       "50": 0.152893
+      }
+     },
+     "csv": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5331,
+      "mean_output_tokens": 322.9,
+      "mean_latency_ms": 5203.5,
+      "cost_per_correct": {
+       "1": 0.004656,
+       "2": 0.004978,
+       "5": 0.005947,
+       "10": 0.007562,
+       "20": 0.010791,
+       "50": 0.020478
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004656,
+       "2": 0.004978,
+       "5": 0.005947,
+       "10": 0.007562,
+       "20": 0.010791,
+       "50": 0.020478
+      }
+     },
+     "explicit": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 7956.5,
+      "mean_output_tokens": 307.2,
+      "mean_latency_ms": 5912.4,
+      "cost_per_correct": {
+       "1": 0.007294,
+       "2": 0.007601,
+       "5": 0.008523,
+       "10": 0.010059,
+       "20": 0.013132,
+       "50": 0.022349
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.007294,
+       "2": 0.007601,
+       "5": 0.008523,
+       "10": 0.010059,
+       "20": 0.013132,
+       "50": 0.022349
+      }
+     },
+     "for8": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 0.375,
+      "e2e_ci": [
+       0.125,
+       0.75
+      ],
+      "conditional_accuracy": 0.4286,
+      "truncations": 1,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4075.5,
+      "mean_output_tokens": 1407.5,
+      "mean_latency_ms": 13011.1,
+      "cost_per_correct": {
+       "1": 0.01297,
+       "2": 0.016723,
+       "5": 0.027983,
+       "10": 0.04675,
+       "20": 0.084283,
+       "50": 0.196883
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.01297,
+       "2": 0.016723,
+       "5": 0.027983,
+       "10": 0.04675,
+       "20": 0.084283,
+       "50": 0.196883
+      }
+     },
+     "formula": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 7325.1,
+      "mean_output_tokens": 202.2,
+      "mean_latency_ms": 5542.9,
+      "cost_per_correct": {
+       "1": 0.006375,
+       "2": 0.006578,
+       "5": 0.007184,
+       "10": 0.008196,
+       "20": 0.010218,
+       "50": 0.016286
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.006375,
+       "2": 0.006578,
+       "5": 0.007184,
+       "10": 0.008196,
+       "20": 0.010218,
+       "50": 0.016286
+      }
+     },
+     "hybrid": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 0.375,
+      "e2e_ci": [
+       0.1667,
+       0.5833
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 7,
+      "errors": 8,
+      "n_missing_usage": 8,
+      "mean_input_tokens": 4554.3,
+      "mean_output_tokens": 2444.9,
+      "mean_latency_ms": 49292.8,
+      "cost_per_correct": {
+       "1": 0.010933,
+       "2": 0.015279,
+       "5": 0.028318,
+       "10": 0.050051,
+       "20": 0.093515,
+       "50": 0.223908
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.010933,
+       "2": 0.015279,
+       "5": 0.028318,
+       "10": 0.050051,
+       "20": 0.093515,
+       "50": 0.223908
+      }
+     },
+     "inv": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 9474.5,
+      "mean_output_tokens": 401.9,
+      "mean_latency_ms": 6353.7,
+      "cost_per_correct": {
+       "1": 0.008465,
+       "2": 0.008867,
+       "5": 0.010073,
+       "10": 0.012082,
+       "20": 0.016101,
+       "50": 0.028157
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.008465,
+       "2": 0.008867,
+       "5": 0.010073,
+       "10": 0.012082,
+       "20": 0.016101,
+       "50": 0.028157
+      }
+     },
+     "json": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 8094,
+      "mean_output_tokens": 270.3,
+      "mean_latency_ms": 5436.2,
+      "cost_per_correct": {
+       "1": 0.007404,
+       "2": 0.007675,
+       "5": 0.008486,
+       "10": 0.009837,
+       "20": 0.012541,
+       "50": 0.020651
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.007404,
+       "2": 0.007675,
+       "5": 0.008486,
+       "10": 0.009837,
+       "20": 0.012541,
+       "50": 0.020651
+      }
+     },
+     "offsets": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 0.0,
+      "e2e_ci": [
+       0,
+       0
+      ],
+      "conditional_accuracy": 0.0,
+      "truncations": 1,
+      "errors": 1,
+      "n_missing_usage": 1,
+      "mean_input_tokens": 4288,
+      "mean_output_tokens": 738.4,
+      "mean_latency_ms": 66227.4,
+      "cost_per_correct": {
+       "1": null,
+       "2": null,
+       "5": null,
+       "10": null,
+       "20": null,
+       "50": null
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": null,
+       "2": null,
+       "5": null,
+       "10": null,
+       "20": null,
+       "50": null
+      }
+     },
+     "offu_v2": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4312.2,
+      "mean_output_tokens": 252.4,
+      "mean_latency_ms": 4865.6,
+      "cost_per_correct": {
+       "1": 0.003768,
+       "2": 0.00402,
+       "5": 0.004777,
+       "10": 0.006039,
+       "20": 0.008563,
+       "50": 0.016134
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003768,
+       "2": 0.00402,
+       "5": 0.004777,
+       "10": 0.006039,
+       "20": 0.008563,
+       "50": 0.016134
+      }
+     },
+     "refs": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 0.875,
+      "e2e_ci": [
+       0.625,
+       1
+      ],
+      "conditional_accuracy": 0.875,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 9733.5,
+      "mean_output_tokens": 815.4,
+      "mean_latency_ms": 10334.7,
+      "cost_per_correct": {
+       "1": 0.010838,
+       "2": 0.01177,
+       "5": 0.014565,
+       "10": 0.019225,
+       "20": 0.028543,
+       "50": 0.056499
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.010838,
+       "2": 0.01177,
+       "5": 0.014565,
+       "10": 0.019225,
+       "20": 0.028543,
+       "50": 0.056499
+      }
+     },
+     "resid": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 0.75,
+      "e2e_ci": [
+       0.375,
+       1
+      ],
+      "conditional_accuracy": 0.8571,
+      "truncations": 1,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3928.1,
+      "mean_output_tokens": 969,
+      "mean_latency_ms": 13031.5,
+      "cost_per_correct": {
+       "1": 0.005608,
+       "2": 0.0069,
+       "5": 0.010776,
+       "10": 0.017236,
+       "20": 0.030156,
+       "50": 0.068916
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.005608,
+       "2": 0.0069,
+       "5": 0.010776,
+       "10": 0.017236,
+       "20": 0.030156,
+       "50": 0.068916
+      }
+     },
+     "runs": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 10195.6,
+      "mean_output_tokens": 1097.1,
+      "mean_latency_ms": 15978.3,
+      "cost_per_correct": {
+       "1": 0.010141,
+       "2": 0.011238,
+       "5": 0.014529,
+       "10": 0.020015,
+       "20": 0.030986,
+       "50": 0.0639
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.010141,
+       "2": 0.011238,
+       "5": 0.014529,
+       "10": 0.020015,
+       "20": 0.030986,
+       "50": 0.0639
+      }
+     }
+    },
+    "qwen3.8-flash": {
+     "anchor": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 8093.4,
+      "mean_output_tokens": 310.8,
+      "mean_latency_ms": 6134.2,
+      "cost_per_correct": {
+       "1": 0.007137,
+       "2": 0.007448,
+       "5": 0.00838,
+       "10": 0.009934,
+       "20": 0.013041,
+       "50": 0.022364
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.007137,
+       "2": 0.007448,
+       "5": 0.00838,
+       "10": 0.009934,
+       "20": 0.013041,
+       "50": 0.022364
+      }
+     },
+     "baseline": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 0.5,
+      "e2e_ci": [
+       0.2917,
+       0.7083
+      ],
+      "conditional_accuracy": 0.9231,
+      "truncations": 10,
+      "errors": 1,
+      "n_missing_usage": 1,
+      "mean_input_tokens": 6957.3,
+      "mean_output_tokens": 2213.9,
+      "mean_latency_ms": 18726.8,
+      "cost_per_correct": {
+       "1": 0.015581,
+       "2": 0.019824,
+       "5": 0.032554,
+       "10": 0.05377,
+       "20": 0.096203,
+       "50": 0.2235
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.015581,
+       "2": 0.019824,
+       "5": 0.032554,
+       "10": 0.05377,
+       "20": 0.096203,
+       "50": 0.2235
+      }
+     },
+     "csv": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5108.5,
+      "mean_output_tokens": 240,
+      "mean_latency_ms": 5391.0,
+      "cost_per_correct": {
+       "1": 0.004566,
+       "2": 0.004806,
+       "5": 0.005526,
+       "10": 0.006726,
+       "20": 0.009126,
+       "50": 0.016326
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004566,
+       "2": 0.004806,
+       "5": 0.005526,
+       "10": 0.006726,
+       "20": 0.009126,
+       "50": 0.016326
+      }
+     },
+     "explicit": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 8023.8,
+      "mean_output_tokens": 390.4,
+      "mean_latency_ms": 6970.9,
+      "cost_per_correct": {
+       "1": 0.007377,
+       "2": 0.007768,
+       "5": 0.008939,
+       "10": 0.010891,
+       "20": 0.014795,
+       "50": 0.026506
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.007377,
+       "2": 0.007768,
+       "5": 0.008939,
+       "10": 0.010891,
+       "20": 0.014795,
+       "50": 0.026506
+      }
+     },
+     "for8": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 0.375,
+      "e2e_ci": [
+       0,
+       0.75
+      ],
+      "conditional_accuracy": 0.4286,
+      "truncations": 0,
+      "errors": 1,
+      "n_missing_usage": 1,
+      "mean_input_tokens": 4649,
+      "mean_output_tokens": 1318.9,
+      "mean_latency_ms": 16956.4,
+      "cost_per_correct": {
+       "1": 0.01189,
+       "2": 0.014967,
+       "5": 0.024199,
+       "10": 0.039586,
+       "20": 0.070359,
+       "50": 0.162679
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.01189,
+       "2": 0.014967,
+       "5": 0.024199,
+       "10": 0.039586,
+       "20": 0.070359,
+       "50": 0.162679
+      }
+     },
+     "formula": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 7320.1,
+      "mean_output_tokens": 185,
+      "mean_latency_ms": 5145.0,
+      "cost_per_correct": {
+       "1": 0.006353,
+       "2": 0.006538,
+       "5": 0.007093,
+       "10": 0.008018,
+       "20": 0.009868,
+       "50": 0.015418
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.006353,
+       "2": 0.006538,
+       "5": 0.007093,
+       "10": 0.008018,
+       "20": 0.009868,
+       "50": 0.015418
+      }
+     },
+     "hybrid": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 0.375,
+      "e2e_ci": [
+       0.2083,
+       0.5833
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 7,
+      "errors": 8,
+      "n_missing_usage": 8,
+      "mean_input_tokens": 4869.8,
+      "mean_output_tokens": 2495.1,
+      "mean_latency_ms": 30732.7,
+      "cost_per_correct": {
+       "1": 0.011416,
+       "2": 0.015852,
+       "5": 0.029159,
+       "10": 0.051338,
+       "20": 0.095696,
+       "50": 0.228769
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.011416,
+       "2": 0.015852,
+       "5": 0.029159,
+       "10": 0.051338,
+       "20": 0.095696,
+       "50": 0.228769
+      }
+     },
+     "inv": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 9252.5,
+      "mean_output_tokens": 519.5,
+      "mean_latency_ms": 7702.8,
+      "cost_per_correct": {
+       "1": 0.00862,
+       "2": 0.00914,
+       "5": 0.010698,
+       "10": 0.013296,
+       "20": 0.01849,
+       "50": 0.034076
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.00862,
+       "2": 0.00914,
+       "5": 0.010698,
+       "10": 0.013296,
+       "20": 0.01849,
+       "50": 0.034076
+      }
+     },
+     "json": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 8311.0,
+      "mean_output_tokens": 354.9,
+      "mean_latency_ms": 7323.6,
+      "cost_per_correct": {
+       "1": 0.007653,
+       "2": 0.008008,
+       "5": 0.009073,
+       "10": 0.010847,
+       "20": 0.014396,
+       "50": 0.025042
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.007653,
+       "2": 0.008008,
+       "5": 0.009073,
+       "10": 0.010847,
+       "20": 0.014396,
+       "50": 0.025042
+      }
+     },
+     "offsets": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 0.0,
+      "e2e_ci": [
+       0,
+       0
+      ],
+      "conditional_accuracy": 0.0,
+      "truncations": 0,
+      "errors": 2,
+      "n_missing_usage": 2,
+      "mean_input_tokens": 4576.7,
+      "mean_output_tokens": 426.7,
+      "mean_latency_ms": 14828.8,
+      "cost_per_correct": {
+       "1": null,
+       "2": null,
+       "5": null,
+       "10": null,
+       "20": null,
+       "50": null
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": null,
+       "2": null,
+       "5": null,
+       "10": null,
+       "20": null,
+       "50": null
+      }
+     },
+     "offu_v2": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4114.9,
+      "mean_output_tokens": 215.1,
+      "mean_latency_ms": 16945.3,
+      "cost_per_correct": {
+       "1": 0.003639,
+       "2": 0.003854,
+       "5": 0.004499,
+       "10": 0.005575,
+       "20": 0.007726,
+       "50": 0.01418
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003639,
+       "2": 0.003854,
+       "5": 0.004499,
+       "10": 0.005575,
+       "20": 0.007726,
+       "50": 0.01418
+      }
+     },
+     "refs": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 9403,
+      "mean_output_tokens": 1033.4,
+      "mean_latency_ms": 12270.3,
+      "cost_per_correct": {
+       "1": 0.009745,
+       "2": 0.010779,
+       "5": 0.013879,
+       "10": 0.019046,
+       "20": 0.029379,
+       "50": 0.060381
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.009745,
+       "2": 0.010779,
+       "5": 0.013879,
+       "10": 0.019046,
+       "20": 0.029379,
+       "50": 0.060381
+      }
+     },
+     "resid": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3923.1,
+      "mean_output_tokens": 699.5,
+      "mean_latency_ms": 11164.3,
+      "cost_per_correct": {
+       "1": 0.003787,
+       "2": 0.004487,
+       "5": 0.006585,
+       "10": 0.010083,
+       "20": 0.017078,
+       "50": 0.038063
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003787,
+       "2": 0.004487,
+       "5": 0.006585,
+       "10": 0.010083,
+       "20": 0.017078,
+       "50": 0.038063
+      }
+     },
+     "runs": {
+      "n_trials": 8,
+      "n_cases": 8,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 9973.6,
+      "mean_output_tokens": 517.8,
+      "mean_latency_ms": 7508.2,
+      "cost_per_correct": {
+       "1": 0.009527,
+       "2": 0.010044,
+       "5": 0.011598,
+       "10": 0.014186,
+       "20": 0.019364,
+       "50": 0.034896
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.009527,
+       "2": 0.010044,
+       "5": 0.011598,
+       "10": 0.014186,
+       "20": 0.019364,
+       "50": 0.034896
+      }
+     }
+    }
+   }
+  },
+  "E24-Selection": {
+   "title": "Frozen per-table selector",
+   "note": "128 trials = 16 fresh-schema cases x 4 representations x 2 models. The frozen selector (typed CSV | OFFU V2 | minified JSON, cheapest prompt with exact round-trip) matches CSV on accuracy and beats it on cost per correct answer.",
+   "store": "results/public/trial_stores/e24sel-v1.trials.jsonl",
+   "n_trials": 128,
+   "models": [
+    "deepseek-v4.1-flash-1017",
+    "qwen3.8-flash"
+   ],
+   "conditions": [
+    "csv",
+    "json",
+    "offu_v2",
+    "selector"
+   ],
+   "datasets": [
+    "event_log",
+    "synthetic_linear_walk",
+    "users_defaults"
+   ],
+   "billed": {
+    "attempts": 96,
+    "outcomes": 96,
+    "retries": 0,
+    "billed_input_tokens": 436056,
+    "billed_output_tokens": 13390,
+    "reported_cached_input_tokens": 70016
+   },
+   "summary": {
+    "deepseek-v4.1-flash-1017": {
+     "csv": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4033,
+      "mean_output_tokens": 121.2,
+      "mean_latency_ms": 3520.3,
+      "cost_per_correct": {
+       "1": 0.003427,
+       "2": 0.003548,
+       "5": 0.003912,
+       "10": 0.004518,
+       "20": 0.00573,
+       "50": 0.009365
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003427,
+       "2": 0.003548,
+       "5": 0.003912,
+       "10": 0.004518,
+       "20": 0.00573,
+       "50": 0.009365
+      }
+     },
+     "json": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 6579.9,
+      "mean_output_tokens": 139.5,
+      "mean_latency_ms": 4214.2,
+      "cost_per_correct": {
+       "1": 0.005848,
+       "2": 0.005988,
+       "5": 0.006406,
+       "10": 0.007104,
+       "20": 0.008499,
+       "50": 0.012684
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.005848,
+       "2": 0.005988,
+       "5": 0.006406,
+       "10": 0.007104,
+       "20": 0.008499,
+       "50": 0.012684
+      }
+     },
+     "offu_v2": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3022.1,
+      "mean_output_tokens": 146.8,
+      "mean_latency_ms": 2751.3,
+      "cost_per_correct": {
+       "1": 0.002787,
+       "2": 0.002934,
+       "5": 0.003374,
+       "10": 0.004108,
+       "20": 0.005576,
+       "50": 0.009978
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.002787,
+       "2": 0.002934,
+       "5": 0.003374,
+       "10": 0.004108,
+       "20": 0.005576,
+       "50": 0.009978
+      }
+     },
+     "selector": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 2907.9,
+      "mean_output_tokens": 148.5,
+      "mean_latency_ms": 1570.3,
+      "cost_per_correct": {
+       "1": 0.002653,
+       "2": 0.002802,
+       "5": 0.003247,
+       "10": 0.00399,
+       "20": 0.005475,
+       "50": 0.00993
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.002653,
+       "2": 0.002802,
+       "5": 0.003247,
+       "10": 0.00399,
+       "20": 0.005475,
+       "50": 0.00993
+      }
+     }
+    },
+    "qwen3.8-flash": {
+     "csv": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4082.2,
+      "mean_output_tokens": 122.2,
+      "mean_latency_ms": 3333.0,
+      "cost_per_correct": {
+       "1": 0.003513,
+       "2": 0.003635,
+       "5": 0.004002,
+       "10": 0.004613,
+       "20": 0.005835,
+       "50": 0.0095
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003513,
+       "2": 0.003635,
+       "5": 0.004002,
+       "10": 0.004613,
+       "20": 0.005835,
+       "50": 0.0095
+      }
+     },
+     "json": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 6411.4,
+      "mean_output_tokens": 141.8,
+      "mean_latency_ms": 4439.2,
+      "cost_per_correct": {
+       "1": 0.005833,
+       "2": 0.005975,
+       "5": 0.0064,
+       "10": 0.00711,
+       "20": 0.008528,
+       "50": 0.012782
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.005833,
+       "2": 0.005975,
+       "5": 0.0064,
+       "10": 0.00711,
+       "20": 0.008528,
+       "50": 0.012782
+      }
+     },
+     "offu_v2": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3124.8,
+      "mean_output_tokens": 165.4,
+      "mean_latency_ms": 2813.9,
+      "cost_per_correct": {
+       "1": 0.002743,
+       "2": 0.002908,
+       "5": 0.003405,
+       "10": 0.004232,
+       "20": 0.005886,
+       "50": 0.010849
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.002743,
+       "2": 0.002908,
+       "5": 0.003405,
+       "10": 0.004232,
+       "20": 0.005886,
+       "50": 0.010849
+      }
+     },
+     "selector": {
+      "n_trials": 16,
+      "n_cases": 16,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3064.8,
+      "mean_output_tokens": 160.5,
+      "mean_latency_ms": 5081.1,
+      "cost_per_correct": {
+       "1": 0.002793,
+       "2": 0.002954,
+       "5": 0.003435,
+       "10": 0.004238,
+       "20": 0.005843,
+       "50": 0.010658
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.002793,
+       "2": 0.002954,
+       "5": 0.003435,
+       "10": 0.004238,
+       "20": 0.005843,
+       "50": 0.010658
+      }
+     }
+    }
+   }
+  }
+ }
+}

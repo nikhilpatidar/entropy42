@@ -1,0 +1,59 @@
+[project]
+name = "entropy42"
+version = "0.2.0"
+description = "Lossless structured representations, measured on tokens, accuracy and cost"
+requires-python = ">=3.11"
+# Runtime: encoding and decoding only. Token counting needs tiktoken (an optional extra), so
+# a deployment that only decodes payloads never pulls a tokenizer.
+dependencies = []
+
+[project.optional-dependencies]
+tokens = ["tiktoken>=0.7.0"]
+research = ["numpy>=1.26", "scipy>=1.11"]
+dev = ["pytest>=8.0", "hypothesis>=6.100", "tiktoken>=0.7.0", "numpy>=1.26", "scipy>=1.11"]
+
+[project.scripts]
+entropy42 = "entropy42.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"entropy42.data" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "property: property-based tests",
+    "network: requires network access",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF"]
+ignore = [
+    "E501",      # long lines are formatted by ruff format; prose/docstrings run long
+    "RUF001",    # intentionally unicode in research text
+    "RUF002",
+    "RUF003",
+    "B905",      # zip(strict=) is deliberate in some hot loops
+    "RUF007",    # pairwise: readability over micro-optimisation
+    "RUF012",
+    "RUF022",    # explicit __all__ ordering documents the public surface
+    "B008",      # dataclass-style defaults in function signatures are deliberate
+    "UP042",     # str+Enum is the documented, Python-3.11-compatible public type
+    "E402",      # scripts/tests set sys.path before importing the package
+    "B007",      # loop variables document the iteration
+    "RUF059",
+    "RUF043",
+    "RUF005",
+    "F841",
+]

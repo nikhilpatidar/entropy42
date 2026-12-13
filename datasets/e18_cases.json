@@ -1,0 +1,282 @@
+[
+ {
+  "id": "users_defaults-0",
+  "dataset": "users_defaults",
+  "question": "How many users have status suspended?",
+  "answer": "6",
+  "kind": "numeric"
+ },
+ {
+  "id": "users_defaults-1",
+  "dataset": "users_defaults",
+  "question": "Which user ids have plan premium? List them ascending, comma-separated.",
+  "answer": "60,75,155,220,375,405,549,597,841,932",
+  "kind": "set"
+ },
+ {
+  "id": "users_defaults-2",
+  "dataset": "users_defaults",
+  "question": "How many users are active and verified?",
+  "answer": "989",
+  "kind": "numeric"
+ },
+ {
+  "id": "users_defaults-3",
+  "dataset": "users_defaults",
+  "question": "What is the plan of user id 501?",
+  "answer": "free",
+  "kind": "exact"
+ },
+ {
+  "id": "users_defaults-4",
+  "dataset": "users_defaults",
+  "question": "Which user ids have plan premium and are NOT verified? List them ascending, comma-separated.",
+  "answer": "75,220,405,597,932",
+  "kind": "set"
+ },
+ {
+  "id": "users_defaults-5",
+  "dataset": "users_defaults",
+  "question": "Are the counts of suspended users and unverified premium users equal? Answer yes or no.",
+  "answer": "no",
+  "kind": "exact"
+ },
+ {
+  "id": "users_defaults-6",
+  "dataset": "users_defaults",
+  "question": "What is the smallest user id with plan premium?",
+  "answer": "60",
+  "kind": "numeric"
+ },
+ {
+  "id": "users_defaults-7",
+  "dataset": "users_defaults",
+  "question": "How many users are suspended and NOT verified?",
+  "answer": "6",
+  "kind": "numeric"
+ },
+ {
+  "id": "event_log-0",
+  "dataset": "event_log",
+  "question": "How many status runs (maximal consecutive equal-status groups) are there?",
+  "answer": "34",
+  "kind": "numeric"
+ },
+ {
+  "id": "event_log-1",
+  "dataset": "event_log",
+  "question": "How many rows have status failed?",
+  "answer": "82",
+  "kind": "numeric"
+ },
+ {
+  "id": "event_log-2",
+  "dataset": "event_log",
+  "question": "What is the timestamp t of the first failed row?",
+  "answer": "1700000053",
+  "kind": "numeric"
+ },
+ {
+  "id": "event_log-3",
+  "dataset": "event_log",
+  "question": "What is the smallest gap between consecutive timestamps t?",
+  "answer": "1",
+  "kind": "numeric"
+ },
+ {
+  "id": "event_log-4",
+  "dataset": "event_log",
+  "question": "Do the id values form the arithmetic sequence 1,2,3,... with constant difference? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact"
+ },
+ {
+  "id": "event_log-5",
+  "dataset": "event_log",
+  "question": "How many rows have status 'ok' immediately followed (row after) by status 'failed'?",
+  "answer": "6",
+  "kind": "numeric"
+ },
+ {
+  "id": "event_log-6",
+  "dataset": "event_log",
+  "question": "What is the average gap between consecutive timestamps, rounded to 2 decimals?",
+  "answer": "3.79",
+  "kind": "numeric"
+ },
+ {
+  "id": "event_log-7",
+  "dataset": "event_log",
+  "question": "Which ids from 10 to 20 inclusive have status retry? List them ascending, comma-separated.",
+  "answer": "19,20",
+  "kind": "set"
+ },
+ {
+  "id": "cat_lookup-0",
+  "dataset": "cat_lookup",
+  "question": "What is the score of id 151?",
+  "answer": "7.12",
+  "kind": "numeric"
+ },
+ {
+  "id": "cat_lookup-1",
+  "dataset": "cat_lookup",
+  "question": "How many rows have tier 4?",
+  "answer": "75",
+  "kind": "numeric"
+ },
+ {
+  "id": "cat_lookup-2",
+  "dataset": "cat_lookup",
+  "question": "How many rows are region east and tier 1?",
+  "answer": "16",
+  "kind": "numeric"
+ },
+ {
+  "id": "cat_lookup-3",
+  "dataset": "cat_lookup",
+  "question": "Which id has the highest score?",
+  "answer": "90",
+  "kind": "numeric"
+ },
+ {
+  "id": "cat_lookup-4",
+  "dataset": "cat_lookup",
+  "question": "How many rows are region east? (count only this condition)",
+  "answer": "49",
+  "kind": "numeric"
+ },
+ {
+  "id": "cat_lookup-5",
+  "dataset": "cat_lookup",
+  "question": "Are the counts of north-tier-4 rows and tier-4 rows equal? Answer yes or no.",
+  "answer": "no",
+  "kind": "exact"
+ },
+ {
+  "id": "cat_lookup-6",
+  "dataset": "cat_lookup",
+  "question": "How many rows have region central and tier 2?",
+  "answer": "18",
+  "kind": "numeric"
+ },
+ {
+  "id": "cat_lookup-7",
+  "dataset": "cat_lookup",
+  "question": "What is the smallest id whose score is greater than 99?",
+  "answer": "62",
+  "kind": "numeric"
+ },
+ {
+  "id": "numeric_grid-0",
+  "dataset": "numeric_grid",
+  "question": "What is the sum of column a over all rows?",
+  "answer": "13029",
+  "kind": "numeric"
+ },
+ {
+  "id": "numeric_grid-1",
+  "dataset": "numeric_grid",
+  "question": "Which id has the largest a value?",
+  "answer": "105",
+  "kind": "numeric"
+ },
+ {
+  "id": "numeric_grid-2",
+  "dataset": "numeric_grid",
+  "question": "How many rows have b < 0?",
+  "answer": "126",
+  "kind": "numeric"
+ },
+ {
+  "id": "numeric_grid-3",
+  "dataset": "numeric_grid",
+  "question": "What is the average of column a, rounded to 2 decimals?",
+  "answer": "52.12",
+  "kind": "numeric"
+ },
+ {
+  "id": "numeric_grid-4",
+  "dataset": "numeric_grid",
+  "question": "Which id has the smallest b value?",
+  "answer": "8",
+  "kind": "numeric"
+ },
+ {
+  "id": "numeric_grid-5",
+  "dataset": "numeric_grid",
+  "question": "Are the a values of consecutive rows always different (no two consecutive equal)? Answer yes or no.",
+  "answer": "no",
+  "kind": "exact"
+ },
+ {
+  "id": "numeric_grid-6",
+  "dataset": "numeric_grid",
+  "question": "How many rows have c greater than 9000?",
+  "answer": "28",
+  "kind": "numeric"
+ },
+ {
+  "id": "numeric_grid-7",
+  "dataset": "numeric_grid",
+  "question": "What is the id of the row where b is exactly the maximum and a is greater than 50? Answer the id, or 0 if no such row.",
+  "answer": "88",
+  "kind": "numeric"
+ },
+ {
+  "id": "agent_state-0",
+  "dataset": "agent_state",
+  "question": "How many steps ended with result error?",
+  "answer": "16",
+  "kind": "numeric"
+ },
+ {
+  "id": "agent_state-1",
+  "dataset": "agent_state",
+  "question": "At which step number did run_tests first appear?",
+  "answer": "1",
+  "kind": "numeric"
+ },
+ {
+  "id": "agent_state-2",
+  "dataset": "agent_state",
+  "question": "Which tool was used at the final step?",
+  "answer": "write_file",
+  "kind": "exact"
+ },
+ {
+  "id": "agent_state-3",
+  "dataset": "agent_state",
+  "question": "How many steps have note 'retry scheduled'?",
+  "answer": "15",
+  "kind": "numeric"
+ },
+ {
+  "id": "agent_state-4",
+  "dataset": "agent_state",
+  "question": "How many steps used write_file and ended ok?",
+  "answer": "5",
+  "kind": "numeric"
+ },
+ {
+  "id": "agent_state-5",
+  "dataset": "agent_state",
+  "question": "Do the step numbers form an arithmetic sequence with step 1? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact"
+ },
+ {
+  "id": "agent_state-6",
+  "dataset": "agent_state",
+  "question": "How many steps did NOT use the search tool?",
+  "answer": "46",
+  "kind": "numeric"
+ },
+ {
+  "id": "agent_state-7",
+  "dataset": "agent_state",
+  "question": "What is the step number of the last error, or 0 if there were no errors?",
+  "answer": "59",
+  "kind": "numeric"
+ }
+]

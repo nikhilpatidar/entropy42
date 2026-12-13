@@ -1,0 +1,13 @@
+{
+  "name": "tokenizer_bench_v1",
+  "description": "Codec token counts across tiktoken encodings on synthetic families, seed 0 defaults.",
+  "encodings": ["cl100k", "o200k", "gpt2", "p50k"],
+  "datasets": {
+    "users_defaults": {"n": 1000, "n_exc": 12, "seed": 7},
+    "event_log": {"n": 400, "seed": 11},
+    "cat_lookup": {"n": 300, "seed": 23},
+    "numeric_grid": {"n": 250, "seed": 31},
+    "agent_state": {"n_steps": 60, "seed": 41},
+    "incompressible": {"n": 200, "seed": 53}
+  }
+}

@@ -1,0 +1,5 @@
+# Deterministic text; JSONL trial stores are data, not prose.
+* text=auto eol=lf
+*.jsonl text
+*.json text
+*.whl binary

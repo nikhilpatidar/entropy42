@@ -1,0 +1,1726 @@
+[
+ {
+  "id": "test-000",
+  "split": "test",
+  "category": "exact_retrieval",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 9001
+  },
+  "question": "What is the plan of user id 12?",
+  "answer": "free",
+  "kind": "exact",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-001",
+  "split": "test",
+  "category": "counting",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 113730
+  },
+  "question": "How many users have status suspended?",
+  "answer": "5",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-002",
+  "split": "test",
+  "category": "filtering_multi",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 218459
+  },
+  "question": "How many steps used run_tests and ended ok?",
+  "answer": "11",
+  "kind": "numeric",
+  "n_rows": 60
+ },
+ {
+  "id": "test-003",
+  "split": "test",
+  "category": "aggregation",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 323188
+  },
+  "question": "What is the average score, rounded to 2 decimals?",
+  "answer": "53.41",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-004",
+  "split": "test",
+  "category": "default_exception",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 20,
+   "seed": 427917
+  },
+  "question": "How many users are premium?",
+  "answer": "13",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-005",
+  "split": "test",
+  "category": "exception_intersection",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 16,
+   "seed": 532646
+  },
+  "question": "How many users are suspended and NOT verified?",
+  "answer": "6",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-006",
+  "split": "test",
+  "category": "arithmetic_sequence",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 637375
+  },
+  "question": "Do the id values form an arithmetic sequence with difference 1? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact",
+  "n_rows": 400
+ },
+ {
+  "id": "test-007",
+  "split": "test",
+  "category": "delta_reconstruction",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 742104
+  },
+  "question": "What is the timestamp t of the row with id 110?",
+  "answer": "1700000428",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-008",
+  "split": "test",
+  "category": "cross_column",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 846833
+  },
+  "question": "Which tool was used at the final step?",
+  "answer": "search",
+  "kind": "exact",
+  "n_rows": 60
+ },
+ {
+  "id": "test-009",
+  "split": "test",
+  "category": "negative_condition",
+  "family": "numeric_grid",
+  "params": {
+   "n": 250,
+   "seed": 951562
+  },
+  "question": "How many rows have b >= 0?",
+  "answer": "126",
+  "kind": "numeric",
+  "n_rows": 250
+ },
+ {
+  "id": "test-010",
+  "split": "test",
+  "category": "exact_retrieval",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 1056291
+  },
+  "question": "What is the score of id 105?",
+  "answer": "22.90",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-011",
+  "split": "test",
+  "category": "counting",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 1161020
+  },
+  "question": "How many rows have status failed?",
+  "answer": "81",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-012",
+  "split": "test",
+  "category": "filtering_multi",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 1265749
+  },
+  "question": "How many users are active and verified?",
+  "answer": "991",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-013",
+  "split": "test",
+  "category": "aggregation",
+  "family": "numeric_grid",
+  "params": {
+   "n": 250,
+   "seed": 1370478
+  },
+  "question": "What is the sum of column a over all rows?",
+  "answer": "12258",
+  "kind": "numeric",
+  "n_rows": 250
+ },
+ {
+  "id": "test-014",
+  "split": "test",
+  "category": "default_exception",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 1475207
+  },
+  "question": "How many users are not verified?",
+  "answer": "9",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-015",
+  "split": "test",
+  "category": "exception_intersection",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 24,
+   "seed": 1579936
+  },
+  "question": "How many users are suspended and NOT verified?",
+  "answer": "8",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-016",
+  "split": "test",
+  "category": "arithmetic_sequence",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 1684665
+  },
+  "question": "Do the step numbers form an arithmetic sequence with difference 1? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact",
+  "n_rows": 60
+ },
+ {
+  "id": "test-017",
+  "split": "test",
+  "category": "delta_reconstruction",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 1789394
+  },
+  "question": "What is the timestamp t of the row with id 37?",
+  "answer": "1700000152",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-018",
+  "split": "test",
+  "category": "cross_column",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 1894123
+  },
+  "question": "Which region has the row with id 135?",
+  "answer": "east",
+  "kind": "exact",
+  "n_rows": 300
+ },
+ {
+  "id": "test-019",
+  "split": "test",
+  "category": "negative_condition",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 1998852
+  },
+  "question": "How many rows do NOT have region east?",
+  "answer": "236",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-020",
+  "split": "test",
+  "category": "exact_retrieval",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 2103581
+  },
+  "question": "Which tool was used at step 30?",
+  "answer": "write_file",
+  "kind": "exact",
+  "n_rows": 60
+ },
+ {
+  "id": "test-021",
+  "split": "test",
+  "category": "counting",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 2208310
+  },
+  "question": "How many rows have tier 1?",
+  "answer": "71",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-022",
+  "split": "test",
+  "category": "filtering_multi",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 2313039
+  },
+  "question": "How many rows are region south and tier 2?",
+  "answer": "8",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-023",
+  "split": "test",
+  "category": "aggregation",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 2417768
+  },
+  "question": "How many steps did NOT use the search tool?",
+  "answer": "50",
+  "kind": "numeric",
+  "n_rows": 60
+ },
+ {
+  "id": "test-024",
+  "split": "test",
+  "category": "default_exception",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 2522497
+  },
+  "question": "How many users are premium?",
+  "answer": "9",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-025",
+  "split": "test",
+  "category": "exception_intersection",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 24,
+   "seed": 2627226
+  },
+  "question": "Which user ids have plan premium and are NOT verified? List ascending, comma-separated.",
+  "answer": "300,367,404,471,697,835,901,982",
+  "kind": "set",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-026",
+  "split": "test",
+  "category": "arithmetic_sequence",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 2731955
+  },
+  "question": "Do the user ids form an arithmetic sequence with difference 1? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-027",
+  "split": "test",
+  "category": "delta_reconstruction",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 2836684
+  },
+  "question": "What is the timestamp t of the row with id 357?",
+  "answer": "1700001381",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-028",
+  "split": "test",
+  "category": "cross_column",
+  "family": "numeric_grid",
+  "params": {
+   "n": 250,
+   "seed": 2941413
+  },
+  "question": "Which id has the largest a value?",
+  "answer": "250",
+  "kind": "numeric",
+  "n_rows": 250
+ },
+ {
+  "id": "test-029",
+  "split": "test",
+  "category": "negative_condition",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 3046142
+  },
+  "question": "How many users do NOT have plan free?",
+  "answer": "9",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-030",
+  "split": "test",
+  "category": "exact_retrieval",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 3150871
+  },
+  "question": "What is the plan of user id 20?",
+  "answer": "free",
+  "kind": "exact",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-031",
+  "split": "test",
+  "category": "counting",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 3255600
+  },
+  "question": "How many users have status suspended?",
+  "answer": "5",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-032",
+  "split": "test",
+  "category": "filtering_multi",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 3360329
+  },
+  "question": "How many steps used git_diff and ended ok?",
+  "answer": "7",
+  "kind": "numeric",
+  "n_rows": 60
+ },
+ {
+  "id": "test-033",
+  "split": "test",
+  "category": "aggregation",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 3465058
+  },
+  "question": "What is the average score, rounded to 2 decimals?",
+  "answer": "51.90",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-034",
+  "split": "test",
+  "category": "default_exception",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 20,
+   "seed": 3569787
+  },
+  "question": "How many users are suspended?",
+  "answer": "7",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-035",
+  "split": "test",
+  "category": "exception_intersection",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 16,
+   "seed": 3674516
+  },
+  "question": "Which user ids have plan premium and are NOT verified? List ascending, comma-separated.",
+  "answer": "105,190,386,669,955",
+  "kind": "set",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-036",
+  "split": "test",
+  "category": "arithmetic_sequence",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 3779245
+  },
+  "question": "Do the id values form an arithmetic sequence with difference 1? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact",
+  "n_rows": 400
+ },
+ {
+  "id": "test-037",
+  "split": "test",
+  "category": "delta_reconstruction",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 3883974
+  },
+  "question": "What is the timestamp t of the row with id 21?",
+  "answer": "1700000094",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-038",
+  "split": "test",
+  "category": "cross_column",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 3988703
+  },
+  "question": "Which tool was used at the final step?",
+  "answer": "search",
+  "kind": "exact",
+  "n_rows": 60
+ },
+ {
+  "id": "test-039",
+  "split": "test",
+  "category": "negative_condition",
+  "family": "numeric_grid",
+  "params": {
+   "n": 250,
+   "seed": 4093432
+  },
+  "question": "How many rows have b >= 0?",
+  "answer": "112",
+  "kind": "numeric",
+  "n_rows": 250
+ },
+ {
+  "id": "test-040",
+  "split": "test",
+  "category": "exact_retrieval",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 4198161
+  },
+  "question": "What is the score of id 69?",
+  "answer": "93.69",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-041",
+  "split": "test",
+  "category": "counting",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 4302890
+  },
+  "question": "How many rows have status failed?",
+  "answer": "112",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-042",
+  "split": "test",
+  "category": "filtering_multi",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 4407619
+  },
+  "question": "How many users are active and verified?",
+  "answer": "991",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-043",
+  "split": "test",
+  "category": "aggregation",
+  "family": "numeric_grid",
+  "params": {
+   "n": 250,
+   "seed": 4512348
+  },
+  "question": "What is the sum of column a over all rows?",
+  "answer": "13159",
+  "kind": "numeric",
+  "n_rows": 250
+ },
+ {
+  "id": "test-044",
+  "split": "test",
+  "category": "default_exception",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 20,
+   "seed": 4617077
+  },
+  "question": "How many users are not verified?",
+  "answer": "13",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-045",
+  "split": "test",
+  "category": "exception_intersection",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 24,
+   "seed": 4721806
+  },
+  "question": "How many users are suspended and NOT verified?",
+  "answer": "8",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-046",
+  "split": "test",
+  "category": "arithmetic_sequence",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 4826535
+  },
+  "question": "Do the step numbers form an arithmetic sequence with difference 1? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact",
+  "n_rows": 60
+ },
+ {
+  "id": "test-047",
+  "split": "test",
+  "category": "delta_reconstruction",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 4931264
+  },
+  "question": "What is the timestamp t of the row with id 9?",
+  "answer": "1700000042",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-048",
+  "split": "test",
+  "category": "cross_column",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 5035993
+  },
+  "question": "Which region has the row with id 30?",
+  "answer": "south",
+  "kind": "exact",
+  "n_rows": 300
+ },
+ {
+  "id": "test-049",
+  "split": "test",
+  "category": "negative_condition",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 5140722
+  },
+  "question": "How many rows do NOT have region east?",
+  "answer": "246",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-050",
+  "split": "test",
+  "category": "exact_retrieval",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 5245451
+  },
+  "question": "Which tool was used at step 32?",
+  "answer": "search",
+  "kind": "exact",
+  "n_rows": 60
+ },
+ {
+  "id": "test-051",
+  "split": "test",
+  "category": "counting",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 5350180
+  },
+  "question": "How many rows have tier 4?",
+  "answer": "76",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-052",
+  "split": "test",
+  "category": "filtering_multi",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 5454909
+  },
+  "question": "How many rows are region east and tier 2?",
+  "answer": "16",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-053",
+  "split": "test",
+  "category": "aggregation",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 5559638
+  },
+  "question": "How many steps did NOT use the search tool?",
+  "answer": "49",
+  "kind": "numeric",
+  "n_rows": 60
+ },
+ {
+  "id": "test-054",
+  "split": "test",
+  "category": "default_exception",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 10,
+   "seed": 5664367
+  },
+  "question": "How many users are not verified?",
+  "answer": "7",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-055",
+  "split": "test",
+  "category": "exception_intersection",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 24,
+   "seed": 5769096
+  },
+  "question": "Which user ids have plan premium and are NOT verified? List ascending, comma-separated.",
+  "answer": "165,203,241,345,449,620,803,965",
+  "kind": "set",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-056",
+  "split": "test",
+  "category": "arithmetic_sequence",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 5873825
+  },
+  "question": "Do the user ids form an arithmetic sequence with difference 1? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-057",
+  "split": "test",
+  "category": "delta_reconstruction",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 5978554
+  },
+  "question": "What is the timestamp t of the row with id 208?",
+  "answer": "1700000727",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-058",
+  "split": "test",
+  "category": "cross_column",
+  "family": "numeric_grid",
+  "params": {
+   "n": 250,
+   "seed": 6083283
+  },
+  "question": "Which id has the largest a value?",
+  "answer": "183",
+  "kind": "numeric",
+  "n_rows": 250
+ },
+ {
+  "id": "test-059",
+  "split": "test",
+  "category": "negative_condition",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 6188012
+  },
+  "question": "How many users do NOT have plan free?",
+  "answer": "9",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-060",
+  "split": "test",
+  "category": "exact_retrieval",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 6292741
+  },
+  "question": "What is the plan of user id 404?",
+  "answer": "free",
+  "kind": "exact",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-061",
+  "split": "test",
+  "category": "counting",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 6397470
+  },
+  "question": "How many users have status suspended?",
+  "answer": "5",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-062",
+  "split": "test",
+  "category": "filtering_multi",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 6502199
+  },
+  "question": "How many steps used git_diff and ended ok?",
+  "answer": "6",
+  "kind": "numeric",
+  "n_rows": 60
+ },
+ {
+  "id": "test-063",
+  "split": "test",
+  "category": "aggregation",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 6606928
+  },
+  "question": "What is the average score, rounded to 2 decimals?",
+  "answer": "48.24",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-064",
+  "split": "test",
+  "category": "default_exception",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 20,
+   "seed": 6711657
+  },
+  "question": "How many users are premium?",
+  "answer": "13",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-065",
+  "split": "test",
+  "category": "exception_intersection",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 16,
+   "seed": 6816386
+  },
+  "question": "Which user ids have plan premium and are NOT verified? List ascending, comma-separated.",
+  "answer": "248,382,671,897,949",
+  "kind": "set",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-066",
+  "split": "test",
+  "category": "arithmetic_sequence",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 6921115
+  },
+  "question": "Do the id values form an arithmetic sequence with difference 1? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact",
+  "n_rows": 400
+ },
+ {
+  "id": "test-067",
+  "split": "test",
+  "category": "delta_reconstruction",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 7025844
+  },
+  "question": "What is the timestamp t of the row with id 297?",
+  "answer": "1700001142",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-068",
+  "split": "test",
+  "category": "cross_column",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 7130573
+  },
+  "question": "Which tool was used at the final step?",
+  "answer": "search",
+  "kind": "exact",
+  "n_rows": 60
+ },
+ {
+  "id": "test-069",
+  "split": "test",
+  "category": "negative_condition",
+  "family": "numeric_grid",
+  "params": {
+   "n": 250,
+   "seed": 7235302
+  },
+  "question": "How many rows have b >= 0?",
+  "answer": "133",
+  "kind": "numeric",
+  "n_rows": 250
+ },
+ {
+  "id": "test-070",
+  "split": "test",
+  "category": "exact_retrieval",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 7340031
+  },
+  "question": "What is the score of id 117?",
+  "answer": "45.16",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-071",
+  "split": "test",
+  "category": "counting",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 7444760
+  },
+  "question": "How many rows have status failed?",
+  "answer": "85",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-072",
+  "split": "test",
+  "category": "filtering_multi",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 7549489
+  },
+  "question": "How many users are active and verified?",
+  "answer": "991",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-073",
+  "split": "test",
+  "category": "aggregation",
+  "family": "numeric_grid",
+  "params": {
+   "n": 250,
+   "seed": 7654218
+  },
+  "question": "What is the sum of column a over all rows?",
+  "answer": "12478",
+  "kind": "numeric",
+  "n_rows": 250
+ },
+ {
+  "id": "test-074",
+  "split": "test",
+  "category": "default_exception",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 20,
+   "seed": 7758947
+  },
+  "question": "How many users are suspended?",
+  "answer": "7",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-075",
+  "split": "test",
+  "category": "exception_intersection",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 16,
+   "seed": 7863676
+  },
+  "question": "How many users are suspended and NOT verified?",
+  "answer": "6",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-076",
+  "split": "test",
+  "category": "arithmetic_sequence",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 7968405
+  },
+  "question": "Do the step numbers form an arithmetic sequence with difference 1? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact",
+  "n_rows": 60
+ },
+ {
+  "id": "test-077",
+  "split": "test",
+  "category": "delta_reconstruction",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 8073134
+  },
+  "question": "What is the timestamp t of the row with id 171?",
+  "answer": "1700000641",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-078",
+  "split": "test",
+  "category": "cross_column",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 8177863
+  },
+  "question": "Which region has the row with id 110?",
+  "answer": "north",
+  "kind": "exact",
+  "n_rows": 300
+ },
+ {
+  "id": "test-079",
+  "split": "test",
+  "category": "negative_condition",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 8282592
+  },
+  "question": "How many rows do NOT have region east?",
+  "answer": "241",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-080",
+  "split": "test",
+  "category": "exact_retrieval",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 8387321
+  },
+  "question": "Which tool was used at step 24?",
+  "answer": "run_tests",
+  "kind": "exact",
+  "n_rows": 60
+ },
+ {
+  "id": "test-081",
+  "split": "test",
+  "category": "counting",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 8492050
+  },
+  "question": "How many rows have tier 2?",
+  "answer": "64",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-082",
+  "split": "test",
+  "category": "filtering_multi",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 8596779
+  },
+  "question": "How many rows are region north and tier 3?",
+  "answer": "13",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-083",
+  "split": "test",
+  "category": "aggregation",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 8701508
+  },
+  "question": "How many steps did NOT use the search tool?",
+  "answer": "50",
+  "kind": "numeric",
+  "n_rows": 60
+ },
+ {
+  "id": "test-084",
+  "split": "test",
+  "category": "default_exception",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 20,
+   "seed": 8806237
+  },
+  "question": "How many users are suspended?",
+  "answer": "7",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-085",
+  "split": "test",
+  "category": "exception_intersection",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 24,
+   "seed": 8910966
+  },
+  "question": "Which user ids have plan premium and are NOT verified? List ascending, comma-separated.",
+  "answer": "87,192,397,454,590,683,797,975",
+  "kind": "set",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-086",
+  "split": "test",
+  "category": "arithmetic_sequence",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 9015695
+  },
+  "question": "Do the user ids form an arithmetic sequence with difference 1? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-087",
+  "split": "test",
+  "category": "delta_reconstruction",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 9120424
+  },
+  "question": "What is the timestamp t of the row with id 113?",
+  "answer": "1700000410",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-088",
+  "split": "test",
+  "category": "cross_column",
+  "family": "numeric_grid",
+  "params": {
+   "n": 250,
+   "seed": 9225153
+  },
+  "question": "Which id has the largest a value?",
+  "answer": "77",
+  "kind": "numeric",
+  "n_rows": 250
+ },
+ {
+  "id": "test-089",
+  "split": "test",
+  "category": "negative_condition",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 9329882
+  },
+  "question": "How many users do NOT have plan free?",
+  "answer": "9",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-090",
+  "split": "test",
+  "category": "exact_retrieval",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 9434611
+  },
+  "question": "What is the plan of user id 856?",
+  "answer": "free",
+  "kind": "exact",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-091",
+  "split": "test",
+  "category": "counting",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 9539340
+  },
+  "question": "How many users have status suspended?",
+  "answer": "5",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-092",
+  "split": "test",
+  "category": "filtering_multi",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 9644069
+  },
+  "question": "How many steps used run_tests and ended ok?",
+  "answer": "5",
+  "kind": "numeric",
+  "n_rows": 60
+ },
+ {
+  "id": "test-093",
+  "split": "test",
+  "category": "aggregation",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 9748798
+  },
+  "question": "What is the average score, rounded to 2 decimals?",
+  "answer": "53.01",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-094",
+  "split": "test",
+  "category": "default_exception",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 9853527
+  },
+  "question": "How many users are suspended?",
+  "answer": "5",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-095",
+  "split": "test",
+  "category": "exception_intersection",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 16,
+   "seed": 9958256
+  },
+  "question": "How many users are suspended and NOT verified?",
+  "answer": "6",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-096",
+  "split": "test",
+  "category": "arithmetic_sequence",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 10062985
+  },
+  "question": "Do the id values form an arithmetic sequence with difference 1? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact",
+  "n_rows": 400
+ },
+ {
+  "id": "test-097",
+  "split": "test",
+  "category": "delta_reconstruction",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 10167714
+  },
+  "question": "What is the timestamp t of the row with id 149?",
+  "answer": "1700000532",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-098",
+  "split": "test",
+  "category": "cross_column",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 10272443
+  },
+  "question": "Which tool was used at the final step?",
+  "answer": "search",
+  "kind": "exact",
+  "n_rows": 60
+ },
+ {
+  "id": "test-099",
+  "split": "test",
+  "category": "negative_condition",
+  "family": "numeric_grid",
+  "params": {
+   "n": 250,
+   "seed": 10377172
+  },
+  "question": "How many rows have b >= 0?",
+  "answer": "124",
+  "kind": "numeric",
+  "n_rows": 250
+ },
+ {
+  "id": "test-100",
+  "split": "test",
+  "category": "exact_retrieval",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 10481901
+  },
+  "question": "What is the score of id 153?",
+  "answer": "72.19",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-101",
+  "split": "test",
+  "category": "counting",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 10586630
+  },
+  "question": "How many rows have status failed?",
+  "answer": "74",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-102",
+  "split": "test",
+  "category": "filtering_multi",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 10691359
+  },
+  "question": "How many users are active and verified?",
+  "answer": "991",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-103",
+  "split": "test",
+  "category": "aggregation",
+  "family": "numeric_grid",
+  "params": {
+   "n": 250,
+   "seed": 10796088
+  },
+  "question": "What is the sum of column a over all rows?",
+  "answer": "13033",
+  "kind": "numeric",
+  "n_rows": 250
+ },
+ {
+  "id": "test-104",
+  "split": "test",
+  "category": "default_exception",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 10,
+   "seed": 10900817
+  },
+  "question": "How many users are not verified?",
+  "answer": "7",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-105",
+  "split": "test",
+  "category": "exception_intersection",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 24,
+   "seed": 11005546
+  },
+  "question": "Which user ids have plan premium and are NOT verified? List ascending, comma-separated.",
+  "answer": "55,119,178,334,514,558,760,896",
+  "kind": "set",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-106",
+  "split": "test",
+  "category": "arithmetic_sequence",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 11110275
+  },
+  "question": "Do the step numbers form an arithmetic sequence with difference 1? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact",
+  "n_rows": 60
+ },
+ {
+  "id": "test-107",
+  "split": "test",
+  "category": "delta_reconstruction",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 11215004
+  },
+  "question": "What is the timestamp t of the row with id 287?",
+  "answer": "1700001122",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-108",
+  "split": "test",
+  "category": "cross_column",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 11319733
+  },
+  "question": "Which region has the row with id 139?",
+  "answer": "central",
+  "kind": "exact",
+  "n_rows": 300
+ },
+ {
+  "id": "test-109",
+  "split": "test",
+  "category": "negative_condition",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 11424462
+  },
+  "question": "How many rows do NOT have region east?",
+  "answer": "244",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-110",
+  "split": "test",
+  "category": "exact_retrieval",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 11529191
+  },
+  "question": "Which tool was used at step 58?",
+  "answer": "git_diff",
+  "kind": "exact",
+  "n_rows": 60
+ },
+ {
+  "id": "test-111",
+  "split": "test",
+  "category": "counting",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 11633920
+  },
+  "question": "How many rows have tier 2?",
+  "answer": "78",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-112",
+  "split": "test",
+  "category": "filtering_multi",
+  "family": "cat_lookup",
+  "params": {
+   "n": 300,
+   "seed": 11738649
+  },
+  "question": "How many rows are region east and tier 3?",
+  "answer": "21",
+  "kind": "numeric",
+  "n_rows": 300
+ },
+ {
+  "id": "test-113",
+  "split": "test",
+  "category": "aggregation",
+  "family": "agent_state",
+  "params": {
+   "n_steps": 60,
+   "seed": 11843378
+  },
+  "question": "How many steps did NOT use the search tool?",
+  "answer": "49",
+  "kind": "numeric",
+  "n_rows": 60
+ },
+ {
+  "id": "test-114",
+  "split": "test",
+  "category": "default_exception",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 20,
+   "seed": 11948107
+  },
+  "question": "How many users are suspended?",
+  "answer": "7",
+  "kind": "numeric",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-115",
+  "split": "test",
+  "category": "exception_intersection",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 12,
+   "seed": 12052836
+  },
+  "question": "Which user ids have plan premium and are NOT verified? List ascending, comma-separated.",
+  "answer": "188,323,783,896",
+  "kind": "set",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-116",
+  "split": "test",
+  "category": "arithmetic_sequence",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 12157565
+  },
+  "question": "Do the user ids form an arithmetic sequence with difference 1? Answer yes or no.",
+  "answer": "yes",
+  "kind": "exact",
+  "n_rows": 1000
+ },
+ {
+  "id": "test-117",
+  "split": "test",
+  "category": "delta_reconstruction",
+  "family": "event_log",
+  "params": {
+   "n": 400,
+   "seed": 12262294
+  },
+  "question": "What is the timestamp t of the row with id 295?",
+  "answer": "1700001155",
+  "kind": "numeric",
+  "n_rows": 400
+ },
+ {
+  "id": "test-118",
+  "split": "test",
+  "category": "cross_column",
+  "family": "numeric_grid",
+  "params": {
+   "n": 250,
+   "seed": 12367023
+  },
+  "question": "Which id has the largest a value?",
+  "answer": "149",
+  "kind": "numeric",
+  "n_rows": 250
+ },
+ {
+  "id": "test-119",
+  "split": "test",
+  "category": "negative_condition",
+  "family": "users_defaults",
+  "params": {
+   "n": 1000,
+   "n_exc": 14,
+   "seed": 12471752
+  },
+  "question": "How many users do NOT have plan free?",
+  "answer": "9",
+  "kind": "numeric",
+  "n_rows": 1000
+ }
+]

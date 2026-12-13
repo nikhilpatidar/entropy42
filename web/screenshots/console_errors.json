@@ -1,0 +1,18 @@
+{
+ "console_errors": [],
+ "pages_checked": 12,
+ "screenshots": [
+  "web/screenshots/mobile-home.png",
+  "web/screenshots/mobile-playground.png",
+  "web/screenshots/mobile-benchmarks.png",
+  "web/screenshots/mobile-docs.png",
+  "web/screenshots/tablet-home.png",
+  "web/screenshots/tablet-playground.png",
+  "web/screenshots/tablet-benchmarks.png",
+  "web/screenshots/tablet-docs.png",
+  "web/screenshots/desktop-home.png",
+  "web/screenshots/desktop-playground.png",
+  "web/screenshots/desktop-benchmarks.png",
+  "web/screenshots/desktop-docs.png"
+ ]
+}

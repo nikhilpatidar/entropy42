@@ -1,0 +1,930 @@
+{
+ "meta": {
+  "generated_by": "web/scripts/generate_parity_fixture.py",
+  "counter": "character count (no tokenizer)",
+  "known_js_limitations": [
+   "whole-valued floats and -0.0 parse as JS ints (excluded)",
+   "integers beyond Number.MAX_SAFE_INTEGER lose precision (excluded)",
+   "non-BMP characters differ between Python len() and JS string length (excluded)"
+  ]
+ },
+ "samples": [
+  {
+   "name": "basic",
+   "data": [
+    {
+     "id": 1,
+     "name": "alice",
+     "active": true
+    },
+    {
+     "id": 2,
+     "name": "bob",
+     "active": false
+    },
+    {
+     "id": 3,
+     "name": "carol",
+     "active": true
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=id=int,name=str,active=bool\nid|name|active\n1|alice|true\n2|bob|false\n3|carol|true",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=id=int,name=str,active=bool\nR 1|1|alice|true\nR 2|2|bob|false\nR 3|3|carol|true",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"id\":1,\"name\":\"alice\",\"active\":true},{\"id\":2,\"name\":\"bob\",\"active\":false},{\"id\":3,\"name\":\"carol\",\"active\":true}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "offu_v2",
+    "payload": "@e42v2 v=2 cls=id=int,name=str,active=bool\nR 1|1|alice|true\nR 2|2|bob|false\nR 3|3|carol|true",
+    "legend": "",
+    "payload_chars": 92,
+    "input_chars": 92,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 96,
+       "prompt_tokens": 96
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 92,
+       "prompt_tokens": 92
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 114,
+       "prompt_tokens": 114
+      }
+     ],
+     "winner": "offu_v2",
+     "reason": "selected offu_v2: lowest prompt tokens (92) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "special_strings",
+   "data": [
+    {
+     "col|pipe": "a|b",
+     "q\"uote": "say \"hi\"",
+     "back\\slash": "a\\b",
+     "new\nline": "line1\nline2",
+     "tab\tchar": "a\tb",
+     "spaced": " leading",
+     "empty": "",
+     "nullstr": "null",
+     "tilde": "~",
+     "quotedtilde": "\"~\"",
+     "comma": "x,y"
+    },
+    {
+     "col|pipe": "c|d",
+     "q\"uote": "plain",
+     "back\\slash": "z",
+     "new\nline": "one",
+     "tab\tchar": "b",
+     "spaced": "trailing ",
+     "empty": "not empty",
+     "nullstr": "",
+     "tilde": "not tilde",
+     "quotedtilde": "plain",
+     "comma": "p,q"
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=col%7Cpipe=str,%22q%5C%22uote%22=str,%22back%5C%5Cslash%22=str,%22new%5Cnline%22=str,%22tab%5Ctchar%22=str,spaced=str,empty=str,nullstr=str,tilde=str,quotedtilde=str,comma=str\n\"col|pipe\"|\"q\\\"uote\"|\"back\\\\slash\"|\"new\\nline\"|\"tab\\tchar\"|spaced|empty|nullstr|tilde|quotedtilde|comma\n\"a|b\"|\"say \\\"hi\\\"\"|\"a\\\\b\"|\"line1\\nline2\"|\"a\\tb\"|\" leading\"|\"\"|null|~|\"\\\"~\\\"\"|x,y\n\"c|d\"|plain|z|one|b|\"trailing \"|not empty|\"\"|not tilde|plain|p,q",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=col%7Cpipe=str,%22q%5C%22uote%22=str,%22back%5C%5Cslash%22=str,%22new%5Cnline%22=str,%22tab%5Ctchar%22=str,spaced=str,empty=str,nullstr=str,tilde=str,quotedtilde=str,comma=str\nR 1|\"a|b\"|\"say \\\"hi\\\"\"|\"a\\\\b\"|\"line1\\nline2\"|\"a\\tb\"|\" leading\"|\"\"|null|~|\"\\\"~\\\"\"|x,y\nR 2|\"c|d\"|plain|z|one|b|\"trailing \"|not empty|\"\"|not tilde|plain|p,q",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"col|pipe\":\"a|b\",\"q\\\"uote\":\"say \\\"hi\\\"\",\"back\\\\slash\":\"a\\\\b\",\"new\\nline\":\"line1\\nline2\",\"tab\\tchar\":\"a\\tb\",\"spaced\":\" leading\",\"empty\":\"\",\"nullstr\":\"null\",\"tilde\":\"~\",\"quotedtilde\":\"\\\"~\\\"\",\"comma\":\"x,y\"},{\"col|pipe\":\"c|d\",\"q\\\"uote\":\"plain\",\"back\\\\slash\":\"z\",\"new\\nline\":\"one\",\"tab\\tchar\":\"b\",\"spaced\":\"trailing \",\"empty\":\"not empty\",\"nullstr\":\"\",\"tilde\":\"not tilde\",\"quotedtilde\":\"plain\",\"comma\":\"p,q\"}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "offu_v2",
+    "payload": "@e42v2 v=2 cls=col%7Cpipe=str,%22q%5C%22uote%22=str,%22back%5C%5Cslash%22=str,%22new%5Cnline%22=str,%22tab%5Ctchar%22=str,spaced=str,empty=str,nullstr=str,tilde=str,quotedtilde=str,comma=str\nR 1|\"a|b\"|\"say \\\"hi\\\"\"|\"a\\\\b\"|\"line1\\nline2\"|\"a\\tb\"|\" leading\"|\"\"|null|~|\"\\\"~\\\"\"|x,y\nR 2|\"c|d\"|plain|z|one|b|\"trailing \"|not empty|\"\"|not tilde|plain|p,q",
+    "legend": "",
+    "payload_chars": 344,
+    "input_chars": 344,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 441,
+       "prompt_tokens": 441
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 344,
+       "prompt_tokens": 344
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 405,
+       "prompt_tokens": 405
+      }
+     ],
+     "winner": "offu_v2",
+     "reason": "selected offu_v2: lowest prompt tokens (344) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "nulls",
+   "data": [
+    {
+     "note": null,
+     "allnull": null,
+     "flag": true
+    },
+    {
+     "note": "text",
+     "allnull": null,
+     "flag": false
+    },
+    {
+     "note": null,
+     "allnull": null,
+     "flag": true
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=note=str,allnull=str,flag=bool\nnote|allnull|flag\n\"~\"|\"~\"|true\ntext|\"~\"|false\n\"~\"|\"~\"|true",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=note=str,allnull=str,flag=bool\nR 1|\"~\"|\"~\"|true\nR 2|text|\"~\"|false\nR 3|\"~\"|\"~\"|true",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"note\":null,\"allnull\":null,\"flag\":true},{\"note\":\"text\",\"allnull\":null,\"flag\":false},{\"note\":null,\"allnull\":null,\"flag\":true}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "offu_v2",
+    "payload": "@e42v2 v=2 cls=note=str,allnull=str,flag=bool\nR 1|\"~\"|\"~\"|true\nR 2|text|\"~\"|false\nR 3|\"~\"|\"~\"|true",
+    "legend": "",
+    "payload_chars": 98,
+    "input_chars": 98,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 105,
+       "prompt_tokens": 105
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 98,
+       "prompt_tokens": 98
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 127,
+       "prompt_tokens": 127
+      }
+     ],
+     "winner": "offu_v2",
+     "reason": "selected offu_v2: lowest prompt tokens (98) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "floats",
+   "data": [
+    {
+     "v": 0.1,
+     "w": 1.5
+    },
+    {
+     "v": -2.5,
+     "w": 3.14159
+    },
+    {
+     "v": 1e-05,
+     "w": 1.5e-07
+    },
+    {
+     "v": 0.0001,
+     "w": -0.125
+    },
+    {
+     "v": 123456.789,
+     "w": 98765.4321
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=v=float,w=float\nv|w\n0.1|1.5\n-2.5|3.14159\n1e-05|1.5e-07\n0.0001|-0.125\n123456.789|98765.4321",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=v=float,w=float\nR 1|0.1|1.5\nR 2|-2.5|3.14159\nR 3|1e-05|1.5e-07\nR 4|0.0001|-0.125\nR 5|123456.789|98765.4321",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"v\":0.1,\"w\":1.5},{\"v\":-2.5,\"w\":3.14159},{\"v\":1e-05,\"w\":1.5e-07},{\"v\":0.0001,\"w\":-0.125},{\"v\":123456.789,\"w\":98765.4321}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "csv",
+    "payload": "@e42csv v=2 cls=v=float,w=float\nv|w\n0.1|1.5\n-2.5|3.14159\n1e-05|1.5e-07\n0.0001|-0.125\n123456.789|98765.4321",
+    "legend": "",
+    "payload_chars": 106,
+    "input_chars": 106,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 106,
+       "prompt_tokens": 106
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 121,
+       "prompt_tokens": 121
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 122,
+       "prompt_tokens": 122
+      }
+     ],
+     "winner": "csv",
+     "reason": "selected csv: lowest prompt tokens (106) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "ints",
+   "data": [
+    {
+     "n": 0,
+     "big": 9007199254740991
+    },
+    {
+     "n": -5,
+     "big": 123456789
+    },
+    {
+     "n": 9007199254740990,
+     "big": 1
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=n=int,big=int\nn|big\n0|9007199254740991\n-5|123456789\n9007199254740990|1",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=n=int,big=int\nR 1|0|9007199254740991\nR 2|-5|123456789\nR 3|9007199254740990|1",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"n\":0,\"big\":9007199254740991},{\"n\":-5,\"big\":123456789},{\"n\":9007199254740990,\"big\":1}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "csv",
+    "payload": "@e42csv v=2 cls=n=int,big=int\nn|big\n0|9007199254740991\n-5|123456789\n9007199254740990|1",
+    "legend": "",
+    "payload_chars": 86,
+    "input_chars": 86,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 86,
+       "prompt_tokens": 86
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 91,
+       "prompt_tokens": 91
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 88,
+       "prompt_tokens": 88
+      }
+     ],
+     "winner": "csv",
+     "reason": "selected csv: lowest prompt tokens (86) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "modal_ties",
+   "data": [
+    {
+     "status": "ok",
+     "n": 1
+    },
+    {
+     "status": "bad",
+     "n": 2
+    },
+    {
+     "status": "ok",
+     "n": 3
+    },
+    {
+     "status": "bad",
+     "n": 4
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=status=str,n=int\nstatus|n\nok|1\nbad|2\nok|3\nbad|4",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=status=str,n=int\nR 1|ok|1\nR 2|bad|2\nR 3|ok|3\nR 4|bad|4",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"status\":\"ok\",\"n\":1},{\"status\":\"bad\",\"n\":2},{\"status\":\"ok\",\"n\":3},{\"status\":\"bad\",\"n\":4}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "csv",
+    "payload": "@e42csv v=2 cls=status=str,n=int\nstatus|n\nok|1\nbad|2\nok|3\nbad|4",
+    "legend": "",
+    "payload_chars": 63,
+    "input_chars": 63,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 63,
+       "prompt_tokens": 63
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 69,
+       "prompt_tokens": 69
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 91,
+       "prompt_tokens": 91
+      }
+     ],
+     "winner": "csv",
+     "reason": "selected csv: lowest prompt tokens (63) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "defaultable",
+   "data": [
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 0
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 1
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 2
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 3
+    },
+    {
+     "plan": "free",
+     "id": 4
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 5
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 6
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 7
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 8
+    },
+    {
+     "plan": "trial",
+     "id": 9
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=plan=str,id=int\nplan|id\npremium_enterprise_annual|0\npremium_enterprise_annual|1\npremium_enterprise_annual|2\npremium_enterprise_annual|3\nfree|4\npremium_enterprise_annual|5\npremium_enterprise_annual|6\npremium_enterprise_annual|7\npremium_enterprise_annual|8\ntrial|9",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=plan=str,id=int\ncols id\nDEFAULT plan=premium_enterprise_annual\nX plan: 5=free 10=trial\nR 1|0\nR 2|1\nR 3|2\nR 4|3\nR 5|4\nR 6|5\nR 7|6\nR 8|7\nR 9|8\nR 10|9",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"plan\":\"premium_enterprise_annual\",\"id\":0},{\"plan\":\"premium_enterprise_annual\",\"id\":1},{\"plan\":\"premium_enterprise_annual\",\"id\":2},{\"plan\":\"premium_enterprise_annual\",\"id\":3},{\"plan\":\"free\",\"id\":4},{\"plan\":\"premium_enterprise_annual\",\"id\":5},{\"plan\":\"premium_enterprise_annual\",\"id\":6},{\"plan\":\"premium_enterprise_annual\",\"id\":7},{\"plan\":\"premium_enterprise_annual\",\"id\":8},{\"plan\":\"trial\",\"id\":9}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "offu_v2",
+    "payload": "@e42v2 v=2 cls=plan=str,id=int\ncols id\nDEFAULT plan=premium_enterprise_annual\nX plan: 5=free 10=trial\nR 1|0\nR 2|1\nR 3|2\nR 4|3\nR 5|4\nR 6|5\nR 7|6\nR 8|7\nR 9|8\nR 10|9",
+    "legend": "",
+    "payload_chars": 162,
+    "input_chars": 162,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 278,
+       "prompt_tokens": 278
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 162,
+       "prompt_tokens": 162
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 400,
+       "prompt_tokens": 400
+      }
+     ],
+     "winner": "offu_v2",
+     "reason": "selected offu_v2: lowest prompt tokens (162) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "default_with_specials",
+   "data": [
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 0
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 1
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 2
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 3
+    },
+    {
+     "plan": "free tier",
+     "id": 4
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 5
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 6
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 7
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 8
+    },
+    {
+     "plan": "premium_enterprise_annual",
+     "id": 9
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=plan=str,id=int\nplan|id\npremium_enterprise_annual|0\npremium_enterprise_annual|1\npremium_enterprise_annual|2\npremium_enterprise_annual|3\nfree tier|4\npremium_enterprise_annual|5\npremium_enterprise_annual|6\npremium_enterprise_annual|7\npremium_enterprise_annual|8\npremium_enterprise_annual|9",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=plan=str,id=int\ncols id\nDEFAULT plan=premium_enterprise_annual\nX plan: 5=\"free tier\"\nR 1|0\nR 2|1\nR 3|2\nR 4|3\nR 5|4\nR 6|5\nR 7|6\nR 8|7\nR 9|8\nR 10|9",
+     "legend": "",
+     "round_trip_ok": false,
+     "round_trip_error": "ValueError: unterminated quote"
+    },
+    "json": {
+     "payload": "[{\"plan\":\"premium_enterprise_annual\",\"id\":0},{\"plan\":\"premium_enterprise_annual\",\"id\":1},{\"plan\":\"premium_enterprise_annual\",\"id\":2},{\"plan\":\"premium_enterprise_annual\",\"id\":3},{\"plan\":\"free tier\",\"id\":4},{\"plan\":\"premium_enterprise_annual\",\"id\":5},{\"plan\":\"premium_enterprise_annual\",\"id\":6},{\"plan\":\"premium_enterprise_annual\",\"id\":7},{\"plan\":\"premium_enterprise_annual\",\"id\":8},{\"plan\":\"premium_enterprise_annual\",\"id\":9}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "csv",
+    "payload": "@e42csv v=2 cls=plan=str,id=int\nplan|id\npremium_enterprise_annual|0\npremium_enterprise_annual|1\npremium_enterprise_annual|2\npremium_enterprise_annual|3\nfree tier|4\npremium_enterprise_annual|5\npremium_enterprise_annual|6\npremium_enterprise_annual|7\npremium_enterprise_annual|8\npremium_enterprise_annual|9",
+    "legend": "",
+    "payload_chars": 303,
+    "input_chars": 303,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 303,
+       "prompt_tokens": 303
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": false,
+       "payload_tokens": 160,
+       "prompt_tokens": 160
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 425,
+       "prompt_tokens": 425
+      }
+     ],
+     "winner": "csv",
+     "reason": "selected csv: lowest prompt tokens (303) among 2 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "unicode",
+   "data": [
+    {
+     "café": "Ünïcødé",
+     "数据": "日本語",
+     "mixed": "café and 数据"
+    },
+    {
+     "café": "plain ascii",
+     "数据": "中文",
+     "mixed": "plain"
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=caf%C3%A9=str,%E6%95%B0%E6%8D%AE=str,mixed=str\ncafé|数据|mixed\nÜnïcødé|日本語|café and 数据\nplain ascii|中文|plain",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=caf%C3%A9=str,%E6%95%B0%E6%8D%AE=str,mixed=str\nR 1|Ünïcødé|日本語|café and 数据\nR 2|plain ascii|中文|plain",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"café\":\"Ünïcødé\",\"数据\":\"日本語\",\"mixed\":\"café and 数据\"},{\"café\":\"plain ascii\",\"数据\":\"中文\",\"mixed\":\"plain\"}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "json",
+    "payload": "[{\"café\":\"Ünïcødé\",\"数据\":\"日本語\",\"mixed\":\"café and 数据\"},{\"café\":\"plain ascii\",\"数据\":\"中文\",\"mixed\":\"plain\"}]",
+    "legend": "",
+    "payload_chars": 102,
+    "input_chars": 102,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 121,
+       "prompt_tokens": 121
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 114,
+       "prompt_tokens": 114
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 102,
+       "prompt_tokens": 102
+      }
+     ],
+     "winner": "json",
+     "reason": "selected json: lowest prompt tokens (102) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "bools_mixed",
+   "data": [
+    {
+     "m": true,
+     "s": 1
+    },
+    {
+     "m": false,
+     "s": 2.5
+    },
+    {
+     "m": "text",
+     "s": null
+    },
+    {
+     "m": null,
+     "s": "tail"
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=m=mixed,s=mixed\nm|s\nt~|i~1\nf~|d~2.5\nstext|0~\n0~|stail",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=m=mixed,s=mixed\nR 1|t~|i~1\nR 2|f~|d~2.5\nR 3|stext|0~\nR 4|0~|stail",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"m\":true,\"s\":1},{\"m\":false,\"s\":2.5},{\"m\":\"text\",\"s\":null},{\"m\":null,\"s\":\"tail\"}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "csv",
+    "payload": "@e42csv v=2 cls=m=mixed,s=mixed\nm|s\nt~|i~1\nf~|d~2.5\nstext|0~\n0~|stail",
+    "legend": "",
+    "payload_chars": 69,
+    "input_chars": 69,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 69,
+       "prompt_tokens": 69
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 80,
+       "prompt_tokens": 80
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 82,
+       "prompt_tokens": 82
+      }
+     ],
+     "winner": "csv",
+     "reason": "selected csv: lowest prompt tokens (69) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "single_row",
+   "data": [
+    {
+     "a": 1,
+     "b": "x"
+    }
+   ],
+   "formats": {
+    "csv": {
+     "payload": "@e42csv v=2 cls=a=int,b=str\na|b\n1|x",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "offu_v2": {
+     "payload": "@e42v2 v=2 cls=a=int,b=str\nR 1|1|x",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    },
+    "json": {
+     "payload": "[{\"a\":1,\"b\":\"x\"}]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "format": "json",
+    "payload": "[{\"a\":1,\"b\":\"x\"}]",
+    "legend": "",
+    "payload_chars": 17,
+    "input_chars": 17,
+    "selection": {
+     "strategy": "min-prompt-tokens-with-exact-round-trip",
+     "question": null,
+     "candidates": [
+      {
+       "format": "csv",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 35,
+       "prompt_tokens": 35
+      },
+      {
+       "format": "offu_v2",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 34,
+       "prompt_tokens": 34
+      },
+      {
+       "format": "json",
+       "available": true,
+       "exact_round_trip": true,
+       "payload_tokens": 17,
+       "prompt_tokens": 17
+      }
+     ],
+     "winner": "json",
+     "reason": "selected json: lowest prompt tokens (17) among 3 exact-round-trip candidates",
+     "note": "The selector minimises prompt tokens only; it has no reliability/accuracy model and does not predict answer quality."
+    }
+   }
+  },
+  {
+   "name": "empty_table",
+   "data": [],
+   "formats": {
+    "csv": {
+     "encode_error": "ValueError: expected a non-empty list of dict rows"
+    },
+    "offu_v2": {
+     "encode_error": "ValueError: expected a non-empty list of dict rows"
+    },
+    "json": {
+     "payload": "[]",
+     "legend": "",
+     "round_trip_ok": true,
+     "round_trip_error": null
+    }
+   },
+   "optimize": {
+    "error": "UnsupportedInputError: the auto selector requires a flat table of dict rows (a non-empty list of dict rows with JSON-scalar values sharing the same keys). For nested or non-tabular documents, call optimize(data, format='json')."
+   }
+  }
+ ]
+}

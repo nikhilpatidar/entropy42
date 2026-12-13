@@ -1,0 +1,10 @@
+{
+  "max_attempts": 600,
+  "max_weighted": 1800,
+  "max_input_tokens": 5000000,
+  "max_output_tokens": 1000000,
+  "reserve_weighted": 1000,
+  "confirmed_by_user": true,
+  "account_remaining_weighted": null,
+  "note": "Phase V authorisation, 2026-12-10: <=600 attempts, <=1800 weighted, <=5M input, <=1M output, >=1000 weighted reserve, $0."
+}
