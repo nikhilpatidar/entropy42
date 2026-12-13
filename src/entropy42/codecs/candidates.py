@@ -20,7 +20,7 @@ even where their prompts were the smallest.
 
 Grammars (v1 of each candidate)::
 
-    @e42gd v=1 n=3 cls=id:int,status:str,note:str
+    @e42gd v=1 cls=id=int,status=str,note=str
     cols id|note
     DEFAULT2 status=ok|retry|failed
     ROWS ordered
@@ -28,7 +28,7 @@ Grammars (v1 of each candidate)::
     2|B|""
     3|A|third
 
-    @e42gk v=1 n=4 cls=region:str,plan:str,v:int
+    @e42gk v=1 cls=region=str,plan=str,v=int
     cols region|v
     GROUP region
     ROWS indexed
@@ -40,7 +40,7 @@ Grammars (v1 of each candidate)::
     3|south|5
     4|south|6
 
-    @e42rt v=1 n=3 cls=plan:str,region:str,v:int
+    @e42rt v=1 cls=plan=str,region=str,v=int
     TPLKEYS plan|region
     cols v
     ROWS ordered
@@ -50,7 +50,7 @@ Grammars (v1 of each candidate)::
     B|9
     A|2
 
-    @e42se v=1 n=3 cls=id:int,status:str
+    @e42se v=1 cls=id=int,status=str
     cols id|status
     ROWS ordered
     E status=ok
