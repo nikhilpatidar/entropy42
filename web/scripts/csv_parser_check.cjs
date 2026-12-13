@@ -2,8 +2,7 @@
 // Cases the quote-aware CSV reader has to get right, checked directly against the
 // TypeScript source rather than through a browser.
 //
-// Run scripts/verify_build.py's neighbour instead: tests/test_web_data.py compiles
-// web/src/lib to CommonJS and then runs this file.
+// tests/test_web_data.py compiles web/src/lib to CommonJS and then runs this file:
 //
 //   node scripts/csv_parser_check.cjs
 'use strict';
@@ -70,7 +69,8 @@ function eq(name, actual, expected) {
 
 // --- a byte-order mark -----------------------------------------------------------------
 {
-  const withBom = parseDelimited('﻿a,b\n1,2\n');
+  // A byte-order mark, as Excel and Windows editors write it.
+  const withBom = parseDelimited('\ufeffa,b\n1,2\n');
   const without = parseDelimited('a,b\n1,2\n');
   eq('BOM: no error', withBom.error, null);
   eq('BOM: columns match the unmarked file', withBom.columns, without.columns);

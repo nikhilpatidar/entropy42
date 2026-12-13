@@ -422,7 +422,8 @@ def drive_playground(cdp, vp_name, base, report):
     tok = read_tokens(cdp)
     for key in ("payload", "source", "prompt"):
         value = tok.get(key)
-        digits = (value or "").replace(",", "").replace(" ", "")
+        # toLocaleString('en-US') separates thousands with U+2009, not a comma.
+        digits = (value or "").replace(",", "").replace("\u2009", "")
         real = digits.isdigit() and int(digits) > 0
         check(f"tokens-{key}", real, f"panel reads {value!r}")
     check("ratio", (tok.get("ratio") or "").endswith("x"), f"ratio reads {tok.get('ratio')!r}")
