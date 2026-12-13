@@ -453,7 +453,7 @@ else:
         "ratio": ratio,
     }
 
-print(json.dumps(out))
+json.dumps(out)
 `;
 
   const raw = await pyodide.runPythonAsync(pyCode);

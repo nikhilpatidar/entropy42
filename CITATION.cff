@@ -6,12 +6,15 @@ abstract: >
   token consumption and inference economics. The framework ships a codec library (typed CSV,
   OFFU V2, minified JSON, plus experimental codecs), a frozen selector that chooses the
   cheapest row-aligned representation per table, and a reproducible benchmark built on live
-  model trials across seven experiments (E20--E24, 2,961 total trials). The key finding is
-  that OFFU V2 is the only representation cheaper than typed CSV per correct answer at equal
-  accuracy, conditional on default-structured tables; the selector matches CSV on accuracy
-  and beats it on cost per correct answer by 14--17% at output/input ratio r=5. Negative
-  results are documented: composed hybrid carriers, implicit reconstruction primitives (delta,
-  RLE, offsets) and frame-of-reference representations all lose accuracy.
+  model trials across seven experiments (E20--E24, 3,641 trial records; billed HTTP attempts
+  are reported separately). The key finding is that OFFU V2 is the only representation
+  cheaper than typed CSV per correct answer at every measured output/input price ratio, and
+  only on default-structured tables; the selector matches CSV on accuracy on 16 fresh-schema
+  cases and costs 14--17% less per correct answer at output/input ratio 5, an input-side
+  saving that reverses at ratio 50. Perfect baseline scores on these synthetic tables are
+  ceiling effects, not evidence of equal accuracy at scale. Negative results are documented:
+  composed hybrid carriers, implicit reconstruction primitives (delta, RLE, offsets) and
+  frame-of-reference representations all lose accuracy.
 authors:
   - name: Nikhil Patidar
     github-username: nikhilpatidar
