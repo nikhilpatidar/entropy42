@@ -158,7 +158,7 @@ const encodedDisplayEl = document.getElementById('encoded-display');
 const origBytesEl = document.getElementById('orig-bytes');
 const origCharsEl = document.getElementById('orig-chars');
 const encBytesEl = document.getElementById('enc-bytes');
-const encCharsEl = document.getElementId('enc-chars');
+const encCharsEl = document.getElementById('enc-chars');
 const encRatioEl = document.getElementById('enc-ratio');
 const encTokensEl = document.getElementById('enc-tokens');
 const promptTokensEl = document.getElementById('prompt-tokens');
@@ -544,7 +544,7 @@ for fmt in ("csv", "offu_v2", "json"):
             lines.append(fmt + "\\tERROR " + str(exc)[:120])
     except Exception as exc:
         lines.append(fmt + "\\tERROR " + type(exc).__name__ + ": " + str(exc)[:120])
-print(json.dumps(lines))
+json.dumps(lines)
 `;
     const raw = await pyodide.runPythonAsync(pyCode);
     const lines = JSON.parse(raw);
