@@ -19,6 +19,7 @@
 'use strict';
 const _fs = require('fs');
 // The project is an ES-module package; the CommonJS build needs its own package scope.
+_fs.mkdirSync(require('path').join(__dirname, '..', '.parity-build'), { recursive: true });
 _fs.writeFileSync(
   require('path').join(__dirname, '..', '.parity-build', 'package.json'),
   '{"type":"commonjs"}',

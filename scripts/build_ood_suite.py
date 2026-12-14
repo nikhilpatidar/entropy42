@@ -249,6 +249,22 @@ def _is_num(v: Any) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
+def _seq_sum(xs: list[Any]) -> Any:
+    """Left-to-right float sum with 3.11 semantics on every interpreter.
+
+    CPython 3.12 changed the built-in ``sum()`` over floats to Neumaier-compensated
+    summation, which moves the last digits of some aggregates and would make the stored
+    answers depend on the interpreter. An explicit accumulator reproduces the 3.11 result
+    everywhere, so a reader re-runs the rule and gets the stored answer on 3.11, 3.12 and
+    3.13 alike. The stored answers were produced this way; do not swap for ``math.fsum``,
+    which is a different (correctly rounded) value on two cases.
+    """
+    acc = 0
+    for x in xs:
+        acc = acc + x
+    return acc
+
+
 def _col(doc: list[dict[str, Any]], name: str) -> str:
     return name
 
@@ -286,7 +302,8 @@ def _question(doc: list[dict[str, Any]], kind: str, index: int) -> tuple[str, st
         vals = [r[c] for r in doc if _is_num(r[c])]
         if not vals:
             return _question(doc, "counting", index)
-        a = {"sum": sum(vals), "mean": sum(vals) / len(vals),
+        total = _seq_sum(vals)
+        a = {"sum": total, "mean": total / len(vals),
              "min": min(vals), "max": max(vals)}[op]
         return f"What is the {op} of the {c} column?", _fmt_num(a), "numeric"
     if kind == "crossfield":

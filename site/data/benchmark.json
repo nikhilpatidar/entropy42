@@ -2624,6 +2624,1586 @@
     }
    }
   },
+  "RP-AnswerOnly": {
+   "title": "Response-policy comparison: answer-only prompt",
+   "note": "24 cases x up to 6 representations x 2 models under the rp-v1 answer-only prompt. Same payloads as the historical prompt; only the response contract changes. See reports/RESPONSE_POLICY.md.",
+   "store": "results/public/trial_stores/rp-v1.trials.jsonl",
+   "design": {
+    "kind": "response policy",
+    "policy": "p1-answer-only",
+    "grammar": "v2 strict",
+    "design": "synthetic, in-distribution"
+   },
+   "n_trials": 288,
+   "models": [
+    "deepseek-v4.1-flash-1017",
+    "qwen3.8-flash"
+   ],
+   "conditions": [
+    "p1-answer-only|csv",
+    "p1-answer-only|group_defaults",
+    "p1-answer-only|json",
+    "p1-answer-only|offu_v2",
+    "p1-answer-only|row_template",
+    "p1-answer-only|toon"
+   ],
+   "datasets": [
+    "agent_state",
+    "event_log",
+    "synthetic_linear_walk",
+    "users_defaults"
+   ],
+   "billed": {
+    "attempts": 289,
+    "outcomes": 289,
+    "retries": 1,
+    "billed_input_tokens": 1465659,
+    "billed_output_tokens": 41618,
+    "reported_cached_input_tokens": 338176
+   },
+   "summary": {
+    "deepseek-v4.1-flash-1017": {
+     "p1-answer-only|csv": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4703.5,
+      "mean_output_tokens": 72.0,
+      "mean_latency_ms": 3443.8,
+      "cost_per_correct": {
+       "1": 0.003782,
+       "2": 0.003854,
+       "5": 0.00407,
+       "10": 0.004429,
+       "20": 0.005149,
+       "50": 0.007308
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003782,
+       "2": 0.003854,
+       "5": 0.00407,
+       "10": 0.004429,
+       "20": 0.005149,
+       "50": 0.007308
+      }
+     },
+     "p1-answer-only|group_defaults": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4534.5,
+      "mean_output_tokens": 124.3,
+      "mean_latency_ms": 4280.7,
+      "cost_per_correct": {
+       "1": 0.003819,
+       "2": 0.003943,
+       "5": 0.004316,
+       "10": 0.004937,
+       "20": 0.00618,
+       "50": 0.009909
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003819,
+       "2": 0.003943,
+       "5": 0.004316,
+       "10": 0.004937,
+       "20": 0.00618,
+       "50": 0.009909
+      }
+     },
+     "p1-answer-only|json": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 6967.2,
+      "mean_output_tokens": 74.2,
+      "mean_latency_ms": 4127.8,
+      "cost_per_correct": {
+       "1": 0.005947,
+       "2": 0.006021,
+       "5": 0.006244,
+       "10": 0.006614,
+       "20": 0.007356,
+       "50": 0.009581
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.005947,
+       "2": 0.006021,
+       "5": 0.006244,
+       "10": 0.006614,
+       "20": 0.007356,
+       "50": 0.009581
+      }
+     },
+     "p1-answer-only|offu_v2": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4598.0,
+      "mean_output_tokens": 338.8,
+      "mean_latency_ms": 11681.3,
+      "cost_per_correct": {
+       "1": 0.004126,
+       "2": 0.004464,
+       "5": 0.005481,
+       "10": 0.007175,
+       "20": 0.010563,
+       "50": 0.020726
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004126,
+       "2": 0.004464,
+       "5": 0.005481,
+       "10": 0.007175,
+       "20": 0.010563,
+       "50": 0.020726
+      }
+     },
+     "p1-answer-only|row_template": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3868.8,
+      "mean_output_tokens": 147.0,
+      "mean_latency_ms": 4042.4,
+      "cost_per_correct": {
+       "1": 0.003166,
+       "2": 0.003313,
+       "5": 0.003754,
+       "10": 0.00449,
+       "20": 0.00596,
+       "50": 0.010371
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003166,
+       "2": 0.003313,
+       "5": 0.003754,
+       "10": 0.00449,
+       "20": 0.00596,
+       "50": 0.010371
+      }
+     },
+     "p1-answer-only|toon": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5005.6,
+      "mean_output_tokens": 77.5,
+      "mean_latency_ms": 3750.4,
+      "cost_per_correct": {
+       "1": 0.004061,
+       "2": 0.004138,
+       "5": 0.00437,
+       "10": 0.004758,
+       "20": 0.005532,
+       "50": 0.007856
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004061,
+       "2": 0.004138,
+       "5": 0.00437,
+       "10": 0.004758,
+       "20": 0.005532,
+       "50": 0.007856
+      }
+     }
+    },
+    "qwen3.8-flash": {
+     "p1-answer-only|csv": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5007.3,
+      "mean_output_tokens": 80.4,
+      "mean_latency_ms": 3745.6,
+      "cost_per_correct": {
+       "1": 0.003744,
+       "2": 0.003824,
+       "5": 0.004065,
+       "10": 0.004467,
+       "20": 0.005271,
+       "50": 0.007682
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003744,
+       "2": 0.003824,
+       "5": 0.004065,
+       "10": 0.004467,
+       "20": 0.005271,
+       "50": 0.007682
+      }
+     },
+     "p1-answer-only|group_defaults": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4766,
+      "mean_output_tokens": 121.7,
+      "mean_latency_ms": 3936.4,
+      "cost_per_correct": {
+       "1": 0.003851,
+       "2": 0.003973,
+       "5": 0.004338,
+       "10": 0.004946,
+       "20": 0.006163,
+       "50": 0.009815
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003851,
+       "2": 0.003973,
+       "5": 0.004338,
+       "10": 0.004946,
+       "20": 0.006163,
+       "50": 0.009815
+      }
+     },
+     "p1-answer-only|json": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 7162.5,
+      "mean_output_tokens": 92.0,
+      "mean_latency_ms": 4732.3,
+      "cost_per_correct": {
+       "1": 0.006122,
+       "2": 0.006214,
+       "5": 0.00649,
+       "10": 0.006949,
+       "20": 0.007869,
+       "50": 0.010628
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.006122,
+       "2": 0.006214,
+       "5": 0.00649,
+       "10": 0.006949,
+       "20": 0.007869,
+       "50": 0.010628
+      }
+     },
+     "p1-answer-only|offu_v2": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5010.4,
+      "mean_output_tokens": 413.8,
+      "mean_latency_ms": 7181.8,
+      "cost_per_correct": {
+       "1": 0.004263,
+       "2": 0.004676,
+       "5": 0.005918,
+       "10": 0.007987,
+       "20": 0.012125,
+       "50": 0.024538
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004263,
+       "2": 0.004676,
+       "5": 0.005918,
+       "10": 0.007987,
+       "20": 0.012125,
+       "50": 0.024538
+      }
+     },
+     "p1-answer-only|row_template": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 0.9583,
+      "e2e_ci": [
+       0.875,
+       1
+      ],
+      "conditional_accuracy": 0.9583,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4064.1,
+      "mean_output_tokens": 127.9,
+      "mean_latency_ms": 4089.3,
+      "cost_per_correct": {
+       "1": 0.003317,
+       "2": 0.003451,
+       "5": 0.003851,
+       "10": 0.004518,
+       "20": 0.005853,
+       "50": 0.009856
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003317,
+       "2": 0.003451,
+       "5": 0.003851,
+       "10": 0.004518,
+       "20": 0.005853,
+       "50": 0.009856
+      }
+     },
+     "p1-answer-only|toon": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5381.2,
+      "mean_output_tokens": 64.7,
+      "mean_latency_ms": 3418.7,
+      "cost_per_correct": {
+       "1": 0.004063,
+       "2": 0.004128,
+       "5": 0.004322,
+       "10": 0.004645,
+       "20": 0.005292,
+       "50": 0.007232
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004063,
+       "2": 0.004128,
+       "5": 0.004322,
+       "10": 0.004645,
+       "20": 0.005292,
+       "50": 0.007232
+      }
+     }
+    }
+   }
+  },
+  "RP-Historical": {
+   "title": "Response-policy comparison: historical prompt",
+   "note": "The same 24 cases and payloads under the original question+payload prompt, so the answer-only and historical policies are compared on identical payloads. See reports/RESPONSE_POLICY.md.",
+   "store": "results/public/trial_stores/rp-v1-p0.trials.jsonl",
+   "design": {
+    "kind": "response policy",
+    "policy": "p0-historical",
+    "grammar": "v2 strict",
+    "design": "synthetic, in-distribution"
+   },
+   "n_trials": 288,
+   "models": [
+    "deepseek-v4.1-flash-1017",
+    "qwen3.8-flash"
+   ],
+   "conditions": [
+    "p0-historical|csv",
+    "p0-historical|group_defaults",
+    "p0-historical|json",
+    "p0-historical|offu_v2",
+    "p0-historical|row_template",
+    "p0-historical|toon"
+   ],
+   "datasets": [
+    "agent_state",
+    "event_log",
+    "synthetic_linear_walk",
+    "users_defaults"
+   ],
+   "billed": {
+    "attempts": 288,
+    "outcomes": 288,
+    "retries": 0,
+    "billed_input_tokens": 1491716,
+    "billed_output_tokens": 60274,
+    "reported_cached_input_tokens": 410752
+   },
+   "summary": {
+    "deepseek-v4.1-flash-1017": {
+     "p0-historical|csv": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4664.3,
+      "mean_output_tokens": 137.8,
+      "mean_latency_ms": 4790.4,
+      "cost_per_correct": {
+       "1": 0.003636,
+       "2": 0.003774,
+       "5": 0.004187,
+       "10": 0.004876,
+       "20": 0.006255,
+       "50": 0.01039
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003636,
+       "2": 0.003774,
+       "5": 0.004187,
+       "10": 0.004876,
+       "20": 0.006255,
+       "50": 0.01039
+      }
+     },
+     "p0-historical|group_defaults": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 0.9583,
+      "e2e_ci": [
+       0.875,
+       1
+      ],
+      "conditional_accuracy": 0.9583,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4603.8,
+      "mean_output_tokens": 205.2,
+      "mean_latency_ms": 5614.3,
+      "cost_per_correct": {
+       "1": 0.003966,
+       "2": 0.00418,
+       "5": 0.004823,
+       "10": 0.005893,
+       "20": 0.008035,
+       "50": 0.014459
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003966,
+       "2": 0.00418,
+       "5": 0.004823,
+       "10": 0.005893,
+       "20": 0.008035,
+       "50": 0.014459
+      }
+     },
+     "p0-historical|json": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 7000.4,
+      "mean_output_tokens": 131.2,
+      "mean_latency_ms": 4069.8,
+      "cost_per_correct": {
+       "1": 0.005812,
+       "2": 0.005943,
+       "5": 0.006337,
+       "10": 0.006993,
+       "20": 0.008305,
+       "50": 0.012243
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.005812,
+       "2": 0.005943,
+       "5": 0.006337,
+       "10": 0.006993,
+       "20": 0.008305,
+       "50": 0.012243
+      }
+     },
+     "p0-historical|offu_v2": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4920.5,
+      "mean_output_tokens": 263.6,
+      "mean_latency_ms": 6561.5,
+      "cost_per_correct": {
+       "1": 0.003975,
+       "2": 0.004238,
+       "5": 0.005029,
+       "10": 0.006347,
+       "20": 0.008983,
+       "50": 0.016892
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003975,
+       "2": 0.004238,
+       "5": 0.005029,
+       "10": 0.006347,
+       "20": 0.008983,
+       "50": 0.016892
+      }
+     },
+     "p0-historical|row_template": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3793.5,
+      "mean_output_tokens": 202.6,
+      "mean_latency_ms": 5687.7,
+      "cost_per_correct": {
+       "1": 0.003142,
+       "2": 0.003344,
+       "5": 0.003952,
+       "10": 0.004965,
+       "20": 0.006992,
+       "50": 0.01307
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003142,
+       "2": 0.003344,
+       "5": 0.003952,
+       "10": 0.004965,
+       "20": 0.006992,
+       "50": 0.01307
+      }
+     },
+     "p0-historical|toon": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5074.9,
+      "mean_output_tokens": 124.5,
+      "mean_latency_ms": 3768.5,
+      "cost_per_correct": {
+       "1": 0.004167,
+       "2": 0.004292,
+       "5": 0.004666,
+       "10": 0.005288,
+       "20": 0.006534,
+       "50": 0.01027
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004167,
+       "2": 0.004292,
+       "5": 0.004666,
+       "10": 0.005288,
+       "20": 0.006534,
+       "50": 0.01027
+      }
+     }
+    },
+    "qwen3.8-flash": {
+     "p0-historical|csv": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5076.6,
+      "mean_output_tokens": 124.4,
+      "mean_latency_ms": 4919.3,
+      "cost_per_correct": {
+       "1": 0.003723,
+       "2": 0.003847,
+       "5": 0.00422,
+       "10": 0.004842,
+       "20": 0.006087,
+       "50": 0.009819
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003723,
+       "2": 0.003847,
+       "5": 0.00422,
+       "10": 0.004842,
+       "20": 0.006087,
+       "50": 0.009819
+      }
+     },
+     "p0-historical|group_defaults": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4943.8,
+      "mean_output_tokens": 338.8,
+      "mean_latency_ms": 6165.7,
+      "cost_per_correct": {
+       "1": 0.0039,
+       "2": 0.004239,
+       "5": 0.005256,
+       "10": 0.00695,
+       "20": 0.010338,
+       "50": 0.020503
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.0039,
+       "2": 0.004239,
+       "5": 0.005256,
+       "10": 0.00695,
+       "20": 0.010338,
+       "50": 0.020503
+      }
+     },
+     "p0-historical|json": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 7377.1,
+      "mean_output_tokens": 124.8,
+      "mean_latency_ms": 4671.4,
+      "cost_per_correct": {
+       "1": 0.005879,
+       "2": 0.006004,
+       "5": 0.006379,
+       "10": 0.007003,
+       "20": 0.008251,
+       "50": 0.011994
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.005879,
+       "2": 0.006004,
+       "5": 0.006379,
+       "10": 0.007003,
+       "20": 0.008251,
+       "50": 0.011994
+      }
+     },
+     "p0-historical|offu_v2": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5188.2,
+      "mean_output_tokens": 510.6,
+      "mean_latency_ms": 8209.7,
+      "cost_per_correct": {
+       "1": 0.004302,
+       "2": 0.004813,
+       "5": 0.006345,
+       "10": 0.008898,
+       "20": 0.014004,
+       "50": 0.029323
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004302,
+       "2": 0.004813,
+       "5": 0.006345,
+       "10": 0.008898,
+       "20": 0.014004,
+       "50": 0.029323
+      }
+     },
+     "p0-historical|row_template": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4169.6,
+      "mean_output_tokens": 210.0,
+      "mean_latency_ms": 6175.6,
+      "cost_per_correct": {
+       "1": 0.003194,
+       "2": 0.003404,
+       "5": 0.004034,
+       "10": 0.005084,
+       "20": 0.007185,
+       "50": 0.013486
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003194,
+       "2": 0.003404,
+       "5": 0.004034,
+       "10": 0.005084,
+       "20": 0.007185,
+       "50": 0.013486
+      }
+     },
+     "p0-historical|toon": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5342.0,
+      "mean_output_tokens": 137.6,
+      "mean_latency_ms": 4494.1,
+      "cost_per_correct": {
+       "1": 0.003732,
+       "2": 0.00387,
+       "5": 0.004283,
+       "10": 0.004971,
+       "20": 0.006347,
+       "50": 0.010476
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003732,
+       "2": 0.00387,
+       "5": 0.004283,
+       "10": 0.004971,
+       "20": 0.006347,
+       "50": 0.010476
+      }
+     }
+    }
+   }
+  },
+  "RP-ReadableRT": {
+   "title": "Readable row-template variant vs the frozen RowTemplate",
+   "note": "Exploratory arms for the grouped row-template variant (@e42rrt v=1) against the frozen RowTemplate (@e42rt v=1). Development arm, not the frozen evaluation. See reports/ROW_TEMPLATE.md.",
+   "store": "results/public/trial_stores/rp-rrt.trials.jsonl",
+   "design": {
+    "kind": "codec variant (development)",
+    "policy": "p1-answer-only",
+    "grammar": "v2 strict + @e42rrt v=1",
+    "design": "synthetic, in-distribution"
+   },
+   "n_trials": 192,
+   "models": [
+    "deepseek-v4.1-flash-1017",
+    "qwen3.8-flash"
+   ],
+   "conditions": [
+    "p1-answer-only|csv",
+    "p1-answer-only|json",
+    "p1-answer-only|row_template",
+    "p1-answer-only|row_template_readable"
+   ],
+   "datasets": [
+    "agent_state",
+    "event_log",
+    "synthetic_linear_walk",
+    "users_defaults"
+   ],
+   "billed": {
+    "attempts": 48,
+    "outcomes": 48,
+    "retries": 0,
+    "billed_input_tokens": 275814,
+    "billed_output_tokens": 3915,
+    "reported_cached_input_tokens": 52992
+   },
+   "summary": {
+    "deepseek-v4.1-flash-1017": {
+     "p1-answer-only|csv": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4703.5,
+      "mean_output_tokens": 72.0,
+      "mean_latency_ms": 0.0,
+      "cost_per_correct": {
+       "1": 0.003782,
+       "2": 0.003854,
+       "5": 0.00407,
+       "10": 0.004429,
+       "20": 0.005149,
+       "50": 0.007308
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003782,
+       "2": 0.003854,
+       "5": 0.00407,
+       "10": 0.004429,
+       "20": 0.005149,
+       "50": 0.007308
+      }
+     },
+     "p1-answer-only|json": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 6967.2,
+      "mean_output_tokens": 74.2,
+      "mean_latency_ms": 0.1,
+      "cost_per_correct": {
+       "1": 0.005947,
+       "2": 0.006021,
+       "5": 0.006244,
+       "10": 0.006614,
+       "20": 0.007356,
+       "50": 0.009581
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.005947,
+       "2": 0.006021,
+       "5": 0.006244,
+       "10": 0.006614,
+       "20": 0.007356,
+       "50": 0.009581
+      }
+     },
+     "p1-answer-only|row_template": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 3868.8,
+      "mean_output_tokens": 147.0,
+      "mean_latency_ms": 0.0,
+      "cost_per_correct": {
+       "1": 0.003166,
+       "2": 0.003313,
+       "5": 0.003754,
+       "10": 0.00449,
+       "20": 0.00596,
+       "50": 0.010371
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003166,
+       "2": 0.003313,
+       "5": 0.003754,
+       "10": 0.00449,
+       "20": 0.00596,
+       "50": 0.010371
+      }
+     },
+     "p1-answer-only|row_template_readable": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 0.9583,
+      "e2e_ci": [
+       0.875,
+       1
+      ],
+      "conditional_accuracy": 0.9583,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5521.9,
+      "mean_output_tokens": 86.7,
+      "mean_latency_ms": 3689.3,
+      "cost_per_correct": {
+       "1": 0.005046,
+       "2": 0.005137,
+       "5": 0.005408,
+       "10": 0.00586,
+       "20": 0.006765,
+       "50": 0.009479
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.005046,
+       "2": 0.005137,
+       "5": 0.005408,
+       "10": 0.00586,
+       "20": 0.006765,
+       "50": 0.009479
+      }
+     }
+    },
+    "qwen3.8-flash": {
+     "p1-answer-only|csv": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5007.3,
+      "mean_output_tokens": 80.4,
+      "mean_latency_ms": 0.0,
+      "cost_per_correct": {
+       "1": 0.003744,
+       "2": 0.003824,
+       "5": 0.004065,
+       "10": 0.004467,
+       "20": 0.005271,
+       "50": 0.007682
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003744,
+       "2": 0.003824,
+       "5": 0.004065,
+       "10": 0.004467,
+       "20": 0.005271,
+       "50": 0.007682
+      }
+     },
+     "p1-answer-only|json": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 7162.5,
+      "mean_output_tokens": 92.0,
+      "mean_latency_ms": 0.0,
+      "cost_per_correct": {
+       "1": 0.006122,
+       "2": 0.006214,
+       "5": 0.00649,
+       "10": 0.006949,
+       "20": 0.007869,
+       "50": 0.010628
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.006122,
+       "2": 0.006214,
+       "5": 0.00649,
+       "10": 0.006949,
+       "20": 0.007869,
+       "50": 0.010628
+      }
+     },
+     "p1-answer-only|row_template": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 0.9583,
+      "e2e_ci": [
+       0.875,
+       1
+      ],
+      "conditional_accuracy": 0.9583,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4064.1,
+      "mean_output_tokens": 127.9,
+      "mean_latency_ms": 0.0,
+      "cost_per_correct": {
+       "1": 0.003317,
+       "2": 0.003451,
+       "5": 0.003851,
+       "10": 0.004518,
+       "20": 0.005853,
+       "50": 0.009856
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003317,
+       "2": 0.003451,
+       "5": 0.003851,
+       "10": 0.004518,
+       "20": 0.005853,
+       "50": 0.009856
+      }
+     },
+     "p1-answer-only|row_template_readable": {
+      "n_trials": 24,
+      "n_cases": 24,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 5970.4,
+      "mean_output_tokens": 76.4,
+      "mean_latency_ms": 3553.5,
+      "cost_per_correct": {
+       "1": 0.004832,
+       "2": 0.004909,
+       "5": 0.005138,
+       "10": 0.00552,
+       "20": 0.006284,
+       "50": 0.008577
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004832,
+       "2": 0.004909,
+       "5": 0.005138,
+       "10": 0.00552,
+       "20": 0.006284,
+       "50": 0.008577
+      }
+     }
+    }
+   }
+  },
+  "OOD-V1": {
+   "title": "Frozen-codec evaluation on independent out-of-distribution schemas",
+   "note": "One real UCI Bank Marketing schema (6 cases) plus six held-out synthetic families (114 cases), written by codecs frozen before the suite was generated. Codecs were never tuned on these cases. See reports/OOD_V1.md for the achieved sample size and the paired non-inferiority verdict.",
+   "store": "results/public/trial_stores/ood-v1.trials.jsonl",
+   "design": {
+    "kind": "independent out-of-distribution",
+    "policy": "p1-answer-only",
+    "grammar": "v2 strict, frozen",
+    "design": "one real schema (6 cases) + six synthetic families (114 cases)"
+   },
+   "n_trials": 1356,
+   "models": [
+    "deepseek-v4.1-flash-1017",
+    "qwen3.8-flash"
+   ],
+   "conditions": [
+    "csv",
+    "group_defaults",
+    "json",
+    "offu_v2",
+    "row_template",
+    "toon"
+   ],
+   "datasets": [
+    "synthetic_ood",
+    "uci_bank_marketing"
+   ],
+   "billed": {
+    "attempts": 1371,
+    "outcomes": 1371,
+    "retries": 13,
+    "billed_input_tokens": 6597714,
+    "billed_output_tokens": 636708,
+    "reported_cached_input_tokens": 1668992
+   },
+   "summary": {
+    "deepseek-v4.1-flash-1017": {
+     "csv": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.9667,
+      "e2e_ci": [
+       0.9333,
+       0.9917
+      ],
+      "conditional_accuracy": 0.9667,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4450.1,
+      "mean_output_tokens": 392.3,
+      "mean_latency_ms": 7311.0,
+      "cost_per_correct": {
+       "1": 0.003969,
+       "2": 0.004374,
+       "5": 0.005592,
+       "10": 0.007621,
+       "20": 0.011679,
+       "50": 0.023853
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003969,
+       "2": 0.004374,
+       "5": 0.005592,
+       "10": 0.007621,
+       "20": 0.011679,
+       "50": 0.023853
+      }
+     },
+     "group_defaults": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.9167,
+      "e2e_ci": [
+       0.8667,
+       0.9583
+      ],
+      "conditional_accuracy": 0.9322,
+      "truncations": 1,
+      "errors": 1,
+      "n_missing_usage": 1,
+      "mean_input_tokens": 4319.2,
+      "mean_output_tokens": 630.6,
+      "mean_latency_ms": 11493.1,
+      "cost_per_correct": {
+       "1": 0.00424,
+       "2": 0.004923,
+       "5": 0.006969,
+       "10": 0.01038,
+       "20": 0.017202,
+       "50": 0.037667
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.00424,
+       "2": 0.004923,
+       "5": 0.006969,
+       "10": 0.01038,
+       "20": 0.017202,
+       "50": 0.037667
+      }
+     },
+     "json": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.9667,
+      "e2e_ci": [
+       0.9333,
+       0.9917
+      ],
+      "conditional_accuracy": 0.9667,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 6613.2,
+      "mean_output_tokens": 380.6,
+      "mean_latency_ms": 10725.7,
+      "cost_per_correct": {
+       "1": 0.006259,
+       "2": 0.006652,
+       "5": 0.007834,
+       "10": 0.009802,
+       "20": 0.01374,
+       "50": 0.025552
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.006259,
+       "2": 0.006652,
+       "5": 0.007834,
+       "10": 0.009802,
+       "20": 0.01374,
+       "50": 0.025552
+      }
+     },
+     "offu_v2": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.925,
+      "e2e_ci": [
+       0.875,
+       0.9667
+      ],
+      "conditional_accuracy": 0.9569,
+      "truncations": 1,
+      "errors": 3,
+      "n_missing_usage": 3,
+      "mean_input_tokens": 4707.7,
+      "mean_output_tokens": 511.6,
+      "mean_latency_ms": 13531.3,
+      "cost_per_correct": {
+       "1": 0.004431,
+       "2": 0.004971,
+       "5": 0.006589,
+       "10": 0.009285,
+       "20": 0.014678,
+       "50": 0.030856
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004431,
+       "2": 0.004971,
+       "5": 0.006589,
+       "10": 0.009285,
+       "20": 0.014678,
+       "50": 0.030856
+      }
+     },
+     "row_template": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.9583,
+      "e2e_ci": [
+       0.925,
+       0.9917
+      ],
+      "conditional_accuracy": 0.9664,
+      "truncations": 0,
+      "errors": 1,
+      "n_missing_usage": 1,
+      "mean_input_tokens": 3865.9,
+      "mean_output_tokens": 589.2,
+      "mean_latency_ms": 9034.5,
+      "cost_per_correct": {
+       "1": 0.00377,
+       "2": 0.004379,
+       "5": 0.006208,
+       "10": 0.009257,
+       "20": 0.015353,
+       "50": 0.033643
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.00377,
+       "2": 0.004379,
+       "5": 0.006208,
+       "10": 0.009257,
+       "20": 0.015353,
+       "50": 0.033643
+      }
+     },
+     "toon": {
+      "n_trials": 78,
+      "n_cases": 78,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4134.9,
+      "mean_output_tokens": 379.6,
+      "mean_latency_ms": 10162.9,
+      "cost_per_correct": {
+       "1": 0.003754,
+       "2": 0.004134,
+       "5": 0.005272,
+       "10": 0.007171,
+       "20": 0.010967,
+       "50": 0.022356
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003754,
+       "2": 0.004134,
+       "5": 0.005272,
+       "10": 0.007171,
+       "20": 0.010967,
+       "50": 0.022356
+      }
+     }
+    },
+    "qwen3.8-flash": {
+     "csv": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.9417,
+      "e2e_ci": [
+       0.9,
+       0.9833
+      ],
+      "conditional_accuracy": 0.9576,
+      "truncations": 0,
+      "errors": 2,
+      "n_missing_usage": 2,
+      "mean_input_tokens": 4802,
+      "mean_output_tokens": 347.7,
+      "mean_latency_ms": 7983.9,
+      "cost_per_correct": {
+       "1": 0.00407,
+       "2": 0.004433,
+       "5": 0.005522,
+       "10": 0.007337,
+       "20": 0.010968,
+       "50": 0.021861
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.00407,
+       "2": 0.004433,
+       "5": 0.005522,
+       "10": 0.007337,
+       "20": 0.010968,
+       "50": 0.021861
+      }
+     },
+     "group_defaults": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.8917,
+      "e2e_ci": [
+       0.8333,
+       0.9417
+      ],
+      "conditional_accuracy": 0.9145,
+      "truncations": 1,
+      "errors": 2,
+      "n_missing_usage": 2,
+      "mean_input_tokens": 4572.2,
+      "mean_output_tokens": 608.9,
+      "mean_latency_ms": 10205.5,
+      "cost_per_correct": {
+       "1": 0.004378,
+       "2": 0.005049,
+       "5": 0.007064,
+       "10": 0.010421,
+       "20": 0.017136,
+       "50": 0.037281
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004378,
+       "2": 0.005049,
+       "5": 0.007064,
+       "10": 0.010421,
+       "20": 0.017136,
+       "50": 0.037281
+      }
+     },
+     "json": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.9583,
+      "e2e_ci": [
+       0.9167,
+       0.9917
+      ],
+      "conditional_accuracy": 0.9583,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 7093.6,
+      "mean_output_tokens": 343.4,
+      "mean_latency_ms": 7945.0,
+      "cost_per_correct": {
+       "1": 0.005895,
+       "2": 0.006253,
+       "5": 0.007329,
+       "10": 0.00912,
+       "20": 0.012704,
+       "50": 0.023455
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.005895,
+       "2": 0.006253,
+       "5": 0.007329,
+       "10": 0.00912,
+       "20": 0.012704,
+       "50": 0.023455
+      }
+     },
+     "offu_v2": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.9333,
+      "e2e_ci": [
+       0.8833,
+       0.975
+      ],
+      "conditional_accuracy": 0.9492,
+      "truncations": 0,
+      "errors": 2,
+      "n_missing_usage": 2,
+      "mean_input_tokens": 5045.6,
+      "mean_output_tokens": 450.5,
+      "mean_latency_ms": 10959.8,
+      "cost_per_correct": {
+       "1": 0.004488,
+       "2": 0.004963,
+       "5": 0.006387,
+       "10": 0.00876,
+       "20": 0.013506,
+       "50": 0.027745
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004488,
+       "2": 0.004963,
+       "5": 0.006387,
+       "10": 0.00876,
+       "20": 0.013506,
+       "50": 0.027745
+      }
+     },
+     "row_template": {
+      "n_trials": 120,
+      "n_cases": 120,
+      "e2e": 0.95,
+      "e2e_ci": [
+       0.9083,
+       0.9833
+      ],
+      "conditional_accuracy": 0.95,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4254.8,
+      "mean_output_tokens": 630.0,
+      "mean_latency_ms": 11648.5,
+      "cost_per_correct": {
+       "1": 0.004043,
+       "2": 0.004707,
+       "5": 0.006696,
+       "10": 0.010012,
+       "20": 0.016644,
+       "50": 0.03654
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.004043,
+       "2": 0.004707,
+       "5": 0.006696,
+       "10": 0.010012,
+       "20": 0.016644,
+       "50": 0.03654
+      }
+     },
+     "toon": {
+      "n_trials": 78,
+      "n_cases": 78,
+      "e2e": 1.0,
+      "e2e_ci": [
+       1,
+       1
+      ],
+      "conditional_accuracy": 1.0,
+      "truncations": 0,
+      "errors": 0,
+      "n_missing_usage": 0,
+      "mean_input_tokens": 4608.3,
+      "mean_output_tokens": 339.6,
+      "mean_latency_ms": 8159.5,
+      "cost_per_correct": {
+       "1": 0.003737,
+       "2": 0.004076,
+       "5": 0.005095,
+       "10": 0.006793,
+       "20": 0.010188,
+       "50": 0.020375
+      },
+      "cost_per_correct_with_usage_only": {
+       "1": 0.003737,
+       "2": 0.004076,
+       "5": 0.005095,
+       "10": 0.006793,
+       "20": 0.010188,
+       "50": 0.020375
+      }
+     }
+    }
+   }
+  },
   "E24-Selection": {
    "title": "Frozen per-table selector",
    "note": "128 trials = 16 fresh-schema cases x 4 representations x 2 models. The frozen selector (typed CSV | OFFU V2 | minified JSON, cheapest prompt with exact round-trip) matches CSV on accuracy and beats it on cost per correct answer.",

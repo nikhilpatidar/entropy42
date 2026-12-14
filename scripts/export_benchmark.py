@@ -91,6 +91,60 @@ EXPERIMENTS = {
         ),
         "reconciled": "results/public/e24b_reconciled.json",
     },
+    # ---------------------------------------------------------------------------------
+    # Response-policy comparison, readable row-template variant and the frozen-codec
+    # out-of-distribution evaluation. These runs record ``policy`` and ``representation``
+    # as separate fields; ``condition`` is derived at load time (see ``condition_of``)
+    # so every summary table row still names one arm.
+    "RP-AnswerOnly": {
+        "store": "results/public/trial_stores/rp-v1.trials.jsonl",
+        "title": "Response-policy comparison: answer-only prompt",
+        "note": (
+            "24 cases x up to 6 representations x 2 models under the rp-v1 answer-only "
+            "prompt. Same payloads as the historical prompt; only the response contract "
+            "changes. See reports/RESPONSE_POLICY.md."
+        ),
+        "design": {"kind": "response policy", "policy": "p1-answer-only",
+                   "grammar": "v2 strict", "design": "synthetic, in-distribution"},
+        "condition_fields": ("policy", "representation"),
+    },
+    "RP-Historical": {
+        "store": "results/public/trial_stores/rp-v1-p0.trials.jsonl",
+        "title": "Response-policy comparison: historical prompt",
+        "note": (
+            "The same 24 cases and payloads under the original question+payload prompt, "
+            "so the answer-only and historical policies are compared on identical payloads. "
+            "See reports/RESPONSE_POLICY.md."
+        ),
+        "design": {"kind": "response policy", "policy": "p0-historical",
+                   "grammar": "v2 strict", "design": "synthetic, in-distribution"},
+        "condition_fields": ("policy", "representation"),
+    },
+    "RP-ReadableRT": {
+        "store": "results/public/trial_stores/rp-rrt.trials.jsonl",
+        "title": "Readable row-template variant vs the frozen RowTemplate",
+        "note": (
+            "Exploratory arms for the grouped row-template variant (@e42rrt v=1) against "
+            "the frozen RowTemplate (@e42rt v=1). Development arm, not the frozen "
+            "evaluation. See reports/ROW_TEMPLATE.md."
+        ),
+        "design": {"kind": "codec variant (development)", "policy": "p1-answer-only",
+                   "grammar": "v2 strict + @e42rrt v=1", "design": "synthetic, in-distribution"},
+        "condition_fields": ("policy", "representation"),
+    },
+    "OOD-V1": {
+        "store": "results/public/trial_stores/ood-v1.trials.jsonl",
+        "title": "Frozen-codec evaluation on independent out-of-distribution schemas",
+        "note": (
+            "One real UCI Bank Marketing schema (6 cases) plus six held-out synthetic "
+            "families (114 cases), written by codecs frozen before the suite was generated. "
+            "Codecs were never tuned on these cases. See reports/OOD_V1.md for the achieved "
+            "sample size and the paired non-inferiority verdict."
+        ),
+        "design": {"kind": "independent out-of-distribution", "policy": "p1-answer-only",
+                   "grammar": "v2 strict, frozen", "design": "one real schema (6 cases) + six synthetic families (114 cases)"},
+        "condition_fields": ("representation",),
+    },
     "E24-Selection": {
         "store": "results/public/trial_stores/e24sel-v1.trials.jsonl",
         "title": "Frozen per-table selector",
@@ -103,6 +157,13 @@ EXPERIMENTS = {
 }
 
 RATIOS = (1, 2, 5, 10, 20, 50)
+
+
+def condition_of(rec: dict, fields: tuple[str, ...] = ("condition",)) -> str:
+    """The single arm name a summary row is keyed by."""
+    if "condition" in rec:
+        return rec["condition"]
+    return "|".join(str(rec.get(f, "")) for f in fields)
 
 
 def e2e(r: dict) -> bool:
@@ -241,11 +302,17 @@ def main() -> int:
             print(f"skip {key}: missing {store}")
             continue
         recs = [json.loads(x) for x in store.read_text().splitlines() if x.strip()]
+        # Normalise the arm name once, so the summariser, the conditions list and the
+        # "datasets" field all agree on it for runs that store policy/representation apart.
+        fields = meta.get("condition_fields", ("condition",))
+        for r in recs:
+            r["condition"] = condition_of(r, fields)
         models = sorted({r.get("model") for r in recs if r.get("model")})
         result["experiments"][key] = {
             "title": meta["title"],
             "note": meta["note"],
             "store": meta["store"],
+            **({"design": meta["design"]} if "design" in meta else {}),
             "n_trials": len(recs),
             "models": models,
             "conditions": sorted({r["condition"] for r in recs}),

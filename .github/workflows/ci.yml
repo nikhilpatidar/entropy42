@@ -59,9 +59,15 @@ jobs:
       - name: Install the wheel in a clean environment and smoke-test it
         run: |
           python -m venv /tmp/clean
-          /tmp/clean/bin/pip install dist/*.whl
+          # ``compare`` reports token counts, which need the optional ``tokens`` extra; the
+          # bare wheel intentionally has no tokenizer dependency. Install the documented
+          # extra so the smoke test exercises the command the README shows.
+          /tmp/clean/bin/pip install "dist/entropy42-0.2.0-py3-none-any.whl[tokens]"
           printf '[{"id":1,"status":"ok"},{"id":2,"status":"ok"},{"id":3,"status":"error"}]' \
             | /tmp/clean/bin/entropy42 compare -
+          # The base wheel must still encode/decode without any tokenizer installed.
+          printf '[{"id":1,"status":"ok"}]' | /tmp/clean/bin/entropy42 compress - -f offu_v2 -o /tmp/p.e42
+          /tmp/clean/bin/entropy42 decompress /tmp/p.e42 -f offu_v2
       - uses: actions/upload-artifact@v4
         with:
           name: dist

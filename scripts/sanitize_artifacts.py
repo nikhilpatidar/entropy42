@@ -31,8 +31,10 @@ OUT = ROOT / "results" / "public"
 
 STORES = [
     "e20-main-v1", "e21-v1", "e22-v1", "e23-v1", "e24a-v1", "e24b-v1", "e24sel-v1",
+    # response-policy comparison and the frozen-codec out-of-distribution evaluation
+    "rp-v1", "rp-v1-p0", "rp-rrt", "ood-v1",
 ]
-ATTEMPTS = ["e24a-v1", "e24b-v1", "e24sel-v1"]
+ATTEMPTS = ["e24a-v1", "e24b-v1", "e24sel-v1", "rp-v1", "rp-v1-p0", "rp-rrt", "ood-v1"]
 
 # Fields kept when compacting a trial record. Everything needed to recompute every number in
 # the reports; the free-text model answer and the schema-error dump are not.
@@ -41,6 +43,8 @@ KEEP = (
     "target", "kind", "expected", "correct", "parse_failure", "usage_reported", "prompt_tokens",
     "cached_input_tokens", "input_tokens", "output_tokens", "latency_ms", "tool_calls",
     "truncated", "error", "payload_tokens", "reporting_regime",
+    # response-policy and frozen-codec runs record these instead of a pre-joined condition
+    "policy", "representation", "train_family", "reasoning_chars", "provenance",
 )
 
 
