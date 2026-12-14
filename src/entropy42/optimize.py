@@ -39,6 +39,9 @@ from entropy42.tokenizers import TokenCounter, get_counter
 
 DEFAULT_TOKENIZER = "cl100k"
 
+#: Detected v0.1.0 grammar -> the public format name whose historical decoder handles it.
+_V1_GRAMMAR_FORMATS = {"csv-v1": "csv", "offu_v2-v1": "offu_v2"}
+
 
 @dataclass(frozen=True)
 class Result:
@@ -357,7 +360,10 @@ def decompress(payload: str, *, format: str | None = None) -> Any:
 
     ``format=None`` auto-detects from the payload's header, including the v0.1.0 grammars
     (``@v2 ...`` and ``col:type`` typed CSV), so payloads written by older releases still
-    decode. With an explicit ``format`` the payload is decoded as that grammar.
+    decode. An explicit ``format`` names the grammar to decode as; a payload that is a
+    v0.1.0 document of that same grammar (``csv`` or ``offu_v2``) is decoded with its
+    historical decoder rather than refused. A payload of a *different* grammar is left to
+    that grammar's decoder, which reports the mismatch itself.
 
     Experimental formats are accepted here: the format is named explicitly by the caller,
     and decoding an existing payload selects nothing on the caller's behalf.
@@ -369,15 +375,22 @@ def decompress(payload: str, *, format: str | None = None) -> Any:
     DecodeError
         If the payload is malformed for ``format`` and cannot be reconstructed.
     """
-    if format is None:
-        from entropy42.codecs import historical
+    from entropy42.codecs import historical
 
-        detected = historical.detect_format(payload)
-        if detected in {"csv-v1", "offu_v2-v1"}:
-            try:
-                return historical.decode_historical(payload.rstrip("\n"))
-            except Exception as exc:
-                raise DecodeError(f"could not decode a v0.1.0 payload: {exc}") from exc
+    if not isinstance(payload, str):
+        raise DecodeError(f"payload must be a string, got {type(payload).__name__}")
+
+    detected = historical.detect_format(payload)
+    # The v0.1.0 grammars are decoded by their historical decoders whether the format was
+    # detected or named: an explicit ``format="csv"`` / ``format="offu_v2"`` must accept a
+    # payload an older release wrote for that same grammar.
+    v1_format = _V1_GRAMMAR_FORMATS.get(detected)
+    if v1_format is not None and format in (None, v1_format):
+        try:
+            return historical.decode_historical(payload.rstrip("\n"))
+        except Exception as exc:
+            raise DecodeError(f"could not decode a v0.1.0 payload: {exc}") from exc
+    if format is None:
         if detected == "csv-v2":
             format = "csv"
         elif detected == "offu_v2-v2":
@@ -386,16 +399,14 @@ def decompress(payload: str, *, format: str | None = None) -> Any:
             format = "json"
         else:
             raise FormatError(
-                "could not detect this payload's format from its header; pass format= explicitly"
+                "could not detect this payload's format from its header; "
+                "pass format= explicitly"
             )
 
     try:
         spec = get_spec(format)
     except ValueError as exc:
         raise FormatError(str(exc)) from exc
-
-    if not isinstance(payload, str):
-        raise DecodeError(f"payload must be a string, got {type(payload).__name__}")
 
     # Decoding never needs a tokenizer: the codecs' decode paths take no counter.
     codec = _make_codec(spec, None)

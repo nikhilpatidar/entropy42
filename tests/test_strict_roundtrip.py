@@ -202,6 +202,7 @@ def test_non_canonical_exception_index_rejected():
             OffuV2Strict().decode(
                 f"@e42v2 v=2 cls=a=int\nDEFAULT a=1\nX a: {rng}\nR 1|1\nR 2|1"
             )
+
 def test_missing_rows_rejected():
     # Rows 1 and 3 exist but 2 does not: indices must be contiguous, so this is refused.
     with pytest.raises(ValueError, match="contiguous"):

@@ -33,10 +33,21 @@ format emits the same bytes and decodes identically).
 
 Resource limits
 ---------------
-The historical OFFU V2 decoder trusts its header: ``@v2 n=N`` makes it build ``N`` row dicts,
-and an ``id=a..b`` line makes it materialise ``b - a + 1`` integers -- both before any row has
-been read. A hostile or corrupt payload therefore has to be refused on its declared extents
-*before* the decoder is called, which is what :func:`_check_declared_extent` does.
+A v1 OFFU V2 header sizes the table: ``@v2 n=N`` builds ``N`` row dicts, an
+``id=a..b`` line materialises ``b - a + 1`` integers, and each ``X col: a-b=v`` span writes
+every index in ``[a, b]`` -- all before any body row is read. Two independent layers bound
+that work:
+
+* ``OffuV2.decode`` enforces :data:`MAX_ROWS` / :data:`MAX_CELLS` itself, using the very
+  ``int()`` parse it is about to expand with, so no spelling a pre-parser happens to skip
+  can make it allocate past the cap. This is the guarantee.
+* :func:`_check_declared_extent` is a fast refusal in front of it: it reads the declarations
+  with canonical-pattern matches and rejects an oversized one before the decoder is called,
+  so a hostile payload fails before any decoding starts.
+
+Because the decoder enforces the bound on its own parse, the two layers cannot disagree in
+a way that permits over-allocation: a token the pre-check does not recognise is still
+bounded when the decoder expands it.
 """
 
 from __future__ import annotations
@@ -44,7 +55,11 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from entropy42.codecs.offu_v2 import OffuV2
+from entropy42.codecs.offu_v2 import (
+    HISTORICAL_MAX_CELLS,
+    HISTORICAL_MAX_ROWS,
+    OffuV2,
+)
 from entropy42.codecs.tabular import parse_typed_header_flags, split_row
 from entropy42.codecs.tabular_codecs import TypedCSV
 from entropy42.errors import Entropy42Error
@@ -79,13 +94,13 @@ HISTORICAL_FORMATS = frozenset({CSV_V1, OFFU_V2_V1})
 # --------------------------------------------------------------------------- limits
 #: Same cap as ``entropy42.codecs.tabular_v2.Limits.max_rows``: generous for prompt-sized
 #: tables, tiny next to what a hostile header could ask for.
-MAX_ROWS = 100_000
+MAX_ROWS = HISTORICAL_MAX_ROWS
 #: Column and aggregate-cell caps, matching :class:`entropy42.codecs.tabular_v2.Limits`. The
 #: v1 decoder allocates a dict per declared row and keeps every declared column in it, so
 #: ``n=100000`` with 1,000 ``cls=`` columns is a 100-million-cell table even though the
 #: payload is a few hundred bytes.
 MAX_COLS = 1_000
-MAX_CELLS = 2_000_000
+MAX_CELLS = HISTORICAL_MAX_CELLS
 #: Payload cap in characters, matching ``tabular_v2.Limits.max_payload_chars``.
 MAX_PAYLOAD_CHARS = 64_000_000
 #: A single ``X`` line may not name more spans than this (matching the strict codec).
