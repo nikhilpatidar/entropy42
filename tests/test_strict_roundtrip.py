@@ -171,6 +171,37 @@ def test_overlapping_exception_rejected():
         OffuV2Strict().decode("@e42v2 v=2 cls=a=int\nR 1|1\nR 1|2\nR 2|2")
 
 
+def test_huge_exception_range_rejected_before_allocation():
+    # Regression: a single `X` span with an enormous upper bound used to be expanded into a
+    # set of every index before the bound was checked, which exhausted memory. It must now be
+    # refused by the row bound without allocating, and the process must not grow.
+    import resource
+    import time
+
+    payload = "@e42v2 v=2 cls=a=int\nDEFAULT a=1\nX a: 1-999999999999=2\nR 1|1\nR 2|1"
+    before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    started = time.monotonic()
+    with pytest.raises(ValueError, match="row limit|exceeds"):
+        OffuV2Strict().decode(payload)
+    elapsed = time.monotonic() - started
+    grown_kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss - before
+    assert elapsed < 1.0, f"refusal took {elapsed:.3f}s; the range was probably expanded"
+    assert grown_kb < 50_000, f"decoder grew {grown_kb / 1024:.1f} MB while refusing a range"
+
+
+def test_overlapping_spans_rejected_without_materializing():
+    with pytest.raises(ValueError, match="strictly ascending"):
+        OffuV2Strict().decode(
+            "@e42v2 v=2 cls=a=int\nDEFAULT a=1\nX a: 1-2=2 2-3=3\nR 1|1\nR 2|1\nR 3|1"
+        )
+
+
+def test_non_canonical_exception_index_rejected():
+    for rng in ("01=2", "+2=2", "2-2=2", "0=2", "2-=2"):
+        with pytest.raises(ValueError, match="canonical|not valid|leading zero|not a row index|is 0"):
+            OffuV2Strict().decode(
+                f"@e42v2 v=2 cls=a=int\nDEFAULT a=1\nX a: {rng}\nR 1|1\nR 2|1"
+            )
 def test_missing_rows_rejected():
     # Rows 1 and 3 exist but 2 does not: indices must be contiguous, so this is refused.
     with pytest.raises(ValueError, match="contiguous"):

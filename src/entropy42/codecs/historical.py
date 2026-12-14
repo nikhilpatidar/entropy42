@@ -80,6 +80,16 @@ HISTORICAL_FORMATS = frozenset({CSV_V1, OFFU_V2_V1})
 #: Same cap as ``entropy42.codecs.tabular_v2.Limits.max_rows``: generous for prompt-sized
 #: tables, tiny next to what a hostile header could ask for.
 MAX_ROWS = 100_000
+#: Column and aggregate-cell caps, matching :class:`entropy42.codecs.tabular_v2.Limits`. The
+#: v1 decoder allocates a dict per declared row and keeps every declared column in it, so
+#: ``n=100000`` with 1,000 ``cls=`` columns is a 100-million-cell table even though the
+#: payload is a few hundred bytes.
+MAX_COLS = 1_000
+MAX_CELLS = 2_000_000
+#: Payload cap in characters, matching ``tabular_v2.Limits.max_payload_chars``.
+MAX_PAYLOAD_CHARS = 64_000_000
+#: A single ``X`` line may not name more spans than this (matching the strict codec).
+MAX_EXCEPTION_SPANS = 100_000
 
 # --------------------------------------------------------------------------- markers
 _V1_MARK = "@v2 "
@@ -193,24 +203,98 @@ def _check_rows(n: int, source: str) -> None:
         )
 
 
+#: A canonical, non-negative span key: ``7`` or ``3-9``. Anything else is left for the
+#: decoder to reject with its own message; this pattern only extracts safe numeric bounds.
+_X_SPAN = re.compile(r"^(0|[1-9][0-9]*)(?:-(0|[1-9][0-9]*))?$")
+
+
+def _check_exception_line(line: str, rows: int | None) -> None:
+    """Bound one ``X col: a-b=v ...`` line without parsing or expanding it.
+
+    The v1 decoder applies every span by looping ``range(a, b + 1)``, so a span that ends far
+    past the table is wasted work, and past ``rows`` it is an ``IndexError`` rather than a
+    clean refusal. Spans are inspected for their numeric bounds only; malformed tokens are
+    left for the decoder to reject with its own message.
+    """
+    _col, _, rest = line[2:].partition(":")
+    parts = rest.split()
+    if len(parts) > MAX_EXCEPTION_SPANS:
+        raise HistoricalLimitError(
+            f"v1 payload declares {len(parts)} exception spans, above the "
+            f"{MAX_EXCEPTION_SPANS} limit"
+        )
+    for part in parts:
+        rng = part.partition("=")[0]
+        match = _X_SPAN.match(rng)
+        if not match:
+            continue
+        lo = int(match.group(1))
+        hi = int(match.group(2)) if match.group(2) is not None else lo
+        if hi < lo:
+            raise ValueError(f"v1 exception range {rng!r} is not ascending")
+        if hi > MAX_ROWS:
+            raise HistoricalLimitError(
+                f"v1 exception range {rng!r} ends past the {MAX_ROWS}-row limit"
+            )
+        if rows is not None and hi > rows:
+            raise ValueError(f"v1 exception range {rng!r} is out of bounds for {rows} rows")
+
+
 def _check_declared_extent(payload: str) -> None:
     """Refuse a v1 OFFU V2 payload whose declared extents would allocate too much.
 
-    ``OffuV2.decode`` expands ``n=N`` into N row dicts and ``id=a..b`` into ``b - a + 1``
-    integers, both from the header alone. Checking here is what makes ``@v2 n=100000000``
-    a refusal instead of an out-of-memory kill.
+    ``OffuV2.decode`` trusts its header in three places: ``n=N`` becomes N row dicts,
+    ``id=a..b`` becomes ``b - a + 1`` integers, and each ``X col: a-b=v`` span is applied by
+    looping over every index in ``[a, b]``. All three are expanded from the header alone, so a
+    hostile or corrupt payload has to be refused on its declared extents *before* the decoder
+    is called. This is what turns ``@v2 n=100000000`` (or an ``X`` span ending at 10^12) from
+    an out-of-memory kill into a refusal.
+
+    The caps mirror :class:`entropy42.codecs.tabular_v2.Limits`, so the v1 and v2 decoders
+    agree on what counts as a prompt-sized table.
     """
+    if len(payload) > MAX_PAYLOAD_CHARS:
+        raise HistoricalLimitError(
+            f"v1 payload is {len(payload)} characters, above the {MAX_PAYLOAD_CHARS} limit"
+        )
     lines = payload.split("\n")
+    n: int | None = None
+    n_cols = 0
     for part in lines[0][len(_V1_MARK) :].split(" "):
         if part.startswith("n="):
-            _check_rows(int(part[2:]), "rows")
+            try:
+                n = int(part[2:])
+            except ValueError:
+                raise HistoricalLimitError(
+                    f"v1 payload declares a non-numeric row count {part[2:]!r}"
+                ) from None
+            _check_rows(n, "rows")
+        elif part.startswith("cls="):
+            n_cols += len([spec for spec in part[4:].split(",") if spec])
+    # `id=a..b` can declare the row count when the header omits `n=`; keep the largest
+    # extent seen so the cell budget covers either spelling.
+    extent = n
     for line in lines[1:]:
-        if not line.startswith("id="):
-            continue
-        match = _ID_RANGE.match(line)
-        if match:
-            low, high = int(match.group(1)), int(match.group(2))
-            _check_rows(abs(high - low) + 1, "values in an id range")
+        if line.startswith("id="):
+            match = _ID_RANGE.match(line)
+            if match:
+                low, high = int(match.group(1)), int(match.group(2))
+                count = abs(high - low) + 1
+                _check_rows(count, "values in an id range")
+                extent = count if extent is None else max(extent, count)
+        elif line.startswith("EXPLICIT "):
+            n_cols += len([p for p in line[9:].split(",") if p])
+        elif line.startswith("X "):
+            _check_exception_line(line, extent)
+    if n_cols > MAX_COLS:
+        raise HistoricalLimitError(
+            f"v1 payload declares {n_cols} columns, above the {MAX_COLS} limit"
+        )
+    if extent is not None and extent * n_cols > MAX_CELLS:
+        raise HistoricalLimitError(
+            f"v1 payload decodes to {extent * n_cols} cells ({extent} rows x "
+            f"{n_cols} columns), above the {MAX_CELLS} limit"
+        )
 
 
 # --------------------------------------------------------------------------- decoding
