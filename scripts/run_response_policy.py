@@ -24,6 +24,7 @@ Each trial records: policy, representation, reasoning_chars, finish_reason and u
 from __future__ import annotations
 
 import argparse
+import collections
 import json
 import random
 import sys
@@ -37,7 +38,6 @@ from entropy42.codecs.base import EncodeResult
 from entropy42.models.base import PreRequestError
 from entropy42.models.weighted import QuotaExhausted
 from entropy42.protocol import (
-    POLICY_IDS,
     PROTOCOL_VERSION,
     protocol_hash,
 )
@@ -86,7 +86,8 @@ def _trial_record(
         "model": model,
         "case": case["id"],
         "family": case["family"],
-        "dataset": case["dataset"],
+        "dataset": case.get("dataset") or case.get("provenance", {}).get("dataset", case["family"]),
+        "provenance": (case.get("provenance") or {}).get("dataset", case["family"]),
         "policy": policy,
         "representation": rep,
         "question": case["question"],
@@ -179,10 +180,18 @@ def main() -> int:
     # The builder already round-trip-verified every stored payload. Here we only confirm the
     # stored payloads are present for every requested representation, so a typo in --reps fails
     # before any request rather than as a KeyError mid-run.
+    # A representation a codec cannot encode (TOON refuses some real schemas) is simply absent
+    # for that case: skip it for that case, never skip the case, and report the count.
+    unavailable = collections.Counter()
+    plan_cases = []
     for c in cases:
-        missing = [rep for rep in reps if rep not in c["payloads"]]
-        if missing:
-            raise SystemExit(f"case {c['id']} has no payload for {missing}")
+        have = [rep for rep in reps if rep in c["payloads"]]
+        for rep in reps:
+            if rep not in c["payloads"]:
+                unavailable[rep] += 1
+        plan_cases.append((c, have))
+    if unavailable:
+        print(f"representations unavailable on some cases: {dict(unavailable)}", file=sys.stderr)
 
     ledger = None
     store = None
@@ -223,7 +232,8 @@ def main() -> int:
             clients[m] = MockClient(wrong_answer="0")
 
     # Plan: every (model, case, representation, policy). Shuffled with a fixed seed.
-    plan = [(m, c, rep, pol) for m in models for c in cases for rep in reps for pol in policies]
+    plan = [(m, c, rep, pol) for m in models for c, have in plan_cases for rep in have
+            for pol in policies]
     random.Random(args.seed).shuffle(plan)
     print(
         f"exp_id={args.exp_id} mode={args.mode} cases={len(cases)} policies={list(policies)} "

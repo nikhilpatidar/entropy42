@@ -74,6 +74,42 @@ At r = 1 row templates are cheapest on both models too (0.00317 / 0.00332 agains
    qwen3.8-flash; these are not powered accuracy comparisons, and the cost ordering above is what
    the run supports.
 
+## Response-policy comparison (p0-historical, 288 trials)
+
+The historical brief-reasoning policy was then run on the same 24 cases and six
+representations (`results/live/rp-v1-p0.trials.jsonl`); the answer-only trials were not
+repeated. Full interaction table: `results/rp-policy-interaction.json`.
+
+| model | representation | $/correct p1 | $/correct p0 | Δ output tokens (p0−p1) | Δ e2e |
+|---|---|---|---|---|---|
+| deepseek | row_template | 0.00375 | 0.00395 | +56 | 0 |
+| deepseek | typed CSV | 0.00407 | 0.00419 | +66 | 0 |
+| deepseek | group_defaults | 0.00432 | 0.00482 | +81 | −1 case |
+| deepseek | TOON | 0.00437 | 0.00467 | +47 | 0 |
+| deepseek | OFFU V2 | 0.00548 | **0.00503** | **−75** | 0 |
+| deepseek | JSON | 0.00624 | 0.00634 | +57 | 0 |
+| qwen3.8-flash | row_template | 0.00385 | 0.00403 | +82 | +1 case |
+| qwen3.8-flash | typed CSV | 0.00407 | 0.00422 | +44 | 0 |
+| qwen3.8-flash | group_defaults | 0.00434 | 0.00526 | +217 | 0 |
+| qwen3.8-flash | TOON | 0.00432 | 0.00428 | +73 | 0 |
+| qwen3.8-flash | OFFU V2 | 0.00592 | 0.00635 | +97 | 0 |
+| qwen3.8-flash | JSON | 0.00649 | 0.00638 | +33 | 0 |
+
+**Interaction findings.**
+- The cost ranking is almost policy-invariant: row templates stay cheapest on costing per
+  correct answer on both models under both policies (deepseek: row_template 0.00375/0.00395;
+  qwen3.8-flash: 0.00385/0.00403). The only order change is `group_defaults` vs TOON on
+  deepseek under p0.
+- Asking for reasoning costs about 33–82 more output tokens per trial for most
+  representations, and more for group_defaults on qwen3.8-flash (+217).
+- **OFFU V2 is the exception**: on deepseek, reasoning *cuts* its output by 75 tokens and
+  makes it cheaper than its answer-only arm (0.00503 vs 0.00548), but it still does not
+  overtake typed CSV under either policy. The effect does not replicate on qwen3.8-flash.
+- Accuracy differences across policies are within one case and in both directions; they are
+  ceiling noise, not evidence of an interaction.
+- The reasoning policy costs slightly more per correct answer at r = 5 for almost every
+  representation, so answer-only remains the better default on this suite.
+
 ## Limitations
 
 - 24 cases per cell; synthetic tables; one policy (answer-only); two relay endpoints whose served

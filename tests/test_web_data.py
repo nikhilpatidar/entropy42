@@ -225,6 +225,8 @@ def test_token_parity_with_python():
     web = Path(__file__).parent.parent / "web"
     if shutil.which("node") is None:
         pytest.skip("node is not available")
+    if not (web / "node_modules" / "js-tiktoken").exists():
+        pytest.skip("web/node_modules (js-tiktoken) is not installed")
 
     result = subprocess.run(
         ["node", "scripts/token_parity_check.cjs"],

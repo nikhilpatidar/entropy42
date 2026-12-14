@@ -38,6 +38,8 @@ _PRIVATE_KEY_WORD = "PRIV" + "ATE KEY"
 #: Assistant attribution that must not reach a public release.
 _ATTRIBUTION = (
     "Co-" + "Authored-By",
+    # The banner form is capitalised ("Generated with"); prose uses the lowercase verb and
+    # must not trip the scan.
     "Generated" + " " + "with",
     "Claude" + " " + "Code",
 )
@@ -86,6 +88,9 @@ _PRUNED_DIRS = frozenset(
         "build",
         ".pylibs",
     }
+    # web/dist is the repository's own committed GitHub Pages artifact, not a stray build
+    # directory, so it is exempt from the blanket prune above.
+    - {"dist", "build"}
 )
 #: Suffixes of build artefacts.
 _PRUNED_SUFFIXES = (".pyc", ".pyo", ".egg-info", ".egg", ".so", ".pyd")
@@ -199,7 +204,9 @@ def scan(root: Path, max_bytes: int, ignore: tuple[str, ...] = ()) -> dict[str, 
     findings: list[dict[str, Any]] = []
     scanned = 0
     skipped_binary = 0
-    attribution = [re.compile(re.escape(marker), re.IGNORECASE) for marker in _ATTRIBUTION]
+    # Case-sensitive: a banner marker is written with its own capitalisation, while ordinary
+    # prose ("regenerated with the same builder") is not a banner.
+    attribution = [re.compile(re.escape(marker)) for marker in _ATTRIBUTION]
 
     for path, dir_findings in _iter_files(root):
         rel = _relative(root, path)
