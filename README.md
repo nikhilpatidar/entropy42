@@ -218,6 +218,7 @@ correctness, and benchmark integrity. Run with:
 - [Codecs](docs/codecs.md)
 - [Examples](docs/examples.md)
 - [Benchmarks](docs/benchmarks.md)
+- [Out-of-distribution evaluation (OOD-V1)](reports/OOD_V1.md) -- 1,356 pre-registered trials; under-powered at 120 cases, so no non-inferiority claim
 - [Reproducibility](docs/reproducibility.md)
 - [FAQ](docs/faq.md)
 
