@@ -65,8 +65,10 @@ class Limits:
 
     max_rows: int = 100_000
     max_cols: int = 1_000
+    max_cells: int = 2_000_000
     max_cell_chars: int = 1_000_000
     max_payload_chars: int = 64_000_000
+    max_exception_spans: int = 100_000
 
     def check_rows(self, n: int) -> None:
         if not isinstance(n, int) or isinstance(n, bool) or n < 0:
@@ -77,6 +79,26 @@ class Limits:
     def check_cols(self, n: int) -> None:
         if n > self.max_cols:
             raise ValueError(f"column count {n} exceeds the limit of {self.max_cols}")
+
+    def check_cells(self, rows: int, cols: int) -> None:
+        """Bound the aggregate decoded size, not just each axis separately.
+
+        ``max_rows * max_cols`` is 100 million cells, which no prompt needs and a decoder
+        should not be talked into building. The product is checked before any row is made.
+        """
+        cells = rows * cols
+        if cells > self.max_cells:
+            raise ValueError(
+                f"{rows} rows x {cols} columns = {cells} cells exceeds the {self.max_cells} "
+                "cell limit"
+            )
+
+    def check_spans(self, n: int) -> None:
+        """Bound the number of exception spans accepted for one column."""
+        if n > self.max_exception_spans:
+            raise ValueError(
+                f"{n} exception spans exceeds the limit of {self.max_exception_spans}"
+            )
 
     def check_payload(self, payload: str) -> None:
         if len(payload) > self.max_payload_chars:
@@ -506,24 +528,7 @@ class OffuV2Strict(_Typed):
                     raise ValueError(f"exception for unknown column {c!r}")
                 if c in overrides:
                     raise ValueError(f"duplicate exception list for {c!r}")
-                spans: list[tuple[int, int, Any]] = []
-                covered: set[int] = set()
-                for item in rest.split(" "):
-                    if not item:
-                        continue
-                    rng, _, val = item.partition("=")
-                    lo_s, _, hi_s = rng.partition("-")
-                    lo = int(lo_s)
-                    hi = int(hi_s) if hi_s else lo
-                    if lo < 1 or lo > hi:
-                        raise ValueError(f"exception range out of bounds: {rng!r}")
-                    overlap = covered & set(range(lo, hi + 1))
-                    if overlap:
-                        raise ValueError(
-                            f"overlapping exception rows for {c!r}: {sorted(overlap)[:3]}"
-                        )
-                    covered.update(range(lo, hi + 1))
-                    spans.append((lo, hi, _parse_value_token(val, types[c])))
+                spans = _parse_spans(rest, c, types[c], self.limits)
                 overrides[c] = spans
             elif line.startswith("R "):
                 body = line[2:]
@@ -542,9 +547,22 @@ class OffuV2Strict(_Typed):
                 raise ValueError(f"unexpected line {line[:40]!r}")
         n = max(bodies, default=0)
         self.limits.check_rows(n)
+        self.limits.check_cells(n, len(cols))
+        if fields := overrides:
+            # Bound and validate every span against the real row count once, before any row
+            # is built (``_parse_spans`` already bounded it against the row limit).
+            for c, spans in fields.items():
+                for lo, hi, _value in spans:
+                    if hi > n:
+                        raise ValueError(
+                            f"exception range {lo}-{hi} is out of bounds for {n} rows"
+                        )
         if sorted(bodies) != list(range(1, n + 1)):
             missing = sorted(set(range(1, n + 1)) - set(bodies))[:3]
             raise ValueError(f"row indices are not contiguous; missing {missing}")
+        # Each column's spans are sorted and non-overlapping, so a cursor that only moves
+        # forward applies them in one pass over the rows: no per-row scan of every span.
+        cursor = {c: 0 for c in overrides}
         rows: list[dict[str, Any]] = []
         for idx in range(1, n + 1):
             cells = bodies[idx]
@@ -554,16 +572,79 @@ class OffuV2Strict(_Typed):
             for c, value in defaulted.items():
                 row.setdefault(c, value)
             for c, spans in overrides.items():
-                for lo, hi, value in spans:
-                    if hi > n:
-                        raise ValueError(f"exception range {lo}-{hi} is out of bounds for {n} rows")
-                    if lo <= idx <= hi:
-                        row[c] = value
+                i = cursor[c]
+                while i < len(spans) and spans[i][1] < idx:
+                    i += 1
+                cursor[c] = i
+                if i < len(spans) and spans[i][0] <= idx:
+                    row[c] = spans[i][2]
             for c in cols:
                 if c not in row:
                     raise ValueError(f"row {idx} is missing column {c!r}")
             rows.append({c: row[c] for c in cols})
         return rows
+
+
+def _span_index(text: str, what: str) -> int:
+    """Parse a 1-based row index strictly: ASCII digits only, no sign, no leading zero.
+
+    ``int()`` alone accepts ``+3``, `` 3`` and ``0x3``-adjacent spells as well as a
+    whitespace-padded value, and a decoder that accepts several spellings of the same range
+    cannot claim its payloads are canonical.
+    """
+    if not text or not text.isascii() or not text.isdigit():
+        raise ValueError(f"exception {what} {text!r} is not a row index")
+    if len(text) > 1 and text[0] == "0":
+        raise ValueError(f"exception {what} {text!r} has a leading zero")
+    value = int(text)
+    if value < 1:
+        raise ValueError(f"exception {what} {text!r} is 0; row indices are 1-based")
+    return value
+
+
+def _parse_spans(rest: str, col: str, typ: str, limits: Limits) -> list[tuple[int, int, Any]]:
+    """Parse one ``X col:`` list into sorted, non-overlapping, bounds-checked spans.
+
+    The historical implementation expanded every range into a Python ``set`` to detect
+    overlap, so ``X c: 1-1000000000=v`` allocated a billion integers before any bound was
+    checked. This parser never materialises an index: it validates each range against
+    ``Limits`` first, then sorts the spans and checks that consecutive spans do not touch.
+    """
+    chunks = [item for item in rest.split(" ") if item]
+    limits.check_spans(len(chunks))
+    spans: list[tuple[int, int, Any]] = []
+    for item in chunks:
+        rng, sep, val = item.partition("=")
+        if not sep:
+            raise ValueError(f"exception span {item!r} has no '='")
+        lo_s, dash, hi_s = rng.partition("-")
+        lo = _span_index(lo_s, "start")
+        if dash:
+            hi = _span_index(hi_s, "end")
+            if hi <= lo:
+                raise ValueError(
+                    f"exception range {rng!r} is not canonical: write a single row index "
+                    "for a one-row override, and a strictly ascending range otherwise"
+                )
+        else:
+            hi = lo
+        if hi > limits.max_rows:
+            raise ValueError(
+                f"exception range {rng!r} ends past the {limits.max_rows}-row limit"
+            )
+        if spans and lo <= spans[-1][1]:
+            raise ValueError(
+                f"exception rows for {col!r} must be strictly ascending and disjoint: "
+                f"{spans[-1][0]}-{spans[-1][1]} precedes {lo}-{hi}"
+            )
+        spans.append((lo, hi, _parse_value_token(val, typ)))
+    spans.sort(key=lambda s: s[0])
+    for (lo_a, hi_a, _), (lo_b, _hi_b, _) in zip(spans, spans[1:]):
+        if lo_b <= hi_a:
+            raise ValueError(
+                f"overlapping exception rows for {col!r}: {lo_a}-{hi_a} and {lo_b}-..."
+            )
+    return spans
 
 
 def _first_modal_values(values: list[Any], typ: str) -> str:

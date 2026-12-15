@@ -62,7 +62,7 @@ jobs:
           # ``compare`` reports token counts, which need the optional ``tokens`` extra; the
           # bare wheel intentionally has no tokenizer dependency. Install the documented
           # extra so the smoke test exercises the command the README shows.
-          /tmp/clean/bin/pip install "dist/entropy42-0.2.0-py3-none-any.whl[tokens]"
+          /tmp/clean/bin/pip install "$(ls dist/entropy42-*.whl)[tokens]"
           printf '[{"id":1,"status":"ok"},{"id":2,"status":"ok"},{"id":3,"status":"error"}]' \
             | /tmp/clean/bin/entropy42 compare -
           # The base wheel must still encode/decode without any tokenizer installed.
@@ -98,3 +98,66 @@ jobs:
               sys.exit(1)
           print('benchmark data matches the published artifacts')
           PY
+
+  web:
+    name: web parity and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # The site's vite/monaco/oxlint stack needs a modern Node; 22 is the current LTS.
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Compile the parity build (engine.ts and friends -> CommonJS)
+        run: npx tsc -p scripts/tsconfig.parity.json
+      - name: Engine parity with the Python codecs
+        run: node scripts/parity_check.cjs
+      - name: CSV parser parity
+        run: node scripts/csv_parser_check.cjs
+      - name: Token counting parity
+        run: node scripts/token_parity_check.cjs
+      - name: Type-check the app
+        run: npx tsc -b
+      - name: Lint
+        run: npx oxlint src scripts
+      - name: Production build
+        run: npx vite build
+
+  browser:
+    name: browser evidence (headless Chrome)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          npm ci
+          python -m pip install websocket-client
+      - name: Build the site
+        run: npx vite build
+      - name: Serve the build and drive the real UI
+        run: python scripts/browser_test.py
+      - name: Upload screenshots and console tally
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-screenshots
+          path: web/screenshots/
+          retention-days: 14

@@ -480,7 +480,78 @@ export function encodeOffuV2(doc: unknown, counter?: (s: string) => number): Enc
   };
 }
 
+// Resource limits, mirrored from entropy42.codecs.tabular_v2.Limits so the browser decoder
+// refuses exactly what the Python decoder refuses. They are checked before any expansion:
+// an exception range such as `1-999999999999` is bounded before a single index is stored.
+export const DECODE_LIMITS = {
+  maxRows: 100_000,
+  maxCols: 1_000,
+  maxCells: 2_000_000,
+  maxPayloadChars: 64_000_000,
+  maxExceptionSpans: 100_000,
+} as const;
+
+// Strict non-negative decimal index: ASCII digits only, no sign, no leading zero, and
+// no value a JS number cannot hold exactly.
+function parseSpanIndex(text: string, what: string): number {
+  if (!/^(0|[1-9][0-9]*)$/.test(text)) {
+    throw new Error(`exception range ${what} index ${JSON.stringify(text)} is not a canonical row number`);
+  }
+  const n = Number(text);
+  if (!Number.isSafeInteger(n)) {
+    throw new Error(`exception range ${what} index ${JSON.stringify(text)} is too large`);
+  }
+  return n;
+}
+
+// Parse one column's `X` list into validated, strictly ascending, disjoint spans. Every
+// bound is checked here, before the caller stores or applies any span, so the work is
+// bounded by the payload length rather than by the declared range size.
+function parseExceptionSpans(
+  rest: string,
+  col: string,
+  typ: string,
+): Array<{ lo: number; hi: number; value: unknown }> {
+  const chunks = rest.split(' ').filter(item => item.length > 0);
+  if (chunks.length > DECODE_LIMITS.maxExceptionSpans) {
+    throw new Error(`${chunks.length} exception spans exceeds the limit of ${DECODE_LIMITS.maxExceptionSpans}`);
+  }
+  const spans: Array<{ lo: number; hi: number; value: unknown }> = [];
+  for (const item of chunks) {
+    const eqIdx = item.indexOf('=');
+    if (eqIdx === -1) throw new Error(`exception span ${JSON.stringify(item)} has no '='`);
+    const rng = item.slice(0, eqIdx);
+    const val = item.slice(eqIdx + 1);
+    const dashIdx = rng.indexOf('-');
+    const lo = parseSpanIndex(dashIdx === -1 ? rng : rng.slice(0, dashIdx), 'start');
+    let hi = lo;
+    if (dashIdx !== -1) {
+      hi = parseSpanIndex(rng.slice(dashIdx + 1), 'end');
+      if (hi <= lo) {
+        throw new Error(
+          `exception range ${JSON.stringify(rng)} is not canonical: write a single row index for a one-row override, and a strictly ascending range otherwise`,
+        );
+      }
+    }
+    if (lo < 1) throw new Error(`exception range ${JSON.stringify(rng)} starts before row 1`);
+    if (hi > DECODE_LIMITS.maxRows) {
+      throw new Error(`exception range ${JSON.stringify(rng)} ends past the ${DECODE_LIMITS.maxRows}-row limit`);
+    }
+    if (spans.length > 0 && lo <= spans[spans.length - 1].hi) {
+      const prev = spans[spans.length - 1];
+      throw new Error(
+        `exception rows for ${JSON.stringify(col)} must be strictly ascending and disjoint: ${prev.lo}-${prev.hi} precedes ${lo}-${hi}`,
+      );
+    }
+    spans.push({ lo, hi, value: parseDeclarationValue(val, typ) });
+  }
+  return spans;
+}
+
 export function decodeOffuV2(payload: string): Record<string, unknown>[] {
+  if (payload.length > DECODE_LIMITS.maxPayloadChars) {
+    throw new Error(`payload is ${payload.length} characters, above the ${DECODE_LIMITS.maxPayloadChars} limit`);
+  }
   // The header declares no row count: collect the body first, then build the rows, so no
   // declared number can allocate anything and overrides are validated against the real
   // count (the same order the Python decoder uses).
@@ -489,7 +560,7 @@ export function decodeOffuV2(payload: string): Record<string, unknown>[] {
   const defaulted: Record<string, unknown> = {};
   let kept = [...cols];
   const body: Array<{ idx: number; cells: string[] }> = [];
-  const overrides: Array<{ col: string; lo: number; hi: number; value: unknown }> = [];
+  const exceptionSpans: Record<string, Array<{ lo: number; hi: number; value: unknown }>> = {};
   const seen = new Set<number>();
 
   for (let li = 1; li < lines.length; li++) {
@@ -512,24 +583,8 @@ export function decodeOffuV2(payload: string): Record<string, unknown>[] {
       const colonIdx = rest.indexOf(': ');
       const c = unescapeToken(rest.slice(0, colonIdx));
       if (!cols.includes(c)) throw new Error(`exception for unknown column ${JSON.stringify(c)}`);
-      const covered = new Set<number>();
-      for (const item of rest.slice(colonIdx + 2).split(' ')) {
-        if (!item) continue;
-        const eqIdx2 = item.indexOf('=');
-        const rng = item.slice(0, eqIdx2);
-        const val = item.slice(eqIdx2 + 1);
-        const dashIdx = rng.indexOf('-');
-        const lo_s = dashIdx === -1 ? rng : rng.slice(0, dashIdx);
-        const hi_s = dashIdx === -1 ? '' : rng.slice(dashIdx + 1);
-        const lo = parseInt(lo_s, 10);
-        const hi = hi_s ? parseInt(hi_s, 10) : lo;
-        if (!(lo >= 1) || lo > hi) throw new Error(`exception range is not valid: ${JSON.stringify(rng)}`);
-        for (let idx = lo; idx <= hi; idx++) {
-          if (covered.has(idx)) throw new Error(`overlapping exception rows for ${JSON.stringify(c)}`);
-          covered.add(idx);
-        }
-        overrides.push({ col: c, lo, hi, value: parseDeclarationValue(val, types[c]) });
-      }
+      if (c in exceptionSpans) throw new Error(`duplicate exception list for ${JSON.stringify(c)}`);
+      exceptionSpans[c] = parseExceptionSpans(rest.slice(colonIdx + 2), c, types[c]);
     } else if (line.startsWith('R ')) {
       const rest = line.slice(2);
       let idxStr: string;
@@ -551,13 +606,23 @@ export function decodeOffuV2(payload: string): Record<string, unknown>[] {
       throw new Error(`unexpected line ${JSON.stringify(line.slice(0, 40))}`);
     }
   }
-  const n = seen.size ? Math.max(...seen) : 0;
+  let n = 0;
+  for (const { idx } of body) if (idx > n) n = idx;
+  if (n > DECODE_LIMITS.maxRows) throw new Error(`row count ${n} exceeds the limit of ${DECODE_LIMITS.maxRows}`);
+  if (cols.length > DECODE_LIMITS.maxCols) throw new Error(`column count ${cols.length} exceeds the limit of ${DECODE_LIMITS.maxCols}`);
+  if (n * cols.length > DECODE_LIMITS.maxCells) {
+    throw new Error(`${n} rows x ${cols.length} columns exceeds the ${DECODE_LIMITS.maxCells} cell limit`);
+  }
   for (let i = 1; i <= n; i++) {
     if (!seen.has(i)) throw new Error('row indices are not contiguous');
   }
-  for (const o of overrides) {
-    if (o.hi > n) throw new Error(`exception range ${o.lo}-${o.hi} is out of bounds for ${n} rows`);
-    if (!(o.col in defaulted)) throw new Error(`exception for non-defaulted column ${JSON.stringify(o.col)}`);
+  // Bounds are checked against the real row count before any span is applied; every span
+  // was already canonical, ascending and disjoint when parsed.
+  for (const [c, spans] of Object.entries(exceptionSpans)) {
+    if (!(c in defaulted)) throw new Error(`exception for non-defaulted column ${JSON.stringify(c)}`);
+    for (const s of spans) {
+      if (s.hi > n) throw new Error(`exception range ${s.lo}-${s.hi} is out of bounds for ${n} rows`);
+    }
   }
   const rows: Record<string, unknown>[] = Array.from({ length: n }, () => ({}));
   for (const { idx, cells } of body) {
@@ -569,8 +634,16 @@ export function decodeOffuV2(payload: string): Record<string, unknown>[] {
       if (!(c in r)) r[c] = val;
     }
   }
-  for (const o of overrides) {
-    for (let idx = o.lo; idx <= o.hi; idx++) rows[idx - 1][o.col] = o.value;
+  // Forward cursor per column: O(rows + spans), never O(rows x spans).
+  const cursor: Record<string, number> = {};
+  for (const c of Object.keys(exceptionSpans)) cursor[c] = 0;
+  for (let i = 1; i <= n; i++) {
+    for (const [c, spans] of Object.entries(exceptionSpans)) {
+      let k = cursor[c];
+      while (k < spans.length && spans[k].hi < i) k++;
+      cursor[c] = k;
+      if (k < spans.length && spans[k].lo <= i) rows[i - 1][c] = spans[k].value;
+    }
   }
   return rows;
 }

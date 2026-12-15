@@ -295,3 +295,39 @@ class TestErrors:
         assert result.returncode == 2
         assert "error:" in result.stderr
         assert "detect" in result.stderr
+
+
+class TestFormatPrecedence:
+    """``-f`` is the operator's word; the ``# entropy42`` header is only a fallback."""
+
+    @staticmethod
+    def _payload(format: str) -> str:
+        sample = run_cli(
+            "compress",
+            "-",
+            "-f",
+            format,
+            stdin=json.dumps([{"id": 1, "name": "Ann"}]),
+        )
+        assert sample.returncode == 0, sample.stderr
+        return sample.stdout.partition("\n")[2]
+
+    def test_explicit_format_overrides_a_wrong_header(self):
+        # A stale header must not defeat an operator who names the right format.
+        stale = "# entropy42 v0.0.0 format=csv tokenizer=cl100k\n"
+        result = run_cli(
+            "decompress", "-", "-f", "offu_v2", stdin=stale + self._payload("offu_v2")
+        )
+        assert result.returncode == 0, result.stderr
+        assert json.loads(result.stdout) == [{"id": 1, "name": "Ann"}]
+
+    def test_header_format_is_used_when_no_flag_is_given(self):
+        result = run_cli("decompress", "-", stdin=self._payload("offu_v2"))
+        assert result.returncode == 0, result.stderr
+        assert len(json.loads(result.stdout)) == 1
+
+    def test_a_wrong_header_without_a_flag_is_refused(self):
+        stale = "# entropy42 v0.0.0 format=csv tokenizer=cl100k\n"
+        result = run_cli("decompress", "-", stdin=stale + self._payload("offu_v2"))
+        assert result.returncode == 2
+        assert "error:" in result.stderr

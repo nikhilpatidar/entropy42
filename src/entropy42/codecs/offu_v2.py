@@ -48,6 +48,13 @@ NL = "\n"
 DELIM = "|"
 ROW_PREFIX = "R "
 
+#: Bounds the historical v1 decoder enforces on its own declared extents. These mirror
+#: :class:`entropy42.codecs.tabular_v2.Limits`, so v1 and v2 agree on what is a prompt-sized
+#: table. The decoder checks them itself -- using its own ``int()`` parses -- so a payload can
+#: never make it allocate more than this, whatever a pre-validating parser believes.
+HISTORICAL_MAX_ROWS = 100_000
+HISTORICAL_MAX_CELLS = 2_000_000
+
 
 def _contiguous_ids(values: list[Any]) -> tuple[int, int] | None:
     if not values or not all(isinstance(v, int) and not isinstance(v, bool) for v in values):
@@ -218,6 +225,18 @@ class OffuV2(Codec):
                 raise ValueError(f"bad header field {part!r}")
         if n is None or not cls:
             raise ValueError("missing n= or cls=")
+        # The header is trusted to size the table, so bound it before a single row is built.
+        # ``int()`` here is the same parse the rest of this decoder uses, so no spelling can
+        # slip past this check and then be expanded below.
+        if n > HISTORICAL_MAX_ROWS:
+            raise ValueError(
+                f"v1 header declares {n} rows, above the {HISTORICAL_MAX_ROWS}-row limit"
+            )
+        if n * len(cls) > HISTORICAL_MAX_CELLS:
+            raise ValueError(
+                f"v1 header decodes to {n * len(cls)} cells, above the "
+                f"{HISTORICAL_MAX_CELLS} limit"
+            )
         cols = list(cls)
 
         defaults: dict[str, Any] = {}
@@ -225,11 +244,18 @@ class OffuV2(Codec):
         id_vals: list[int] | None = None
         rows_raw: list[list[str]] = []
         exceptions: dict[str, list[tuple[int, int, str]]] = {}
+        span_writes = 0
         in_body = False
         for line in lines[1:]:
             if line.startswith("id=") and ".." in line:
                 a, _, b = line[3:].partition("..")
-                id_vals = list(range(int(a), int(b) + 1))
+                lo, hi = int(a), int(b)
+                # Bound the span on the parsed integers, before range() materialises it.
+                if abs(hi - lo) + 1 > HISTORICAL_MAX_ROWS:
+                    raise ValueError(
+                        f"v1 id range {line[3:]!r} spans more than {HISTORICAL_MAX_ROWS} values"
+                    )
+                id_vals = list(range(lo, hi + 1))
             elif line.startswith("EXPLICIT "):
                 explicit = [p.partition(":")[0] for p in line[9:].split(",")]
             elif line.startswith("DEFAULT "):
@@ -246,9 +272,26 @@ class OffuV2(Codec):
                     key, _, val = part.partition("=")
                     if "-" in key:
                         a, _, b = key.partition("-")
-                        entries.append((int(a), int(b), unquote(val)))
+                        lo, hi = int(a), int(b)
                     else:
-                        entries.append((int(key), int(key), unquote(val)))
+                        lo = hi = int(key)
+                    if hi < lo:
+                        raise ValueError(f"v1 exception range {key!r} is not ascending")
+                    # Bounds are checked on the parsed indices, before application writes them
+                    # into the table: a span outside 1..n is a corrupt payload, and negative
+                    # indices would otherwise wrap around to the end of the row list.
+                    if lo < 1 or hi > n:
+                        raise ValueError(
+                            f"v1 exception range {key!r} is outside rows 1..{n}"
+                        )
+                    # Every span is applied one row at a time; bound the running total so a
+                    # payload of many near-full-table spans cannot multiply the row limit.
+                    span_writes += hi - lo + 1
+                    if span_writes > HISTORICAL_MAX_CELLS:
+                        raise ValueError(
+                            f"v1 exception spans write more than {HISTORICAL_MAX_CELLS} cells"
+                        )
+                    entries.append((lo, hi, unquote(val)))
                 exceptions[c] = entries
             elif in_body and line.startswith(ROW_PREFIX):
                 cells = line[len(ROW_PREFIX) :]
