@@ -290,5 +290,8 @@ for cell in acc.cells:
 * `entropy42.evaluators.economics` -- the shared economics schema: the three token
   classes, the pricing record, the cost per correct answer, and the ranking rule.
 * `entropy42.experiments.accounting` -- the offline re-accounting of the recorded stores.
+* `entropy42.evaluators.comprehension` -- the live scoring path. Every trial and summary
+  record it emits carries the same basis marker, and every one is on the every-trial-priced
+  basis.
 * `entropy42.evaluators.stats` -- the cluster bootstrap, the exact McNemar test, the
   Holm-Bonferroni adjustment and the caveats.

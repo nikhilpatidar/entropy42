@@ -45,6 +45,7 @@ from entropy42.codecs import (
 from entropy42.codecs.base import EncodeResult
 from entropy42.datasets import Dataset
 from entropy42.evaluators.economics import (
+    EVERY_TRIAL_PRICED_NOTE,
     RELATIVE_PRICING,
     Attempt,
     Pricing,
@@ -152,10 +153,16 @@ class Trial:
         return tokens
 
     def economics(self, pricing: Pricing | None = None, model: str | None = None) -> dict[str, Any]:
-        """The shared-schema economics record for this trial."""
+        """The shared-schema economics record for this trial.
+
+        The figure is on the every-trial-priced basis: the trial is charged at its own
+        request, which includes a trial the harness served from its on-disk response cache
+        (the cache returns the stored usage without a second call, and the trial still
+        happened). That is the rankable basis; see ``docs/RESEARCH_INTEGRITY.md`` section 4.
+        """
         pricing = pricing or RELATIVE_PRICING
         tokens = self.token_classes()
-        return economics_record(
+        record = economics_record(
             model=model if model is not None else self.model,
             pricing=pricing,
             tokens=tokens,
@@ -166,6 +173,8 @@ class Trial:
             attempts_without_usage=0 if self.failed_usage_known else self.failed_attempts,
             label=self.condition,
         )
+        record["basis"] = EVERY_TRIAL_PRICED_NOTE
+        return record
 
 
 def build_codec(name: str, counter: Any = None) -> Codec:
@@ -474,6 +483,9 @@ def summarise(
             attempts_without_usage=totals.attempts_without_usage,
             label=cond,
         )
+        # Every attempt the condition made is charged at its own request, so the summary is
+        # on the every-trial-priced basis: the rankable one.
+        record["basis"] = EVERY_TRIAL_PRICED_NOTE
         out.append(
             {
                 "condition": cond,

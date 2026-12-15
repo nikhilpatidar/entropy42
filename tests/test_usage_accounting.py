@@ -310,6 +310,15 @@ def test_the_default_pricing_is_the_relative_vector():
     assert row["economics"]["pricing"]["input_uncached"] == 1.0
 
 
+def test_every_economics_record_carries_a_visible_basis_marker():
+    """No cost figure ships without saying which basis produced it."""
+    row = summarise([_trial()], PRICING)[0]
+    basis = row["economics"]["basis"]
+    assert "every-trial-priced" in basis
+    assert "only basis that may be used to rank arms" in basis
+    assert "never ranks" in basis
+
+
 # ------------------------------------------------------------------ paired report
 def test_the_paired_report_keeps_failed_trials_in_the_pairing():
     """A trial that errored counts as not correct; it must not vanish from the pair."""
