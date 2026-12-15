@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.3.0 -- cost-aware selector research (unreleased)
+
+No codec, selector or API behaviour changed for existing users: `entropy42.optimize`, the
+CLI and the frozen selector pick exactly what 0.2.1 picked. This release adds importable,
+offline research code and the documents that state what it found.
+
+### Added
+
+- **`entropy42.selector`** (not wired in): a cost-aware selector that picks a
+  representation by predicted cost per correct answer, pricing uncached input, cached input
+  and output separately. It is deterministic, makes no model call, and returns every number
+  it used. `python -m entropy42.selector.report` reproduces the numbers.
+- **`docs/SELECTOR_DESIGN.md`**: the decision rule, the cost model, the train/evaluation
+  split, and the measured result -- it beats the frozen "fewest prompt tokens" rule by
+  4--36% once output is priced, but does not beat always-CSV, and the document states why
+  (output cost is not predictable from the document alone).
+- Tests for the selector package (`tests/test_selector_v3_*.py`).
+
+### Changed
+
+- The selector's pricing module reads the canonical price vector from
+  `entropy42.evaluators.economics.RELATIVE_PRICING` (schema rule 10) instead of carrying its
+  own copy; the 0.2.1 economics record, analysis tooling and benchmark explorer are
+  included by the merge from v0.2.1.
+
 ## 0.2.1 -- maintenance release (2026-12-15)
 
 No format changes: every 0.2.0 payload still decodes to the same table.

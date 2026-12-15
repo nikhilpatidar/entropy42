@@ -34,7 +34,7 @@ try:  # single source of truth: the installed package metadata
 
     __version__ = _dist_version("entropy42")
 except Exception:  # a source checkout that was never installed
-    __version__ = "0.2.1"
+    __version__ = "0.3.0"
 
 __all__ = [
     # public SDK
