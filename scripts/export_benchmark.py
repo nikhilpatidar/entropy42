@@ -62,11 +62,13 @@ from entropy42.experiments.accounting import (
 #: The output:input price ratios the published cost tables are reported at.
 RATIOS = (1, 2, 5, 10, 20, 50)
 
-#: The pricing basis of the exported price vector, stated in every record.
-PRICE_BASIS = (
-    "ratios only; input_uncached = 1.0 by definition. Relative units, not dollars: the two "
-    "relay endpoints' served identity is unverified, so no vendor price is claimed. A reader's "
-    "own USD per million tokens can be applied to the exported token counts client-side."
+#: Why the exported price vector is a relative one, said where the site shows it.
+#: The pricing blocks themselves carry the canonical basis from
+#: ``entropy42.evaluators.economics``; this is the site-facing explanation of it.
+PRICE_NOTE = (
+    "Relative units, not dollars: the two relay endpoints' served identity is unverified, so "
+    "no vendor price is claimed for them. A reader's own USD per million tokens can be "
+    "applied to the exported token counts client-side; nothing is stored and nothing is sent."
 )
 
 EXPERIMENTS = {
@@ -591,8 +593,9 @@ def main() -> int:
     ap.add_argument("--families-out", default="site/data/families.json")
     args = ap.parse_args()
 
+    # The canonical price vector, with the basis the economics module gives it. There is
+    # one definition of the vector and one definition of its basis.
     pricing = RELATIVE_PRICING.to_dict()
-    pricing["basis"] = PRICE_BASIS
 
     result = {
         "generator": "scripts/export_benchmark.py",
@@ -619,12 +622,11 @@ def main() -> int:
             "formula": "((in - cached) * p_in + cached * p_cache + out * p_out) / correct",
             "note": (
                 "Relative units per million tokens, not vendor prices: input_uncached = 1.0 by "
-                "definition, cached input = 0.1x input, output = 5x input. A reader's own "
-                "USD/Mtok prices can be applied to the exported token counts in the browser; "
-                "the site's price panel does that and stores nothing. Cost figures are lower "
-                "bounds wherever a response was billed without captured usage: those attempts "
-                "count as failures with zero recorded tokens, and every economics record "
-                "carries an explicit lower/upper interval and a usage-completeness flag."
+                "definition, cached input = 0.1x input, output = 5x input. " + PRICE_NOTE
+                + " Cost figures are lower bounds wherever a response was billed without "
+                "captured usage: those attempts count as failures with zero recorded tokens, "
+                "and every economics record carries an explicit lower/upper interval and a "
+                "usage-completeness flag."
             ),
             "pricing": pricing,
         },

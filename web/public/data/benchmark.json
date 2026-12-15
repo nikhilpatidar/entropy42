@@ -22,7 +22,7 @@
    "input_uncached": 1.0,
    "input_cached": 0.1,
    "output": 5.0,
-   "basis": "ratios only; input_uncached = 1.0 by definition. Relative units, not dollars: the two relay endpoints' served identity is unverified, so no vendor price is claimed. A reader's own USD per million tokens can be applied to the exported token counts client-side."
+   "basis": "ratios only; input_uncached = 1.0 by definition"
   }
  },
  "price_model": {
@@ -37,7 +37,7 @@
    50
   ],
   "formula": "((in - cached) * p_in + cached * p_cache + out * p_out) / correct",
-  "note": "Relative units per million tokens, not vendor prices: input_uncached = 1.0 by definition, cached input = 0.1x input, output = 5x input. A reader's own USD/Mtok prices can be applied to the exported token counts in the browser; the site's price panel does that and stores nothing. Cost figures are lower bounds wherever a response was billed without captured usage: those attempts count as failures with zero recorded tokens, and every economics record carries an explicit lower/upper interval and a usage-completeness flag.",
+  "note": "Relative units per million tokens, not vendor prices: input_uncached = 1.0 by definition, cached input = 0.1x input, output = 5x input. Relative units, not dollars: the two relay endpoints' served identity is unverified, so no vendor price is claimed for them. A reader's own USD per million tokens can be applied to the exported token counts client-side; nothing is stored and nothing is sent. Cost figures are lower bounds wherever a response was billed without captured usage: those attempts count as failures with zero recorded tokens, and every economics record carries an explicit lower/upper interval and a usage-completeness flag.",
   "pricing": {
    "observed": "2026-12-13",
    "source": "project relative price vector (input=1, cached input=0.1x input, output=5x input, per million tokens); ratios for comparison only, no vendor price is claimed",
@@ -46,7 +46,7 @@
    "input_uncached": 1.0,
    "input_cached": 0.1,
    "output": 5.0,
-   "basis": "ratios only; input_uncached = 1.0 by definition. Relative units, not dollars: the two relay endpoints' served identity is unverified, so no vendor price is claimed. A reader's own USD per million tokens can be applied to the exported token counts client-side."
+   "basis": "ratios only; input_uncached = 1.0 by definition"
   }
  },
  "models": {
@@ -553,7 +553,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -690,7 +691,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -827,7 +829,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -964,7 +967,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -1101,7 +1105,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -1238,7 +1243,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -1375,7 +1381,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -1514,7 +1521,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -1651,7 +1659,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -1787,7 +1796,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -1924,7 +1934,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -2060,7 +2071,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -2197,7 +2209,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -2334,7 +2347,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -2687,7 +2701,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -2823,7 +2838,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -2959,7 +2975,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -3095,7 +3112,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -3231,7 +3249,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -3554,7 +3573,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -3692,7 +3712,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -3832,7 +3853,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -3970,7 +3992,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -4621,7 +4644,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -4758,7 +4782,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -4895,7 +4920,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -5031,7 +5057,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -5168,7 +5195,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -5304,7 +5332,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -5441,7 +5470,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -5579,7 +5609,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -5716,7 +5747,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -5853,7 +5885,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -5989,7 +6022,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -6125,7 +6159,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -6261,7 +6296,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -6398,7 +6434,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": null,
@@ -6990,7 +7027,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 45442,
@@ -7127,7 +7165,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 44594,
@@ -7261,7 +7300,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 54348,
@@ -7395,7 +7435,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 57872,
@@ -7529,7 +7570,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 55944,
@@ -7663,7 +7705,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 55235,
@@ -7799,7 +7842,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 48562,
@@ -7933,7 +7977,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 46250,
@@ -8067,7 +8112,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 54255,
@@ -8201,7 +8247,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 58660,
@@ -8335,7 +8382,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 54996,
@@ -8469,7 +8517,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 56023,
@@ -9578,7 +9627,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 53367,
@@ -9711,7 +9761,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 125306,
@@ -9847,7 +9898,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 101320,
@@ -9980,7 +10032,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 165100,
@@ -10113,7 +10166,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 27100,
@@ -10246,7 +10300,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 48361,
@@ -10379,7 +10434,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 57765,
@@ -10515,7 +10571,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 63252,
@@ -10648,7 +10705,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 168656,
@@ -10781,7 +10839,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 25408,
@@ -10918,7 +10977,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 82246,
@@ -11051,7 +11111,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 68396,
@@ -11184,7 +11245,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 25281,
@@ -11317,7 +11379,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 71325,
@@ -11452,7 +11515,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 53483,
@@ -11585,7 +11649,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 133393,
@@ -11721,7 +11786,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 101739,
@@ -11854,7 +11920,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 164924,
@@ -11987,7 +12054,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 25759,
@@ -12123,7 +12191,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 48321,
@@ -12256,7 +12325,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 61148,
@@ -12392,7 +12462,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 63780,
@@ -12525,7 +12596,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 172455,
@@ -12658,7 +12730,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 22340,
@@ -12795,7 +12868,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 80326,
@@ -12928,7 +13002,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 69080,
@@ -13061,7 +13136,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 23961,
@@ -13194,7 +13270,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 71213,
@@ -13788,7 +13865,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 86387,
@@ -13921,7 +13999,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 86428,
@@ -14054,7 +14133,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 138029,
@@ -14187,7 +14267,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 88721,
@@ -14320,7 +14401,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 70195,
@@ -14453,7 +14535,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 92870,
@@ -14588,7 +14671,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 84335,
@@ -14721,7 +14805,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 86736,
@@ -14854,7 +14939,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 141693,
@@ -14987,7 +15073,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 89273,
@@ -15120,7 +15207,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 70531,
@@ -15253,7 +15341,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 92285,
@@ -15847,7 +15936,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 80839,
@@ -15980,7 +16070,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 83612,
@@ -16113,7 +16204,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 132809,
@@ -16246,7 +16338,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 85837,
@@ -16379,7 +16472,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 68259,
@@ -16512,7 +16606,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 94278,
@@ -16647,7 +16742,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 82415,
@@ -16780,7 +16876,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 81788,
@@ -16913,7 +17010,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 133786,
@@ -17046,7 +17144,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 87269,
@@ -17179,7 +17278,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 68455,
@@ -17312,7 +17412,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 81617,
@@ -17776,7 +17877,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 86387,
@@ -17909,7 +18011,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 138029,
@@ -18042,7 +18145,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 70195,
@@ -18175,7 +18279,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 111917,
@@ -18310,7 +18415,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 84335,
@@ -18443,7 +18549,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 141693,
@@ -18576,7 +18683,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 70531,
@@ -18709,7 +18817,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 110905,
@@ -19302,7 +19411,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 399862,
@@ -19435,7 +19545,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 377792,
@@ -19571,7 +19682,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 667756,
@@ -19704,7 +19816,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 418832,
@@ -19840,7 +19953,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 352645,
@@ -19976,7 +20090,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 256603,
@@ -20111,7 +20226,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 402412,
@@ -20247,7 +20363,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 380673,
@@ -20383,7 +20500,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 612892,
@@ -20516,7 +20634,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 433333,
@@ -20652,7 +20771,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 371435,
@@ -20785,7 +20905,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 254487,
@@ -21242,7 +21363,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 51600,
@@ -21375,7 +21497,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 89791,
@@ -21508,7 +21631,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 41570,
@@ -21641,7 +21765,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 39358,
@@ -21776,7 +21901,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 53028,
@@ -21909,7 +22035,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 89782,
@@ -22042,7 +22169,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 40269,
@@ -22175,7 +22303,8 @@
         "unit": "per_million_tokens",
         "input_uncached": 1.0,
         "input_cached": 0.1,
-        "output": 5.0
+        "output": 5.0,
+        "basis": "ratios only; input_uncached = 1.0 by definition"
        },
        "tokens": {
         "input_uncached": 41357,
