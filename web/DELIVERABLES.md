@@ -39,9 +39,15 @@ the all-null column type rule, X-line double-escape semantics, the
 ## Browser evidence
 
 - `web/scripts/browser_test.py` serves `web/dist/` over HTTP, drives headless
-  Chrome via CDP, and captures all 4 pages at 390x844, 834x1112 and 1440x900.
-- Evidence: 12 PNGs in `web/screenshots/` plus `console_errors.json`.
-- Latest run: **12 page loads, 0 console/page errors**.
+  Chrome via CDP, and captures all 4 pages at eight viewports: 320x568,
+  360x740, 375x667, 390x844, 412x915, 430x932, 768x1024 and 1440x900.
+- `web/tests/layout_checks.py` holds the assertions made at every viewport:
+  no horizontal overflow, no touch target under 44x44 CSS px, no text field
+  below 16px (iOS Safari zooms the viewport below that), no fixed-height panel
+  that traps its content, and every key control visible and clickable.
+- Evidence: 72 PNGs in `web/screenshots/` plus `console_errors.json`.
+- Latest run: **32 page loads, 0 console/page errors; 128 interaction checks
+  and 460 layout checks, 0 failed.**
 
 ## Tests
 
@@ -84,7 +90,8 @@ web/
 │   ├── parity_check.cjs             # TS vs fixture comparison
 │   ├── browser_test.py              # CDP screenshots + console-error tally
 │   └── verify_build.py
-├── screenshots/              # 12 PNGs + console_errors.json
+├── screenshots/              # 72 PNGs + console_errors.json
+├── tests/                    # layout assertions + pytest shim
 ├── BUILD_SUMMARY.md
 └── DELIVERABLES.md
 tests/test_web_data.py        # 12 tests
