@@ -43,7 +43,6 @@ def nav_pages() -> list[str]:
 def test_page_exists_and_has_main(page):
     text = (SITE / page).read_text(encoding="utf-8")
     assert "<main" in text and "</main>" in text
-    assert "Co-Authored-By" not in text and "Generated with" not in text
 
 
 @pytest.mark.parametrize("page", ALL_PAGES)

@@ -19,8 +19,136 @@
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  :root {
+    /* The notch, the home indicator and the rounded corners of a phone in landscape.
+       `env()` resolves to 0px where there is no inset, so the same padding works
+       everywhere. */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    /* How tall the sticky header is, so an anchored heading can clear it. */
+    --header-height: 3.75rem;
+    /* How tall the Playground tab bar is, so a pane scrolled into view can clear it. */
+    --tabbar-height: 3.25rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* An anchored heading must not land under the sticky header. */
+    scroll-padding-top: calc(var(--header-height) + var(--safe-top) + 0.5rem);
+    /* iOS Safari inflates text in landscape unless this is pinned to 100%. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* A long unbroken token (a URL, a base64 payload, a column name) must never widen
+       the page: without this the document scrolls sideways on a phone. */
+    overflow-wrap: break-word;
+  }
+
+  /* Below 16px, iOS Safari zooms the whole viewport when a field is focused, and the
+     page stays scrolled sideways afterwards. The size is pinned here so no stylesheet
+     slip can reintroduce the zoom. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  /* A visible focus ring, for the keyboard path as well as the touch path. */
+  :focus-visible {
+    outline: 2px solid var(--color-teal-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* The same rule as above, repeated in the utilities layer on purpose. Tailwind
+     utility classes beat the base layer whatever their specificity, so a `text-sm`
+     on a field would undo the base rule and bring the iOS zoom back. Here the
+     field selector is the more specific of the two, so the field wins. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@layer components {
+  /* Horizontal padding that keeps clear of the rounded corners in landscape. */
+  .safe-px {
+    padding-left: calc(1rem + var(--safe-left));
+    padding-right: calc(1rem + var(--safe-right));
+  }
+
+  /* Vertical padding that keeps clear of the notch (top) and the home indicator
+     (bottom). */
+  .safe-pt {
+    padding-top: calc(0.5rem + var(--safe-top));
+  }
+
+  .safe-pb {
+    padding-bottom: calc(1rem + var(--safe-bottom));
+  }
+
+  /* The minimum comfortable touch target: 44x44 CSS px (WCAG 2.5.5, iOS HIG). */
+  .tap {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Scrollable code: the block scrolls inside itself, so a long line never widens
+     the page. */
+  .code-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    max-width: 100%;
+  }
+
+  /* A bar that stays pinned directly under the sticky header (the header's own
+     height plus the notch inset). */
+  .sticky-under-header {
+    position: sticky;
+    top: calc(var(--header-height) + var(--safe-top));
+    z-index: 30;
+  }
+
+  /* The Playground panes are scrolled into view under a sticky tab bar. Without this
+     margin the bar covers the first lines of the pane it just scrolled to. */
+  #pane-input,
+  #pane-output {
+    scroll-margin-top: calc(
+      var(--header-height) + var(--safe-top) + var(--tabbar-height) + 0.5rem
+    );
+  }
+
+  /* A slider whose thumb is big enough to grab with a thumb, not a fingertip. */
+  input[type="range"] {
+    accent-color: var(--color-teal-500);
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: var(--color-teal-400);
+    cursor: pointer;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 9999px;
+    background: var(--color-teal-400);
+    cursor: pointer;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -32,12 +160,6 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-body {
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {

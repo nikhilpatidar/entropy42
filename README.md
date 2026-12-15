@@ -126,9 +126,12 @@ docs/              Documentation pages
 ## Benchmark summary
 
 Numbers are generated from `site/data/benchmark.json` by `scripts/export_benchmark.py`.
-They reflect **relative price units per million tokens**, not vendor prices. Absolute dollar
-equivalents are lower bounds because responses billed without captured usage are counted as
-failures with zero recorded tokens.
+They reflect **relative price units per million tokens**, not vendor prices. Costs are charged
+per trial at that trial's own request: they estimate what a fresh run of a configuration would
+cost, not what the recorded run spent. **That every-trial-priced basis is the only one used to
+rank arms**; the billed basis is reported beside it as what the run cost and is never used to
+rank, because the harness's response cache landed unevenly across arms. Cells with no computable
+cost are `null`, display a named cause, and never render as a blank or as zero.
 
 **E20** (1,680 trials, 120 cases x 7 representations x 2 models): At equal information,
 CIC is cheaper per completion than JSON but less accurate (paired -0.133 [-0.217, -0.058] on
@@ -186,12 +189,22 @@ The following were tested and **not supported**:
 - **Two relay endpoints** with unverified served identity (the relay could route to any
   backend; see `reports/RELAY_METADATA.md`).
 - **Missing usage.** 25 of the E24-B responses (and smaller counts elsewhere) were billed
-  without captured usage; every token total is a *lower* bound by at most those responses.
+  without captured usage; where a cost depends on them it is reported as a range, with the
+  upper end an assumption rather than a measurement. Across all recorded stores, 54 of 132
+  (model, representation) cells have no computable cost per correct answer and 78 are fully
+  priced; there is no cell with a figure that is quietly incomplete. Each null cell names its
+  cause -- cached class not recorded, failed or retried usage discarded, no correct answer,
+  or an attempt billed but absent from the store. The stores are not repaired: the discarded
+  usage is gone, and reconstructing it would be manufacturing data. See
+  `docs/RESEARCH_INTEGRITY.md`.
 - **Relative prices.** Cost figures use relative units, not vendor prices. 15.9% of E24-B
-  input was reported as cached and is priced at the cached rate; wherever the remaining 84%
-  was cached unreported the cold price is an *upper* bound for those tokens. The two effects
-  point in opposite directions; absolute costs are approximations and only the rankings are
-  supported.
+  input was reported as cached and is priced at the cached rate; where the remaining 84% may
+  have been cached unreported, the cold price is an *upper* bound for those tokens. The two
+  effects point in opposite directions; absolute costs are approximations and only the
+  rankings are supported. The rankings use the every-trial-priced basis throughout: on the
+  billed basis, a qwen OFFU V2 / selector comparison in E24-Selection reverses, because the
+  response cache served 10 and 8 of the selector's 16 trials but only 2 and 3 of CSV's
+  (see `docs/RESEARCH_INTEGRITY.md`).
 
 ## Reproducibility
 
@@ -218,6 +231,7 @@ correctness, and benchmark integrity. Run with:
 - [Codecs](docs/codecs.md)
 - [Examples](docs/examples.md)
 - [Benchmarks](docs/benchmarks.md)
+- [Out-of-distribution evaluation (OOD-V1)](reports/OOD_V1.md) -- 1,356 pre-registered trials; under-powered at 120 cases, so no non-inferiority claim
 - [Reproducibility](docs/reproducibility.md)
 - [FAQ](docs/faq.md)
 

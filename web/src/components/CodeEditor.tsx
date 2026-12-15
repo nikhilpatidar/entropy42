@@ -7,7 +7,8 @@ interface CodeEditorProps {
   value: string;
   language: EditorLanguage;
   onChange: (value: string) => void;
-  height?: number;
+  /** The editor's height in CSS pixels, or any CSS length. */
+  height?: number | string;
   label: string;
 }
 
@@ -99,14 +100,16 @@ export function CodeEditor({ value, language, onChange, height = 320, label }: C
     selfWrite.current = false;
   }, [value]);
 
-  // Narrow screens: no line-number gutter, smaller type, wrapped lines.
+  // Narrow screens: no line-number gutter, wrapped lines. The type stays at 13px: Monaco
+  // is not a form field, so it does not trigger the iOS zoom, and 12px is genuinely hard
+  // to read on a phone.
   useEffect(() => {
     const editor = editorRef.current;
     if (!editor) return;
     editor.updateOptions({
       lineNumbers: narrow ? 'off' : 'on',
-      fontSize: narrow ? 12 : 13,
-      lineHeight: narrow ? 17 : 19,
+      fontSize: 13,
+      lineHeight: 19,
       wordWrap: narrow ? 'on' : 'off',
       padding: { top: 8, bottom: 8 },
     });

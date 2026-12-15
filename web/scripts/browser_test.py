@@ -2,18 +2,23 @@
 """Browser automation evidence for the Entropy42 website.
 
 Serves web/dist over local HTTP, drives headless Chrome via the DevTools Protocol, and
-for every page at three viewports (390x844, 834x1112, 1440x900):
+for every page at eight viewports (320, 360, 375, 390, 412, 430, 768 and 1440 CSS px):
 
 * saves a screenshot to web/screenshots/<viewport>-<page>.png
 * records console errors and uncaught page exceptions
+* asserts the layout rules from web/tests/layout_checks.py: no horizontal overflow, no
+  touch target under 44x44 CSS px, no text field below 16px (iOS zoom), no panel that
+  hides content it cannot scroll to, and every key control present and clickable
+* exercises the mobile navigation drawer on the narrow viewports
 
 On the Playground it additionally *drives the real UI* -- typing into the Monaco editor,
 pasting a file-shaped CSV with quoted fields, switching the output format, reading the
 token panels, the round-trip verdict, large integers and the copy-full-prompt button --
-and records a screenshot of each interaction.
+and records a screenshot of each interaction. On a narrow screen the editor and its
+result are two tabs, and the test drives the tabs the way a reader would.
 
 Writes the tally to web/screenshots/console_errors.json and exits non-zero if any page
-logged an error, failed to load, or failed an interaction assertion.
+logged an error, failed to load, or failed an assertion.
 
 Requires: google-chrome (or chromium), the `websocket-client` package.
 """
@@ -26,6 +31,7 @@ import json
 import shutil
 import socket
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -39,6 +45,23 @@ DIST = WEB / "dist"
 SHOTS = WEB / "screenshots"
 TEMP_DIR = Path(tempfile.mkdtemp(prefix="e42-browser-inputs-"))
 
+sys.path.insert(0, str(WEB / "tests"))
+from layout_checks import (  # noqa: E402  (the path is set up above)
+    KEY_CONTROLS,
+    PAGES,
+    PROBE_INPUT_FONT,
+    PROBE_OVERFLOW,
+    PROBE_TAP_TARGETS,
+    PROBE_TRAPPED,
+    VIEWPORTS,
+    CheckList,
+    check_control_reachable,
+    check_input_font_sizes,
+    check_no_horizontal_overflow,
+    check_no_trapped_content,
+    check_tap_targets,
+)
+
 
 def free_port() -> int:
     """A port the OS has free right now.
@@ -51,18 +74,6 @@ def free_port() -> int:
         s.bind(("127.0.0.1", 0))
         return s.getsockname()[1]
 
-
-VIEWPORTS = [
-    ("mobile", 390, 844),
-    ("tablet", 834, 1112),
-    ("desktop", 1440, 900),
-]
-PAGES = [
-    ("home", "/#/"),
-    ("playground", "/#/playground"),
-    ("benchmarks", "/#/benchmarks"),
-    ("docs", "/#/docs"),
-]
 
 # --- inputs driven through the real UI -------------------------------------------------
 
@@ -363,6 +374,152 @@ def shot(cdp, name):
     return path
 
 
+def wait_for_scroll_settle(cdp, timeout: float = 4.0) -> None:
+    """Wait until the page has stopped scrolling.
+
+    The tab switch scrolls the result into view with a smooth animation, so a capture
+    taken straight afterwards can land mid-animation: the same run then produces two
+    different screenshots for the same state. Waiting for the scroll to come to rest
+    makes the evidence reproducible.
+    """
+    deadline = time.time() + timeout
+    last = None
+    stable = 0
+    while time.time() < deadline:
+        try:
+            y = cdp.evaluate("Math.round(window.scrollY)")
+        except RuntimeError:
+            return
+        if y == last:
+            stable += 1
+            if stable >= 3:
+                return
+        else:
+            stable = 0
+            last = y
+        time.sleep(0.1)
+
+
+def scroll_to(cdp, selector: str) -> None:
+    """Put an element at a known place in the viewport.
+
+    The layout checks scroll the page around to reach each control, so where the page
+    happens to rest when the capture is taken depends on the order they ran in. Asking
+    for a specific element to be at the top of the viewport makes the capture the same
+    every run. The element's own `scroll-margin-top` keeps the sticky header and the
+    tab bar from covering it.
+    """
+    sel = json.dumps(selector)
+    try:
+        cdp.evaluate(
+            f"(() => {{ const el = document.querySelector({sel});"
+            " if (el) el.scrollIntoView({block: 'start', behavior: 'instant'}); return true; })()"
+        )
+    except RuntimeError:
+        return
+    wait_for_scroll_settle(cdp)
+
+
+def scroll_to_top(cdp) -> None:
+    """Put the page back at the top, the way a reader first meets it.
+
+    The layout checks scroll the page around to reach each control, and the mobile-nav
+    check opens and closes the drawer, so the page does not stay where it started. A
+    capture of a page half-scrolled is not the evidence anybody wants.
+
+    Scroll anchoring is switched off for the move: with it on, content that settles
+    after the scroll nudges the page by a fraction of a pixel, and the text then renders
+    at a different sub-pixel offset from one run to the next.
+    """
+    try:
+        cdp.evaluate(
+            "(() => { document.documentElement.style.overflowAnchor = 'none';"
+            " window.scrollTo({top: 0, left: 0, behavior: 'instant'}); return true; })()"
+        )
+    except RuntimeError:
+        return
+    wait_for_scroll_settle(cdp)
+
+
+# --- layout assertions ------------------------------------------------------------------
+
+VISIBLE_JS = """
+(sel) => {
+  const el = document.querySelector(sel);
+  if (!el) return false;
+  const r = el.getBoundingClientRect();
+  if (r.width <= 0 || r.height <= 0) return false;
+  const cs = getComputedStyle(el);
+  return !(cs.display === 'none' || cs.visibility === 'hidden');
+}
+"""
+
+
+def run_layout_checks(cdp, viewport: str, page: str, out: CheckList, controls: bool = True) -> None:
+    """Every layout rule, at one viewport, on one page.
+
+    ``controls`` is turned off for a second pass over a panel that is hidden at the
+    time: the "is this control reachable" rule can only be asked of a panel that is on
+    screen, while the overflow and tap-target rules still apply to whatever is
+    currently rendered.
+    """
+    overflow = cdp.evaluate(PROBE_OVERFLOW) or {}
+    check_no_horizontal_overflow(overflow, viewport, page, out)
+
+    targets = cdp.evaluate(PROBE_TAP_TARGETS) or []
+    check_tap_targets(targets, viewport, page, out)
+
+    fields = cdp.evaluate(PROBE_INPUT_FONT) or []
+    check_input_font_sizes(fields, viewport, page, out)
+
+    trapped = cdp.evaluate(PROBE_TRAPPED) or []
+    check_no_trapped_content(trapped, viewport, page, out)
+
+    if controls:
+        for selector, label in KEY_CONTROLS.get(page, []):
+            check_control_reachable(cdp, selector, viewport, page, out, label)
+
+
+def drive_mobile_nav(cdp, viewport: str, out: CheckList) -> None:
+    """The navigation drawer must open, be usable, and close again.
+
+    Only the narrow viewports have the drawer; on a wide screen the links are
+    in the header and the toggle is not rendered.
+    """
+    toggle = "[data-testid=\"menu-toggle\"]"
+    has_toggle = bool(cdp.evaluate(f"({VISIBLE_JS})({json.dumps(toggle)})"))
+    if not has_toggle:
+        out.add(viewport, "navigation", "mobile-nav-toggle", True,
+                "no drawer on this viewport (links are in the header)")
+        return
+    try:
+        cdp.click(toggle)
+    except RuntimeError as exc:
+        out.add(viewport, "navigation", "mobile-nav-opens", False, str(exc))
+        return
+    opened = wait_for(cdp, f"({VISIBLE_JS})('[data-testid=\"mobile-nav\"]')", timeout=4)
+    out.add(viewport, "navigation", "mobile-nav-opens", opened,
+            "" if opened else "the drawer did not appear")
+    if not opened:
+        return
+    # A link inside the drawer must be big enough to hit.
+    check_control_reachable(
+        cdp, "[data-testid=\"mobile-nav\"] a[href=\"#/docs\"]", viewport, "navigation",
+        out, "drawer link",
+    )
+    # The drawer must close again: a menu that cannot be dismissed is a trap.
+    try:
+        cdp.click(toggle)
+    except RuntimeError as exc:
+        out.add(viewport, "navigation", "mobile-nav-closes", False, str(exc))
+        return
+    closed = wait_for(
+        cdp, f"!({VISIBLE_JS})('[data-testid=\"mobile-nav\"]')", timeout=4
+    )
+    out.add(viewport, "navigation", "mobile-nav-closes", closed,
+            "" if closed else "the drawer stayed open")
+
+
 # --- Playground interaction -------------------------------------------------------------
 
 def read_tokens(cdp):
@@ -384,15 +541,39 @@ def write_temp(name, text):
     return str(path)
 
 
-def drive_playground(cdp, vp_name, base, report):
+def switch_pane(cdp, pane: str) -> bool:
+    """On a narrow screen the editor and the result are two tabs.
+
+    Returns True when the pane is on screen afterwards. On a wide screen both
+    panes are always on screen and this is a no-op.
+    """
+    tab = f"[data-testid=\"tab-{pane}\"]"
+    if not cdp.evaluate(f"({VISIBLE_JS})({json.dumps(tab)})"):
+        return bool(cdp.evaluate(f"({VISIBLE_JS})('[data-testid=\"pane-{pane}\"]')"))
+    try:
+        cdp.click(tab)
+    except RuntimeError:
+        return False
+    visible = wait_for(
+        cdp, f"({VISIBLE_JS})('[data-testid=\"pane-{pane}\"]')", timeout=5
+    )
+    # The tab scrolls its pane into view; let that finish before anything is measured
+    # or captured, or the position differs from run to run.
+    wait_for_scroll_settle(cdp)
+    return visible
+
+
+def drive_playground(cdp, vp_name, base, report, checks: CheckList):
     """Exercise the Playground UI; appends checks to report['interaction'] and returns errors."""
-    checks: list[dict] = []
+    interaction: list[dict] = []
 
     def check(name, passed, detail=""):
-        checks.append({"viewport": vp_name, "check": name, "passed": bool(passed), "detail": str(detail)[:200]})
+        interaction.append({
+            "viewport": vp_name, "check": name, "passed": bool(passed), "detail": str(detail)[:200],
+        })
 
     def finish():
-        report["interaction"].extend(checks)
+        report["interaction"].extend(interaction)
         return cdp.errors_since(cdp.events[errors_before:])
 
     errors_before = len(cdp.events)
@@ -404,36 +585,58 @@ def drive_playground(cdp, vp_name, base, report):
     cdp.send("Page.navigate", {"url": base + "/#/playground"})
     if not wait_for(cdp, "!!document.querySelector('.monaco-editor')"):
         check("monaco-rendered", False, "no .monaco-editor within 15 s")
+        checks.add(vp_name, "playground", "monaco-rendered", False, "no editor within 15 s")
         return finish()
     check("monaco-rendered", True)
+    checks.add(vp_name, "playground", "monaco-rendered", True)
+
+    # The editor must be the visible pane before anything is typed into it.
+    input_visible = switch_pane(cdp, "input")
+    check("input-pane-visible", input_visible, "the input pane was not on screen")
+    checks.add(vp_name, "playground", "input-pane-visible", input_visible)
+
     if not wait_for(cdp, "!!document.querySelector('[data-testid=\"token-panel\"]')", timeout=25):
         check("auto-optimise", False, "no result panel within 25 s")
         err = cdp.evaluate("((document.querySelector('[data-testid=\"encode-error\"]') || {}).textContent || '')")
         busy = cdp.evaluate("((document.querySelector('[data-testid=\"busy\"]') || {}).textContent || '')")
         errs = cdp.errors_since(cdp.events[errors_before:])
         errs.append({"kind": "interaction", "text": f"no result panel; error={err!r} busy={busy!r}"})
-        report["interaction"].extend(checks)
+        report["interaction"].extend(interaction)
+        checks.add(vp_name, "playground", "auto-optimise", False, "no result panel within 25 s")
         return errs
     check("auto-optimise", True)
+    checks.add(vp_name, "playground", "auto-optimise", True)
     cdp.drain(seconds=0.6)
+
+    # The layout rules, with the input pane on screen.
+    run_layout_checks(cdp, vp_name, "playground", checks)
+
+    # The checks left the page wherever they last reached a control. Show the page as
+    # it opens, so the screenshot is the same on every run.
+    scroll_to_top(cdp)
     shot(cdp, f"{vp_name}-playground.png")
 
     # --- token panels show real counts, not "unavailable" ---
     tok = read_tokens(cdp)
     for key in ("payload", "source", "prompt"):
         value = tok.get(key)
-        # toLocaleString('en-US') separates thousands with U+2009, not a comma.
-        digits = (value or "").replace(",", "").replace("\u2009", "")
+        # toLocaleString('en-US') separates thousands with U+2009, not a comma, and the
+        # separator has changed between browsers; keep only the digits.
+        digits = "".join(ch for ch in (value or "") if ch.isdigit())
         real = digits.isdigit() and int(digits) > 0
         check(f"tokens-{key}", real, f"panel reads {value!r}")
+        checks.add(vp_name, "playground", f"tokens-{key}", real, f"panel reads {value!r}")
     check("ratio", (tok.get("ratio") or "").endswith("x"), f"ratio reads {tok.get('ratio')!r}")
+    checks.add(vp_name, "playground", "ratio", (tok.get("ratio") or "").endswith("x"))
     check("round-trip-exact", "exactly" in (tok.get("roundTrip") or ""), tok.get("roundTrip"))
+    checks.add(vp_name, "playground", "round-trip-exact", "exactly" in (tok.get("roundTrip") or ""))
 
     # --- Monaco typing: the buffer must hold exactly what was typed, not the old text ---
     try:
         cdp.type_into_monaco(JSON_INPUT)
     except RuntimeError as exc:
         check("monaco-typing", False, str(exc))
+        checks.add(vp_name, "playground", "monaco-typing", False, str(exc))
     else:
         typed_ok = wait_for(
             cdp,
@@ -444,9 +647,33 @@ def drive_playground(cdp, vp_name, base, report):
         body = cdp.evaluate("((document.querySelector('[data-testid=\"payload-output\"]') || {}).textContent || '')")
         # 'Alice' was in the buffer before typing: if it is still there, the typing
         # appended instead of replacing.
-        check("monaco-typing", typed_ok and "Alice" not in body, body[:160])
+        ok = typed_ok and "Alice" not in body
+        check("monaco-typing", ok, body[:160])
+        checks.add(vp_name, "playground", "monaco-typing", ok, body[:160])
     cdp.drain(seconds=0.5)
     shot(cdp, f"{vp_name}-playground-typed.png")
+
+    # --- the result must be reachable on a narrow screen: the tabs switch to it ---
+    output_visible = switch_pane(cdp, "output")
+    check("output-pane-visible", output_visible, "the output pane was not on screen")
+    checks.add(vp_name, "playground", "output-pane-visible", output_visible)
+    if output_visible:
+        check_control_reachable(
+            cdp, "[data-testid=\"copy-full-prompt\"]", vp_name, "playground", checks,
+            "copy full prompt",
+        )
+        check_control_reachable(
+            cdp, "[data-testid=\"download-payload\"]", vp_name, "playground", checks,
+            "download",
+        )
+    # The layout rules again, with the result pane on screen: a long payload must not
+    # widen the page once it is rendered.
+    run_layout_checks(cdp, vp_name, "playground", checks, controls=False)
+    # The layout checks leave the page wherever they last reached a control. Put the
+    # result pane back at a known place so the capture is the same on every run.
+    scroll_to(cdp, "[data-testid=\"pane-output\"]")
+    cdp.drain(seconds=0.3)
+    shot(cdp, f"{vp_name}-playground-output.png")
 
     # --- question, then the assembled prompt ---
     before = cdp.evaluate(
@@ -456,6 +683,7 @@ def drive_playground(cdp, vp_name, base, report):
         cdp.evaluate(f"({SET_VALUE_JS})('#question', 'How many users are active?')")
     except RuntimeError as exc:
         check("question-input", False, str(exc))
+        checks.add(vp_name, "playground", "question-input", False, str(exc))
     else:
         changed = wait_for(
             cdp,
@@ -464,6 +692,8 @@ def drive_playground(cdp, vp_name, base, report):
             timeout=12,
         )
         check("question-input", changed, "the prompt token count did not move after a question was asked")
+        checks.add(vp_name, "playground", "question-input", changed,
+                   "the prompt token count did not move after a question was asked")
 
     # --- copy full prompt: payload, legend and question in one clipboard read ---
     try:
@@ -478,10 +708,13 @@ def drive_playground(cdp, vp_name, base, report):
             if "How many users are active?" in clip:
                 break
         wanted = ("@e42csv" in clip or "ANSWER:" in clip) and "How many users are active?" in clip
-        check("copy-full-prompt", wanted and len(clip) > 20,
+        ok = wanted and len(clip) > 20
+        check("copy-full-prompt", ok,
               f"{len(clip)} chars copied, payload={'@e42csv' in clip} answer={'ANSWER:' in clip}")
+        checks.add(vp_name, "playground", "copy-full-prompt", ok, f"{len(clip)} chars copied")
     except RuntimeError as exc:
         check("copy-full-prompt", False, str(exc))
+        checks.add(vp_name, "playground", "copy-full-prompt", False, str(exc))
 
     # --- format selection ---
     try:
@@ -491,10 +724,12 @@ def drive_playground(cdp, vp_name, base, report):
         })
     except RuntimeError as exc:
         check("format-selection", False, str(exc))
+        checks.add(vp_name, "playground", "format-selection", False, str(exc))
     else:
         ok = wait_for(cdp, "(document.querySelector('[data-testid=\"chosen-format\"]') || {}).textContent === 'csv'",
                       timeout=12)
         check("format-selection", ok, "output format did not change to csv")
+        checks.add(vp_name, "playground", "format-selection", ok, "output format did not change to csv")
     cdp.drain(seconds=0.4)
     shot(cdp, f"{vp_name}-playground-format.png")
 
@@ -515,6 +750,7 @@ def drive_playground(cdp, vp_name, base, report):
         cdp.upload_file("input[type=file]", csv_path)
     except RuntimeError as exc:
         check("csv-file-upload", False, str(exc))
+        checks.add(vp_name, "playground", "csv-file-upload", False, str(exc))
     else:
         parsed = wait_for(
             cdp,
@@ -537,7 +773,10 @@ def drive_playground(cdp, vp_name, base, report):
             ok = ok and expected_note == "line one\nline two"
             ok = ok and rows[0]["id"] == 1 and isinstance(rows[0]["score"], float)
             detail = json.dumps(rows, ensure_ascii=False)[:180]
-        check("csv-file-upload", ok, detail or "the quoted CSV did not parse into the expected rows")
+        else:
+            detail = "the quoted CSV did not parse into the expected rows"
+        check("csv-file-upload", ok, detail)
+        checks.add(vp_name, "playground", "csv-file-upload", ok, detail)
     cdp.drain(seconds=0.5)
     shot(cdp, f"{vp_name}-playground-csv.png")
 
@@ -547,9 +786,12 @@ def drive_playground(cdp, vp_name, base, report):
         cdp.upload_file("input[type=file]", ragged_path)
         ok = wait_for(cdp, "!!document.querySelector('[data-testid=\"encode-error\"]')", timeout=12)
         text = cdp.evaluate("((document.querySelector('[data-testid=\"encode-error\"]') || {}).textContent || '')")
-        check("ragged-csv-error", ok and "fields" in text, text or "no error shown")
+        ok = ok and "fields" in text
+        check("ragged-csv-error", ok, text or "no error shown")
+        checks.add(vp_name, "playground", "ragged-csv-error", ok, text or "no error shown")
     except RuntimeError as exc:
         check("ragged-csv-error", False, str(exc))
+        checks.add(vp_name, "playground", "ragged-csv-error", False, str(exc))
 
     # --- large integers survive exactly ---
     big_path = write_temp("bigints.json", BIG_INT_INPUT)
@@ -563,15 +805,16 @@ def drive_playground(cdp, vp_name, base, report):
         )
         body = cdp.evaluate("((document.querySelector('[data-testid=\"payload-output\"]') || {}).textContent || '')")
         verdict = cdp.evaluate("((document.querySelector('[data-testid=\"round-trip\"]') || {}).textContent || '')")
-        check("large-integers",
-              ok and "9007199254740993" in body and "-9007199254740993" in body and "exactly" in verdict,
-              body[:160])
+        ok = ok and "9007199254740993" in body and "-9007199254740993" in body and "exactly" in verdict
+        check("large-integers", ok, body[:160])
+        checks.add(vp_name, "playground", "large-integers", ok, body[:160])
     except RuntimeError as exc:
         check("large-integers", False, str(exc))
+        checks.add(vp_name, "playground", "large-integers", False, str(exc))
     cdp.drain(seconds=0.5)
     shot(cdp, f"{vp_name}-playground-bigint.png")
 
-    report["interaction"].extend(checks)
+    report["interaction"].extend(interaction)
     return cdp.errors_since(cdp.events[errors_before:])
 
 
@@ -613,6 +856,7 @@ def main():
             pass  # clipboard assertions then report what they could read
 
         report = {"console_errors": [], "pages_checked": 0, "screenshots": [], "interaction": []}
+        checks = CheckList()
 
         for vp_name, width, height in VIEWPORTS:
             cdp.send("Emulation.setDeviceMetricsOverride", {
@@ -622,7 +866,7 @@ def main():
             for page_name, route in PAGES:
                 if page_name == "playground":
                     cdp.events.clear()
-                    errs = drive_playground(cdp, vp_name, base, report)
+                    errs = drive_playground(cdp, vp_name, base, report, checks)
                     for err in errs:
                         err.update({"page": "playground", "viewport": vp_name})
                     report["console_errors"].extend(errs)
@@ -640,6 +884,12 @@ def main():
                 cdp.drain(seconds=0.3)
 
                 errors = cdp.errors_since(list(cdp.events))
+                run_layout_checks(cdp, vp_name, page_name, checks)
+                if page_name == "home":
+                    drive_mobile_nav(cdp, vp_name, checks)
+                # The checks and the drawer left the page scrolled; capture the page as
+                # it opens.
+                scroll_to_top(cdp)
                 shot_path = shot(cdp, f"{vp_name}-{page_name}.png")
                 report["screenshots"].append(str(shot_path.relative_to(WEB.parent)))
                 report["pages_checked"] += 1
@@ -651,17 +901,23 @@ def main():
 
         ws.close()
         summary = SHOTS / "console_errors.json"
+        report["layout_checks"] = checks.as_dicts()
+        report["viewports"] = [{"name": n, "width": w, "height": h} for n, w, h in VIEWPORTS]
         summary.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
         total = len(report["console_errors"])
         failed = [c for c in report["interaction"] if not c["passed"]]
+        layout_failed = checks.failures
         print(f"\n{report['pages_checked']} page loads, {total} console/page errors, "
               f"{len(report['screenshots'])} screenshots in {SHOTS}")
         print(f"{len(report['interaction'])} interaction checks, {len(failed)} failed")
+        print(f"{len(checks.checks)} layout checks, {len(layout_failed)} failed")
         for err in report["console_errors"]:
             print(f"  ERROR [{err['viewport']}/{err['page']}] {err['kind']}: {err['text']}")
         for c in failed:
             print(f"  FAILED [{c['viewport']}] {c['check']}: {c['detail']}")
-        return 1 if (total or failed) else 0
+        for c in layout_failed:
+            print(f"  FAILED [{c.viewport}/{c.page}] {c.name}: {c.detail}")
+        return 1 if (total or failed or layout_failed) else 0
     finally:
         proc.terminate()
         try:
