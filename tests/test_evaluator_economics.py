@@ -277,3 +277,38 @@ def test_ranking_breaks_ties_by_correctness_then_model():
     ]
     ranked = rank_by_cost_per_correct(records)
     assert [r["model"] for r in ranked] == ["a", "b"]
+
+
+def test_ranking_ignores_the_billed_figure_even_when_it_reorders():
+    """The billed basis must not rank, even where it would reverse the order.
+
+    This is the real E24-Selection qwen case: on the billed basis the selector looks
+    cheaper than OFFU V2 (0.00163 vs 0.00231) and on the every-trial-priced basis it does
+    not (0.00344 vs 0.00340). Only the headline may decide.
+    """
+    records = [
+        {
+            "model": "selector",
+            "cost_per_correct_answer": 0.0034353,
+            "billed_cost_per_correct_answer": 0.0016258,
+            "correct": True,
+        },
+        {
+            "model": "offu_v2",
+            "cost_per_correct_answer": 0.0034048,
+            "billed_cost_per_correct_answer": 0.0023149,
+            "correct": True,
+        },
+    ]
+    ranked = rank_by_cost_per_correct(records)
+    assert [r["model"] for r in ranked] == ["offu_v2", "selector"]
+
+
+def test_ranking_puts_a_billed_figure_with_no_headline_last():
+    """A record that carries only a billed figure has no rankable cost."""
+    records = [
+        {"model": "billed-only", "billed_cost_per_correct_answer": 0.001, "correct": True},
+        {"model": "headline", "cost_per_correct_answer": 0.5, "correct": True},
+    ]
+    ranked = rank_by_cost_per_correct(records)
+    assert [r["model"] for r in ranked] == ["headline", "billed-only"]

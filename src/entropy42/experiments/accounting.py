@@ -46,6 +46,24 @@ from entropy42.evaluators.economics import (
 #: cached-input class is genuinely unknown: "no cache report" is not "no caching".
 STORES_WITHOUT_CACHE_BREAKDOWN = ("e20", "e21", "e22", "e23")
 
+#: One sentence naming which figure is the headline and which is not. Every consumer of an
+#: economics record reads this before it prints a cost or sorts by one.
+BASIS_NOTE = (
+    "cost_per_correct_answer prices every trial at its own request and is the only "
+    "rankable figure; billed_cost_per_correct_answer is the measured spend of the "
+    "requests actually made, answers what the run cost, and must not be used to rank."
+)
+
+#: The short labels for a cell whose cost cannot be computed. A null cell renders with one
+#: of these and never with a blank or a zero. The keys are stable identifiers for the
+#: export and the UI; the values are the strings to display.
+NULL_CAUSE_LABELS = {
+    "cached_class_absent": "Cached class not recorded",
+    "usage_discarded": "Failed or retried usage discarded",
+    "attempt_not_in_store": "Attempt billed, not in store",
+    "no_correct_answer": "No correct answer",
+}
+
 #: The adapter reports "call failed after N attempts" when it gave up on a trial.
 _ATTEMPTS_RE = re.compile(r"after (\d+) attempts")
 
@@ -222,6 +240,31 @@ class CellAccounting:
             cost_per_correct_answer(high, self.n_correct),
         )
 
+    def null_causes(self) -> list[str]:
+        """Why this cell's cost is not a plain point estimate, in display order.
+
+        Empty when the cell has a computable cost per correct answer. A cell can fail for
+        more than one reason; the first entry is the one that makes the headline undefined
+        altogether, and the rest are reasons the figure is a bound rather than a measurement.
+        The keys index ``NULL_CAUSE_LABELS``.
+        """
+        causes: list[str] = []
+        if self.n_correct == 0:
+            causes.append("no_correct_answer")
+        if self.cached_input_tokens is None:
+            causes.append("cached_class_absent")
+        if self.attempts_without_usage:
+            causes.append("usage_discarded")
+        if self.unattributed_attempts:
+            causes.append("attempt_not_in_store")
+        return causes
+
+    @property
+    def null_cause(self) -> str | None:
+        """The primary reason this cell has no computable cost per correct answer."""
+        causes = self.null_causes()
+        return causes[0] if causes else None
+
     def to_record(self, pricing: Pricing, *, strict: bool = True) -> dict[str, Any]:
         """The shared-schema economics record for this cell.
 
@@ -233,30 +276,40 @@ class CellAccounting:
         The upper end of the interval is an **assumption**, not a bill: it assumes every
         attempt whose usage was discarded ran into the length cap the harness requested.
 
-        The record's headline numbers are the **billed** basis: the spend of the requests
-        that were actually made. The ``nominal`` block carries the other convention --
-        every trial priced as if it had been freshly requested -- which is what the
-        published tables used, and which is the right figure when the question is what a
-        deployment of the representation would cost.
+        **Precedence.** The record's headline ``cost_per_correct_answer`` is the
+        every-trial-priced figure -- the ``nominal`` block is its source -- and it is the
+        only one that may be used to rank arms, because the harness's on-disk response
+        cache landed unevenly across arms. ``billed_cost_per_correct_answer`` is the
+        measured spend of the requests that were actually made; it answers "what did this
+        run cost", and it must not be used for ranking.
         """
-        tokens = self.token_classes(strict=strict)
-        low, high = self.cost_bounds(pricing)
-        low_cpc, high_cpc = self.cost_per_correct_bounds(pricing)
         nominal_tokens = self.token_classes(strict=strict, nominal=True)
         nominal_low, nominal_high = self.cost_bounds(pricing, nominal=True)
         nominal_low_cpc, nominal_high_cpc = self.cost_per_correct_bounds(pricing, nominal=True)
+        billed_tokens = self.token_classes(strict=strict)
+        billed_low, billed_high = self.cost_bounds(pricing)
+        billed_low_cpc, billed_high_cpc = self.cost_per_correct_bounds(pricing)
         record = economics_record(
             model=self.model,
             pricing=pricing,
-            tokens=tokens,
+            tokens=nominal_tokens,
             correct_answers=self.n_correct,
             attempts=self.n_trials + self.attempts_without_usage + self.unattributed_attempts,
             failed_attempts=self.n_error + self.attempts_without_usage,
             attempts_without_usage=self.attempts_without_usage + self.unattributed_attempts,
             label=self.arm,
             bounds={
-                "cost_usd": {"lower": low, "upper": high},
-                "cost_per_correct_answer": {"lower": low_cpc, "upper": high_cpc},
+                "basis": (
+                    "the measured (billed) spend, not the headline: bounds.lower is what "
+                    "was actually charged and bounds.upper is the max_tokens assumption on "
+                    "the attempts whose usage was discarded"
+                ),
+                "figure": "billed_cost_per_correct_answer",
+                "cost_usd": {"lower": billed_low, "upper": billed_high},
+                "cost_per_correct_answer": {
+                    "lower": billed_low_cpc,
+                    "upper": billed_high_cpc,
+                },
                 "upper_end_assumption": (
                     "the attempts whose usage was discarded each ran into the length cap "
                     "the harness requested; the interval's upper end is that assumption, "
@@ -264,20 +317,49 @@ class CellAccounting:
                 ),
             },
         )
+        record["basis"] = BASIS_NOTE
+        causes = self.null_causes()
+        record["null_cause"] = causes[0] if causes else None
+        record["null_causes"] = [NULL_CAUSE_LABELS[c] for c in causes]
+        record["billed_cost_per_correct_answer"] = cost_per_correct_answer(
+            cost_usd(billed_tokens, pricing)["total"], self.n_correct
+        )
+        record["billed"] = {
+            "basis": (
+                "the spend of the requests that were actually made: the trials the harness "
+                "served from its on-disk response cache were charged nothing and are "
+                "excluded. This is the measured figure and the source of ``bounds``; it is "
+                "not a like-for-like comparison of arms and must not be used for ranking."
+            ),
+            "is_measured_spend": True,
+            "tokens": billed_tokens.to_dict(),
+            "cost_usd": cost_usd(billed_tokens, pricing),
+            "cost_per_correct_answer": record["billed_cost_per_correct_answer"],
+            "bounds": {
+                "cost_usd": {"lower": billed_low, "upper": billed_high},
+                "cost_per_correct_answer": {
+                    "lower": billed_low_cpc,
+                    "upper": billed_high_cpc,
+                },
+            },
+        }
         record["nominal"] = {
             "basis": (
                 "every trial priced at its own request, including the trials the harness "
-                "served from its on-disk response cache; this is the published "
-                "convention and the deployment-relevant cost"
+                "served from its on-disk response cache. This is the source of the "
+                "headline ``cost_per_correct_answer``, the published convention, and the "
+                "basis every ranking uses."
             ),
+            "is_headline_basis": True,
             "tokens": nominal_tokens.to_dict(),
             "cost_usd": cost_usd(nominal_tokens, pricing),
-            "cost_per_correct_answer": cost_per_correct_answer(
-                cost_usd(nominal_tokens, pricing)["total"], self.n_correct
-            ),
+            "cost_per_correct_answer": record["cost_per_correct_answer"],
             "bounds": {
                 "cost_usd": {"lower": nominal_low, "upper": nominal_high},
-                "cost_per_correct_answer": {"lower": nominal_low_cpc, "upper": nominal_high_cpc},
+                "cost_per_correct_answer": {
+                    "lower": nominal_low_cpc,
+                    "upper": nominal_high_cpc,
+                },
             },
         }
         return record

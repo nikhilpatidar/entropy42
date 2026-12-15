@@ -366,6 +366,14 @@ def economics_record(
 def rank_by_cost_per_correct(records: Iterable[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
     """Order economics records by cost per correct answer, cheapest first.
 
+    The sort key is ``cost_per_correct_answer`` -- the every-trial-priced headline. It is
+    the only rankable figure, because it is the only one that compares arms on equal
+    footing: a record's ``billed_cost_per_correct_answer`` is the measured spend of the
+    requests that were actually made, and it rewards an arm whose prompts happened to be
+    served from the harness's response cache. **The billed basis must not be used for
+    ranking.** A record that carries only a billed figure has no rankable cost and sorts
+    last.
+
     Ties are broken by correctness and then by model id, so the order is stable. Records
     whose cost per correct answer is unknown sort last: a missing number is not a cheap one.
 

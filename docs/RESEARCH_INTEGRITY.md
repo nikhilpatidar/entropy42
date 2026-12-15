@@ -46,7 +46,8 @@ the vector supports.
 
 The combined token count (`derived.total_tokens`) is **reporting only**. It is null
 whenever any class is unknown, and no ranking, sort, headline or optimisation objective
-uses it. The economic metric is `cost_per_correct_answer`.
+uses it. The economic metric is `cost_per_correct_answer` on the every-trial-priced basis
+(§4); the billed figure beside it reports what a run cost and never ranks.
 
 ## 3. Measured, estimated, and unknown
 
@@ -65,26 +66,38 @@ computable" and "nothing was spent" are different facts. Every aggregate that ca
 cost also carries `usage_complete` and `attempts_without_usage`, so a consumer can tell
 *why* a number is missing.
 
-## 4. Two bases for "cost per correct answer"
+## 4. Two bases for "cost per correct answer", and which one ranks
 
 The harness caches responses on disk (`results/api_cache`), keyed by model and request
 parameters, so a repeated request is served without a call. A trial served that way cost
-nothing, but it was still a trial and it still produced an answer. Two defensible
-numerators follow, and both are published:
+nothing, but it was still a trial and it still produced an answer. Two numerators follow,
+and both are on the record:
 
-* **Billed basis** -- the spend of the requests that were actually made. This is what the
-  experiment cost. It is the record's headline `cost_per_correct_answer`.
-* **Every-trial-priced basis** -- each trial charged at its own request cost, including
-  the cached repeats. This is what a deployment of the representation would cost, because
-  in deployment every question is asked once. It is the record's `nominal` block, and it
-  is the convention the published tables use.
+* **Every-trial-priced basis** -- the record's `nominal` block and its headline
+  `cost_per_correct_answer`. Each trial is charged at its own request cost, including the
+  cached repeats. In deployment every question is asked once, so this is what a deployment
+  of the representation would cost. It is the convention the published tables use.
+* **Billed basis** -- the record's `billed` block and its `billed_cost_per_correct_answer`.
+  The spend of the requests that were actually made: what the experiment cost. It is the
+  source of the record's `bounds` interval, whose lower end is that measured spend.
 
-The two differ wherever the response cache landed unevenly across arms, and it does:
-in E24-Selection, 10 of 16 selector trials (deepseek) and 8 of 16 (qwen) were served
-from the cache, against 2 of 16 and 3 of 16 for CSV. **A ranking taken from the billed
-basis is therefore not a like-for-like comparison of representations** -- it rewards an
-arm whose prompts happened to coincide with another arm's. Use the every-trial-priced
-basis to compare representations; use the billed basis to report what a run cost.
+**The ranking-basis rule: rank and headline on the every-trial-priced basis
+(`cost_per_correct_answer`); the billed basis (`billed_cost_per_correct_answer`) answers
+"what did this run cost" and must never be used to rank arms.**
+
+The reason is that the response cache is a harness artefact and it landed unevenly across
+arms. In E24-Selection the cache served 10 of 16 selector trials on deepseek and 8 of 16 on
+qwen, against 2 of 16 and 3 of 16 for CSV. A ranking taken from the billed basis is
+therefore not a like-for-like comparison of representations: it rewards an arm whose
+prompts happened to coincide with another arm's. On the qwen arm of that store the two
+bases disagree about which representation is cheaper -- billed puts the selector at
+0.0016258 and OFFU V2 at 0.0023149, while every-trial-priced puts OFFU V2 at 0.0034048
+and the selector at 0.0034353, reversing the order. A ranking that flips when you switch
+basis must not be presented under the basis that flatters it.
+
+The billed basis has one legitimate use: reporting what a recorded run cost. Both figures
+carry the same `pricing.observed` and the same model id, and every record's `basis` field
+names which is which, so no consumer has to guess the precedence.
 
 ## 5. Correction to a published figure: E24-Selection
 
@@ -101,18 +114,20 @@ counts 32 requests twice.
 | Total, relative units | 0.546911 | **0.439992** | +0.106920 (+24.3%) |
 
 The corrected total, **0.439992 relative units**, is the figure to cite for what E24-Selection
-cost. Priced cold (every input token at the uncached rate) the store total is 0.623289
-against the same billed 0.439992, i.e. 41.7% high.
+*cost* -- the billed spend, since 32 of the store's rows were never billed. Priced cold
+(every input token at the uncached rate) the store total is 0.623289 against the same
+billed 0.439992, i.e. 41.7% high.
 
 The stored rows are unchanged; this is a second, corrected view of them.
 
-What this does **not** change is the direction of the published selector-vs-CSV result.
-On the every-trial-priced basis -- the basis that does not reward cache coincidences --
-the selector beats CSV by **-0.0007 (deepseek)** and **-0.0006 (qwen)** at r = 5, which
-reproduces the published figures exactly. On the billed basis the difference is
-**-0.0022 (deepseek)** and **-0.0018 (qwen)**, but part of that larger gap is the
-response cache serving the selector's prompts for free. The every-trial-priced figures
-are the ones to quote for the comparison.
+What this does **not** change is any published *per-case* figure. The published
+selector-vs-CSV cost per correct answer was already computed on the every-trial-priced
+basis -- it prices every store row at its own request -- and that is now the record's
+headline basis (§4). The selector beats CSV by **-0.0007 (deepseek)** and **-0.0006
+(qwen)** at r = 5 on that basis, reproducing the published figures exactly. On the billed
+basis the difference is **-0.0022 (deepseek)** and **-0.0018 (qwen)**, but part of that
+larger gap is the response cache serving the selector's prompts for free, so the
+every-trial-priced figures are the ones to quote for the comparison.
 
 One ranking does move between the two bases: for qwen, OFFU V2 is cheaper per correct
 answer than the selector on the every-trial-priced basis (0.003405 vs 0.003435) but not on
@@ -123,19 +138,32 @@ typed CSV comes from E24-B, a different store.
 ## 6. Cells whose cost cannot be computed
 
 Of the **132** (model, arm) cells in the recorded stores, **54** have no computable cost per
-correct answer. The reasons are named, not left blank:
+correct answer. The remaining 78 are fully priced, so there is no middle case where a
+figure exists but is quietly incomplete. Every null cell carries a named cause in its
+`null_cause` / `null_causes` fields and renders with a label, never as a blank and never
+as `0`.
 
-| Reason | Cells |
-| --- | ---: |
-| The cached-input class is absent from the store (E20, E21, E22, E23) | 37 |
-| A failed or retried attempt's usage was discarded by the harness | 12 |
-| Attempts were billed but never reached the store | 3 |
-| The cell answered nothing correctly, so the ratio is undefined | 2 |
+The four causes, with the label the export and the UI must both display:
+
+| Cause key | Label | Cells (primary) | Cells (any) |
+| --- | --- | ---: | ---: |
+| `cached_class_absent` | Cached class not recorded | 37 | 37 |
+| `usage_discarded` | Failed or retried usage discarded | 12 | 39 |
+| `no_correct_answer` | No correct answer | 5 | 5 |
+| `attempt_not_in_store` | Attempt billed, not in store | 0 | 3 |
+
+"Primary" counts each cell once, under the cause that makes its cost undefined outright,
+and sums to 54. "Any" counts every cause a cell carries, so a cell whose cached class is
+absent *and* whose failed attempts lost their usage is counted in both rows. The fourth
+cause never makes a figure undefined on its own -- an attempt that was billed but never
+reached the store leaves the figure computable and sets `usage_complete: false` instead --
+which is why it has no primary cells.
 
 The first reason is the important one: **the cold-priced figures for E20, E21, E22 and E23
 are the upper end of a range, not point estimates.** With no cache breakdown, every input
 token could have been cached (the lower end) or none of them (the upper end), and those
-stores' published cold prices sit at the upper end. Their spend bounds, in relative units:
+stores' published cold prices sit at the upper end. Their spend bounds, in relative units
+-- these are **billed-basis** intervals, the measured spend at the lower end:
 
 | Store | Lower | Upper | What widens the interval |
 | --- | ---: | ---: | --- |
@@ -154,7 +182,10 @@ stores' published cold prices sit at the upper end. Their spend bounds, in relat
 **The upper end of every interval is an assumption, not a bill.** It assumes that each
 attempt whose usage was discarded ran into the length cap the harness requested
 (`max_tokens`). It is an upper bound on what those attempts could have cost, and the
-assumption is labelled as such in every record's `bounds.upper_end_assumption`.
+assumption is labelled as such in every record's `bounds.upper_end_assumption`. The
+record's `bounds` block names the figure it bounds -- `bounds.figure` is
+`billed_cost_per_correct_answer` -- so the interval is never mistaken for one around the
+headline. The every-trial-priced basis carries its own interval in `nominal.bounds`.
 
 The stores are **not** repaired. The discarded usage is genuinely gone; reconstructing it
 would be manufacturing data.
@@ -185,8 +216,10 @@ would be manufacturing data.
   no discordant pair means *no evidence of a difference*, not equivalence.
 * **Multiplicity.** A report that compares many arms against one baseline runs many tests,
   so the p-values are adjusted with Holm-Bonferroni across the arms in the report
-  (`mcnemar_p_holm`). A comparison that survives the adjustment is the one that should be
-  quoted. The project already used Holm in E22.
+  (`mcnemar_p_holm`, a step-down adjustment with a running maximum). A comparison that
+  survives the adjustment is the one that should be quoted. The project already used Holm
+  in E22: `scripts/audit_e22.py` corrects over six interventions and
+  `reports/E22_INTERVENTIONS.md` reports a "survives Holm α=0.05?" column.
 * **Small samples.** Fewer than 10 paired cases, or a comparison with no discordant pair,
   carries an explicit caveat in the record's `caveat` field. A zero-width interval on a
   perfect score is a ceiling effect, not evidence of equal accuracy.
@@ -248,8 +281,9 @@ acc = account_store('results/public/trial_stores/e24sel-v1.trials.jsonl',
 print(acc.summary())
 for cell in acc.cells:
     rec = cell.to_record(RELATIVE_PRICING)
+    # headline (every-trial-priced, the rankable figure) beside the billed figure
     print(cell.model, cell.arm, rec['cost_per_correct_answer'],
-          rec['nominal']['cost_per_correct_answer'])
+          rec['billed_cost_per_correct_answer'], rec['null_causes'])
 "
 ```
 

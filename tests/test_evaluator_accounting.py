@@ -22,6 +22,7 @@ import pytest
 
 from entropy42.evaluators.economics import Pricing
 from entropy42.experiments.accounting import (
+    NULL_CAUSE_LABELS,
     STORES_WITHOUT_CACHE_BREAKDOWN,
     account_store,
     arm_of,
@@ -161,7 +162,9 @@ def test_a_cache_hit_row_is_excluded_from_the_cell_totals(tmp_path):
     assert cell.input_tokens == 1000
     assert cell.output_tokens == 50
     record = cell.to_record(PRICING)
-    assert record["cost_usd"]["total"] == pytest.approx((1000 * 3.0 + 50 * 15.0) / 1e6)
+    assert record["billed"]["cost_usd"]["total"] == pytest.approx(
+        (1000 * 3.0 + 50 * 15.0) / 1e6
+    )
 
 
 def test_the_record_carries_both_cost_bases(tmp_path):
@@ -181,14 +184,53 @@ def test_the_record_carries_both_cost_bases(tmp_path):
     )
     acc = account_store(trials, attempts)
     record = acc.cells[0].to_record(PRICING)
-    # Billed: one request was made.
-    assert record["cost_usd"]["total"] == pytest.approx((1000 * 3.0 + 50 * 15.0) / 1e6)
-    # Every trial priced: two trials, each charged at its own request.
+    # Every trial priced: two trials, each charged at its own request. This is the headline.
     nominal = record["nominal"]
-    assert nominal["cost_usd"]["total"] == pytest.approx((2000 * 3.0 + 100 * 15.0) / 1e6)
-    assert nominal["cost_per_correct_answer"] == pytest.approx(nominal["cost_usd"]["total"] / 2)
+    assert record["cost_usd"]["total"] == pytest.approx((2000 * 3.0 + 100 * 15.0) / 1e6)
+    assert record["cost_per_correct_answer"] == pytest.approx(record["cost_usd"]["total"] / 2)
+    assert record["cost_per_correct_answer"] == pytest.approx(nominal["cost_per_correct_answer"])
+    assert nominal["is_headline_basis"] is True
     assert "response cache" in nominal["basis"]
-    assert "published" in nominal["basis"]
+    # Billed: one request was made. It sits beside the headline, not in place of it.
+    assert record["billed"]["cost_usd"]["total"] == pytest.approx(
+        (1000 * 3.0 + 50 * 15.0) / 1e6
+    )
+    assert record["billed_cost_per_correct_answer"] == pytest.approx(
+        record["billed"]["cost_per_correct_answer"]
+    )
+    assert record["billed"]["is_measured_spend"] is True
+    assert "must not be used for ranking" in record["billed"]["basis"]
+
+
+def test_the_headline_is_the_every_trial_priced_figure_not_the_billed_one(tmp_path):
+    """Precedence: the rankable figure is the every-trial-priced one, never the billed one."""
+    trials = _write(
+        tmp_path,
+        "synthetic.trials.jsonl",
+        [
+            _trial(trial_id="model|c1|csv", input_tokens=1000, output_tokens=50),
+            _trial(trial_id="model|c2|csv", input_tokens=1000, output_tokens=50),
+        ],
+    )
+    attempts = _write(
+        tmp_path,
+        "synthetic.attempts.jsonl",
+        [_attempt("a1"), _outcome("a1", inp=1000, out=50)],
+    )
+    acc = account_store(trials, attempts)
+    record = acc.cells[0].to_record(PRICING)
+    headline = record["cost_per_correct_answer"]
+    billed = record["billed_cost_per_correct_answer"]
+    assert headline > billed
+    # The basis note names both figures and says which one ranks.
+    assert "cost_per_correct_answer" in record["basis"]
+    assert "billed_cost_per_correct_answer" in record["basis"]
+    assert "must not be used to rank" in record["basis"]
+    # The bounds interval is explicitly the billed one, so it cannot be misread as bounding
+    # the headline.
+    assert record["bounds"]["figure"] == "billed_cost_per_correct_answer"
+    assert "billed" in record["bounds"]["basis"]
+    assert record["bounds"]["cost_usd"]["lower"] <= record["billed"]["cost_usd"]["total"]
 
 
 def test_a_cache_hit_lowers_the_billed_cost_but_not_the_nominal_one(tmp_path):
@@ -208,7 +250,7 @@ def test_a_cache_hit_lowers_the_billed_cost_but_not_the_nominal_one(tmp_path):
     )
     acc = account_store(trials, attempts)
     record = acc.cells[0].to_record(PRICING)
-    assert record["cost_per_correct_answer"] < record["nominal"]["cost_per_correct_answer"]
+    assert record["billed_cost_per_correct_answer"] < record["cost_per_correct_answer"]
 
 
 def test_a_cached_row_is_not_counted_as_a_second_bill(tmp_path):
@@ -441,10 +483,54 @@ def test_the_record_conforms_to_the_shared_schema(tmp_path):
         "failed_attempts",
         "attempts_without_usage",
         "usage_complete",
+        "basis",
+        "billed",
+        "billed_cost_per_correct_answer",
+        "nominal",
+        "null_cause",
+        "null_causes",
     }
     assert record["pricing"]["source"] == PRICING.source
     assert record["derived"]["total_tokens"] == 1050
     assert record["cost_usd"]["total"] == pytest.approx((1000 * 3.0 + 50 * 15.0) / 1e6)
+    # No store row was a cache repeat here, so both bases coincide and the record has no
+    # undisclosed precedence between them.
+    assert record["billed"]["cost_usd"]["total"] == pytest.approx(record["cost_usd"]["total"])
+    assert record["null_cause"] is None
+    assert record["null_causes"] == []
+
+
+def test_a_null_cell_names_why_it_is_null(tmp_path):
+    """A cell with no cost carries a labelled cause, not a blank."""
+    trials = _write(
+        tmp_path,
+        "synthetic.trials.jsonl",
+        [_trial(trial_id="model|c1|csv", correct=False, error="boom", input_tokens=0, output_tokens=0)],
+    )
+    acc = account_store(trials)
+    record = acc.cells[0].to_record(PRICING)
+    assert record["cost_per_correct_answer"] is None
+    assert record["null_cause"] == "no_correct_answer"
+    # A cell can fail for more than one reason; the primary cause is the one that makes the
+    # figure undefined, and the rest still render.
+    assert record["null_causes"] == [
+        NULL_CAUSE_LABELS["no_correct_answer"],
+        NULL_CAUSE_LABELS["usage_discarded"],
+    ]
+
+
+def test_an_e20_style_cell_reports_the_absent_cached_class(tmp_path):
+    """The store predates the cache breakdown, so the cached class is unknown, not zero."""
+    trials = _write(tmp_path, "e20-main-v1.trials.jsonl", [_trial()])
+    acc = account_store(trials)
+    cell = acc.cells[0]
+    assert cell.cached_input_tokens is None
+    assert cell.null_cause == "cached_class_absent"
+    record = cell.to_record(PRICING)
+    assert record["cost_per_correct_answer"] is None
+    assert record["null_causes"] == [NULL_CAUSE_LABELS["cached_class_absent"]]
+    # The bound still says how wide the unknown is.
+    assert record["bounds"]["cost_per_correct_answer"]["upper"] > record["bounds"]["cost_per_correct_answer"]["lower"]
 
 
 def test_a_failed_trial_is_not_a_correct_answer(tmp_path):
