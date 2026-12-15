@@ -26,3 +26,6 @@ build/
 # Web build inputs (web/dist is the committed Pages artifact)
 node_modules/
 web/node_modules/
+
+# Tool state: agent worktrees and session files are never part of the release
+.claude/

@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.2.1 -- maintenance release (2026-12-15)
+
+No format changes: every 0.2.0 payload still decodes to the same table.
+
+### Fixed
+
+- **Decoder resource exhaustion.** `OffuV2Strict.decode` (v2 strict) expanded exception
+  ranges into sets before validating their bounds, so a small hostile payload could force a
+  huge allocation. Ranges are now validated before expansion, overlaps are detected without
+  materialising every index, and aggregate decoded-cell and memory budgets are enforced. The
+  TypeScript browser decoder had the same flaw and is fixed in step.
+- **Historical (v0.1.0) decoder.** A v1 header sizes the table before any row is read
+  (`n=N`, `id=a..b`, `X col: a-b=v`). Those are now bounded inside `OffuV2.decode`, on the
+  same `int()` parse it expands with, so spellings the canonical pre-check skips (`+5`,
+  `1_000`, non-ASCII digits) are still refused. Index 0 and descending ranges are rejected.
+- **SDK.** `decompress(payload, format=...)` now decodes v0.1.0 payloads with the historical
+  decoder, including when `format=` is passed explicitly.
+- **CLI.** `decompress -f` now overrides the `# entropy42` header instead of losing to it.
+- **Row templates.** `n_templates` reports the winning candidate's tuple count rather than
+  whichever candidate happened to be evaluated last.
+
+### Added
+
+- `tests/test_historical_limits.py`: hostile declarations, the aggregate span budget, and a
+  512 MiB address-space subprocess proving every refusal is bounded rather than an OOM kill.
+- `tests/test_row_template_meta.py`.
+
+### CI
+
+- New `web` job: parity build, the three node parity harnesses, `tsc -b`, `oxlint`, and a
+  production `vite build`.
+- New `browser` job: builds the site and drives the real UI in headless Chrome, uploading
+  screenshots and the console-error tally.
+- The wheel smoke test installs whatever version was built instead of a pinned filename.
+
 ## 0.1.0 -- research preview (2026-12-13)
 
 Initial release. No stability guarantees beyond the documented public API.
