@@ -27,7 +27,14 @@ interface BenchmarkData {
     models: string[];
     conditions: string[];
     datasets: string[];
-    billed: any;
+    billed: {
+      attempts: number;
+      outcomes: number;
+      retries: number;
+      billed_input_tokens: number;
+      billed_output_tokens: number;
+      reported_cached_input_tokens: number;
+    } | null;
     summary: Record<string, Record<string, {
       n_trials: number;
       n_cases: number;
@@ -46,6 +53,19 @@ interface ParetoPoint {
   cost: number;
   acc: number;
   frontier: boolean;
+}
+
+const fmtInt = (n: number) => n.toLocaleString('en-US');
+const fmtCost = (n: number | null) => (n === null ? 'n/a' : n.toFixed(6));
+
+/** One row of the results table, resolved for the selected basis and ratio. */
+interface ConditionRow {
+  name: string;
+  e2e: number | null;
+  ci: [number, number] | null;
+  inputTokens: number | null;
+  outputTokens: number | null;
+  cost: number | null;
 }
 
 // Inline-SVG Pareto view: accuracy vs cost-per-correct at the selected ratio.
@@ -88,43 +108,110 @@ function ParetoView({ points, ratio }: { points: ParetoPoint[]; ratio: number })
       </h3>
       <p className="text-xs text-zinc-500 mb-3">
         Teal rings mark the frontier: representations no other beats on both axes at once.
-        Log-scaled cost axis.
+        Log-scaled cost axis. Scroll the chart sideways on a narrow screen; every number in
+        it is also in the table above.
       </p>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
-        aria-label={`Pareto scatter of accuracy versus cost per correct at output-to-input ratio ${ratio}`}>
-        {xTicks.map(t => (
-          <g key={`x${t}`}>
-            <line x1={x(t)} x2={x(t)} y1={M.top} y2={M.top + ih} stroke="#27272a" strokeWidth="1" />
-            <text x={x(t)} y={H - 12} textAnchor="middle" className="fill-zinc-500" fontSize="11">
-              {t < 0.01 ? t.toExponential(0) : t.toFixed(t < 1 ? 4 : 3).replace(/\.?0+$/, '')}
-            </text>
-          </g>
+      {/* The chart keeps its own minimum width and scrolls inside its box: scaled down to a
+          phone's width the axis labels would be unreadable, and scaled up they would push
+          the page sideways. */}
+      <div className="code-scroll -mx-4 px-4 sm:mx-0 sm:px-0">
+        <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[640px]" role="img"
+          aria-label={`Pareto scatter of accuracy versus cost per correct at output-to-input ratio ${ratio}`}>
+          {xTicks.map(t => (
+            <g key={`x${t}`}>
+              <line x1={x(t)} x2={x(t)} y1={M.top} y2={M.top + ih} stroke="#27272a" strokeWidth="1" />
+              <text x={x(t)} y={H - 12} textAnchor="middle" className="fill-zinc-500" fontSize="11">
+                {t < 0.01 ? t.toExponential(0) : t.toFixed(t < 1 ? 4 : 3).replace(/\.?0+$/, '')}
+              </text>
+            </g>
+          ))}
+          {yTicks.map(t => (
+            <g key={`y${t}`}>
+              <line x1={M.left} x2={M.left + iw} y1={y(t)} y2={y(t)} stroke="#27272a" strokeWidth="1" />
+              <text x={M.left - 8} y={y(t) + 4} textAnchor="end" className="fill-zinc-500" fontSize="11">
+                {(t * 100).toFixed(0)}%
+              </text>
+            </g>
+          ))}
+          <line x1={M.left} x2={M.left + iw} y1={M.top + ih} y2={M.top + ih} stroke="#3f3f46" strokeWidth="1" />
+          <line x1={M.left} x2={M.left} y1={M.top} y2={M.top + ih} stroke="#3f3f46" strokeWidth="1" />
+          <text x={M.left + iw / 2} y={H - 1} textAnchor="middle" className="fill-zinc-600" fontSize="10">
+            cost per correct (relative units per million tokens)
+          </text>
+          {usable.map(p => (
+            <g key={p.name}>
+              {p.frontier && (
+                <circle cx={x(p.cost)} cy={y(p.acc)} r="8" fill="none" stroke="#2dd4bf" strokeWidth="1" opacity="0.6" />
+              )}
+              <circle cx={x(p.cost)} cy={y(p.acc)} r="4.5" fill={p.frontier ? "#2dd4bf" : "#71717a"} />
+              <text x={x(p.cost) + 10} y={y(p.acc) + 3.5} className="fill-zinc-400" fontSize="11">
+                {p.name}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+/** The measured three-way token split, from the experiment's attempt log. */
+function TokenAccounting({
+  billed,
+  ratio,
+  cachedPrice,
+}: {
+  billed: NonNullable<BenchmarkData['experiments'][string]['billed']> | null;
+  ratio: number;
+  cachedPrice: number;
+}) {
+  if (!billed) {
+    return (
+      <div
+        className="mb-6 rounded-lg bg-zinc-900 border border-zinc-800 p-4"
+        data-testid="token-accounting"
+      >
+        <h3 className="text-sm font-semibold text-zinc-300 mb-1">Token accounting</h3>
+        <p className="text-xs text-zinc-500">
+          No attempt log was published for this experiment, so the split between uncached
+          and cached input tokens is not available here. The per-condition input and
+          output token figures below are the two separate legs of the bill and are never
+          added together; cached input is priced at {(cachedPrice * 100).toFixed(0)}% of
+          the input rate wherever the relay reported it.
+        </p>
+      </div>
+    );
+  }
+  const uncached = Math.max(0, billed.billed_input_tokens - billed.reported_cached_input_tokens);
+  const cached = billed.reported_cached_input_tokens;
+  const output = billed.billed_output_tokens;
+  const cost = (uncached * 1.0 + cached * cachedPrice + output * ratio) / 1e6;
+  const rows: [string, string][] = [
+    ['Uncached input tokens', fmtInt(uncached)],
+    ['Cached input tokens', fmtInt(cached)],
+    ['Output tokens', fmtInt(output)],
+    [`Bill at r=${ratio} (relative units)`, cost.toFixed(6)],
+  ];
+  return (
+    <div
+      className="mb-6 rounded-lg bg-zinc-900 border border-zinc-800 p-4"
+      data-testid="token-accounting"
+    >
+      <h3 className="text-sm font-semibold text-zinc-300 mb-1">Measured token accounting</h3>
+      <p className="text-xs text-zinc-500 mb-3">
+        The attempt log for this experiment, so the three legs of the bill are never
+        merged: uncached input, cached input (priced at{' '}
+        {(cachedPrice * 100).toFixed(0)}% of the input rate) and output. These are
+        experiment totals, not per-condition means.
+      </p>
+      <dl className="space-y-1 text-sm">
+        {rows.map(([label, value]) => (
+          <div key={label} className="flex flex-wrap justify-between gap-x-4 gap-y-0">
+            <dt className="text-zinc-500">{label}</dt>
+            <dd className="text-zinc-200 tabular-nums">{value}</dd>
+          </div>
         ))}
-        {yTicks.map(t => (
-          <g key={`y${t}`}>
-            <line x1={M.left} x2={M.left + iw} y1={y(t)} y2={y(t)} stroke="#27272a" strokeWidth="1" />
-            <text x={M.left - 8} y={y(t) + 4} textAnchor="end" className="fill-zinc-500" fontSize="11">
-              {(t * 100).toFixed(0)}%
-            </text>
-          </g>
-        ))}
-        <line x1={M.left} x2={M.left + iw} y1={M.top + ih} y2={M.top + ih} stroke="#3f3f46" strokeWidth="1" />
-        <line x1={M.left} x2={M.left} y1={M.top} y2={M.top + ih} stroke="#3f3f46" strokeWidth="1" />
-        <text x={M.left + iw / 2} y={H - 1} textAnchor="middle" className="fill-zinc-600" fontSize="10">
-          cost per correct (relative units per million tokens)
-        </text>
-        {usable.map(p => (
-          <g key={p.name}>
-            {p.frontier && (
-              <circle cx={x(p.cost)} cy={y(p.acc)} r="8" fill="none" stroke="#2dd4bf" strokeWidth="1" opacity="0.6" />
-            )}
-            <circle cx={x(p.cost)} cy={y(p.acc)} r="4.5" fill={p.frontier ? "#2dd4bf" : "#71717a"} />
-            <text x={x(p.cost) + 10} y={y(p.acc) + 3.5} className="fill-zinc-400" fontSize="11">
-              {p.name}
-            </text>
-          </g>
-        ))}
-      </svg>
+      </dl>
     </div>
   );
 }
@@ -152,7 +239,7 @@ export function BenchmarksPage() {
 
   if (loading) {
     return (
-      <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <main className="safe-px mx-auto max-w-6xl py-12">
         <div className="text-zinc-400">Loading benchmarks...</div>
       </main>
     );
@@ -160,7 +247,7 @@ export function BenchmarksPage() {
 
   if (!data) {
     return (
-      <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <main className="safe-px mx-auto max-w-6xl py-12">
         <div className="text-red-400">Failed to load benchmark data</div>
       </main>
     );
@@ -189,8 +276,32 @@ export function BenchmarksPage() {
       (q.acc > p.acc || q.cost < p.cost)),
   }));
 
+  // The table is ordered by cost per correct answer -- the economic quantity -- and never
+  // by a combined token count. Input and output tokens are shown as separate legs.
+  const rows: ConditionRow[] = conditions
+    .map(name => {
+      const stats = summary[name];
+      const costs = usageOnly && stats.cost_per_correct_with_usage_only
+        ? stats.cost_per_correct_with_usage_only
+        : stats.cost_per_correct;
+      return {
+        name,
+        e2e: stats.e2e,
+        ci: stats.e2e_ci,
+        inputTokens: stats.mean_input_tokens,
+        outputTokens: stats.mean_output_tokens,
+        cost: costs[String(selectedRatio)] ?? null,
+      };
+    })
+    .sort((a, b) => {
+      if (a.cost === null && b.cost === null) return a.name.localeCompare(b.name);
+      if (a.cost === null) return 1;
+      if (b.cost === null) return -1;
+      return a.cost - b.cost;
+    });
+
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <main className="safe-px mx-auto max-w-6xl py-12">
       <h1 className="text-3xl font-bold text-zinc-50 mb-2">Benchmarks</h1>
       <p className="text-zinc-400 mb-8">
         Live trial data from published experiment stores. Numbers are generated from
@@ -201,14 +312,17 @@ export function BenchmarksPage() {
       {/* Controls */}
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <div>
-          <label className="block text-sm font-medium text-zinc-300 mb-2">Experiment</label>
+          <label className="block text-sm font-medium text-zinc-300 mb-2" htmlFor="experiment">
+            Experiment
+          </label>
           <select
+            id="experiment"
             value={selectedExperiment}
             onChange={(e) => {
               setSelectedExperiment(e.target.value);
               setSelectedModel(data.experiments[e.target.value].models[0]);
             }}
-            className="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-2 text-sm text-zinc-300"
+            className="tap w-full rounded-lg bg-zinc-900 border border-zinc-800 px-3 text-zinc-300"
           >
             {Object.keys(data.experiments).map(exp => (
               <option key={exp} value={exp}>{exp}</option>
@@ -216,11 +330,14 @@ export function BenchmarksPage() {
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium text-zinc-300 mb-2">Model</label>
+          <label className="block text-sm font-medium text-zinc-300 mb-2" htmlFor="model">
+            Model
+          </label>
           <select
+            id="model"
             value={selectedModel}
             onChange={(e) => setSelectedModel(e.target.value)}
-            className="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-2 text-sm text-zinc-300"
+            className="tap w-full rounded-lg bg-zinc-900 border border-zinc-800 px-3 text-zinc-300"
           >
             {experiment?.models.map(m => (
               <option key={m} value={m}>{m}</option>
@@ -228,17 +345,22 @@ export function BenchmarksPage() {
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium text-zinc-300 mb-2">
+          <label className="block text-sm font-medium text-zinc-300 mb-2" htmlFor="ratio">
             Output/input ratio (r={selectedRatio})
           </label>
           <input
+            id="ratio"
             type="range"
             min="0"
             max={data.price_model.output_ratios.length - 1}
             value={data.price_model.output_ratios.indexOf(selectedRatio)}
             onChange={(e) => setSelectedRatio(data.price_model.output_ratios[parseInt(e.target.value)])}
-            className="w-full"
+            className="h-11 w-full"
           />
+          <div className="flex justify-between text-xs text-zinc-600">
+            <span>r={data.price_model.output_ratios[0]}</span>
+            <span>r={data.price_model.output_ratios[data.price_model.output_ratios.length - 1]}</span>
+          </div>
         </div>
       </div>
 
@@ -263,83 +385,134 @@ export function BenchmarksPage() {
       </div>
 
       {/* Cost accounting control */}
-      <div className="mb-6 flex flex-wrap items-center gap-3">
-        <span className="text-sm font-medium text-zinc-300">Cost/correct basis:</span>
-        <div className="inline-flex rounded-lg border border-zinc-800 overflow-hidden" role="group" aria-label="Cost basis">
-          <button
-            type="button"
-            onClick={() => setUsageOnly(false)}
-            aria-pressed={!usageOnly}
-            className={`px-3 py-1.5 text-xs transition-colors duration-100 ${!usageOnly ? 'bg-teal-600/20 text-teal-300' : 'text-zinc-400 hover:text-zinc-200'}`}
+      <div className="mb-6">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-sm font-medium text-zinc-300" id="cost-basis-label">Cost/correct basis:</span>
+          <div
+            className="inline-flex overflow-hidden rounded-lg border border-zinc-800"
+            role="group"
+            aria-labelledby="cost-basis-label"
           >
-            All trials (missing usage = failure)
-          </button>
-          <button
-            type="button"
-            onClick={() => setUsageOnly(true)}
-            aria-pressed={usageOnly}
-            className={`px-3 py-1.5 text-xs transition-colors duration-100 ${usageOnly ? 'bg-teal-600/20 text-teal-300' : 'text-zinc-400 hover:text-zinc-200'}`}
-          >
-            Usage-only
-          </button>
+            <button
+              type="button"
+              onClick={() => setUsageOnly(false)}
+              aria-pressed={!usageOnly}
+              data-testid="basis-all"
+              className={`tap px-3 text-xs transition-colors duration-100 ${!usageOnly ? 'bg-teal-600/20 text-teal-300' : 'text-zinc-400 hover:bg-zinc-200/10'}`}
+            >
+              All trials (missing usage = failure)
+            </button>
+            <button
+              type="button"
+              onClick={() => setUsageOnly(true)}
+              aria-pressed={usageOnly}
+              data-testid="basis-usage"
+              className={`tap px-3 text-xs transition-colors duration-100 ${usageOnly ? 'bg-teal-600/20 text-teal-300' : 'text-zinc-400 hover:bg-zinc-200/10'}`}
+            >
+              Usage-only
+            </button>
+          </div>
         </div>
-        <span className="text-xs text-zinc-500">
+        <p className="mt-2 text-xs text-zinc-500">
           Cached input already priced in at {data.price_model.cached_input_fraction * 100}% of the input rate.
-        </span>
+        </p>
       </div>
 
-      {/* Results table */}
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+      <TokenAccounting
+        billed={experiment.billed ?? null}
+        ratio={selectedRatio}
+        cachedPrice={data.price_model.cached_input_fraction}
+      />
+      {/* Results table: a real table on wide screens, one card per condition on a phone.
+          A six-column table cannot be read at 320px, and a horizontally scrolling table
+          hides the columns that matter most. */}
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full text-sm" data-testid="benchmark-table">
           <thead>
             <tr className="border-b border-zinc-800">
               <th className="px-4 py-3 text-left font-medium text-zinc-300">Condition</th>
               <th className="px-4 py-3 text-right font-medium text-zinc-300">Accuracy (E2E)</th>
               <th className="px-4 py-3 text-right font-medium text-zinc-300">95% CI</th>
-              <th className="px-4 py-3 text-right font-medium text-zinc-300">Mean input</th>
-              <th className="px-4 py-3 text-right font-medium text-zinc-300">Mean output</th>
+              <th className="px-4 py-3 text-right font-medium text-zinc-300">Input tokens</th>
+              <th className="px-4 py-3 text-right font-medium text-zinc-300">Output tokens</th>
               <th className="px-4 py-3 text-right font-medium text-zinc-300">Cost/correct</th>
             </tr>
           </thead>
           <tbody>
-            {conditions.map(cond => {
-              const stats = summary[cond];
-              if (!stats) return null;
-              const costs = usageOnly && stats.cost_per_correct_with_usage_only
-                ? stats.cost_per_correct_with_usage_only
-                : stats.cost_per_correct;
-              const cost = costs[String(selectedRatio)];
-              return (
-                <tr key={cond} className="border-b border-zinc-900 hover:bg-zinc-900/50">
-                  <td className="px-4 py-3 font-medium text-zinc-200">{cond}</td>
-                  <td className="px-4 py-3 text-right text-zinc-300">
-                    {stats.e2e !== null ? `${(stats.e2e * 100).toFixed(1)}%` : 'n/a'}
-                  </td>
-                  <td className="px-4 py-3 text-right text-zinc-500 text-xs">
-                    {stats.e2e_ci ? `[${(stats.e2e_ci[0] * 100).toFixed(1)}, ${(stats.e2e_ci[1] * 100).toFixed(1)}]` : 'n/a'}
-                  </td>
-                  <td className="px-4 py-3 text-right text-zinc-400">
-                    {stats.mean_input_tokens !== null ? stats.mean_input_tokens.toFixed(0) : 'n/a'}
-                  </td>
-                  <td className="px-4 py-3 text-right text-zinc-400">
-                    {stats.mean_output_tokens !== null ? stats.mean_output_tokens.toFixed(0) : 'n/a'}
-                  </td>
-                  <td className="px-4 py-3 text-right text-teal-400 font-medium">
-                    {cost !== null ? cost.toFixed(6) : 'n/a'}
-                  </td>
-                </tr>
-              );
-            })}
+            {rows.map(row => (
+              <tr key={row.name} className="border-b border-zinc-900 hover:bg-zinc-900/50">
+                <td className="px-4 py-3 font-medium text-zinc-200">{row.name}</td>
+                <td className="px-4 py-3 text-right text-zinc-300">
+                  {row.e2e !== null ? `${(row.e2e * 100).toFixed(1)}%` : 'n/a'}
+                </td>
+                <td className="px-4 py-3 text-right text-zinc-500 text-xs">
+                  {row.ci ? `[${(row.ci[0] * 100).toFixed(1)}, ${(row.ci[1] * 100).toFixed(1)}]` : 'n/a'}
+                </td>
+                <td className="px-4 py-3 text-right text-zinc-400">
+                  {row.inputTokens !== null ? row.inputTokens.toFixed(0) : 'n/a'}
+                </td>
+                <td className="px-4 py-3 text-right text-zinc-400">
+                  {row.outputTokens !== null ? row.outputTokens.toFixed(0) : 'n/a'}
+                </td>
+                <td className="px-4 py-3 text-right text-teal-400 font-medium" data-testid="cost-per-correct">
+                  {fmtCost(row.cost)}
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
+
+      <ul className="space-y-3 md:hidden" data-testid="condition-cards">
+        {rows.map(row => (
+          <li key={row.name} className="rounded-lg bg-zinc-900 border border-zinc-800 p-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="font-medium text-zinc-200">{row.name}</span>
+              <span className="text-teal-400 font-medium" data-testid="cost-per-correct">
+                {fmtCost(row.cost)}
+              </span>
+            </div>
+            <dl className="mt-2 space-y-1 text-sm">
+              <div className="flex justify-between gap-4">
+                <dt className="text-zinc-500">Accuracy (E2E)</dt>
+                <dd className="text-zinc-300">
+                  {row.e2e !== null ? `${(row.e2e * 100).toFixed(1)}%` : 'n/a'}
+                  {row.ci && (
+                    <span className="ml-1 text-xs text-zinc-500">
+                      [{(row.ci[0] * 100).toFixed(1)}, {(row.ci[1] * 100).toFixed(1)}]
+                    </span>
+                  )}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-zinc-500">Input tokens</dt>
+                <dd className="text-zinc-300">
+                  {row.inputTokens !== null ? row.inputTokens.toFixed(0) : 'n/a'}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-zinc-500">Output tokens</dt>
+                <dd className="text-zinc-300">
+                  {row.outputTokens !== null ? row.outputTokens.toFixed(0) : 'n/a'}
+                </dd>
+              </div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+
+      <p className="mt-3 text-xs text-zinc-500">
+        Ordered by cost per correct answer at r={selectedRatio}, cheapest first. The input and
+        output token columns are the two legs of the bill and are never added together; no
+        ranking here is by a combined token count.
+      </p>
 
       <ParetoView points={paretoPoints} ratio={selectedRatio} />
 
       {/* Price model */}
       <div className="mt-8 rounded-lg bg-zinc-900 border border-zinc-800 p-4">
         <h3 className="text-sm font-semibold text-zinc-300 mb-2">Price model</h3>
-        <p className="text-xs text-zinc-500 mb-2">{data.price_model.formula}</p>
+        <p className="text-xs text-zinc-500 mb-2 break-all">{data.price_model.formula}</p>
         <p className="text-xs text-zinc-500">{data.price_model.note}</p>
       </div>
 
@@ -348,7 +521,7 @@ export function BenchmarksPage() {
         Trial store:{' '}
         <a
           href={`https://github.com/nikhilpatidar/entropy42/blob/main/${experiment.store}`}
-          className="text-teal-500 hover:text-teal-400"
+          className="tap inline-flex items-center break-all text-teal-500 hover:text-teal-400"
           target="_blank"
           rel="noopener noreferrer"
         >
