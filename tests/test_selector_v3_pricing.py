@@ -76,3 +76,16 @@ def test_relative_regime_moves_the_output_price_only():
     assert cheap.input_uncached == dear.input_uncached
     assert cheap.input_cached == dear.input_cached
     assert dear.output == 50 * cheap.output
+
+
+def test_the_r5_regime_is_the_canonical_vector():
+    """No second price vector: r=5 here must equal the project's canonical one."""
+    from entropy42.evaluators.economics import RELATIVE_PRICING as canonical
+
+    regime = relative_regime(canonical.output / canonical.input_uncached)
+    assert regime.input_uncached == pytest.approx(canonical.input_uncached)
+    assert regime.input_cached == pytest.approx(canonical.input_cached)
+    assert regime.output == pytest.approx(canonical.output)
+    assert regime.observed == canonical.observed
+    assert regime.source == canonical.source
+    assert regime.currency == canonical.currency

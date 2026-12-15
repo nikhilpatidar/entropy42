@@ -17,6 +17,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+# The project's canonical price vector is the single source of truth (shared economics
+# schema rule 10); this module only sweeps ratios away from it and never restates it.
+from entropy42.evaluators.economics import RELATIVE_PRICING as _CANONICAL
+
 __all__ = [
     "Pricing",
     "TokenCounts",
@@ -100,22 +104,29 @@ class Pricing:
 def relative_regime(
     output_ratio: float,
     *,
-    cache_ratio: float = DEFAULT_CACHE_RATIO,
+    cache_ratio: float | None = None,
     label: str = "",
 ) -> Pricing:
-    """A relative regime: uncached input costs 1, cached input ``cache_ratio``, output ``output_ratio``.
+    """A relative regime derived from the canonical project price vector.
 
-    ``output_ratio`` is the economically meaningful knob (output tokens are usually far more
-    expensive per token than input ones), and ``cache_ratio`` separates the cached-input price
-    from the uncached one. No vendor price is claimed by these relative numbers.
+    The vector itself is not restated here: ``entropy42.evaluators.economics.RELATIVE_PRICING``
+    is the single source of truth, and this function only moves the output:uncached-input
+    ratio (and, optionally, the cached:uncached ratio) away from it. ``output_ratio`` is the
+    economically meaningful knob (output tokens are usually far more expensive per token than
+    input ones). No vendor price is claimed by these relative numbers.
     """
+    base = _CANONICAL.input_uncached
+    cache = (
+        _CANONICAL.input_cached / base if cache_ratio is None else float(cache_ratio)
+    )
     return Pricing(
-        input_uncached=1.0,
-        input_cached=float(cache_ratio),
-        output=float(output_ratio),
-        observed="",
-        source="relative vector (no vendor price claimed)",
-        currency="relative_units",
+        input_uncached=float(base),
+        input_cached=float(base) * cache,
+        output=float(base) * float(output_ratio),
+        observed=_CANONICAL.observed,
+        source=_CANONICAL.source,
+        currency=_CANONICAL.currency,
+        unit=_CANONICAL.unit,
         basis="ratios only; input_uncached = 1.0 by definition",
-        label=label or f"relative:r={output_ratio:g},cache={cache_ratio:g}",
+        label=label or f"relative:r={output_ratio:g},cache={cache:g}",
     )
