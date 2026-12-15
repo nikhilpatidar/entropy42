@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Entropy42 benchmarks - per-experiment, per-model, per-representation results from the artifact data.">
+  <meta name="description" content="Entropy42 benchmarks - cost per correct answer, with the uncached input, cached input and output token classes priced separately.">
   <title>Benchmarks - Entropy42</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,2 30,10 30,22 16,30 2,22 2,10' stroke='%232dd4bf' stroke-width='2' fill='none'/><polygon points='16,8 24,12.5 24,19.5 16,24 8,19.5 8,12.5' fill='%230f766e' opacity='0.7'/></svg>" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
@@ -12,8 +12,51 @@
 <main>
   <div class="page-header">
     <h1>Benchmarks</h1>
-    <p>All figures are read live from <a href="data/benchmark.json">data/benchmark.json</a>. No value is hard-coded. Experiments E20 through E24-Selection.</p>
+    <p>
+      The headline number here is <strong>cost per correct answer</strong>: what one right
+      answer cost, once the uncached input, the cached input and the output are priced
+      separately. A raw token count is not the objective - a representation can spend fewer
+      tokens and still cost more per right answer - so the combined token count is reported
+      for reference only and never ranks anything.
+    </p>
+    <p>
+      Every figure is read live from <a href="data/benchmark.json">data/benchmark.json</a>.
+      No value is hard-coded. Experiments E20 through E24-Selection.
+    </p>
   </div>
+
+  <section class="section" aria-labelledby="price-section">
+    <h2 id="price-section">Your prices</h2>
+    <p>
+      The exported price vector is a <em>relative</em> one - input 1, cached input 0.1x
+      input, output 5x input, per million tokens - because the two relay endpoints' served
+      identity is unverified and no vendor price is claimed for them. Enter your own
+      prices to see the same measurements in your own money.
+    </p>
+    <div class="filters price-panel" role="group" aria-label="Price per million tokens">
+      <div class="field">
+        <label for="price-input">Uncached input</label>
+        <input type="number" id="price-input" value="1.00" min="0" step="0.01" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="price-cached">Cached input</label>
+        <input type="number" id="price-cached" value="0.10" min="0" step="0.01" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="price-output">Output</label>
+        <input type="number" id="price-output" value="5.00" min="0" step="0.01" inputmode="decimal">
+      </div>
+      <div class="field price-actions">
+        <button class="btn btn-sm" id="btn-reset-prices" type="button">Use the relative vector</button>
+      </div>
+    </div>
+    <p class="field-hint" id="price-status" role="status"></p>
+    <p class="field-hint">
+      Prices are per million tokens. Everything on this page is recomputed in your browser
+      from the exported token counts: nothing is stored, nothing is sent, and the page works
+      offline.
+    </p>
+  </section>
 
   <section class="section" aria-labelledby="filter-section">
     <h2 id="filter-section">Filters</h2>
@@ -37,13 +80,47 @@
         </select>
       </div>
       <div class="field">
-        <label for="filter-ratio">Cost ratio (output:input)</label>
-        <select id="filter-ratio">
-          <option value="1">r=1</option>
-          <option value="5" selected>r=5</option>
-          <option value="50">r=50</option>
+        <label for="filter-sort">Sort by</label>
+        <select id="filter-sort">
+          <option value="cpc" selected>Cost per correct answer (cheapest first)</option>
+          <option value="cpc_lower">Cost per correct answer (lower bound)</option>
+          <option value="cpc_upper">Cost per correct answer (upper bound)</option>
+          <option value="accuracy">End-to-end accuracy (highest first)</option>
+          <option value="prompt_vs_json">Prompt tokens vs minified JSON (smallest first)</option>
         </select>
       </div>
+    </div>
+    <p class="field-hint">
+      Rows whose cost per correct answer is not known sort last: a missing number is not a
+      cheap one. The two bound sorts rank those rows by the interval the published
+      accounting allows.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="headline-section">
+    <h2 id="headline-section">Headline</h2>
+    <div class="stat-grid" id="stat-grid"></div>
+  </section>
+
+  <section class="section" aria-labelledby="table-section">
+    <h2 id="table-section">Cost per correct answer</h2>
+    <div id="limitations"></div>
+    <div id="table-container">
+      <p>Loading...</p>
+    </div>
+    <div class="alert alert-info" role="note" id="table-legend">
+      <strong>How to read a row.</strong> The cost column is the cost of every attempt
+      billed to the cell divided by its correct answers: a failed, timed-out or retried
+      attempt was paid for and counts. <span class="badge experimental">incomplete usage</span>
+      means the published records do not contain the full usage of that cell, so the cost is
+      an interval - the lower end is the measured spend, the upper end adds the length cap
+      the harness requested for the attempts whose usage was discarded. The upper end is
+      that assumption, not a provider bill. Where the accounting does pin a cell down to a
+      single value the interval is shown as that one number, so a range on screen always
+      means a real range. <span class="badge warn">not measured</span>
+      marks a token class the records never captured: the cached-input class, for the
+      experiments that predate the provider cache breakdown. The prompt-size column is a
+      secondary metric - it is never the ranking objective.
     </div>
   </section>
 
@@ -54,15 +131,8 @@
     </div>
   </section>
 
-  <section class="section" aria-labelledby="table-section">
-    <h2 id="table-section">Results table</h2>
-    <div id="table-container" class="table-wrap">
-      <p>Loading...</p>
-    </div>
-  </section>
-
   <section class="section" aria-labelledby="billed-section">
-    <h2 id="billed-section">Trial accounting</h2>
+    <h2 id="billed-section">Trial and attempt accounting</h2>
     <div id="billed-container">
       <p>Loading...</p>
     </div>
@@ -71,32 +141,51 @@
 
 <script type="module">
 import { initChrome, loadJSON, fmtNum, fmtPct, fmtCI, showError, setLoading } from './assets/site.js';
-import { groupedBars, dotPlot } from './assets/charts.js';
+import { groupedBars, intervalPlot } from './assets/charts.js';
 initChrome();
 
 let benchmarkData = null;
 
-const COLORS = ['#2dd4bf','#22d3ee','#a78bfa','#fb923c','#f472b6','#34d399','#fbbf24','#60a5fa','#e879f9','#4ade80','#fb7185','#38bdf8','#a3e635','#f97316'];
+// The project's relative price vector: input 1, cached input 0.1x input, output 5x input,
+// per million tokens. Ratios, not dollars - the relay's served identity is unverified.
+const RELATIVE = { input_uncached: 1.0, input_cached: 0.1, output: 5.0 };
+let prices = { ...RELATIVE };
 
-// UI refs
+const priceInputEl = document.getElementById('price-input');
+const priceCachedEl = document.getElementById('price-cached');
+const priceOutputEl = document.getElementById('price-output');
+const priceStatusEl = document.getElementById('price-status');
+const btnResetPricesEl = document.getElementById('btn-reset-prices');
 const filterExpEl = document.getElementById('filter-experiment');
 const filterModelEl = document.getElementById('filter-model');
 const filterRepEl = document.getElementById('filter-representation');
-const filterRatioEl = document.getElementById('filter-ratio');
+const filterSortEl = document.getElementById('filter-sort');
+const statGridEl = document.getElementById('stat-grid');
 const chartsContainer = document.getElementById('charts-container');
 const tableContainer = document.getElementById('table-container');
 const billedContainer = document.getElementById('billed-container');
+const limitationsEl = document.getElementById('limitations');
 
 filterExpEl.addEventListener('change', render);
 filterModelEl.addEventListener('change', render);
 filterRepEl.addEventListener('change', render);
-filterRatioEl.addEventListener('change', render);
+filterSortEl.addEventListener('change', render);
+[priceInputEl, priceCachedEl, priceOutputEl].forEach(el =>
+  el.addEventListener('input', () => { readPrices(); render(); }));
+btnResetPricesEl.addEventListener('click', () => {
+  priceInputEl.value = RELATIVE.input_uncached.toFixed(2);
+  priceCachedEl.value = RELATIVE.input_cached.toFixed(2);
+  priceOutputEl.value = RELATIVE.output.toFixed(2);
+  readPrices();
+  render();
+});
 
 async function init() {
   try {
     setLoading(chartsContainer, 'Loading benchmark data...');
     benchmarkData = await loadJSON('data/benchmark.json');
     populateFilters();
+    readPrices();
     renderBilled();
     render();
   } catch (err) {
@@ -104,6 +193,26 @@ async function init() {
     showError(tableContainer, err.message);
     showError(billedContainer, err.message);
   }
+}
+
+function readPrices() {
+  const read = (el, fallback) => {
+    const v = parseFloat(el.value);
+    return Number.isFinite(v) && v >= 0 ? v : fallback;
+  };
+  prices = {
+    input_uncached: read(priceInputEl, RELATIVE.input_uncached),
+    input_cached: read(priceCachedEl, RELATIVE.input_cached),
+    output: read(priceOutputEl, RELATIVE.output),
+  };
+  const relative = prices.input_uncached === RELATIVE.input_uncached
+    && prices.input_cached === RELATIVE.input_cached
+    && prices.output === RELATIVE.output;
+  priceStatusEl.textContent = relative
+    ? 'Using the project relative price vector (input 1.00, cached input 0.10, output 5.00 per million tokens). '
+      + 'Costs are in relative units, not dollars: no vendor price is claimed for these endpoints.'
+    : 'Using your own prices. Every cost on this page is computed from these prices and from the '
+      + 'exported token counts, and is labelled as computed from the reader\'s prices.';
 }
 
 function populateFilters() {
@@ -142,96 +251,334 @@ function populateFilters() {
   });
 }
 
-function getFilteredData() {
+// ---------------------------------------------------------------------------------------
+// Pricing, computed in the browser from the exported raw usage
+// ---------------------------------------------------------------------------------------
+
+/**
+ * Price one cell at the reader's prices.
+ *
+ * The three token classes are priced on their own rates. A cell whose usage is incomplete
+ * has no single total: it has an interval, and the interval is what the table shows.
+ */
+function priceCell(rec) {
+  const raw = rec.raw_usage || {};
+  const totalIn = raw.input_tokens_total || 0;
+  const cached = raw.cached_input_tokens;
+  const outMeasured = raw.output_tokens_measured || 0;
+  const outCap = raw.output_tokens_unrecorded_cap || 0;
+  const cachedKnown = cached !== null && cached !== undefined;
+
+  let inLow, inHigh;
+  if (!cachedKnown) {
+    // The cached share was never measured: the whole measured input is billed at the
+    // uncached rate in the worst case and at the cached rate in the best case.
+    inLow = totalIn * prices.input_cached / 1e6;
+    inHigh = totalIn * prices.input_uncached / 1e6;
+  } else {
+    inLow = inHigh = (cached * prices.input_cached
+      + (totalIn - cached) * prices.input_uncached) / 1e6;
+  }
+  const outLow = outMeasured * prices.output / 1e6;
+  const outHigh = (outMeasured + outCap) * prices.output / 1e6;
+
+  const n = rec.n_correct || 0;
+  const lower = inLow + outLow;
+  const upper = inHigh + outHigh;
+  const exact = rec.usage_complete && n > 0;
+  return {
+    uncachedTokens: cachedKnown ? totalIn - cached : totalIn,
+    cachedTokens: cachedKnown ? cached : null,
+    outputTokens: rec.tokens && rec.tokens.output !== null && rec.tokens.output !== undefined
+      ? rec.tokens.output : null,
+    uncachedCost: cachedKnown ? (totalIn - cached) * prices.input_uncached / 1e6
+      : totalIn * prices.input_uncached / 1e6,
+    cachedCost: cachedKnown ? cached * prices.input_cached / 1e6 : null,
+    outputCost: (rec.tokens && rec.tokens.output !== null && rec.tokens.output !== undefined)
+      ? rec.tokens.output * prices.output / 1e6 : null,
+    totalLower: lower,
+    totalUpper: upper,
+    cpc: exact ? upper / n : null,
+    cpcLower: n > 0 ? lower / n : null,
+    cpcUpper: n > 0 ? upper / n : null,
+    hasCorrect: n > 0,
+  };
+}
+
+function getRows() {
   const expFilter = filterExpEl.value;
   const modelFilter = filterModelEl.value;
   const repFilter = filterRepEl.value;
-
   const expKeys = expFilter ? [expFilter] : Object.keys(benchmarkData.experiments);
   const rows = [];
 
   for (const expKey of expKeys) {
     const exp = benchmarkData.experiments[expKey];
-    if (!exp || !exp.summary) continue;
-    for (const model of Object.keys(exp.summary)) {
+    if (!exp) continue;
+    const cells = (exp.economics && exp.economics.cells) || {};
+    for (const model of Object.keys(cells)) {
       if (modelFilter && model !== modelFilter) continue;
-      for (const cond of Object.keys(exp.summary[model])) {
+      for (const cond of Object.keys(cells[model])) {
         if (repFilter && cond !== repFilter) continue;
-        const cell = exp.summary[model][cond];
-        rows.push({ expKey, model, cond, cell });
+        const rec = cells[model][cond];
+        const summaryCell = (exp.summary && exp.summary[model] && exp.summary[model][cond]) || {};
+        rows.push({
+          expKey, model, cond, rec, summaryCell,
+          priced: priceCell(rec),
+        });
       }
     }
   }
   return rows;
 }
 
+function sortValue(row, key) {
+  const p = row.priced;
+  switch (key) {
+    case 'cpc': return p.cpc;
+    case 'cpc_lower': return p.cpcLower;
+    case 'cpc_upper': return p.cpcUpper;
+    case 'accuracy': return row.rec.accuracy;
+    case 'prompt_vs_json':
+      return row.rec.compression && row.rec.compression.ratio !== null
+        ? row.rec.compression.ratio : null;
+    default: return p.cpc;
+  }
+}
+
+function sortRows(rows) {
+  const key = filterSortEl.value;
+  const descending = key === 'accuracy' || key === 'prompt_vs_json';
+  const dir = descending ? -1 : 1;
+  rows.sort((a, b) => {
+    const av = sortValue(a, key);
+    const bv = sortValue(b, key);
+    const aMissing = av === null || av === undefined;
+    const bMissing = bv === null || bv === undefined;
+    // A missing number is not a cheap one: it sorts last, whatever the direction.
+    if (aMissing && bMissing) return tieBreak(a, b);
+    if (aMissing) return 1;
+    if (bMissing) return -1;
+    if (av !== bv) return (av - bv) * dir;
+    return tieBreak(a, b);
+  });
+  return rows;
+}
+
+function tieBreak(a, b) {
+  return (a.expKey + '|' + a.model + '|' + a.cond)
+    .localeCompare(b.expKey + '|' + b.model + '|' + b.cond);
+}
+
+// ---------------------------------------------------------------------------------------
+// Rendering
+// ---------------------------------------------------------------------------------------
+
+function fmtCost(v) {
+  if (v === null || v === undefined) return '-';
+  if (v === 0) return '0';
+  if (Math.abs(v) < 0.0001) return v.toExponential(2);
+  if (Math.abs(v) < 1) return v.toFixed(5);
+  return v.toFixed(4);
+}
+
+/**
+ * An interval as the reader will see it: one number when the accounting pins the spend
+ * down to a single value, "low - high" only when the two really differ. Printing
+ * "0.09011 - 0.09011" for a fully-measured cell would suggest uncertainty that is not
+ * there; printing a lone number where the interval is wide would hide it.
+ */
+function fmtRange(low, high) {
+  if (low === null || low === undefined) return '-';
+  if (fmtCost(low) === fmtCost(high)) return fmtCost(low);
+  return `${fmtCost(low)} &ndash; ${fmtCost(high)}`;
+}
+
+function fmtTokens(v) {
+  if (v === null || v === undefined) return null;
+  return v.toLocaleString();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[ch]));
+}
+
 function render() {
   if (!benchmarkData) return;
-  const rows = getFilteredData();
+  const rows = sortRows(getRows());
+  renderStats(rows);
+  renderLimitations(rows);
   renderTable(rows);
   renderCharts(rows);
 }
 
+function renderStats(rows) {
+  const known = rows.filter(r => r.priced.cpc !== null);
+  const incomplete = rows.filter(r => r.priced.cpc === null && r.priced.hasCorrect);
+  const noCorrect = rows.filter(r => !r.priced.hasCorrect);
+  const cheapest = known.length
+    ? known.reduce((a, b) => (a.priced.cpc <= b.priced.cpc ? a : b)) : null;
+  const dearest = known.length
+    ? known.reduce((a, b) => (a.priced.cpc >= b.priced.cpc ? a : b)) : null;
+  const relative = prices.input_uncached === RELATIVE.input_uncached
+    && prices.input_cached === RELATIVE.input_cached
+    && prices.output === RELATIVE.output;
+
+  const tiles = [
+    {
+      label: 'Cheapest cost per correct answer',
+      value: cheapest ? fmtCost(cheapest.priced.cpc) : '-',
+      note: cheapest
+        ? cheapest.cond + ' / ' + cheapest.model + ' / ' + cheapest.expKey
+        : 'no cell with a known cost in this selection',
+    },
+    {
+      label: 'Most expensive cost per correct answer',
+      value: dearest ? fmtCost(dearest.priced.cpc) : '-',
+      note: dearest
+        ? dearest.cond + ' / ' + dearest.model + ' / ' + dearest.expKey
+        : 'no cell with a known cost in this selection',
+    },
+    {
+      label: 'Cells with incomplete usage',
+      value: String(incomplete.length) + ' / ' + rows.length,
+      note: 'shown as an interval, not a single number',
+    },
+    {
+      label: 'Price basis',
+      value: relative ? 'Relative units' : "Reader's prices",
+      note: relative
+        ? 'input 1.00, cached 0.10, output 5.00 per million tokens (observed 2026-12-13)'
+        : 'computed from the reader\'s prices; nothing stored, nothing sent',
+    },
+  ];
+  if (noCorrect.length) {
+    tiles.push({
+      label: 'Cells with no correct answer',
+      value: String(noCorrect.length),
+      note: 'a cell with no right answer has no cost per correct answer',
+    });
+  }
+
+  statGridEl.innerHTML = tiles.map(t => `
+    <div class="stat">
+      <div class="stat-value">${escapeHtml(t.value)}</div>
+      <div class="stat-label">${escapeHtml(t.label)}</div>
+      <p class="field-hint stat-note">${escapeHtml(t.note)}</p>
+    </div>`).join('');
+}
+
+function renderLimitations(rows) {
+  const expKeys = [...new Set(rows.map(r => r.expKey))];
+  const notes = [];
+  for (const key of expKeys) {
+    const exp = benchmarkData.experiments[key];
+    if (exp && exp.limitations) {
+      notes.push(`<div class="alert alert-warn" role="note">
+        <strong>${escapeHtml(key)} is under-powered.</strong> ${escapeHtml(exp.limitations)}
+      </div>`);
+    }
+  }
+  limitationsEl.innerHTML = notes.join('');
+}
+
+function costCell(row) {
+  const p = row.priced;
+  if (p.cpc !== null) {
+    return `<span class="cost-value">${fmtCost(p.cpc)}</span>`;
+  }
+  if (p.hasCorrect) {
+    return `<span class="cost-value">${fmtRange(p.cpcLower, p.cpcUpper)}</span>`
+      + `<span class="badge experimental">incomplete usage</span>`;
+  }
+  return `<span class="cost-missing">no correct answer</span>`;
+}
+
+function tokenCell(tokens, cost, missingLabel) {
+  if (tokens === null || tokens === undefined) {
+    return `<span class="tok-missing">${escapeHtml(missingLabel)}</span>`;
+  }
+  return `<span class="tok">${fmtTokens(tokens)}</span>`
+    + `<span class="cost-sub">&middot; ${fmtCost(cost)}</span>`;
+}
+
+/** The short statement of what one row's figures rest on. */
+function shortBasis(rec) {
+  const raw = rec.raw_usage || {};
+  const parts = [];
+  if (raw.cache_breakdown_captured === false) {
+    parts.push('the provider cache breakdown was never captured for this store');
+  }
+  if (rec.attempts_without_usage) {
+    parts.push(rec.attempts_without_usage + ' attempt(s) reported no usage');
+  }
+  if (!parts.length) return 'every attempt reported all three token classes';
+  return parts.join('; ') + ' - the cost is an interval';
+}
+
 function renderTable(rows) {
-  const ratio = filterRatioEl.value;
-  let html = `<div class="table-wrap"><table>
+  if (!rows.length) {
+    tableContainer.innerHTML = '<p>No results match the current filters.</p>';
+    return;
+  }
+
+  let html = `<div class="table-wrap"><table class="data-table">
     <thead><tr>
       <th>Experiment</th><th>Model</th><th>Representation</th>
-      <th class="num">Trials</th>
+      <th class="num">Cost per correct answer</th>
+      <th class="num">Input, uncached</th>
+      <th class="num">Input, cached</th>
+      <th class="num">Output</th>
       <th class="num">E2E accuracy</th>
-      <th class="num">95% CI</th>
-      <th class="num">Cond. accuracy</th>
-      <th class="num">Mean input tokens</th>
-      <th class="num">Mean output tokens</th>
-      <th class="num">Mean latency (ms)</th>
-      <th class="num">Truncations</th>
-      <th class="num">Errors</th>
-      <th class="num">Missing usage</th>
-      <th class="num">Cost/correct r=${ratio}</th>
+      <th class="num">Trials / attempts</th>
+      <th class="num">Prompt tokens vs minified JSON</th>
     </tr></thead><tbody>`;
 
-  for (const { expKey, model, cond, cell } of rows) {
-    const cpc = cell.cost_per_correct ? cell.cost_per_correct[ratio] : null;
-    const ciStr = cell.e2e_ci ? fmtCI(cell.e2e_ci) : '-';
+  for (const row of rows) {
+    const { rec, priced, summaryCell } = row;
+    const ci = summaryCell.e2e_ci ? fmtCI(summaryCell.e2e_ci) : '';
+    const ratio = rec.compression ? rec.compression.ratio : null;
+    const ratioText = ratio === null || ratio === undefined
+      ? '<span class="tok-missing">no JSON arm to compare</span>'
+      : ratio.toFixed(3) + 'x';
+    const totalTokens = rec.derived.total_tokens === null
+      ? 'not measured' : fmtTokens(rec.derived.total_tokens);
     html += `<tr>
-      <td>${expKey}</td>
-      <td>${model}</td>
-      <td>${cond}</td>
-      <td class="num">${cell.n_trials != null ? cell.n_trials : '-'}</td>
-      <td class="num">${cell.e2e != null ? fmtPct(cell.e2e) : '-'}</td>
-      <td class="num">${ciStr}</td>
-      <td class="num">${cell.conditional_accuracy != null ? fmtPct(cell.conditional_accuracy) : '-'}</td>
-      <td class="num">${cell.mean_input_tokens != null ? fmtNum(cell.mean_input_tokens, 0) : '-'}</td>
-      <td class="num">${cell.mean_output_tokens != null ? fmtNum(cell.mean_output_tokens, 1) : '-'}</td>
-      <td class="num">${cell.mean_latency_ms != null ? fmtNum(cell.mean_latency_ms, 0) : '-'}</td>
-      <td class="num${cell.truncations > 0 ? ' warn' : ''}">${cell.truncations != null ? cell.truncations : '-'}</td>
-      <td class="num${cell.errors > 0 ? ' bad' : ''}">${cell.errors != null ? cell.errors : '-'}</td>
-      <td class="num">${cell.n_missing_usage != null ? cell.n_missing_usage : '-'}</td>
-      <td class="num">${cpc != null ? cpc.toFixed(4) : '-'}</td>
+      <td data-label="Experiment"><span class="cell-body">${escapeHtml(row.expKey)}</span></td>
+      <td data-label="Model"><span class="cell-body">${escapeHtml(row.model)}</span></td>
+      <td data-label="Representation"><span class="cell-body">${escapeHtml(row.cond)}</span></td>
+      <td data-label="Cost per correct answer" class="num cost-cell"><span class="cell-body">${costCell(row)}</span></td>
+      <td data-label="Input, uncached" class="num"><span class="cell-body">${tokenCell(priced.uncachedTokens, priced.uncachedCost, 'not measured')}</span></td>
+      <td data-label="Input, cached" class="num"><span class="cell-body">${tokenCell(priced.cachedTokens, priced.cachedCost, 'not measured')}</span></td>
+      <td data-label="Output" class="num"><span class="cell-body">${tokenCell(priced.outputTokens, priced.outputCost, 'not measured')}</span></td>
+      <td data-label="E2E accuracy" class="num"><span class="cell-body">${rec.accuracy != null ? fmtPct(rec.accuracy) : '-'}${
+        ci ? '<span class="cost-sub">&middot; ' + ci + '</span>' : ''}</span></td>
+      <td data-label="Trials / attempts" class="num"><span class="cell-body">${rec.n_trials} / ${rec.attempts}</span></td>
+      <td data-label="Prompt tokens vs minified JSON" class="num cost-sub"><span class="cell-body">${ratioText}</span></td>
+      <td data-label="Cell cost" class="num col-card-only"><span class="cell-body">${fmtRange(priced.totalLower, priced.totalUpper)}</span></td>
+      <td data-label="Total tokens (reporting only)" class="num col-card-only"><span class="cell-body">${totalTokens}</span></td>
+      <td data-label="What this row rests on" class="col-card-only"><span class="cell-body">${escapeHtml(shortBasis(rec))}</span></td>
     </tr>`;
   }
   html += '</tbody></table></div>';
-  tableContainer.innerHTML = html || '<p>No results match the current filters.</p>';
+
+  tableContainer.innerHTML = html;
 }
 
 function renderCharts(rows) {
   chartsContainer.innerHTML = '';
-
-  if (rows.length === 0) {
+  if (!rows.length) {
     chartsContainer.innerHTML = '<p>No results match the current filters.</p>';
     return;
   }
 
-  // One chart set per experiment: representations on the x-axis, models as the series.
-  // Grouping by experiment keeps each chart readable - a single chart spanning every
-  // experiment and model at once collapses into unreadable hairlines.
   const byExperiment = new Map();
   for (const r of rows) {
     if (!byExperiment.has(r.expKey)) byExperiment.set(r.expKey, []);
     byExperiment.get(r.expKey).push(r);
   }
-
-  const ratio = filterRatioEl.value;
 
   for (const [expKey, expRows] of byExperiment) {
     const exp = benchmarkData.experiments[expKey];
@@ -250,6 +597,45 @@ function renderCharts(rows) {
 
     const reps = [...new Set(expRows.map(r => r.cond))];
     const models = [...new Set(expRows.map(r => r.model))];
+    const find = (rep, model) => expRows.find(x => x.cond === rep && x.model === model);
+
+    // The cost chart comes first: it is the headline metric, and it is drawn as an
+    // interval because a cell whose usage is incomplete has no single value to plot.
+    const costWrapper = document.createElement('div');
+    costWrapper.className = 'chart-container';
+    costWrapper.id = expKey + '-cost';
+    const costTitle = document.createElement('div');
+    costTitle.className = 'chart-title';
+    costTitle.textContent = 'Cost per correct answer (bar = interval where the usage is incomplete)';
+    costWrapper.appendChild(costTitle);
+    const costDiv = document.createElement('div');
+    costWrapper.appendChild(costDiv);
+    chartsContainer.appendChild(costWrapper);
+
+    const intervals = reps.map(rep => models.map(model => {
+      const r = find(rep, model);
+      if (!r || !r.priced.hasCorrect) return null;
+      return [r.priced.cpcLower, r.priced.cpcUpper];
+    }));
+    const points = reps.map(rep => models.map(model => {
+      const r = find(rep, model);
+      return r ? r.priced.cpc : null;
+    }));
+    try {
+      intervalPlot(costDiv, {
+        title: 'Cost per correct answer for ' + expKey,
+        desc: 'Cost per correct answer by representation and model for ' + expKey
+          + '. A bar is an interval; a dot is an exact value.',
+        groups: reps,
+        series: models,
+        intervals,
+        points,
+        xLabel: 'Cost per correct answer (price units per correct answer)',
+        xFmt: fmtCost,
+      });
+    } catch (e) {
+      costDiv.innerHTML = `<p class="status">Chart rendering error: ${e.message}</p>`;
+    }
 
     const chartDefs = [
       {
@@ -289,14 +675,6 @@ function renderCharts(rows) {
         fmt: v => fmtNum(v, 0),
         label: 'Latency (ms)',
       },
-      {
-        id: expKey + '-cost',
-        title: 'Cost per correct answer at r=' + ratio,
-        field: 'cost_per_correct',
-        ratio: ratio,
-        fmt: v => v.toFixed(4),
-        label: 'Cost/correct',
-      },
     ];
 
     for (const chartDef of chartDefs) {
@@ -313,32 +691,24 @@ function renderCharts(rows) {
       wrapper.appendChild(chartDiv);
       chartsContainer.appendChild(wrapper);
 
-      // data[repIndex][modelIndex]
       const data = reps.map(rep =>
         models.map(model => {
-          const r = expRows.find(x => x.cond === rep && x.model === model);
+          const r = find(rep, model);
           if (!r) return null;
-          const cell = r.cell;
+          const cell = r.summaryCell;
           if (chartDef.rate) {
-            // Truncation rate: truncations over the trials that cell ran.
             const n = cell.n_trials || cell.n_cases || 0;
             return n > 0 ? cell.truncations / n : null;
-          }
-          if (chartDef.ratio) {
-            const cpc = cell.cost_per_correct;
-            return cpc && cpc[chartDef.ratio] != null ? cpc[chartDef.ratio] : null;
           }
           return cell[chartDef.field] != null ? cell[chartDef.field] : null;
         })
       );
 
       const barCI = chartDef.ci
-        ? reps.map(rep =>
-            models.map(model => {
-              const r = expRows.find(x => x.cond === rep && x.model === model);
-              return r && r.cell.e2e_ci ? r.cell.e2e_ci : null;
-            })
-          )
+        ? reps.map(rep => models.map(model => {
+          const r = find(rep, model);
+          return r && r.summaryCell.e2e_ci ? r.summaryCell.e2e_ci : null;
+        }))
         : null;
 
       try {
@@ -361,31 +731,34 @@ function renderCharts(rows) {
 
 function renderBilled() {
   if (!benchmarkData) return;
-  let html = '<div class="table-wrap"><table><thead><tr>'
+  let html = '<div class="table-wrap"><table class="data-table"><thead><tr>'
     + '<th>Experiment</th><th class="num">Scheduled trials</th>'
     + '<th class="num">Billed attempts</th><th class="num">Billed outcomes</th>'
     + '<th class="num">Retries</th>'
     + '<th class="num">Billed input tokens</th><th class="num">Billed output tokens</th>'
     + '<th class="num">Cached input tokens</th>'
+    + '<th class="num">Response-cache trials</th>'
     + '</tr></thead><tbody>';
 
   for (const expKey of Object.keys(benchmarkData.experiments)) {
     const exp = benchmarkData.experiments[expKey];
     const billed = exp.billed;
+    const acct = exp.accounting || {};
     html += `<tr>
-      <td>${expKey}</td>
-      <td class="num">${exp.n_trials != null ? exp.n_trials : '-'}</td>
-      <td class="num">${billed ? billed.attempts : '-'}</td>
-      <td class="num">${billed ? billed.outcomes : '-'}</td>
-      <td class="num">${billed ? billed.retries : '-'}</td>
-      <td class="num">${billed ? billed.billed_input_tokens.toLocaleString() : '-'}</td>
-      <td class="num">${billed ? billed.billed_output_tokens.toLocaleString() : '-'}</td>
-      <td class="num">${billed ? billed.reported_cached_input_tokens.toLocaleString() : '-'}</td>
+      <td data-label="Experiment"><span class="cell-body">${escapeHtml(expKey)}</span></td>
+      <td data-label="Scheduled trials" class="num"><span class="cell-body">${exp.n_trials != null ? exp.n_trials : '-'}</span></td>
+      <td data-label="Billed attempts" class="num"><span class="cell-body">${billed ? billed.attempts : '-'}</span></td>
+      <td data-label="Billed outcomes" class="num"><span class="cell-body">${billed ? billed.outcomes : '-'}</span></td>
+      <td data-label="Retries" class="num"><span class="cell-body">${billed ? billed.retries : '-'}</span></td>
+      <td data-label="Billed input tokens" class="num"><span class="cell-body">${billed ? billed.billed_input_tokens.toLocaleString() : '-'}</span></td>
+      <td data-label="Billed output tokens" class="num"><span class="cell-body">${billed ? billed.billed_output_tokens.toLocaleString() : '-'}</span></td>
+      <td data-label="Cached input tokens" class="num"><span class="cell-body">${billed ? billed.reported_cached_input_tokens.toLocaleString() : '-'}</span></td>
+      <td data-label="Response-cache trials" class="num"><span class="cell-body">${acct.cache_hit_trials != null ? acct.cache_hit_trials : '-'}</span></td>
     </tr>`;
   }
   html += '</tbody></table></div>';
   html += `<p class="alert alert-info" style="margin-top:0.75rem" role="note">
-    <strong>Trial vs billed attempt:</strong> A scheduled trial is one held-out case scheduled for evaluation. A billed attempt is one API call. Retries occur when a provider error or timeout requires re-submission. Missing-usage counts per cell are shown in the results table above. The relay does not report a prompt-cache breakdown; cached-input figures are zero for experiments that did not record cache hits.
+    <strong>Trial vs billed attempt:</strong> A scheduled trial is one held-out case scheduled for evaluation. A billed attempt is one API call. Retries occur when a provider error or timeout requires re-submission. The attempts column is null for the four experiments that recorded no attempt log (E20 through E23): without one the bill cannot be reconstructed from disk, and a zero would be a lie. Response-cache trials were served from the on-disk response cache - their recorded usage is nominal and was not billed twice.
   </p>`;
   billedContainer.innerHTML = html;
 }

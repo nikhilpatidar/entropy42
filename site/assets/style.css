@@ -255,6 +255,30 @@ td.bad { color: var(--danger); }
 .badge.fail { border-color: var(--danger); color: var(--danger); background: rgba(248,113,113,0.08); }
 .badge.experimental { border-color: var(--warning); color: var(--warning); background: rgba(251,191,36,0.08); }
 .badge.info { border-color: var(--accent-dim); color: var(--accent); background: rgba(45,212,191,0.06); }
+.badge.warn { border-color: var(--warning); color: var(--warning); background: rgba(251,191,36,0.08); }
+
+/* Economics table cells ------------------------------------------------------
+   The cost per correct answer is the headline; the token classes are priced
+   separately underneath it. A figure that was never measured says so in place
+   rather than rendering as a dash that reads like a zero. */
+.cost-cell { white-space: normal; }
+.cost-value { font-weight: 600; color: var(--accent); }
+.cost-missing, .tok-missing { color: var(--text-muted); font-style: italic; }
+.tok { color: var(--text); }
+.cost-sub { color: var(--text-muted); font-size: 0.8125rem; }
+.data-table td.num .cell-body {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1rem;
+}
+/* Columns that only make sense in the narrow-screen card layout. */
+.data-table td.col-card-only { display: none; }
+
+/* Price panel */
+.price-panel .field { margin-bottom: 0; min-width: 140px; }
+.price-actions { display: flex; align-items: flex-end; }
+.stat-note { margin-top: 0.35rem; max-width: 32ch; }
 
 /* Forms */
 label {
@@ -531,6 +555,57 @@ dd { font-size: 0.875rem; color: var(--text-muted); margin: 0.15rem 0 0 0; }
   .compare-wrap { grid-template-columns: 1fr; }
   .doc-layout { grid-template-columns: 1fr; }
   .doc-nav { position: static; }
+}
+
+/* Narrow screens: a table becomes a stack of cards. The page never scrolls
+   sideways - each figure keeps its own label inside the card, so a phone can
+   read a row without a hover tooltip and without horizontal panning. */
+@media (max-width: 768px) {
+  .table-wrap { overflow-x: visible; }
+  .data-table { display: block; }
+  .data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .data-table tbody { display: block; }
+  .data-table tr {
+    display: block;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0.85rem;
+  }
+  .data-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    white-space: normal;
+    text-align: left;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--panel-border);
+  }
+  .data-table tr td:last-child { border-bottom: none; }
+  .data-table td::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    flex: 0 0 auto;
+  }
+  .data-table td.num { text-align: left; }
+  .data-table td.num .cell-body { align-items: flex-end; }
+  .data-table td.col-card-only { display: flex; }
 }
 @media (max-width: 640px) {
   h1 { font-size: 1.5rem; }
