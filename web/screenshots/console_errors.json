@@ -1,272 +1,4072 @@
 {
  "console_errors": [],
- "pages_checked": 12,
+ "pages_checked": 32,
  "screenshots": [
-  "web/screenshots/mobile-home.png",
-  "screenshots/mobile-playground.png",
-  "web/screenshots/mobile-benchmarks.png",
-  "web/screenshots/mobile-docs.png",
-  "web/screenshots/tablet-home.png",
-  "screenshots/tablet-playground.png",
-  "web/screenshots/tablet-benchmarks.png",
-  "web/screenshots/tablet-docs.png",
-  "web/screenshots/desktop-home.png",
-  "screenshots/desktop-playground.png",
-  "web/screenshots/desktop-benchmarks.png",
-  "web/screenshots/desktop-docs.png"
+  "web/screenshots/w320-home.png",
+  "screenshots/w320-playground.png",
+  "web/screenshots/w320-benchmarks.png",
+  "web/screenshots/w320-docs.png",
+  "web/screenshots/w360-home.png",
+  "screenshots/w360-playground.png",
+  "web/screenshots/w360-benchmarks.png",
+  "web/screenshots/w360-docs.png",
+  "web/screenshots/w375-home.png",
+  "screenshots/w375-playground.png",
+  "web/screenshots/w375-benchmarks.png",
+  "web/screenshots/w375-docs.png",
+  "web/screenshots/w390-home.png",
+  "screenshots/w390-playground.png",
+  "web/screenshots/w390-benchmarks.png",
+  "web/screenshots/w390-docs.png",
+  "web/screenshots/w412-home.png",
+  "screenshots/w412-playground.png",
+  "web/screenshots/w412-benchmarks.png",
+  "web/screenshots/w412-docs.png",
+  "web/screenshots/w430-home.png",
+  "screenshots/w430-playground.png",
+  "web/screenshots/w430-benchmarks.png",
+  "web/screenshots/w430-docs.png",
+  "web/screenshots/w768-home.png",
+  "screenshots/w768-playground.png",
+  "web/screenshots/w768-benchmarks.png",
+  "web/screenshots/w768-docs.png",
+  "web/screenshots/w1440-home.png",
+  "screenshots/w1440-playground.png",
+  "web/screenshots/w1440-benchmarks.png",
+  "web/screenshots/w1440-docs.png"
  ],
  "interaction": [
   {
-   "viewport": "mobile",
+   "viewport": "w320",
    "check": "monaco-rendered",
    "passed": true,
    "detail": ""
   },
   {
-   "viewport": "mobile",
+   "viewport": "w320",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": "the input pane was not on screen"
+  },
+  {
+   "viewport": "w320",
    "check": "auto-optimise",
    "passed": true,
    "detail": ""
   },
   {
-   "viewport": "mobile",
+   "viewport": "w320",
    "check": "tokens-payload",
    "passed": true,
    "detail": "panel reads '55'"
   },
   {
-   "viewport": "mobile",
+   "viewport": "w320",
    "check": "tokens-source",
    "passed": true,
    "detail": "panel reads '56'"
   },
   {
-   "viewport": "mobile",
+   "viewport": "w320",
    "check": "tokens-prompt",
    "passed": true,
    "detail": "panel reads '55'"
   },
   {
-   "viewport": "mobile",
+   "viewport": "w320",
    "check": "ratio",
    "passed": true,
    "detail": "ratio reads '1.018x'"
   },
   {
-   "viewport": "mobile",
+   "viewport": "w320",
    "check": "round-trip-exact",
    "passed": true,
    "detail": "Decoding this payload reproduces the input exactly, including value types."
   },
   {
-   "viewport": "mobile",
+   "viewport": "w320",
    "check": "monaco-typing",
    "passed": true,
    "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
   },
   {
-   "viewport": "mobile",
+   "viewport": "w320",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": "the output pane was not on screen"
+  },
+  {
+   "viewport": "w320",
    "check": "question-input",
    "passed": true,
    "detail": "the prompt token count did not move after a question was asked"
   },
   {
-   "viewport": "mobile",
+   "viewport": "w320",
    "check": "copy-full-prompt",
    "passed": true,
    "detail": "304 chars copied, payload=False answer=True"
   },
   {
-   "viewport": "mobile",
+   "viewport": "w320",
    "check": "format-selection",
    "passed": true,
    "detail": "output format did not change to csv"
   },
   {
-   "viewport": "mobile",
+   "viewport": "w320",
    "check": "csv-file-upload",
    "passed": true,
    "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
   },
   {
-   "viewport": "mobile",
+   "viewport": "w320",
    "check": "ragged-csv-error",
    "passed": true,
    "detail": "line 2: row has 2 fields, but the header has 3"
   },
   {
-   "viewport": "mobile",
+   "viewport": "w320",
    "check": "large-integers",
    "passed": true,
    "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
   },
   {
-   "viewport": "tablet",
+   "viewport": "w360",
    "check": "monaco-rendered",
    "passed": true,
    "detail": ""
   },
   {
-   "viewport": "tablet",
+   "viewport": "w360",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": "the input pane was not on screen"
+  },
+  {
+   "viewport": "w360",
    "check": "auto-optimise",
    "passed": true,
    "detail": ""
   },
   {
-   "viewport": "tablet",
+   "viewport": "w360",
    "check": "tokens-payload",
    "passed": true,
    "detail": "panel reads '55'"
   },
   {
-   "viewport": "tablet",
+   "viewport": "w360",
    "check": "tokens-source",
    "passed": true,
    "detail": "panel reads '56'"
   },
   {
-   "viewport": "tablet",
+   "viewport": "w360",
    "check": "tokens-prompt",
    "passed": true,
    "detail": "panel reads '55'"
   },
   {
-   "viewport": "tablet",
+   "viewport": "w360",
    "check": "ratio",
    "passed": true,
    "detail": "ratio reads '1.018x'"
   },
   {
-   "viewport": "tablet",
+   "viewport": "w360",
    "check": "round-trip-exact",
    "passed": true,
    "detail": "Decoding this payload reproduces the input exactly, including value types."
   },
   {
-   "viewport": "tablet",
+   "viewport": "w360",
    "check": "monaco-typing",
    "passed": true,
    "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
   },
   {
-   "viewport": "tablet",
+   "viewport": "w360",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": "the output pane was not on screen"
+  },
+  {
+   "viewport": "w360",
    "check": "question-input",
    "passed": true,
    "detail": "the prompt token count did not move after a question was asked"
   },
   {
-   "viewport": "tablet",
+   "viewport": "w360",
    "check": "copy-full-prompt",
    "passed": true,
    "detail": "304 chars copied, payload=False answer=True"
   },
   {
-   "viewport": "tablet",
+   "viewport": "w360",
    "check": "format-selection",
    "passed": true,
    "detail": "output format did not change to csv"
   },
   {
-   "viewport": "tablet",
+   "viewport": "w360",
    "check": "csv-file-upload",
    "passed": true,
    "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
   },
   {
-   "viewport": "tablet",
+   "viewport": "w360",
    "check": "ragged-csv-error",
    "passed": true,
    "detail": "line 2: row has 2 fields, but the header has 3"
   },
   {
-   "viewport": "tablet",
+   "viewport": "w360",
    "check": "large-integers",
    "passed": true,
    "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
   },
   {
-   "viewport": "desktop",
+   "viewport": "w375",
    "check": "monaco-rendered",
    "passed": true,
    "detail": ""
   },
   {
-   "viewport": "desktop",
+   "viewport": "w375",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": "the input pane was not on screen"
+  },
+  {
+   "viewport": "w375",
    "check": "auto-optimise",
    "passed": true,
    "detail": ""
   },
   {
-   "viewport": "desktop",
+   "viewport": "w375",
    "check": "tokens-payload",
    "passed": true,
    "detail": "panel reads '55'"
   },
   {
-   "viewport": "desktop",
+   "viewport": "w375",
    "check": "tokens-source",
    "passed": true,
    "detail": "panel reads '56'"
   },
   {
-   "viewport": "desktop",
+   "viewport": "w375",
    "check": "tokens-prompt",
    "passed": true,
    "detail": "panel reads '55'"
   },
   {
-   "viewport": "desktop",
+   "viewport": "w375",
    "check": "ratio",
    "passed": true,
    "detail": "ratio reads '1.018x'"
   },
   {
-   "viewport": "desktop",
+   "viewport": "w375",
    "check": "round-trip-exact",
    "passed": true,
    "detail": "Decoding this payload reproduces the input exactly, including value types."
   },
   {
-   "viewport": "desktop",
+   "viewport": "w375",
    "check": "monaco-typing",
    "passed": true,
    "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
   },
   {
-   "viewport": "desktop",
+   "viewport": "w375",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": "the output pane was not on screen"
+  },
+  {
+   "viewport": "w375",
    "check": "question-input",
    "passed": true,
    "detail": "the prompt token count did not move after a question was asked"
   },
   {
-   "viewport": "desktop",
+   "viewport": "w375",
    "check": "copy-full-prompt",
    "passed": true,
    "detail": "304 chars copied, payload=False answer=True"
   },
   {
-   "viewport": "desktop",
+   "viewport": "w375",
    "check": "format-selection",
    "passed": true,
    "detail": "output format did not change to csv"
   },
   {
-   "viewport": "desktop",
+   "viewport": "w375",
    "check": "csv-file-upload",
    "passed": true,
    "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
   },
   {
-   "viewport": "desktop",
+   "viewport": "w375",
    "check": "ragged-csv-error",
    "passed": true,
    "detail": "line 2: row has 2 fields, but the header has 3"
   },
   {
-   "viewport": "desktop",
+   "viewport": "w375",
    "check": "large-integers",
    "passed": true,
    "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "w390",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": "the input pane was not on screen"
+  },
+  {
+   "viewport": "w390",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w390",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "w390",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w390",
+   "check": "ratio",
+   "passed": true,
+   "detail": "ratio reads '1.018x'"
+  },
+  {
+   "viewport": "w390",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": "Decoding this payload reproduces the input exactly, including value types."
+  },
+  {
+   "viewport": "w390",
+   "check": "monaco-typing",
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+  },
+  {
+   "viewport": "w390",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": "the output pane was not on screen"
+  },
+  {
+   "viewport": "w390",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "w390",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "304 chars copied, payload=False answer=True"
+  },
+  {
+   "viewport": "w390",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "w390",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "w390",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "w390",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "w412",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": "the input pane was not on screen"
+  },
+  {
+   "viewport": "w412",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w412",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "w412",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w412",
+   "check": "ratio",
+   "passed": true,
+   "detail": "ratio reads '1.018x'"
+  },
+  {
+   "viewport": "w412",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": "Decoding this payload reproduces the input exactly, including value types."
+  },
+  {
+   "viewport": "w412",
+   "check": "monaco-typing",
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+  },
+  {
+   "viewport": "w412",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": "the output pane was not on screen"
+  },
+  {
+   "viewport": "w412",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "w412",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "304 chars copied, payload=False answer=True"
+  },
+  {
+   "viewport": "w412",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "w412",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "w412",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "w412",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "w430",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": "the input pane was not on screen"
+  },
+  {
+   "viewport": "w430",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w430",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "w430",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w430",
+   "check": "ratio",
+   "passed": true,
+   "detail": "ratio reads '1.018x'"
+  },
+  {
+   "viewport": "w430",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": "Decoding this payload reproduces the input exactly, including value types."
+  },
+  {
+   "viewport": "w430",
+   "check": "monaco-typing",
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+  },
+  {
+   "viewport": "w430",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": "the output pane was not on screen"
+  },
+  {
+   "viewport": "w430",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "w430",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "304 chars copied, payload=False answer=True"
+  },
+  {
+   "viewport": "w430",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "w430",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "w430",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "w430",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "w768",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": "the input pane was not on screen"
+  },
+  {
+   "viewport": "w768",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w768",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "w768",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w768",
+   "check": "ratio",
+   "passed": true,
+   "detail": "ratio reads '1.018x'"
+  },
+  {
+   "viewport": "w768",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": "Decoding this payload reproduces the input exactly, including value types."
+  },
+  {
+   "viewport": "w768",
+   "check": "monaco-typing",
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+  },
+  {
+   "viewport": "w768",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": "the output pane was not on screen"
+  },
+  {
+   "viewport": "w768",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "w768",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "304 chars copied, payload=False answer=True"
+  },
+  {
+   "viewport": "w768",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "w768",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "w768",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "w768",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "w1440",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": "the input pane was not on screen"
+  },
+  {
+   "viewport": "w1440",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w1440",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "w1440",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w1440",
+   "check": "ratio",
+   "passed": true,
+   "detail": "ratio reads '1.018x'"
+  },
+  {
+   "viewport": "w1440",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": "Decoding this payload reproduces the input exactly, including value types."
+  },
+  {
+   "viewport": "w1440",
+   "check": "monaco-typing",
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+  },
+  {
+   "viewport": "w1440",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": "the output pane was not on screen"
+  },
+  {
+   "viewport": "w1440",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "w1440",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "304 chars copied, payload=False answer=True"
+  },
+  {
+   "viewport": "w1440",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "w1440",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "w1440",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "w1440",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  }
+ ],
+ "layout_checks": [
+  {
+   "viewport": "w320",
+   "page": "home",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=320 clientWidth=320"
+  },
+  {
+   "viewport": "w320",
+   "page": "home",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "12 controls checked"
+  },
+  {
+   "viewport": "w320",
+   "page": "home",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w320",
+   "page": "home",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w320",
+   "page": "home",
+   "check": "reachable:input editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "home",
+   "check": "reachable:copy code",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "home",
+   "check": "reachable:playground link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "home",
+   "check": "reachable:benchmarks link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "home",
+   "check": "reachable:docs link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "navigation",
+   "check": "mobile-nav-opens",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "navigation",
+   "check": "reachable:drawer link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "navigation",
+   "check": "mobile-nav-closes",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=320 clientWidth=320"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "16 controls checked"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "reachable:input format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "reachable:example data",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "reachable:upload",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "reachable:output format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "reachable:question",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "reachable:editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "ratio",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "monaco-typing",
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "reachable:copy full prompt",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "reachable:download",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=320 clientWidth=320"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "12 controls checked"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "304 chars copied"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "w320",
+   "page": "playground",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "w320",
+   "page": "benchmarks",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=320 clientWidth=320"
+  },
+  {
+   "viewport": "w320",
+   "page": "benchmarks",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "11 controls checked"
+  },
+  {
+   "viewport": "w320",
+   "page": "benchmarks",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "2 fields checked"
+  },
+  {
+   "viewport": "w320",
+   "page": "benchmarks",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w320",
+   "page": "benchmarks",
+   "check": "reachable:experiment select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "benchmarks",
+   "check": "reachable:model select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "benchmarks",
+   "check": "reachable:ratio slider",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "benchmarks",
+   "check": "reachable:token accounting",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "benchmarks",
+   "check": "reachable:cost per correct",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w320",
+   "page": "docs",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=320 clientWidth=320"
+  },
+  {
+   "viewport": "w320",
+   "page": "docs",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "6 controls checked"
+  },
+  {
+   "viewport": "w320",
+   "page": "docs",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w320",
+   "page": "docs",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w320",
+   "page": "docs",
+   "check": "reachable:search",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "home",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=360 clientWidth=360"
+  },
+  {
+   "viewport": "w360",
+   "page": "home",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "12 controls checked"
+  },
+  {
+   "viewport": "w360",
+   "page": "home",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w360",
+   "page": "home",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w360",
+   "page": "home",
+   "check": "reachable:input editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "home",
+   "check": "reachable:copy code",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "home",
+   "check": "reachable:playground link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "home",
+   "check": "reachable:benchmarks link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "home",
+   "check": "reachable:docs link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "navigation",
+   "check": "mobile-nav-opens",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "navigation",
+   "check": "reachable:drawer link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "navigation",
+   "check": "mobile-nav-closes",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=360 clientWidth=360"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "16 controls checked"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "reachable:input format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "reachable:example data",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "reachable:upload",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "reachable:output format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "reachable:question",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "reachable:editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "ratio",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "monaco-typing",
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "reachable:copy full prompt",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "reachable:download",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=360 clientWidth=360"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "12 controls checked"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "304 chars copied"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "w360",
+   "page": "playground",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "w360",
+   "page": "benchmarks",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=360 clientWidth=360"
+  },
+  {
+   "viewport": "w360",
+   "page": "benchmarks",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "11 controls checked"
+  },
+  {
+   "viewport": "w360",
+   "page": "benchmarks",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "2 fields checked"
+  },
+  {
+   "viewport": "w360",
+   "page": "benchmarks",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w360",
+   "page": "benchmarks",
+   "check": "reachable:experiment select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "benchmarks",
+   "check": "reachable:model select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "benchmarks",
+   "check": "reachable:ratio slider",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "benchmarks",
+   "check": "reachable:token accounting",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "benchmarks",
+   "check": "reachable:cost per correct",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w360",
+   "page": "docs",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=360 clientWidth=360"
+  },
+  {
+   "viewport": "w360",
+   "page": "docs",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "6 controls checked"
+  },
+  {
+   "viewport": "w360",
+   "page": "docs",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w360",
+   "page": "docs",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w360",
+   "page": "docs",
+   "check": "reachable:search",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "home",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=375 clientWidth=375"
+  },
+  {
+   "viewport": "w375",
+   "page": "home",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "12 controls checked"
+  },
+  {
+   "viewport": "w375",
+   "page": "home",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w375",
+   "page": "home",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w375",
+   "page": "home",
+   "check": "reachable:input editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "home",
+   "check": "reachable:copy code",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "home",
+   "check": "reachable:playground link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "home",
+   "check": "reachable:benchmarks link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "home",
+   "check": "reachable:docs link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "navigation",
+   "check": "mobile-nav-opens",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "navigation",
+   "check": "reachable:drawer link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "navigation",
+   "check": "mobile-nav-closes",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=375 clientWidth=375"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "16 controls checked"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "reachable:input format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "reachable:example data",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "reachable:upload",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "reachable:output format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "reachable:question",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "reachable:editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "ratio",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "monaco-typing",
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "reachable:copy full prompt",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "reachable:download",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=375 clientWidth=375"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "12 controls checked"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "304 chars copied"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "w375",
+   "page": "playground",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "w375",
+   "page": "benchmarks",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=375 clientWidth=375"
+  },
+  {
+   "viewport": "w375",
+   "page": "benchmarks",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "11 controls checked"
+  },
+  {
+   "viewport": "w375",
+   "page": "benchmarks",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "2 fields checked"
+  },
+  {
+   "viewport": "w375",
+   "page": "benchmarks",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w375",
+   "page": "benchmarks",
+   "check": "reachable:experiment select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "benchmarks",
+   "check": "reachable:model select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "benchmarks",
+   "check": "reachable:ratio slider",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "benchmarks",
+   "check": "reachable:token accounting",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "benchmarks",
+   "check": "reachable:cost per correct",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w375",
+   "page": "docs",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=375 clientWidth=375"
+  },
+  {
+   "viewport": "w375",
+   "page": "docs",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "6 controls checked"
+  },
+  {
+   "viewport": "w375",
+   "page": "docs",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w375",
+   "page": "docs",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w375",
+   "page": "docs",
+   "check": "reachable:search",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "home",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=390 clientWidth=390"
+  },
+  {
+   "viewport": "w390",
+   "page": "home",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "12 controls checked"
+  },
+  {
+   "viewport": "w390",
+   "page": "home",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w390",
+   "page": "home",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w390",
+   "page": "home",
+   "check": "reachable:input editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "home",
+   "check": "reachable:copy code",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "home",
+   "check": "reachable:playground link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "home",
+   "check": "reachable:benchmarks link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "home",
+   "check": "reachable:docs link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "navigation",
+   "check": "mobile-nav-opens",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "navigation",
+   "check": "reachable:drawer link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "navigation",
+   "check": "mobile-nav-closes",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=390 clientWidth=390"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "16 controls checked"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "reachable:input format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "reachable:example data",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "reachable:upload",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "reachable:output format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "reachable:question",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "reachable:editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "ratio",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "monaco-typing",
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "reachable:copy full prompt",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "reachable:download",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=390 clientWidth=390"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "12 controls checked"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "304 chars copied"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "w390",
+   "page": "playground",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "w390",
+   "page": "benchmarks",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=390 clientWidth=390"
+  },
+  {
+   "viewport": "w390",
+   "page": "benchmarks",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "11 controls checked"
+  },
+  {
+   "viewport": "w390",
+   "page": "benchmarks",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "2 fields checked"
+  },
+  {
+   "viewport": "w390",
+   "page": "benchmarks",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w390",
+   "page": "benchmarks",
+   "check": "reachable:experiment select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "benchmarks",
+   "check": "reachable:model select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "benchmarks",
+   "check": "reachable:ratio slider",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "benchmarks",
+   "check": "reachable:token accounting",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "benchmarks",
+   "check": "reachable:cost per correct",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w390",
+   "page": "docs",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=390 clientWidth=390"
+  },
+  {
+   "viewport": "w390",
+   "page": "docs",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "6 controls checked"
+  },
+  {
+   "viewport": "w390",
+   "page": "docs",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w390",
+   "page": "docs",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w390",
+   "page": "docs",
+   "check": "reachable:search",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "home",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=412 clientWidth=412"
+  },
+  {
+   "viewport": "w412",
+   "page": "home",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "12 controls checked"
+  },
+  {
+   "viewport": "w412",
+   "page": "home",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w412",
+   "page": "home",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w412",
+   "page": "home",
+   "check": "reachable:input editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "home",
+   "check": "reachable:copy code",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "home",
+   "check": "reachable:playground link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "home",
+   "check": "reachable:benchmarks link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "home",
+   "check": "reachable:docs link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "navigation",
+   "check": "mobile-nav-opens",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "navigation",
+   "check": "reachable:drawer link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "navigation",
+   "check": "mobile-nav-closes",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=412 clientWidth=412"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "16 controls checked"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "reachable:input format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "reachable:example data",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "reachable:upload",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "reachable:output format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "reachable:question",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "reachable:editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "ratio",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "monaco-typing",
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "reachable:copy full prompt",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "reachable:download",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=412 clientWidth=412"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "12 controls checked"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "304 chars copied"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "w412",
+   "page": "playground",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "w412",
+   "page": "benchmarks",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=412 clientWidth=412"
+  },
+  {
+   "viewport": "w412",
+   "page": "benchmarks",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "11 controls checked"
+  },
+  {
+   "viewport": "w412",
+   "page": "benchmarks",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "2 fields checked"
+  },
+  {
+   "viewport": "w412",
+   "page": "benchmarks",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w412",
+   "page": "benchmarks",
+   "check": "reachable:experiment select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "benchmarks",
+   "check": "reachable:model select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "benchmarks",
+   "check": "reachable:ratio slider",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "benchmarks",
+   "check": "reachable:token accounting",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "benchmarks",
+   "check": "reachable:cost per correct",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w412",
+   "page": "docs",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=412 clientWidth=412"
+  },
+  {
+   "viewport": "w412",
+   "page": "docs",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "6 controls checked"
+  },
+  {
+   "viewport": "w412",
+   "page": "docs",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w412",
+   "page": "docs",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w412",
+   "page": "docs",
+   "check": "reachable:search",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "home",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=430 clientWidth=430"
+  },
+  {
+   "viewport": "w430",
+   "page": "home",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "12 controls checked"
+  },
+  {
+   "viewport": "w430",
+   "page": "home",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w430",
+   "page": "home",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w430",
+   "page": "home",
+   "check": "reachable:input editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "home",
+   "check": "reachable:copy code",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "home",
+   "check": "reachable:playground link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "home",
+   "check": "reachable:benchmarks link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "home",
+   "check": "reachable:docs link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "navigation",
+   "check": "mobile-nav-opens",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "navigation",
+   "check": "reachable:drawer link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "navigation",
+   "check": "mobile-nav-closes",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=430 clientWidth=430"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "16 controls checked"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "reachable:input format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "reachable:example data",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "reachable:upload",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "reachable:output format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "reachable:question",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "reachable:editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "ratio",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "monaco-typing",
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "reachable:copy full prompt",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "reachable:download",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=430 clientWidth=430"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "12 controls checked"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "304 chars copied"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "w430",
+   "page": "playground",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "w430",
+   "page": "benchmarks",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=430 clientWidth=430"
+  },
+  {
+   "viewport": "w430",
+   "page": "benchmarks",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "11 controls checked"
+  },
+  {
+   "viewport": "w430",
+   "page": "benchmarks",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "2 fields checked"
+  },
+  {
+   "viewport": "w430",
+   "page": "benchmarks",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w430",
+   "page": "benchmarks",
+   "check": "reachable:experiment select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "benchmarks",
+   "check": "reachable:model select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "benchmarks",
+   "check": "reachable:ratio slider",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "benchmarks",
+   "check": "reachable:token accounting",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "benchmarks",
+   "check": "reachable:cost per correct",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w430",
+   "page": "docs",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=430 clientWidth=430"
+  },
+  {
+   "viewport": "w430",
+   "page": "docs",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "6 controls checked"
+  },
+  {
+   "viewport": "w430",
+   "page": "docs",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w430",
+   "page": "docs",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w430",
+   "page": "docs",
+   "check": "reachable:search",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "home",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=753 clientWidth=753"
+  },
+  {
+   "viewport": "w768",
+   "page": "home",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "16 controls checked"
+  },
+  {
+   "viewport": "w768",
+   "page": "home",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w768",
+   "page": "home",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w768",
+   "page": "home",
+   "check": "reachable:input editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "home",
+   "check": "reachable:copy code",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "home",
+   "check": "reachable:playground link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "home",
+   "check": "reachable:benchmarks link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "home",
+   "check": "reachable:docs link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "navigation",
+   "check": "mobile-nav-toggle",
+   "passed": true,
+   "detail": "no drawer on this viewport (links are in the header)"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=768 clientWidth=768"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "20 controls checked"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "reachable:input format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "reachable:example data",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "reachable:upload",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "reachable:output format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "reachable:question",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "reachable:editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "ratio",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "monaco-typing",
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "reachable:copy full prompt",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "reachable:download",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=753 clientWidth=753"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "16 controls checked"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "304 chars copied"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "w768",
+   "page": "playground",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "w768",
+   "page": "benchmarks",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=753 clientWidth=753"
+  },
+  {
+   "viewport": "w768",
+   "page": "benchmarks",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "15 controls checked"
+  },
+  {
+   "viewport": "w768",
+   "page": "benchmarks",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "2 fields checked"
+  },
+  {
+   "viewport": "w768",
+   "page": "benchmarks",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w768",
+   "page": "benchmarks",
+   "check": "reachable:experiment select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "benchmarks",
+   "check": "reachable:model select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "benchmarks",
+   "check": "reachable:ratio slider",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "benchmarks",
+   "check": "reachable:token accounting",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "benchmarks",
+   "check": "reachable:cost per correct",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w768",
+   "page": "docs",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=753 clientWidth=753"
+  },
+  {
+   "viewport": "w768",
+   "page": "docs",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "10 controls checked"
+  },
+  {
+   "viewport": "w768",
+   "page": "docs",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w768",
+   "page": "docs",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w768",
+   "page": "docs",
+   "check": "reachable:search",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "home",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=1425 clientWidth=1425"
+  },
+  {
+   "viewport": "w1440",
+   "page": "home",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "16 controls checked"
+  },
+  {
+   "viewport": "w1440",
+   "page": "home",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w1440",
+   "page": "home",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w1440",
+   "page": "home",
+   "check": "reachable:input editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "home",
+   "check": "reachable:copy code",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "home",
+   "check": "reachable:playground link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "home",
+   "check": "reachable:benchmarks link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "home",
+   "check": "reachable:docs link",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "navigation",
+   "check": "mobile-nav-toggle",
+   "passed": true,
+   "detail": "no drawer on this viewport (links are in the header)"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "monaco-rendered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "input-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "auto-optimise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=1425 clientWidth=1425"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "23 controls checked"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "reachable:input format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "reachable:example data",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "reachable:upload",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "reachable:output format",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "reachable:question",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "reachable:editor",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "tokens-payload",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "tokens-source",
+   "passed": true,
+   "detail": "panel reads '56'"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "tokens-prompt",
+   "passed": true,
+   "detail": "panel reads '55'"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "ratio",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "round-trip-exact",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "monaco-typing",
+   "passed": true,
+   "detail": "[{\"id\":7,\"name\":\"Nadia\",\"status\":\"active\",\"score\":12.5}]"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "output-pane-visible",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "reachable:copy full prompt",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "reachable:download",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=1425 clientWidth=1425"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "23 controls checked"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "3 fields checked"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "question-input",
+   "passed": true,
+   "detail": "the prompt token count did not move after a question was asked"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "copy-full-prompt",
+   "passed": true,
+   "detail": "304 chars copied"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "format-selection",
+   "passed": true,
+   "detail": "output format did not change to csv"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "csv-file-upload",
+   "passed": true,
+   "detail": "[{\"id\": 1, \"name\": \"Alice, the admin\", \"note\": \"she said \\\"hi\\\"\", \"score\": 92.5}, {\"id\": 2, \"name\": \"Bob\", \"note\": null, \"score\": 67.3}, {\"id\": 3, \"name\": \"Carol, Jr.\", \"note\": \"li"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "ragged-csv-error",
+   "passed": true,
+   "detail": "line 2: row has 2 fields, but the header has 3"
+  },
+  {
+   "viewport": "w1440",
+   "page": "playground",
+   "check": "large-integers",
+   "passed": true,
+   "detail": "[{\"id\":9007199254740993},{\"id\":18446744073709551615},{\"id\":-9007199254740993}]"
+  },
+  {
+   "viewport": "w1440",
+   "page": "benchmarks",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=1425 clientWidth=1425"
+  },
+  {
+   "viewport": "w1440",
+   "page": "benchmarks",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "15 controls checked"
+  },
+  {
+   "viewport": "w1440",
+   "page": "benchmarks",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "2 fields checked"
+  },
+  {
+   "viewport": "w1440",
+   "page": "benchmarks",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w1440",
+   "page": "benchmarks",
+   "check": "reachable:experiment select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "benchmarks",
+   "check": "reachable:model select",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "benchmarks",
+   "check": "reachable:ratio slider",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "benchmarks",
+   "check": "reachable:token accounting",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "benchmarks",
+   "check": "reachable:cost per correct",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "viewport": "w1440",
+   "page": "docs",
+   "check": "no-horizontal-overflow",
+   "passed": true,
+   "detail": "scrollWidth=1425 clientWidth=1425"
+  },
+  {
+   "viewport": "w1440",
+   "page": "docs",
+   "check": "tap-targets-44px",
+   "passed": true,
+   "detail": "10 controls checked"
+  },
+  {
+   "viewport": "w1440",
+   "page": "docs",
+   "check": "input-font-size-16px",
+   "passed": true,
+   "detail": "1 fields checked"
+  },
+  {
+   "viewport": "w1440",
+   "page": "docs",
+   "check": "no-trapped-content",
+   "passed": true,
+   "detail": "no clipped panels"
+  },
+  {
+   "viewport": "w1440",
+   "page": "docs",
+   "check": "reachable:search",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "viewports": [
+  {
+   "name": "w320",
+   "width": 320,
+   "height": 568
+  },
+  {
+   "name": "w360",
+   "width": 360,
+   "height": 740
+  },
+  {
+   "name": "w375",
+   "width": 375,
+   "height": 667
+  },
+  {
+   "name": "w390",
+   "width": 390,
+   "height": 844
+  },
+  {
+   "name": "w412",
+   "width": 412,
+   "height": 915
+  },
+  {
+   "name": "w430",
+   "width": 430,
+   "height": 932
+  },
+  {
+   "name": "w768",
+   "width": 768,
+   "height": 1024
+  },
+  {
+   "name": "w1440",
+   "width": 1440,
+   "height": 900
   }
  ]
 }

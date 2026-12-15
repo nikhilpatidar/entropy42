@@ -14,7 +14,7 @@ const SECTIONS: DocSection[] = [
           Entropy42 requires Python 3.11+. It is not published on PyPI yet; install from source.
         </p>
         <div className="rounded-lg bg-zinc-900 border border-zinc-800 p-4">
-          <pre className="text-sm text-zinc-300 font-mono">
+          <pre className="code-scroll text-sm text-zinc-300 font-mono">
 {`git clone https://github.com/nikhilpatidar/entropy42.git
 cd entropy42
 python -m venv .venv
@@ -32,7 +32,7 @@ python -m venv .venv
           Compress structured data and measure prompt token cost:
         </p>
         <div className="rounded-lg bg-zinc-900 border border-zinc-800 p-4">
-          <pre className="text-sm text-zinc-300 font-mono">
+          <pre className="code-scroll text-sm text-zinc-300 font-mono">
 {`from entropy42 import optimize, decompress
 
 data = [
@@ -93,7 +93,7 @@ assert restored == data, "Round-trip failed"`}
     content: (
       <div className="space-y-4">
         <div className="rounded-lg bg-zinc-900 border border-zinc-800 p-4">
-          <pre className="text-sm text-zinc-300 font-mono">
+          <pre className="code-scroll text-sm text-zinc-300 font-mono">
 {`# Compress with the automatic selector
 entropy42 optimize examples/data/users.json
 
@@ -155,7 +155,7 @@ entropy42 optimize examples/data/users.json --json`}
           <li><code className="text-teal-400">metrics.json</code> — System metrics with units</li>
         </ul>
         <div className="rounded-lg bg-zinc-900 border border-zinc-800 p-4 mt-4">
-          <pre className="text-sm text-zinc-300 font-mono">
+          <pre className="code-scroll text-sm text-zinc-300 font-mono">
 {`# Compare representations on an example
 entropy42 compare examples/data/users.json
 
@@ -179,25 +179,27 @@ export function DocsPage() {
   );
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <main className="safe-px mx-auto max-w-4xl py-12">
       <h1 className="text-3xl font-bold text-zinc-50 mb-2">Documentation</h1>
       <p className="text-zinc-400 mb-6">
         Install, use, and extend the Entropy42 framework.
       </p>
 
       <div className="mb-6">
+        <label className="sr-only" htmlFor="docs-search">Search the documentation</label>
         <input
+          id="docs-search"
           type="search"
           placeholder="Search documentation..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-4 py-2 text-sm text-zinc-300 focus:outline-none focus:border-teal-600"
+          className="tap w-full rounded-lg bg-zinc-900 border border-zinc-800 px-4 text-zinc-300 focus:outline-none focus:border-teal-600"
         />
       </div>
 
       <div className="space-y-8">
         {filteredSections.map((section, idx) => (
-          <section key={idx} className="scroll-mt-20" id={section.title.toLowerCase().replace(/\s+/g, '-')}>
+          <section key={idx} className="scroll-mt-24" id={section.title.toLowerCase().replace(/\s+/g, '-')}>
             <h2 className="text-2xl font-bold text-zinc-100 mb-4 pb-2 border-b border-zinc-800">
               {section.title}
             </h2>

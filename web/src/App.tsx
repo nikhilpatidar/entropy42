@@ -33,11 +33,19 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+    // dvh, not vh: on a phone the browser chrome changes the viewport height as the
+    // user scrolls, and a vh-sized shell leaves a strip of dead space behind.
+    <div className="flex min-h-dvh flex-col bg-zinc-950 text-zinc-100">
       <Header route={route} />
-      <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-16 text-zinc-500">Loading…</div>}>
-        {renderPage()}
-      </Suspense>
+      <div className="flex-1">
+        <Suspense
+          fallback={
+            <div className="safe-px mx-auto max-w-7xl py-16 text-zinc-500">Loading…</div>
+          }
+        >
+          {renderPage()}
+        </Suspense>
+      </div>
       <Footer />
     </div>
   );

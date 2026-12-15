@@ -19,13 +19,17 @@ function CodeBlock({ children, language = 'text' }: { children: string; language
   };
   return (
     <div className="relative group">
-      <pre className="overflow-x-auto rounded-lg bg-zinc-900 p-4 text-sm text-zinc-300 border border-zinc-800">
+      <pre className="code-scroll rounded-lg bg-zinc-900 p-4 text-sm text-zinc-300 border border-zinc-800">
         <code data-language={language}>{children}</code>
       </pre>
+      {/* Hover-revealed copy buttons are invisible on a touch screen, where there is no
+          hover: the button stays visible wherever the pointer cannot reach it. */}
       <button
+        type="button"
         onClick={handleCopy}
-        className="absolute right-2 top-2 rounded px-2 py-1 text-xs bg-zinc-800 text-zinc-400 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-100"
+        className="tap absolute right-2 top-2 flex items-center justify-center rounded-lg bg-zinc-800 px-3 text-xs text-zinc-300 opacity-100 transition-opacity duration-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100"
         aria-label="Copy to clipboard"
+        data-testid="copy-code"
       >
         {copied ? 'Copied' : 'Copy'}
       </button>
@@ -52,24 +56,32 @@ function LiveExample() {
 
   return (
     <div className="space-y-4">
+      {/* min-w-0 on both children: a grid item's automatic minimum size is its
+          min-content width, and a long unbreakable line in the code below would
+          otherwise widen the whole column past the viewport. */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <div>
-          <label className="block text-sm font-medium text-zinc-300 mb-2">Input JSON</label>
+        <div className="min-w-0">
+          <label className="block text-sm font-medium text-zinc-300 mb-2" htmlFor="home-input">
+            Input JSON
+          </label>
           <textarea
+            id="home-input"
             value={data}
             onChange={(e) => setData(e.target.value)}
-            className="w-full h-48 rounded-lg bg-zinc-900 border border-zinc-800 p-3 text-sm text-zinc-300 font-mono resize-none focus:outline-none focus:border-teal-600"
+            className="h-48 w-full min-w-0 rounded-lg bg-zinc-900 border border-zinc-800 p-3 text-zinc-300 font-mono resize-none focus:outline-none focus:border-teal-600"
             spellCheck={false}
           />
         </div>
-        <div>
-          <label className="block text-sm font-medium text-zinc-300 mb-2">Optimized Output</label>
+        <div className="min-w-0">
+          <label className="block text-sm font-medium text-zinc-300 mb-2">
+            Optimized Output
+          </label>
           {error ? (
-            <div className="h-48 rounded-lg bg-zinc-900 border border-red-900 p-3 text-sm text-red-400">
+            <div className="h-48 overflow-auto rounded-lg bg-zinc-900 border border-red-900 p-3 text-sm text-red-400">
               {error}
             </div>
           ) : result ? (
-            <pre className="h-48 overflow-auto rounded-lg bg-zinc-900 border border-zinc-800 p-3 text-sm text-zinc-300 font-mono">
+            <pre className="h-48 w-full min-w-0 overflow-auto rounded-lg bg-zinc-900 border border-zinc-800 p-3 text-sm text-zinc-300 font-mono whitespace-pre-wrap break-all">
               {result.payload}
             </pre>
           ) : (
@@ -78,7 +90,7 @@ function LiveExample() {
         </div>
       </div>
       {result && (
-        <div className="grid gap-3 sm:grid-cols-4">
+        <div className="grid gap-3 grid-cols-2 sm:grid-cols-4">
           <div className="rounded-lg bg-zinc-900 border border-zinc-800 p-3">
             <div className="text-xs text-zinc-500">Format</div>
             <div className="text-lg font-semibold text-teal-400">{result.format}</div>
@@ -105,10 +117,10 @@ function LiveExample() {
 
 export function HomePage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <main className="safe-px mx-auto max-w-6xl py-12 sm:py-16">
       {/* Hero */}
       <section className="mb-16 sm:mb-24">
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-50 mb-4">
+        <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-50 mb-4">
           Information optimisation for language models
         </h1>
         <p className="text-lg sm:text-xl text-zinc-400 max-w-3xl leading-relaxed">
@@ -217,26 +229,29 @@ assert restored == data`}</CodeBlock>
         <div className="flex flex-wrap gap-3">
           <a
             href="#/playground"
-            className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-500 transition-colors duration-100"
+            data-testid="explore-playground"
+            className="tap inline-flex items-center gap-2 rounded-lg bg-teal-600 px-4 text-sm font-medium text-white hover:bg-teal-500 transition-colors duration-100"
           >
             Open Playground
             <span aria-hidden="true">→</span>
           </a>
           <a
             href="#/benchmarks"
-            className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-300 hover:bg-zinc-800 transition-colors duration-100"
+            data-testid="explore-benchmarks"
+            className="tap inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-4 text-sm font-medium text-zinc-300 hover:bg-zinc-800 transition-colors duration-100"
           >
             View Benchmarks
           </a>
           <a
             href="#/docs"
-            className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-300 hover:bg-zinc-800 transition-colors duration-100"
+            data-testid="explore-docs"
+            className="tap inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-4 text-sm font-medium text-zinc-300 hover:bg-zinc-800 transition-colors duration-100"
           >
             Read Docs
           </a>
           <a
             href="https://github.com/nikhilpatidar/entropy42"
-            className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-300 hover:bg-zinc-800 transition-colors duration-100"
+            className="tap inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-4 text-sm font-medium text-zinc-300 hover:bg-zinc-800 transition-colors duration-100"
             target="_blank"
             rel="noopener noreferrer"
           >

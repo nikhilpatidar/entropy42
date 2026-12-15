@@ -10,12 +10,23 @@ const LogoMark = () => (
 const NavLink = ({ href, children, active }: { href: string; children: React.ReactNode; active?: boolean }) => (
   <a
     href={`#${href}`}
-    className={`text-sm font-medium transition-colors duration-100 ${
+    className={`tap inline-flex items-center text-sm font-medium transition-colors duration-100 ${
       active
         ? 'text-zinc-50'
         : 'text-zinc-400 hover:text-zinc-200'
     }`}
     aria-current={active ? 'page' : undefined}
+  >
+    {children}
+  </a>
+);
+
+const ExternalLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a
+    href={href}
+    className="tap inline-flex items-center text-sm text-zinc-400 transition-colors duration-100 hover:text-zinc-200"
+    target="_blank"
+    rel="noopener noreferrer"
   >
     {children}
   </a>
@@ -28,10 +39,24 @@ export function Header({ route }: { route: string }) {
     setMenuOpen(false);
   }, [route]);
 
+  // Escape closes the menu, so a keyboard user is never trapped inside it.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
   return (
     <header className="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <a href="#/" className="flex items-center gap-2 text-zinc-100" aria-label="Entropy42 home">
+      <div className="safe-px safe-pt mx-auto flex max-w-6xl items-center justify-between gap-2 pb-2">
+        <a
+          href="#/"
+          className="tap inline-flex items-center gap-2 rounded-lg text-zinc-100"
+          aria-label="Entropy42 home"
+        >
           <LogoMark />
           <span className="text-lg font-semibold tracking-tight">Entropy42</span>
         </a>
@@ -41,23 +66,27 @@ export function Header({ route }: { route: string }) {
           <NavLink href="/playground" active={route === '/playground'}>Playground</NavLink>
           <NavLink href="/benchmarks" active={route === '/benchmarks'}>Benchmarks</NavLink>
           <NavLink href="/docs" active={route.startsWith('/docs')}>Docs</NavLink>
-          <a
-            href="https://github.com/nikhilpatidar/entropy42"
-            className="text-sm text-zinc-400 hover:text-zinc-200 transition-colors duration-100"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
+          <ExternalLink href="https://github.com/nikhilpatidar/entropy42">GitHub</ExternalLink>
         </nav>
 
         <button
-          className="sm:hidden text-zinc-400 p-1"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
+          type="button"
+          className="tap -mr-2 inline-flex items-center justify-center rounded-lg text-zinc-300 transition-colors hover:bg-zinc-900 hover:text-zinc-100 sm:hidden"
+          onClick={() => setMenuOpen(open => !open)}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
+          aria-controls="mobile-nav"
+          data-testid="menu-toggle"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
             {menuOpen ? (
               <path d="M5 5l10 10M15 5L5 15" />
             ) : (
@@ -68,19 +97,17 @@ export function Header({ route }: { route: string }) {
       </div>
 
       {menuOpen && (
-        <nav className="sm:hidden border-t border-zinc-800 px-4 pb-4 pt-2 flex flex-col gap-3" aria-label="Mobile navigation">
+        <nav
+          id="mobile-nav"
+          className="safe-px flex flex-col border-t border-zinc-800 pb-3 pt-1 sm:hidden"
+          aria-label="Mobile navigation"
+          data-testid="mobile-nav"
+        >
           <NavLink href="/" active={route === '/'}>Home</NavLink>
           <NavLink href="/playground" active={route === '/playground'}>Playground</NavLink>
           <NavLink href="/benchmarks" active={route === '/benchmarks'}>Benchmarks</NavLink>
           <NavLink href="/docs" active={route.startsWith('/docs')}>Docs</NavLink>
-          <a
-            href="https://github.com/nikhilpatidar/entropy42"
-            className="text-sm text-zinc-400 hover:text-zinc-200"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
+          <ExternalLink href="https://github.com/nikhilpatidar/entropy42">GitHub</ExternalLink>
         </nav>
       )}
     </header>
@@ -89,20 +116,41 @@ export function Header({ route }: { route: string }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-zinc-800 bg-zinc-950">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <footer className="safe-px safe-pb border-t border-zinc-800 bg-zinc-950">
+      <div className="mx-auto max-w-6xl py-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2 text-zinc-500 text-sm">
             <LogoMark />
             <span>Entropy42 - MIT License</span>
           </div>
-          <div className="flex gap-4 text-sm text-zinc-500">
-            <a href="https://github.com/nikhilpatidar/entropy42" className="hover:text-zinc-300 transition-colors duration-100" target="_blank" rel="noopener noreferrer">Source</a>
-            <a href="https://github.com/nikhilpatidar/entropy42/blob/main/docs/AUDIT.md" className="hover:text-zinc-300 transition-colors duration-100" target="_blank" rel="noopener noreferrer">Audit</a>
-            <a href="https://github.com/nikhilpatidar/entropy42/blob/main/reports/RESEARCH_DECISION.md" className="hover:text-zinc-300 transition-colors duration-100" target="_blank" rel="noopener noreferrer">Research</a>
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-zinc-500">
+            <a
+              href="https://github.com/nikhilpatidar/entropy42"
+              className="tap inline-flex items-center hover:text-zinc-300 transition-colors duration-100"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source
+            </a>
+            <a
+              href="https://github.com/nikhilpatidar/entropy42/blob/main/docs/AUDIT.md"
+              className="tap inline-flex items-center hover:text-zinc-300 transition-colors duration-100"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Audit
+            </a>
+            <a
+              href="https://github.com/nikhilpatidar/entropy42/blob/main/reports/RESEARCH_DECISION.md"
+              className="tap inline-flex items-center hover:text-zinc-300 transition-colors duration-100"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Research
+            </a>
           </div>
         </div>
-        <p className="mt-4 text-xs text-zinc-600">
+        <p className="mt-2 text-xs text-zinc-600">
           Benchmark numbers are generated from published trial stores. Relative price units per million tokens, not vendor prices.
           Model identity unverified (relay endpoints).
         </p>

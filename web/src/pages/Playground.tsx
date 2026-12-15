@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CodeEditor } from '../components/CodeEditor';
 import { EncoderClient } from '../lib/encodeClient';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import type { InputFormat, OptimizeResultMessage, OutputFormat } from '../lib/workerTypes';
 
 const EXAMPLES = {
@@ -23,6 +24,9 @@ const EXAMPLES = {
 
 const CSV_EXAMPLE = 'id,name,status,score\n1,Alice,active,92.5\n2,"Bob, Jr.",inactive,67.3\n';
 
+/** Below this width the two panes cannot sit side by side, so they become tabs. */
+const NARROW_QUERY = '(max-width: 1023px)';
+
 /** A token figure, or the honest label for one that could not be measured. */
 function Tokens({ value }: { value: number | null }) {
   if (value === null) return <span className="text-zinc-500" title="not measured">unavailable</span>;
@@ -41,6 +45,12 @@ export function PlaygroundPage() {
   const [copied, setCopied] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const clientRef = useRef<EncoderClient | null>(null);
+  const outputRef = useRef<HTMLDivElement>(null);
+
+  // On a narrow screen the editor and its result cannot both be on screen; the page
+  // becomes two tabs instead of one very long scroll.
+  const narrow = useMediaQuery(NARROW_QUERY);
+  const [pane, setPane] = useState<'input' | 'output'>('input');
 
   const getClient = useCallback(() => {
     if (!clientRef.current) clientRef.current = new EncoderClient();
@@ -126,20 +136,67 @@ export function PlaygroundPage() {
     URL.revokeObjectURL(url);
   };
 
+  // Switching to the result tab on a phone should land on the result, not on the top of
+  // a long page: the tab bar itself stays put, so the panel is scrolled into view below
+  // it.
+  const selectPane = (next: 'input' | 'output') => {
+    setPane(next);
+    if (next === 'output') {
+      requestAnimationFrame(() => {
+        outputRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      });
+    }
+  };
+
   // The worker assembles it, so the copied text and the counted tokens always agree.
   const fullPrompt = result?.prompt ?? '';
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <main className="safe-px mx-auto max-w-7xl py-8">
       <h1 className="text-3xl font-bold text-zinc-50 mb-2">Playground</h1>
       <p className="text-zinc-400 mb-6">
         Compress structured data with typed CSV, OFFU V2, or JSON. Token counts are real
         cl100k counts computed in your browser; the engine runs entirely on this device.
       </p>
 
+      {narrow && (
+        <div
+          className="sticky-under-header mb-4 flex gap-2 rounded-lg border border-zinc-800 bg-zinc-950/95 p-1 backdrop-blur-sm"
+          role="tablist"
+          aria-label="Playground panes"
+          data-testid="pane-tabs"
+        >
+          {(['input', 'output'] as const).map(p => (
+            <button
+              key={p}
+              type="button"
+              role="tab"
+              id={`pane-tab-${p}`}
+              aria-selected={pane === p}
+              aria-controls={`pane-${p}`}
+              onClick={() => selectPane(p)}
+              data-testid={`tab-${p}`}
+              className={`tap flex-1 rounded-lg px-3 text-sm font-medium capitalize transition-colors duration-100 ${
+                pane === p
+                  ? 'bg-zinc-800 text-zinc-50'
+                  : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
+              }`}
+            >
+              {p}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Input Panel */}
-        <div className="space-y-4">
+        <div
+          className={`space-y-4 ${narrow && pane !== 'input' ? 'hidden' : ''}`}
+          id="pane-input"
+          role={narrow ? 'tabpanel' : undefined}
+          aria-labelledby={narrow ? 'pane-tab-input' : undefined}
+          data-testid="pane-input"
+        >
           <div>
             <label className="block text-sm font-medium text-zinc-300 mb-2" id="input-format-label">
               Input format
@@ -149,6 +206,7 @@ export function PlaygroundPage() {
                 <button
                   key={fmt}
                   type="button"
+                  id={`input-format-${fmt}`}
                   aria-pressed={inputFormat === fmt}
                   onClick={() => {
                     setInputFormat(fmt);
@@ -156,7 +214,7 @@ export function PlaygroundPage() {
                     else if (fmt === 'csv') setInput(CSV_EXAMPLE);
                     else setInput('');
                   }}
-                  className={`rounded px-3 py-1 text-sm font-medium transition-colors duration-100 ${
+                  className={`tap flex-1 rounded-lg px-3 text-sm font-medium transition-colors duration-100 ${
                     inputFormat === fmt
                       ? 'bg-teal-600 text-white'
                       : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
@@ -174,16 +232,29 @@ export function PlaygroundPage() {
                 Input data
               </label>
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => setInput(EXAMPLES.users)} className="text-xs text-zinc-500 hover:text-zinc-300">
-                  Users
-                </button>
-                <button type="button" onClick={() => setInput(EXAMPLES.events)} className="text-xs text-zinc-500 hover:text-zinc-300">
-                  Events
-                </button>
-                <button type="button" onClick={() => setInput(EXAMPLES.metrics)} className="text-xs text-zinc-500 hover:text-zinc-300">
-                  Metrics
-                </button>
-                <button type="button" onClick={() => fileInputRef.current?.click()} className="text-xs text-zinc-500 hover:text-zinc-300">
+                {(
+                  [
+                    ['users', 'Users', EXAMPLES.users],
+                    ['events', 'Events', EXAMPLES.events],
+                    ['metrics', 'Metrics', EXAMPLES.metrics],
+                  ] as const
+                ).map(([key, label, text]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    id={`example-${key}`}
+                    onClick={() => setInput(text)}
+                    className="tap rounded-lg border border-zinc-800 px-3 text-sm text-zinc-400 transition-colors hover:border-zinc-700 hover:text-zinc-200"
+                  >
+                    {label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  id="upload-input"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="tap rounded-lg border border-zinc-800 px-3 text-sm text-zinc-400 transition-colors hover:border-zinc-700 hover:text-zinc-200"
+                >
                   Upload
                 </button>
                 <input
@@ -201,7 +272,7 @@ export function PlaygroundPage() {
                 value={input}
                 language={inputFormat === 'json' ? 'json' : 'plaintext'}
                 onChange={setInput}
-                height={320}
+                height="clamp(240px, 45dvh, 320px)"
                 label="Input data"
               />
             </div>
@@ -216,7 +287,7 @@ export function PlaygroundPage() {
                 id="output-format"
                 value={outputFormat}
                 onChange={(e) => setOutputFormat(e.target.value as OutputFormat)}
-                className="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-2 text-sm text-zinc-300 focus:outline-none focus:border-teal-600"
+                className="tap w-full rounded-lg bg-zinc-900 border border-zinc-800 px-3 text-zinc-300 focus:outline-none focus:border-teal-600"
               >
                 <option value="auto">Auto (selector)</option>
                 <option value="csv">Typed CSV</option>
@@ -234,14 +305,21 @@ export function PlaygroundPage() {
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="What is the average score?"
-                className="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-2 text-sm text-zinc-300 focus:outline-none focus:border-teal-600"
+                className="tap w-full rounded-lg bg-zinc-900 border border-zinc-800 px-3 text-zinc-300 focus:outline-none focus:border-teal-600"
               />
             </div>
           </div>
         </div>
 
         {/* Output Panel */}
-        <div className="space-y-4">
+        <div
+          ref={outputRef}
+          className={`space-y-4 ${narrow && pane !== 'output' ? 'hidden' : ''}`}
+          id="pane-output"
+          role={narrow ? 'tabpanel' : undefined}
+          aria-labelledby={narrow ? 'pane-tab-output' : undefined}
+          data-testid="pane-output"
+        >
           <div>
             <div className="flex items-center gap-2 mb-2">
               <div className="flex gap-2" role="group" aria-label="Output view">
@@ -249,7 +327,8 @@ export function PlaygroundPage() {
                   type="button"
                   aria-pressed={activeTab === 'payload'}
                   onClick={() => setActiveTab('payload')}
-                  className={`rounded px-3 py-1 text-sm font-medium transition-colors duration-100 ${
+                  data-testid="output-tab-payload"
+                  className={`tap rounded-lg px-3 text-sm font-medium transition-colors duration-100 ${
                     activeTab === 'payload'
                       ? 'bg-zinc-700 text-zinc-100'
                       : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
@@ -261,7 +340,8 @@ export function PlaygroundPage() {
                   type="button"
                   aria-pressed={activeTab === 'full'}
                   onClick={() => setActiveTab('full')}
-                  className={`rounded px-3 py-1 text-sm font-medium transition-colors duration-100 ${
+                  data-testid="output-tab-full"
+                  className={`tap rounded-lg px-3 text-sm font-medium transition-colors duration-100 ${
                     activeTab === 'full'
                       ? 'bg-zinc-700 text-zinc-100'
                       : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
@@ -285,21 +365,21 @@ export function PlaygroundPage() {
               <div
                 role="alert"
                 data-testid="encode-error"
-                className="h-80 overflow-auto rounded-lg bg-zinc-900 border border-red-900 p-3 text-sm text-red-400"
+                className="h-80 max-h-[60dvh] overflow-auto rounded-lg bg-zinc-900 border border-red-900 p-3 text-sm text-red-400"
               >
                 {error}
               </div>
             ) : result ? (
               <pre
                 data-testid="payload-output"
-                className="h-80 overflow-auto rounded-lg bg-zinc-900 border border-zinc-800 p-3 text-sm text-zinc-300 font-mono whitespace-pre-wrap break-all"
+                className="h-80 max-h-[60dvh] overflow-auto rounded-lg bg-zinc-900 border border-zinc-800 p-3 text-sm text-zinc-300 font-mono whitespace-pre-wrap break-all"
               >
                 {activeTab === 'payload' ? result.payload : fullPrompt}
               </pre>
             ) : (
               <div
                 data-testid="payload-output"
-                className={`h-80 rounded-lg bg-zinc-900 border border-zinc-800 ${busy ? 'animate-pulse' : ''}`}
+                className={`h-80 max-h-[60dvh] rounded-lg bg-zinc-900 border border-zinc-800 ${busy ? 'animate-pulse' : ''}`}
               />
             )}
           </div>
@@ -371,7 +451,8 @@ export function PlaygroundPage() {
                 <button
                   type="button"
                   onClick={() => copyToClipboard(result.payload)}
-                  className="flex-1 rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-500 transition-colors duration-100"
+                  data-testid="copy-payload"
+                  className="tap flex-1 rounded-lg bg-teal-600 px-4 text-sm font-medium text-white hover:bg-teal-500 transition-colors duration-100"
                 >
                   {copied ? 'Copied' : 'Copy payload'}
                 </button>
@@ -379,14 +460,15 @@ export function PlaygroundPage() {
                   type="button"
                   onClick={() => copyToClipboard(fullPrompt)}
                   data-testid="copy-full-prompt"
-                  className="flex-1 rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-300 hover:bg-zinc-800 transition-colors duration-100"
+                  className="tap flex-1 rounded-lg border border-zinc-700 px-4 text-sm font-medium text-zinc-300 hover:bg-zinc-800 transition-colors duration-100"
                 >
                   Copy full prompt
                 </button>
                 <button
                   type="button"
                   onClick={downloadData}
-                  className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-300 hover:bg-zinc-800 transition-colors duration-100"
+                  data-testid="download-payload"
+                  className="tap rounded-lg border border-zinc-700 px-4 text-sm font-medium text-zinc-300 hover:bg-zinc-800 transition-colors duration-100"
                 >
                   Download
                 </button>
