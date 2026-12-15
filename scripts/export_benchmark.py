@@ -1,9 +1,9 @@
 """Export the public benchmark data from the authoritative trial stores.
 
 The website must never hard-code research claims: it reads ``site/data/benchmark.json``,
-which this script regenerates from ``results/live/*.trials.jsonl`` (the observation stores)
-and, for E24-B, the reconciled record set. Every number a page displays therefore has a
-provenance: experiment, trial store, trial count.
+which this script regenerates from ``results/public/*.trials.jsonl`` (the observation
+stores) and, for E24-B, the reconciled record set. Every number a page displays therefore
+has a provenance: experiment, trial store, trial count.
 
 Design rules encoded here:
 
@@ -12,15 +12,28 @@ Design rules encoded here:
   alone.
 * **Experiment trial records are not HTTP calls.** ``n_trials`` counts trial records; the
   attempt log is the only source for billed requests. Both are exported where available.
-* **Missing usage is not zero.** A trial with no provider usage (``error`` and
-  ``input_tokens == 0``) is excluded from token means and counted in ``n_missing_usage``;
-  the cost per correct divides all recorded tokens by successes and is documented as a
-  **lower bound** on the provider's true bill, because those responses were billed but not
-  captured.
-* **Cost uses the three-term formula** ``((in - cached) * p_in + cached * p_cache +
-  out * p_out) / correct``. Reported cache tokens are deducted before pricing cold input.
+* **Cost is priced class by class.** Uncached input, cached input and output are three
+  separate token classes with three separate prices; they are never collapsed into one
+  token count before pricing. The price vector is imported from
+  ``entropy42.evaluators.economics`` so that the site, the scorer and the offline
+  reports share one definition.
+* **The economics records follow the shared v0.2.1 economics schema** (see
+  ``docs/agent-briefs/shared-economics-schema.md``): ``pricing``, ``tokens``,
+  ``derived.total_tokens`` (reporting only), ``cost_usd`` per class plus total,
+  ``correct``, ``attempts``, ``cost_per_correct_answer``, the ``bounds`` interval and the
+  ``usage_complete`` / ``attempts_without_usage`` completeness flags.
+* **Missing usage is not zero.** A token class that is genuinely unknown is ``null``, never
+  ``0``. When a store predates the provider cache-breakdown capture, ``input_cached`` is
+  ``null`` and ``input_uncached`` holds the *total* measured input billed at the uncached
+  rate, as the schema requires; the basis string says so, so it cannot be misread as a
+  measured split.
+* **The ranking metric is cost per correct answer.** ``derived.total_tokens`` is exported
+  for reporting only and is never a sort key. The site's explorer sorts by
+  ``cost_per_correct_answer`` ascending with unknown values last.
 * **The two relay endpoints are labelled by configured id** (``deepseek-v4.1-flash-1017``,
   ``qwen3.8-flash``); their served identity is unverified and the site says so.
+* **Dollars are the reader's, not ours.** The exported price vector is a *relative* one
+  (``relative_units``); the site applies the reader's own USD/Mtok prices in the browser.
 
 Usage:
     .venv/bin/python scripts/export_benchmark.py [--out site/data/benchmark.json]
@@ -38,6 +51,27 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from entropy42.evaluators.economics import (
+    RELATIVE_PRICING,
+    TokenClasses,
+    economics_record,
+)
+from entropy42.experiments.accounting import (
+    CellAccounting,
+    account_store,
+    arm_of,
+)
+
+#: The output:input price ratios the published cost tables are reported at.
+RATIOS = (1, 2, 5, 10, 20, 50)
+
+#: The pricing basis of the exported price vector, stated in every record.
+PRICE_BASIS = (
+    "ratios only; input_uncached = 1.0 by definition. Relative units, not dollars: the two "
+    "relay endpoints' served identity is unverified, so no vendor price is claimed. A reader's "
+    "own USD per million tokens can be applied to the exported token counts client-side."
+)
+
 EXPERIMENTS = {
     "E20": {
         "store": "results/public/trial_stores/e20-main-v1.trials.jsonl",
@@ -47,6 +81,7 @@ EXPERIMENTS = {
             "families. CIC is cheaper than JSON but not cheaper than CSV or TOON at equal "
             "accuracy; parallel primitives (delta, RLE) lose accuracy."
         ),
+        "json_baseline": "json",
     },
     "E21": {
         "store": "results/public/trial_stores/e21-v1.trials.jsonl",
@@ -55,14 +90,23 @@ EXPERIMENTS = {
             "265 trials on a single model over n = 30 to 3,000. Payload growth is linear for "
             "every representation; CIC's advantage over JSON widens with n."
         ),
+        "json_baseline": "json",
     },
     "E22": {
         "store": "results/public/trial_stores/e22-v1.trials.jsonl",
         "title": "Primitive ablation inside CIC",
         "note": (
             "288 trials isolating CIC primitives. Defaults-with-exceptions (deflt) are the "
-            "only primitive that keeps accuracy; delta and RLE cost 13-17 percentage points."
+            "only primitive that keeps accuracy; delta and RLE cost 13-17 percentage points. "
+            "The rows below are the two CIC arms the store records: implicit, the encoding "
+            "CIC chose for the target column, and explicit, the raw value list - the "
+            "controlled contrast the report is about."
         ),
+        # The store's ``condition`` field is ``cic`` for every trial; the arm is the last
+        # segment of the trial id. Keying the rows by the arm keeps the two modes apart
+        # instead of blending a 24/24-correct arm with a 4/24-correct one.
+        "condition_fields": ("trial_id_suffix",),
+        "json_baseline": None,
     },
     "E23": {
         "store": "results/public/trial_stores/e23-v1.trials.jsonl",
@@ -71,6 +115,7 @@ EXPERIMENTS = {
             "672 trials = 48 fresh cases x 7 representations x 2 models. Reproduces E20: CIC "
             "beats JSON on tokens, not CSV. cic_explicit (all columns raw) collapses to 0.33."
         ),
+        "json_baseline": "json",
     },
     "E24-A": {
         "store": "results/public/trial_stores/e24a-v1.trials.jsonl",
@@ -80,6 +125,7 @@ EXPERIMENTS = {
             "layouts answer every case; bare column lists and periodic anchors lose "
             "accumulation questions."
         ),
+        "json_baseline": None,
     },
     "E24-B": {
         "store": "results/public/trial_stores/e24b-v1.trials.jsonl",
@@ -90,6 +136,7 @@ EXPERIMENTS = {
             "only on default-structured tables. See reports/E24B_PRIMITIVES.md."
         ),
         "reconciled": "results/public/e24b_reconciled.json",
+        "json_baseline": "json",
     },
     # ---------------------------------------------------------------------------------
     # Response-policy comparison, readable row-template variant and the frozen-codec
@@ -107,6 +154,7 @@ EXPERIMENTS = {
         "design": {"kind": "response policy", "policy": "p1-answer-only",
                    "grammar": "v2 strict", "design": "synthetic, in-distribution"},
         "condition_fields": ("policy", "representation"),
+        "json_baseline": "p1-answer-only|json",
     },
     "RP-Historical": {
         "store": "results/public/trial_stores/rp-v1-p0.trials.jsonl",
@@ -119,6 +167,7 @@ EXPERIMENTS = {
         "design": {"kind": "response policy", "policy": "p0-historical",
                    "grammar": "v2 strict", "design": "synthetic, in-distribution"},
         "condition_fields": ("policy", "representation"),
+        "json_baseline": "p0-historical|json",
     },
     "RP-ReadableRT": {
         "store": "results/public/trial_stores/rp-rrt.trials.jsonl",
@@ -131,6 +180,7 @@ EXPERIMENTS = {
         "design": {"kind": "codec variant (development)", "policy": "p1-answer-only",
                    "grammar": "v2 strict + @e42rrt v=1", "design": "synthetic, in-distribution"},
         "condition_fields": ("policy", "representation"),
+        "json_baseline": "p1-answer-only|json",
     },
     "OOD-V1": {
         "store": "results/public/trial_stores/ood-v1.trials.jsonl",
@@ -144,6 +194,17 @@ EXPERIMENTS = {
         "design": {"kind": "independent out-of-distribution", "policy": "p1-answer-only",
                    "grammar": "v2 strict, frozen", "design": "one real schema (6 cases) + six synthetic families (114 cases)"},
         "condition_fields": ("representation",),
+        "json_baseline": "json",
+        "limitations": (
+            "Under-powered by design: the pre-registration requires n >= 1,546 paired cases for "
+            "non-inferiority at a 2-point margin with 80% power, and the run has 120 cases (78 "
+            "for TOON, which cannot encode 42 of them). Every representation is therefore "
+            "reported under-powered - the confidence interval is shown but no non-inferiority "
+            "claim is certified, and a 2-point difference is inside the noise. TOON's numbers "
+            "are also on a different, easier subset: every case it drops is a mixed-type, "
+            "signed-zero or real-bank schema, so its accuracy is not comparable with the other "
+            "representations on all 120 cases. Treat every difference here as descriptive."
+        ),
     },
     "E24-Selection": {
         "store": "results/public/trial_stores/e24sel-v1.trials.jsonl",
@@ -153,14 +214,24 @@ EXPERIMENTS = {
             "selector (typed CSV | OFFU V2 | minified JSON, cheapest prompt with exact "
             "round-trip) matches CSV on accuracy and beats it on cost per correct answer."
         ),
+        "json_baseline": "json",
     },
 }
 
-RATIOS = (1, 2, 5, 10, 20, 50)
+
+def trial_id_suffix(rec: dict) -> str:
+    """The last segment of a trial id: the arm the trial ran."""
+    return str(rec.get("trial_id", "")).split("|")[-1]
 
 
 def condition_of(rec: dict, fields: tuple[str, ...] = ("condition",)) -> str:
-    """The single arm name a summary row is keyed by."""
+    """The single arm name a summary row is keyed by.
+
+    Asking for ``trial_id_suffix`` means you want the arm the trial ran, even when the
+    store also carries a coarser ``condition`` label: the arm is the finer key.
+    """
+    if "trial_id_suffix" in fields:
+        return trial_id_suffix(rec)
     if "condition" in rec:
         return rec["condition"]
     return "|".join(str(rec.get(f, "")) for f in fields)
@@ -271,22 +342,302 @@ def attempt_summary(exp_key: str, store: Path) -> dict | None:
     }
 
 
+# --------------------------------------------------------------------------------------
+# Economics records (shared v0.2.1 schema)
+# --------------------------------------------------------------------------------------
+
+
+def arm_condition_map(recs: list[dict], fields: tuple[str, ...]) -> dict[str, str]:
+    """Map the accounting module's arm names onto this exporter's condition names.
+
+    The accounting module names an arm by the response policy plus the trial-id suffix
+    (``p1-answer-only|csv``); this exporter keys a row by the condition fields it declares.
+    The two agree except for stores that record the policy and the representation apart, so
+    the mapping is built from the records themselves rather than assumed.
+    """
+    out: dict[str, str] = {}
+    for r in recs:
+        out.setdefault(arm_of(r), condition_of(r, fields))
+    return out
+
+
+def cell_token_classes(cell) -> TokenClasses:
+    """The three priced token classes of a cell, with the schema's naming rule.
+
+    Rule 11 of the shared schema: when the provider cache breakdown was never captured,
+    ``input_cached`` is ``null`` and ``input_uncached`` holds the **total** measured input
+    billed at the uncached rate - a measured total, not a measured uncached component. The
+    cell is incomplete in that case, because a class is genuinely unknown.
+
+    Rule 9: when some attempt in the cell did not report its usage, the output class is
+    ``null`` as well; the measured sum is then a lower bound and the ``bounds`` interval
+    says how far off the truth could be.
+    """
+    usage_reported = cell.attempts_without_usage == 0
+    if cell.cached_input_tokens is None:
+        input_uncached: int | None = cell.input_tokens
+        input_cached: int | None = None
+    else:
+        input_uncached = max(0, cell.input_tokens - cell.cached_input_tokens)
+        input_cached = cell.cached_input_tokens
+    output = cell.output_tokens if usage_reported else None
+    # ``complete`` answers "are all three classes known", which is stricter than "did every
+    # attempt report its usage": an uncaptured cache split leaves a class unknown even when
+    # every attempt did report what it knew.
+    return TokenClasses(
+        input_uncached=input_uncached,
+        input_cached=input_cached,
+        output=output,
+        complete=usage_reported and cell.cached_input_tokens is not None,
+    )
+
+
+def cell_record(cell, *, condition: str, basis: str) -> dict:
+    """One economics record in the shared schema, with the site's extra labels attached.
+
+    The pricing, the token classes, the cost and the ``bounds`` interval all come from
+    ``entropy42.evaluators.economics`` and ``entropy42.experiments.accounting``; this
+    function only chooses the token convention the schema requires and adds the
+    site-facing labels (accuracy, the raw usage the reader needs to re-price the cell at
+    their own rates, and the compression proxy).
+    """
+    tokens = cell_token_classes(cell)
+    pricing = RELATIVE_PRICING
+    # The bounds interval has one definition: the accounting module's.
+    bounds = cell.to_record(pricing)["bounds"]
+    record = economics_record(
+        model=cell.model,
+        pricing=pricing,
+        tokens=tokens,
+        correct_answers=cell.n_correct,
+        attempts=cell.n_trials + cell.attempts_without_usage + cell.unattributed_attempts,
+        failed_attempts=cell.n_error + cell.attempts_without_usage,
+        attempts_without_usage=cell.attempts_without_usage + cell.unattributed_attempts,
+        label=condition,
+        bounds=bounds,
+    )
+    record["n_trials"] = cell.n_trials
+    record["n_correct"] = cell.n_correct
+    record["accuracy"] = round(cell.n_correct / cell.n_trials, 4) if cell.n_trials else None
+    record["basis"] = basis
+    if cell.cached_input_tokens is None or not record["usage_complete"]:
+        record["estimated"] = True
+    # The raw usage the reader needs to re-price this cell at their own rates: the total
+    # measured input, the measured output, and the ceiling on the output whose usage was
+    # discarded. With these, the site recomputes both the point estimate and the interval
+    # at the reader's prices without another round trip.
+    record["raw_usage"] = {
+        "input_tokens_total": cell.input_tokens,
+        "cached_input_tokens": cell.cached_input_tokens,
+        "output_tokens_measured": cell.output_tokens,
+        "output_tokens_unrecorded_cap": cell.max_unrecorded_output_tokens,
+        "input_tokens_unrecorded_cap": cell.max_unrecorded_input_tokens,
+        "cache_breakdown_captured": cell.cached_input_tokens is not None,
+    }
+    return record
+
+
+def experiment_basis(meta: dict, has_attempt_log: bool, cache_breakdown: bool) -> str:
+    """The per-experiment statement of what is measured and what is not."""
+    parts = [
+        "Cost per correct answer divides the cost of every attempt billed to the cell by "
+        "the number of correct answers in it; a failed, timed-out or retried attempt is "
+        "paid for and counts.",
+        "Tokens are three separate classes, priced separately: uncached input, cached "
+        "input and output. They are never collapsed into one count before pricing.",
+    ]
+    if cache_breakdown:
+        parts.append(
+            "The provider reported a cache breakdown for every trial in this store, so "
+            "tokens.input_cached is the measured cached share of the input."
+        )
+    else:
+        parts.append(
+            "This store predates the provider cache breakdown: the cached share of the "
+            "input was never measured, so tokens.input_cached is null and "
+            "tokens.input_uncached holds the TOTAL measured input billed at the uncached "
+            "rate - a measured total, not a measured uncached component, and an upper bound "
+            "on the input cost rather than a split."
+        )
+    if has_attempt_log:
+        parts.append(
+            "The published attempt log covers this store, so the billed attempts can be "
+            "compared with the trial records."
+        )
+    else:
+        parts.append(
+            "This store has no attempt log: the bill cannot be reconstructed from disk, so "
+            "the figures are the usage recorded in the trial rows."
+        )
+    parts.append(
+        "A cell whose usage is incomplete is reported as an interval: the lower end is the "
+        "measured spend, the upper end adds the length cap the harness requested for each "
+        "attempt whose usage was discarded. Where the store records no attempt log that cap "
+        "is not on disk, so the upper end covers the measured spend only and the discarded "
+        "attempts' own input and output tokens are not in it; raw_usage reports their size. "
+        "The upper end is that assumption, not a provider bill."
+    )
+    parts.append(
+        "Cell-level retries are not derivable: the published attempt log does not attribute "
+        "successful retries to a cell. Store-level retries are in the accounting block."
+    )
+    if "limitations" in meta:
+        parts.append(meta["limitations"])
+    return " ".join(parts)
+
+
+def compression_proxy(summary: dict, model: str, cond: str, baseline: str | None) -> dict:
+    """The secondary compression figure: prompt size against the minified-JSON arm.
+
+    The published trial stores do not carry a payload-level compression ratio (source
+    tokens against payload tokens) for these experiments, so this is the honest proxy that
+    *is* measurable: the arm's mean billed prompt tokens divided by the minified-JSON
+    arm's, in the same experiment and model. It is a size proxy, never the ranking metric.
+    """
+    out = {
+        "metric": "mean_billed_input_tokens_over_minified_json_arm",
+        "baseline_condition": baseline,
+        "basis": (
+            "Mean billed input tokens of this arm divided by the mean billed input tokens of "
+            "the minified-JSON arm in the same experiment and model. A size proxy, not the "
+            "codec's byte-level compression ratio, which the published trial stores do not "
+            "carry. Never a ranking objective."
+        ),
+    }
+    cell = (summary.get(model) or {}).get(cond)
+    base = (summary.get(model) or {}).get(baseline) if baseline else None
+    out["mean_input_tokens"] = cell.get("mean_input_tokens") if cell else None
+    out["baseline_mean_input_tokens"] = base.get("mean_input_tokens") if base else None
+    if not base or not base.get("mean_input_tokens") or not cell or not cell.get("mean_input_tokens"):
+        out["ratio"] = None
+        out["unavailable_reason"] = (
+            "this experiment has no minified-JSON arm to compare against"
+            if not base else
+            "the minified-JSON arm has no recorded input tokens for this model"
+        )
+        return out
+    out["ratio"] = round(cell["mean_input_tokens"] / base["mean_input_tokens"], 4)
+    return out
+
+
+def merge_cells(cells: list[CellAccounting]) -> CellAccounting:
+    """Sum several accounting cells into one.
+
+    Two arms can map to the same condition name. Summing them keeps the row's totals
+    equal to the trials it covers; letting the second arm overwrite the first would
+    understate the cell.
+    """
+    merged = CellAccounting(model=cells[0].model, arm=cells[0].arm)
+    for c in cells:
+        merged.n_trials += c.n_trials
+        merged.n_correct += c.n_correct
+        merged.n_error += c.n_error
+        merged.n_truncated += c.n_truncated
+        merged.input_tokens += c.input_tokens
+        merged.output_tokens += c.output_tokens
+        merged.attempts_without_usage += c.attempts_without_usage
+        merged.max_unrecorded_output_tokens += c.max_unrecorded_output_tokens
+        merged.max_unrecorded_input_tokens += c.max_unrecorded_input_tokens
+        merged.unattributed_attempts += c.unattributed_attempts
+        if merged.cached_input_tokens is None or c.cached_input_tokens is None:
+            merged.cached_input_tokens = None
+        else:
+            merged.cached_input_tokens += c.cached_input_tokens
+    return merged
+
+
+def cell_basis(cell, record: dict) -> str:
+    """The short, cell-level statement of what this row's figures rest on."""
+    parts = []
+    if cell.cached_input_tokens is None:
+        parts.append(
+            "the provider cache breakdown was never captured for this store, so the cached "
+            "share of the input is unknown and tokens.input_uncached is the total measured "
+            "input billed at the uncached rate"
+        )
+    if record["attempts_without_usage"]:
+        parts.append(
+            f"{record['attempts_without_usage']} attempt(s) in this cell reported no usage, "
+            "so the output class and the total are null and the row is an interval"
+        )
+    if not parts:
+        parts.append(
+            "every attempt in this cell reported all three token classes, so the figures are "
+            "measurements rather than estimates"
+        )
+    return "; ".join(parts) + "."
+
+
+def experiment_economics(meta: dict, recs: list[dict], store: Path,
+                         summary: dict) -> tuple[dict, dict]:
+    """The economics cells and the store accounting of one experiment."""
+    fields = meta.get("condition_fields", ("condition",))
+    attempt_path = (ROOT / "results" / "public" / "attempt_logs"
+                    / store.name.replace(".trials.jsonl", ".attempts.jsonl"))
+    acc = account_store(store, attempt_path if attempt_path.exists() else None)
+    arm_map = arm_condition_map(recs, fields)
+    basis = experiment_basis(meta, acc.has_attempt_log, acc.store_cached_known)
+    baseline = meta.get("json_baseline")
+
+    grouped: dict[tuple[str, str], list[CellAccounting]] = collections.defaultdict(list)
+    for cell in acc.cells:
+        if cell.model == "(unattributed)":
+            continue
+        cond = arm_map.get(cell.arm, cell.arm)
+        grouped[(cell.model, cond)].append(cell)
+
+    cells: dict[str, dict[str, dict]] = {}
+    for (model, cond), group in sorted(grouped.items()):
+        cell = group[0] if len(group) == 1 else merge_cells(group)
+        record = cell_record(cell, condition=cond, basis="")
+        record["basis"] = cell_basis(cell, record)
+        record["compression"] = compression_proxy(summary, model, cond, baseline)
+        cells.setdefault(model, {})[cond] = record
+
+    accounting = acc.summary()
+    accounting["note"] = (
+        "Money is spent per attempt, not per trial. ``billed_*`` figures are null when the "
+        "store has no attempt log: without one the bill cannot be reconstructed from disk, "
+        "and a zero would be a lie. ``cache_hit_trials`` counts trials whose response came "
+        "from the response cache - their recorded usage is nominal, not billed twice."
+    )
+    return {"basis": basis, "cells": cells}, accounting
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="site/data/benchmark.json")
     ap.add_argument("--families-out", default="site/data/families.json")
     args = ap.parse_args()
 
+    pricing = RELATIVE_PRICING.to_dict()
+    pricing["basis"] = PRICE_BASIS
+
     result = {
         "generator": "scripts/export_benchmark.py",
+        "schema": {
+            "version": "0.2.1",
+            "economics": "shared economics schema v0.2.1 (agents 3, 5 and 6)",
+            "token_classes": ["input_uncached", "input_cached", "output"],
+            "ranking": (
+                "cost_per_correct_answer ascending, unknown values last. "
+                "derived.total_tokens is exported for reporting only and is never a sort key."
+            ),
+            "pricing": pricing,
+        },
         "price_model": {
             "input": 1.0, "cached_input_fraction": 0.1, "output_ratios": list(RATIOS),
             "formula": "((in - cached) * p_in + cached * p_cache + out * p_out) / correct",
             "note": (
-                "Relative units per million tokens; not vendor prices. Absolute dollar "
-                "equivalents are lower bounds: responses billed without captured usage are "
-                "counted as failures with zero recorded tokens."
+                "Relative units per million tokens, not vendor prices: input_uncached = 1.0 by "
+                "definition, cached input = 0.1x input, output = 5x input. A reader's own "
+                "USD/Mtok prices can be applied to the exported token counts in the browser; "
+                "the site's price panel does that and stores nothing. Cost figures are lower "
+                "bounds wherever a response was billed without captured usage: those attempts "
+                "count as failures with zero recorded tokens, and every economics record "
+                "carries an explicit lower/upper interval and a usage-completeness flag."
             ),
+            "pricing": pricing,
         },
         "models": {
             "deepseek-v4.1-flash-1017": {"label": "deepseek-v4.1-flash-1017",
@@ -308,17 +659,22 @@ def main() -> int:
         for r in recs:
             r["condition"] = condition_of(r, fields)
         models = sorted({r.get("model") for r in recs if r.get("model")})
+        summary = summarise(recs, models)
+        economics, accounting = experiment_economics(meta, recs, store, summary)
         result["experiments"][key] = {
             "title": meta["title"],
             "note": meta["note"],
             "store": meta["store"],
             **({"design": meta["design"]} if "design" in meta else {}),
+            **({"limitations": meta["limitations"]} if "limitations" in meta else {}),
             "n_trials": len(recs),
             "models": models,
             "conditions": sorted({r["condition"] for r in recs}),
             "datasets": sorted({r.get("dataset") for r in recs if r.get("dataset")}),
             "billed": attempt_summary(key, store),
-            "summary": summarise(recs, models),
+            "summary": summary,
+            "economics": economics,
+            "accounting": accounting,
         }
 
     families = ROOT / "datasets/e23_cases.json"
@@ -331,14 +687,20 @@ def main() -> int:
 
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, indent=1), encoding="utf-8")
-    packaged = ROOT / "src" / "entropy42" / "data" / "benchmark.json"
-    if packaged.parent.exists():
-        packaged.write_text(json.dumps(result, indent=1), encoding="utf-8")
+    payload = json.dumps(result, indent=1)
+    out.write_text(payload, encoding="utf-8")
+    # The same bytes ship in three places: the static site, the React app's public folder
+    # and the packaged data. Each copy is written by this script so the three cannot drift.
+    for mirror in ("src/entropy42/data/benchmark.json", "web/public/data/benchmark.json"):
+        target = ROOT / mirror
+        if target.parent.exists():
+            target.write_text(payload, encoding="utf-8")
     print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KiB)")
     for key, exp in result["experiments"].items():
+        n_cells = sum(len(c) for c in exp["economics"]["cells"].values())
         print(f"  {key:14s} trials={exp['n_trials']:5d}  "
               f"models={len(exp['models'])}  conds={len(exp['conditions'])}  "
+              f"economics_cells={n_cells:3d}  "
               f"billed={exp['billed']['attempts'] if exp['billed'] else 'n/a'}")
     return 0
 
