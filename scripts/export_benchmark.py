@@ -51,12 +51,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from entropy42.evaluators.economics import (
-    RELATIVE_PRICING,
-    TokenClasses,
-    economics_record,
-)
+from entropy42.evaluators.economics import RELATIVE_PRICING
 from entropy42.experiments.accounting import (
+    BASIS_NOTE,
     CellAccounting,
     account_store,
     arm_of,
@@ -361,78 +358,53 @@ def arm_condition_map(recs: list[dict], fields: tuple[str, ...]) -> dict[str, st
     return out
 
 
-def cell_token_classes(cell) -> TokenClasses:
-    """The three priced token classes of a cell, with the schema's naming rule.
-
-    Rule 11 of the shared schema: when the provider cache breakdown was never captured,
-    ``input_cached`` is ``null`` and ``input_uncached`` holds the **total** measured input
-    billed at the uncached rate - a measured total, not a measured uncached component. The
-    cell is incomplete in that case, because a class is genuinely unknown.
-
-    Rule 9: when some attempt in the cell did not report its usage, the output class is
-    ``null`` as well; the measured sum is then a lower bound and the ``bounds`` interval
-    says how far off the truth could be.
-    """
-    usage_reported = cell.attempts_without_usage == 0
-    if cell.cached_input_tokens is None:
-        input_uncached: int | None = cell.input_tokens
-        input_cached: int | None = None
-    else:
-        input_uncached = max(0, cell.input_tokens - cell.cached_input_tokens)
-        input_cached = cell.cached_input_tokens
-    output = cell.output_tokens if usage_reported else None
-    # ``complete`` answers "are all three classes known", which is stricter than "did every
-    # attempt report its usage": an uncaptured cache split leaves a class unknown even when
-    # every attempt did report what it knew.
-    return TokenClasses(
-        input_uncached=input_uncached,
-        input_cached=input_cached,
-        output=output,
-        complete=usage_reported and cell.cached_input_tokens is not None,
-    )
-
-
-def cell_record(cell, *, condition: str, basis: str) -> dict:
+def cell_record(cell, *, condition: str) -> dict:
     """One economics record in the shared schema, with the site's extra labels attached.
 
-    The pricing, the token classes, the cost and the ``bounds`` interval all come from
-    ``entropy42.evaluators.economics`` and ``entropy42.experiments.accounting``; this
-    function only chooses the token convention the schema requires and adds the
-    site-facing labels (accuracy, the raw usage the reader needs to re-price the cell at
-    their own rates, and the compression proxy).
+    The record itself is ``entropy42.experiments.accounting.CellAccounting.to_record``'s,
+    taken verbatim: it is the one definition of the shared schema that the scorer, the
+    site and the offline reports all use. Its headline ``cost_per_correct_answer`` is the
+    **every-trial-priced** figure -- every trial priced at its own request, including the
+    ones the harness served from its on-disk response cache -- and it is the only figure
+    that may rank arms, because the response cache landed unevenly across them.
+    ``billed_cost_per_correct_answer`` is the measured spend of the requests that were
+    actually made; it answers "what did this run cost" and never ranks.
+
+    This function adds only what a reader of the site needs and the record does not carry:
+    the accuracy, the trial count behind it, the raw token totals of both bases so the
+    reader can re-price the cell at their own rates, and the compression proxy.
     """
-    tokens = cell_token_classes(cell)
     pricing = RELATIVE_PRICING
-    # The bounds interval has one definition: the accounting module's.
-    bounds = cell.to_record(pricing)["bounds"]
-    record = economics_record(
-        model=cell.model,
-        pricing=pricing,
-        tokens=tokens,
-        correct_answers=cell.n_correct,
-        attempts=cell.n_trials + cell.attempts_without_usage + cell.unattributed_attempts,
-        failed_attempts=cell.n_error + cell.attempts_without_usage,
-        attempts_without_usage=cell.attempts_without_usage + cell.unattributed_attempts,
-        label=condition,
-        bounds=bounds,
-    )
+    record = cell.to_record(pricing)
+    record["label"] = condition
     record["n_trials"] = cell.n_trials
     record["n_correct"] = cell.n_correct
     record["accuracy"] = round(cell.n_correct / cell.n_trials, 4) if cell.n_trials else None
-    record["basis"] = basis
-    if cell.cached_input_tokens is None or not record["usage_complete"]:
+    if not record["usage_complete"] or cell.cached_input_tokens is None:
         record["estimated"] = True
-    # The raw usage the reader needs to re-price this cell at their own rates: the total
-    # measured input, the measured output, and the ceiling on the output whose usage was
-    # discarded. With these, the site recomputes both the point estimate and the interval
-    # at the reader's prices without another round trip.
+    # The token totals of both bases, so the site can re-price this cell at the reader's
+    # own rates without another round trip, and can show the measured spend beside the
+    # rankable headline. ``*_total`` is the whole measured input: with the provider cache
+    # breakdown never captured it is the figure to read as "input", because the split into
+    # cached and uncached is unknown rather than zero.
     record["raw_usage"] = {
-        "input_tokens_total": cell.input_tokens,
-        "cached_input_tokens": cell.cached_input_tokens,
-        "output_tokens_measured": cell.output_tokens,
-        "output_tokens_unrecorded_cap": cell.max_unrecorded_output_tokens,
-        "input_tokens_unrecorded_cap": cell.max_unrecorded_input_tokens,
         "cache_breakdown_captured": cell.cached_input_tokens is not None,
+        "nominal": {
+            "basis": record["nominal"]["basis"],
+            "input_tokens_total": cell.nominal_input_tokens,
+            "cached_input_tokens": cell.nominal_cached_input_tokens,
+            "output_tokens_measured": cell.nominal_output_tokens,
+            "output_tokens_unrecorded_cap": cell.max_unrecorded_output_tokens,
+            "input_tokens_unrecorded_cap": cell.max_unrecorded_input_tokens,
+        },
+        "billed": {
+            "basis": record["billed"]["basis"],
+            "input_tokens_total": cell.input_tokens,
+            "cached_input_tokens": cell.cached_input_tokens,
+            "output_tokens_measured": cell.output_tokens,
+            "output_tokens_unrecorded_cap": cell.max_unrecorded_output_tokens,
+            "input_tokens_unrecorded_cap": cell.max_unrecorded_input_tokens,
+        },
     }
     return record
 
@@ -440,24 +412,30 @@ def cell_record(cell, *, condition: str, basis: str) -> dict:
 def experiment_basis(meta: dict, has_attempt_log: bool, cache_breakdown: bool) -> str:
     """The per-experiment statement of what is measured and what is not."""
     parts = [
-        "Cost per correct answer divides the cost of every attempt billed to the cell by "
-        "the number of correct answers in it; a failed, timed-out or retried attempt is "
-        "paid for and counts.",
+        "Two cost bases are published side by side and they are not interchangeable. "
+        "``cost_per_correct_answer`` prices every trial at its own request, including the "
+        "trials the harness served from its on-disk response cache; it is the rankable "
+        "headline because the response cache landed unevenly across arms. "
+        "``billed_cost_per_correct_answer`` is the measured spend of the requests actually "
+        "made -- it answers what the recorded run cost, and it must not be used to rank.",
+        "Both divide by the correct answers in the cell, so a failed, timed-out or retried "
+        "attempt is paid for and counts.",
         "Tokens are three separate classes, priced separately: uncached input, cached "
         "input and output. They are never collapsed into one count before pricing.",
     ]
     if cache_breakdown:
         parts.append(
-            "The provider reported a cache breakdown for every trial in this store, so "
-            "tokens.input_cached is the measured cached share of the input."
+            "The provider reported a cache breakdown for every trial in this store, so the "
+            "cached share of the input is a measurement."
         )
     else:
         parts.append(
             "This store predates the provider cache breakdown: the cached share of the "
-            "input was never measured, so tokens.input_cached is null and "
-            "tokens.input_uncached holds the TOTAL measured input billed at the uncached "
-            "rate - a measured total, not a measured uncached component, and an upper bound "
-            "on the input cost rather than a split."
+            "input was never measured, so the cached class is null and so is every total "
+            "that depends on it. The site shows the whole measured input as input rather "
+            "than splitting it, and reports the cost as an interval spanning the cached "
+            "rate and the uncached rate. A null here is an absent measurement, never a "
+            "zero and never an absence of caching."
         )
     if has_attempt_log:
         parts.append(
@@ -535,36 +513,39 @@ def merge_cells(cells: list[CellAccounting]) -> CellAccounting:
         merged.n_truncated += c.n_truncated
         merged.input_tokens += c.input_tokens
         merged.output_tokens += c.output_tokens
+        merged.nominal_input_tokens += c.nominal_input_tokens
+        merged.nominal_output_tokens += c.nominal_output_tokens
         merged.attempts_without_usage += c.attempts_without_usage
         merged.max_unrecorded_output_tokens += c.max_unrecorded_output_tokens
         merged.max_unrecorded_input_tokens += c.max_unrecorded_input_tokens
         merged.unattributed_attempts += c.unattributed_attempts
-        if merged.cached_input_tokens is None or c.cached_input_tokens is None:
-            merged.cached_input_tokens = None
-        else:
-            merged.cached_input_tokens += c.cached_input_tokens
+        for field in ("cached_input_tokens", "nominal_cached_input_tokens"):
+            # A null on any side makes the merged class unknown: summing a measured total
+            # with an unmeasured one would report a number the records never gave.
+            if getattr(merged, field) is None or getattr(c, field) is None:
+                setattr(merged, field, None)
+            else:
+                setattr(merged, field, getattr(merged, field) + getattr(c, field))
     return merged
 
 
 def cell_basis(cell, record: dict) -> str:
-    """The short, cell-level statement of what this row's figures rest on."""
+    """The short, cell-level statement of what this row's figures rest on.
+
+    Agent 3's ``null_causes`` already names each reason; this adds the one sentence a
+    reader of the table needs about the cache split, which the label does not carry.
+    """
+    if not record["null_causes"]:
+        return ("every attempt in this cell reported all three token classes, so the figures "
+                "are measurements rather than estimates.")
     parts = []
     if cell.cached_input_tokens is None:
         parts.append(
-            "the provider cache breakdown was never captured for this store, so the cached "
-            "share of the input is unknown and tokens.input_uncached is the total measured "
-            "input billed at the uncached rate"
+            "the cached share of the input was never measured, so the whole input is shown "
+            "as input and the cost is the interval between pricing all of it at the cached "
+            "rate and pricing all of it at the uncached rate"
         )
-    if record["attempts_without_usage"]:
-        parts.append(
-            f"{record['attempts_without_usage']} attempt(s) in this cell reported no usage, "
-            "so the output class and the total are null and the row is an interval"
-        )
-    if not parts:
-        parts.append(
-            "every attempt in this cell reported all three token classes, so the figures are "
-            "measurements rather than estimates"
-        )
+    parts.extend(c.lower() for c in record["null_causes"])
     return "; ".join(parts) + "."
 
 
@@ -589,7 +570,7 @@ def experiment_economics(meta: dict, recs: list[dict], store: Path,
     cells: dict[str, dict[str, dict]] = {}
     for (model, cond), group in sorted(grouped.items()):
         cell = group[0] if len(group) == 1 else merge_cells(group)
-        record = cell_record(cell, condition=cond, basis="")
+        record = cell_record(cell, condition=cond)
         record["basis"] = cell_basis(cell, record)
         record["compression"] = compression_proxy(summary, model, cond, baseline)
         cells.setdefault(model, {})[cond] = record
@@ -620,9 +601,17 @@ def main() -> int:
             "economics": "shared economics schema v0.2.1 (agents 3, 5 and 6)",
             "token_classes": ["input_uncached", "input_cached", "output"],
             "ranking": (
-                "cost_per_correct_answer ascending, unknown values last. "
-                "derived.total_tokens is exported for reporting only and is never a sort key."
+                "cost_per_correct_answer ascending, unknown values last. That figure is the "
+                "every-trial-priced basis: every trial priced at its own request, including "
+                "the ones the harness served from its response cache. "
+                "billed_cost_per_correct_answer is published beside it as the measured spend "
+                "and is never a sort key. derived.total_tokens is reporting only."
             ),
+            "bases": {
+                "headline": "cost_per_correct_answer",
+                "headline_basis": BASIS_NOTE,
+                "secondary": "billed_cost_per_correct_answer",
+            },
             "pricing": pricing,
         },
         "price_model": {

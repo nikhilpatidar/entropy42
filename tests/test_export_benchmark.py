@@ -3,12 +3,11 @@
 The site, the scorer and the offline reports all read the same records, so the rules that
 make them comparable are checked here rather than trusted: a token class that is genuinely
 unknown is ``null`` and never ``0``, ``derived.total_tokens`` is null whenever a class is,
-``cost_usd`` is priced class by class, and the cost per correct answer is the total spend
-divided by the correct answers.
+``cost_usd`` is priced class by class, and the headline ``cost_per_correct_answer`` is the
+every-trial-priced figure with the measured spend published beside it and never ranked.
 
-The last test is the one that keeps the browser honest: the site recomputes the cost at
-the reader's own prices from ``raw_usage``, and that recomputation must reproduce the
-exported figures exactly at the exported price vector.
+The record itself is ``CellAccounting.to_record``'s, taken verbatim; what is checked here
+is that the export kept it intact and that the site's own recomputation agrees with it.
 """
 from __future__ import annotations
 
@@ -43,17 +42,16 @@ def cells(data: dict) -> list[dict]:
     return out
 
 
-def price_cell(record: dict, prices: dict) -> dict:
-    """Price a cell from its raw usage - the calculation the browser performs.
+def price_block(block: dict, record: dict, prices: dict) -> dict:
+    """Price one token block - the calculation the browser performs.
 
-    Mirrors the site's price panel: the three token classes are priced on their own
-    rates, and a cell whose usage is incomplete becomes an interval.
+    Mirrors the site's price panel: the three token classes are priced on their own rates,
+    and a block whose usage is incomplete becomes an interval.
     """
-    raw = record["raw_usage"]
-    total_in = raw["input_tokens_total"]
-    cached = raw["cached_input_tokens"]
-    out_measured = raw["output_tokens_measured"]
-    out_cap = raw["output_tokens_unrecorded_cap"]
+    total_in = block["input_tokens_total"]
+    cached = block["cached_input_tokens"]
+    out_measured = block["output_tokens_measured"]
+    out_cap = block["output_tokens_unrecorded_cap"]
     if cached is None:
         in_low = total_in * prices["input_cached"] / 1e6
         in_high = total_in * prices["input_uncached"] / 1e6
@@ -64,18 +62,26 @@ def price_cell(record: dict, prices: dict) -> dict:
     out_high = (out_measured + out_cap) * prices["output"] / 1e6
     n_correct = record["n_correct"]
     if n_correct <= 0:
-        return {"total": None, "lower": None, "upper": None, "cpc": None,
+        return {"total_lower": None, "total_upper": None, "cpc": None,
                 "cpc_lower": None, "cpc_upper": None}
-    low = in_low + out_low
-    high = in_high + out_high
     return {
-        "total": high,
-        "lower": low,
-        "upper": high,
-        "cpc": high / n_correct,
-        "cpc_lower": low / n_correct,
-        "cpc_upper": high / n_correct,
+        "total_lower": in_low + out_low,
+        "total_upper": in_high + out_high,
+        "cpc": (in_high + out_high) / n_correct,
+        "cpc_lower": (in_low + out_low) / n_correct,
+        "cpc_upper": (in_high + out_high) / n_correct,
     }
+
+
+def price_cell(record: dict, prices: dict) -> dict:
+    """The headline (every trial priced at its own request) plus the measured spend."""
+    out = price_block(record["raw_usage"]["nominal"], record, prices)
+    out["billed"] = price_block(record["raw_usage"]["billed"], record, prices)
+    return out
+
+
+def all_classes_known(record: dict) -> bool:
+    return all(record["nominal"]["tokens"][c] is not None for c in TOKEN_CLASSES)
 
 
 def test_price_model_keeps_the_web_contract(data: dict):
@@ -108,7 +114,8 @@ def test_record_has_the_shared_schema(cells: list[dict]):
         r = cell["record"]
         for key in ("model", "pricing", "tokens", "derived", "cost_usd", "correct",
                     "attempts", "cost_per_correct_answer", "usage_complete",
-                    "attempts_without_usage", "bounds"):
+                    "attempts_without_usage", "bounds", "basis", "null_causes",
+                    "nominal", "billed", "billed_cost_per_correct_answer"):
             assert key in r, (cell, key)
         assert set(r["tokens"]) == set(TOKEN_CLASSES), cell
         assert set(r["cost_usd"]) == set(TOKEN_CLASSES) | {"total"}, cell
@@ -118,15 +125,27 @@ def test_record_has_the_shared_schema(cells: list[dict]):
         assert r["pricing"]["currency"] == "relative_units"
 
 
+def test_the_two_bases_are_published_side_by_side(cells: list[dict]):
+    """The headline ranks; the measured spend is published and never ranks."""
+    for cell in cells:
+        r = cell["record"]
+        assert r["nominal"]["is_headline_basis"] is True, cell
+        assert r["billed"]["is_measured_spend"] is True, cell
+        assert r["nominal"]["cost_per_correct_answer"] == r["cost_per_correct_answer"], cell
+        assert r["billed"]["cost_per_correct_answer"] == \
+            r["billed_cost_per_correct_answer"], cell
+        assert r["bounds"]["figure"] == "billed_cost_per_correct_answer", cell
+
+
 def test_unknown_class_is_null_never_zero(cells: list[dict]):
     """A class that was never measured is null. Zero would be a claim, not a measurement."""
     for cell in cells:
         r = cell["record"]
-        raw = r["raw_usage"]
-        if raw["cache_breakdown_captured"] is False:
+        raw = r["raw_usage"]["nominal"]
+        if raw["cached_input_tokens"] is None:
             assert r["tokens"]["input_cached"] is None, cell
-            # Rule 11: the total measured input, billed at the uncached rate.
-            assert r["tokens"]["input_uncached"] == raw["input_tokens_total"], cell
+            assert r["tokens"]["input_uncached"] is None, cell
+            assert "Cached class not recorded" in r["null_causes"], cell
         else:
             assert r["tokens"]["input_cached"] == raw["cached_input_tokens"], cell
             assert r["tokens"]["input_uncached"] == (
@@ -177,30 +196,43 @@ def test_cost_per_correct_answer_follows_the_schema(cells: list[dict]):
 
 
 def test_null_cost_carries_mandatory_bounds(cells: list[dict]):
+    """A cell with no headline still says how far off the truth could be."""
     for cell in cells:
         r = cell["record"]
         if r["cost_per_correct_answer"] is None:
-            bounds = r["bounds"]["cost_per_correct_answer"]
-            assert bounds["lower"] is not None or r["n_correct"] == 0, cell
-            if r["n_correct"] > 0:
-                assert bounds["lower"] <= bounds["upper"], cell
+            intervals = [
+                r["bounds"]["cost_per_correct_answer"],
+                r["nominal"]["bounds"]["cost_per_correct_answer"],
+                r["billed"]["bounds"]["cost_per_correct_answer"],
+            ]
+            for bounds in intervals:
+                assert bounds["lower"] is not None or r["n_correct"] == 0, (cell, bounds)
+                if r["n_correct"] > 0:
+                    assert bounds["lower"] <= bounds["upper"], (cell, bounds)
             assert r["bounds"].get("upper_end_assumption"), cell
 
 
 def test_usage_complete_only_when_every_class_is_known(cells: list[dict]):
+    """``usage_complete`` says every attempt reported its usage.
+
+    It does not cover the cached-input class: a store can lack the provider's cache
+    breakdown while every attempt that ran did report. A cell with a missing class is
+    flagged through ``null_causes`` and priced as an interval.
+    """
     for cell in cells:
         r = cell["record"]
-        known = all(r["tokens"][c] is not None for c in TOKEN_CLASSES)
-        assert r["usage_complete"] is known, cell
         if r["usage_complete"]:
             assert r["attempts_without_usage"] == 0, cell
+        if not all_classes_known(r):
+            assert r["cost_per_correct_answer"] is None, cell
+            assert r["null_causes"], cell
 
 
 def test_estimates_are_labelled(cells: list[dict]):
     """Anything inferred carries ``estimated``: true next to it."""
     for cell in cells:
         r = cell["record"]
-        if not r["usage_complete"]:
+        if not r["usage_complete"] or not all_classes_known(r):
             assert r.get("estimated") is True, cell
         if r.get("estimated"):
             assert r.get("basis"), cell
@@ -216,7 +248,7 @@ def test_the_browser_recomputation_matches_the_export(cells: list[dict]):
     for cell in cells:
         r = cell["record"]
         priced = price_cell(r, PRICING)
-        bounds = r["bounds"]["cost_per_correct_answer"]
+        bounds = r["nominal"]["bounds"]["cost_per_correct_answer"]
         if r["n_correct"] > 0:
             assert priced["cpc_lower"] == pytest.approx(bounds["lower"]), cell
             assert priced["cpc_upper"] == pytest.approx(bounds["upper"]), cell
@@ -237,8 +269,11 @@ def test_recomputation_honours_other_prices(cells: list[dict]):
 
 def test_ranking_never_uses_total_tokens(data: dict):
     """The ranking metric is cost per correct answer; the combined count is reporting only."""
-    assert "total_tokens" in data["schema"]["ranking"]
-    assert "never a sort key" in data["schema"]["ranking"]
+    ranking = data["schema"]["ranking"]
+    assert "total_tokens" in ranking
+    assert "never a sort key" in ranking
+    assert data["schema"]["bases"]["headline"] == "cost_per_correct_answer"
+    assert data["schema"]["bases"]["secondary"] == "billed_cost_per_correct_answer"
 
 
 def test_export_is_deterministic(tmp_path: Path):

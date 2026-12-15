@@ -20,6 +20,13 @@
       for reference only and never ranks anything.
     </p>
     <p>
+      Every cell is published on two bases. The one this table ranks on prices <em>every
+      trial at its own request</em>, including the trials the harness served from its
+      on-disk response cache, because the cache landed unevenly across arms and ranking on
+      the measured spend would rank cache luck. The <em>measured spend</em> - what the
+      recorded requests actually cost - is printed under each figure and never ranks.
+    </p>
+    <p>
       Every figure is read live from <a href="data/benchmark.json">data/benchmark.json</a>.
       No value is hard-coded. Experiments E20 through E24-Selection.
     </p>
@@ -109,15 +116,19 @@
       <p>Loading...</p>
     </div>
     <div class="alert alert-info" role="note" id="table-legend">
-      <strong>How to read a row.</strong> The cost column is the cost of every attempt
-      billed to the cell divided by its correct answers: a failed, timed-out or retried
-      attempt was paid for and counts. <span class="badge experimental">incomplete usage</span>
+      <strong>How to read a row.</strong> The cost column is the cost of every trial priced
+      at its own request, divided by the cell's correct answers: a failed, timed-out or
+      retried attempt was paid for and counts. Under it, <em>measured spend</em> is what
+      the recorded requests actually cost once the response-cache hits are excluded; it is
+      the measured figure and it never ranks.
+      <span class="badge experimental">incomplete usage</span>
       means the published records do not contain the full usage of that cell, so the cost is
       an interval - the lower end is the measured spend, the upper end adds the length cap
       the harness requested for the attempts whose usage was discarded. The upper end is
       that assumption, not a provider bill. Where the accounting does pin a cell down to a
       single value the interval is shown as that one number, so a range on screen always
-      means a real range. <span class="badge warn">not measured</span>
+      means a real range. Rows with no rankable figure sort last, ordered by their lower
+      bound. <span class="badge warn">not measured</span>
       marks a token class the records never captured: the cached-input class, for the
       experiments that predate the provider cache breakdown. The prompt-size column is a
       secondary metric - it is never the ranking objective.
@@ -256,23 +267,24 @@ function populateFilters() {
 // ---------------------------------------------------------------------------------------
 
 /**
- * Price one cell at the reader's prices.
+ * Price one token block at the reader's prices.
  *
- * The three token classes are priced on their own rates. A cell whose usage is incomplete
- * has no single total: it has an interval, and the interval is what the table shows.
+ * The three token classes are priced on their own rates. A block whose usage is
+ * incomplete has no single total: it has an interval, and the interval is what the table
+ * shows. ``block`` is either the nominal (every trial priced at its own request) or the
+ * billed (requests actually made) totals from the exported record.
  */
-function priceCell(rec) {
-  const raw = rec.raw_usage || {};
-  const totalIn = raw.input_tokens_total || 0;
-  const cached = raw.cached_input_tokens;
-  const outMeasured = raw.output_tokens_measured || 0;
-  const outCap = raw.output_tokens_unrecorded_cap || 0;
+function priceBlock(block, rec) {
+  const totalIn = block.input_tokens_total || 0;
+  const cached = block.cached_input_tokens;
+  const outMeasured = block.output_tokens_measured || 0;
+  const outCap = block.output_tokens_unrecorded_cap || 0;
   const cachedKnown = cached !== null && cached !== undefined;
 
   let inLow, inHigh;
   if (!cachedKnown) {
-    // The cached share was never measured: the whole measured input is billed at the
-    // uncached rate in the worst case and at the cached rate in the best case.
+    // The cached share was never measured: the whole measured input is priced at the
+    // cached rate for the lower end and at the uncached rate for the upper end.
     inLow = totalIn * prices.input_cached / 1e6;
     inHigh = totalIn * prices.input_uncached / 1e6;
   } else {
@@ -285,24 +297,55 @@ function priceCell(rec) {
   const n = rec.n_correct || 0;
   const lower = inLow + outLow;
   const upper = inHigh + outHigh;
-  const exact = rec.usage_complete && n > 0;
   return {
-    uncachedTokens: cachedKnown ? totalIn - cached : totalIn,
-    cachedTokens: cachedKnown ? cached : null,
-    outputTokens: rec.tokens && rec.tokens.output !== null && rec.tokens.output !== undefined
-      ? rec.tokens.output : null,
-    uncachedCost: cachedKnown ? (totalIn - cached) * prices.input_uncached / 1e6
-      : totalIn * prices.input_uncached / 1e6,
-    cachedCost: cachedKnown ? cached * prices.input_cached / 1e6 : null,
-    outputCost: (rec.tokens && rec.tokens.output !== null && rec.tokens.output !== undefined)
-      ? rec.tokens.output * prices.output / 1e6 : null,
     totalLower: lower,
     totalUpper: upper,
-    cpc: exact ? upper / n : null,
+    cpc: rec.usage_complete && n > 0 ? upper / n : null,
     cpcLower: n > 0 ? lower / n : null,
     cpcUpper: n > 0 ? upper / n : null,
     hasCorrect: n > 0,
   };
+}
+
+/**
+ * The reader-priced figures for one row, on both published bases.
+ *
+ * ``cpc`` is the every-trial-priced headline - every trial priced at its own request,
+ * including the ones the harness served from its response cache - and it is the only
+ * figure the table ranks on. ``billed`` is the measured spend of the requests actually
+ * made: what the recorded run cost, and never a ranking.
+ *
+ * The token classes printed in the table come from the record's own ``nominal.tokens``,
+ * not from the measured sums: a class the records never captured stays null here, so the
+ * table can print "not measured" instead of a floor that reads like a total.
+ */
+function priceCell(rec) {
+  const raw = rec.raw_usage || {};
+  const out = priceBlock(raw.nominal || {}, rec);
+  out.billed = priceBlock(raw.billed || {}, rec);
+  const cls = (rec.nominal && rec.nominal.tokens) || {};
+  const known = (v) => v !== null && v !== undefined;
+  out.uncachedTokens = known(cls.input_uncached) ? cls.input_uncached : null;
+  out.cachedTokens = known(cls.input_cached) ? cls.input_cached : null;
+  out.outputTokens = known(cls.output) ? cls.output : null;
+  out.uncachedCost = known(out.uncachedTokens)
+    ? out.uncachedTokens * prices.input_uncached / 1e6 : null;
+  out.cachedCost = known(out.cachedTokens)
+    ? out.cachedTokens * prices.input_cached / 1e6 : null;
+  out.outputCost = known(out.outputTokens)
+    ? out.outputTokens * prices.output / 1e6 : null;
+  // ``usage_complete`` answers one question - did every attempt report its usage - and it
+  // does not cover the cached-input class, which a store can lack while every attempt that
+  // ran did report. A single number is only defensible when all three classes are measured
+  // and no attempt is missing, so a class the records never captured downgrades the cell to
+  // its interval here however the flag reads.
+  const allClasses = known(out.uncachedTokens) && known(out.cachedTokens)
+    && known(out.outputTokens);
+  if (!(rec.usage_complete && allClasses && (rec.n_correct || 0) > 0)) {
+    out.cpc = null;
+    out.billed.cpc = null;
+  }
+  return out;
 }
 
 function getRows() {
@@ -355,8 +398,17 @@ function sortRows(rows) {
     const bv = sortValue(b, key);
     const aMissing = av === null || av === undefined;
     const bMissing = bv === null || bv === undefined;
-    // A missing number is not a cheap one: it sorts last, whatever the direction.
-    if (aMissing && bMissing) return tieBreak(a, b);
+    // A missing number is not a cheap one: it sorts last, whatever the direction. Within
+    // that block the rows are still ordered by their lower bound, so the tail of the
+    // table is a range you can read rather than an alphabetical dump.
+    if (aMissing && bMissing) {
+      const al = a.priced.cpcLower;
+      const bl = b.priced.cpcLower;
+      if (al !== null && al !== undefined && bl !== null && bl !== undefined && al !== bl) {
+        return al - bl;
+      }
+      return tieBreak(a, b);
+    }
     if (aMissing) return 1;
     if (bMissing) return -1;
     if (av !== bv) return (av - bv) * dir;
@@ -431,7 +483,8 @@ function renderStats(rows) {
       label: 'Cheapest cost per correct answer',
       value: cheapest ? fmtCost(cheapest.priced.cpc) : '-',
       note: cheapest
-        ? cheapest.cond + ' / ' + cheapest.model + ' / ' + cheapest.expKey
+        ? 'every trial priced at its own request: ' + cheapest.cond + ' / ' + cheapest.model
+          + ' / ' + cheapest.expKey
         : 'no cell with a known cost in this selection',
     },
     {
@@ -486,14 +539,25 @@ function renderLimitations(rows) {
 
 function costCell(row) {
   const p = row.priced;
+  let headline;
   if (p.cpc !== null) {
-    return `<span class="cost-value">${fmtCost(p.cpc)}</span>`;
-  }
-  if (p.hasCorrect) {
-    return `<span class="cost-value">${fmtRange(p.cpcLower, p.cpcUpper)}</span>`
+    headline = `<span class="cost-value">${fmtCost(p.cpc)}</span>`;
+  } else if (p.hasCorrect) {
+    headline = `<span class="cost-value">${fmtRange(p.cpcLower, p.cpcUpper)}</span>`
       + `<span class="badge experimental">incomplete usage</span>`;
+  } else {
+    headline = `<span class="cost-missing">no correct answer</span>`;
   }
-  return `<span class="cost-missing">no correct answer</span>`;
+  // The measured spend sits under the headline, labelled and never ranked: it is what the
+  // recorded requests actually cost, and the response cache landed unevenly across arms,
+  // so comparing it between arms would compare cache luck, not representation.
+  const b = p.billed || {};
+  const billed = b.cpc !== null ? fmtCost(b.cpc)
+    : (b.hasCorrect ? fmtRange(b.cpcLower, b.cpcUpper) : null);
+  const sub = billed
+    ? `<span class="cost-sub">measured spend ${billed}</span>`
+    : '';
+  return headline + sub;
 }
 
 function tokenCell(tokens, cost, missingLabel) {
@@ -506,16 +570,16 @@ function tokenCell(tokens, cost, missingLabel) {
 
 /** The short statement of what one row's figures rest on. */
 function shortBasis(rec) {
-  const raw = rec.raw_usage || {};
-  const parts = [];
-  if (raw.cache_breakdown_captured === false) {
-    parts.push('the provider cache breakdown was never captured for this store');
+  // The scorer names each reason; the site prints those names rather than inventing its
+  // own, so a reader comparing the two sees the same words.
+  if (Array.isArray(rec.null_causes) && rec.null_causes.length) {
+    const parts = rec.null_causes.slice();
+    if (rec.attempts_without_usage) {
+      parts.push(rec.attempts_without_usage + ' attempt(s) reported no usage');
+    }
+    return parts.join('; ') + ' - the cost is an interval';
   }
-  if (rec.attempts_without_usage) {
-    parts.push(rec.attempts_without_usage + ' attempt(s) reported no usage');
-  }
-  if (!parts.length) return 'every attempt reported all three token classes';
-  return parts.join('; ') + ' - the cost is an interval';
+  return 'every attempt reported all three token classes';
 }
 
 function renderTable(rows) {
@@ -557,7 +621,7 @@ function renderTable(rows) {
         ci ? '<span class="cost-sub">&middot; ' + ci + '</span>' : ''}</span></td>
       <td data-label="Trials / attempts" class="num"><span class="cell-body">${rec.n_trials} / ${rec.attempts}</span></td>
       <td data-label="Prompt tokens vs minified JSON" class="num cost-sub"><span class="cell-body">${ratioText}</span></td>
-      <td data-label="Cell cost" class="num col-card-only"><span class="cell-body">${fmtRange(priced.totalLower, priced.totalUpper)}</span></td>
+      <td data-label="Total cell cost" class="num col-card-only"><span class="cell-body">${fmtRange(priced.totalLower, priced.totalUpper)}</span></td>
       <td data-label="Total tokens (reporting only)" class="num col-card-only"><span class="cell-body">${totalTokens}</span></td>
       <td data-label="What this row rests on" class="col-card-only"><span class="cell-body">${escapeHtml(shortBasis(rec))}</span></td>
     </tr>`;
@@ -606,7 +670,7 @@ function renderCharts(rows) {
     costWrapper.id = expKey + '-cost';
     const costTitle = document.createElement('div');
     costTitle.className = 'chart-title';
-    costTitle.textContent = 'Cost per correct answer (bar = interval where the usage is incomplete)';
+    costTitle.textContent = 'Cost per correct answer, every trial priced at its own request (bar = interval where the usage is incomplete)';
     costWrapper.appendChild(costTitle);
     const costDiv = document.createElement('div');
     costWrapper.appendChild(costDiv);
