@@ -114,6 +114,14 @@ RELATIVE_PRICING = Pricing(
     ),
 )
 
+#: The basis marker for a record that carries one cost figure. No cost figure renders
+#: without it: a consumer must be able to tell which convention produced the number.
+EVERY_TRIAL_PRICED_NOTE = (
+    "cost_per_correct_answer prices this trial at its own request -- the every-trial-priced "
+    "basis, the only basis that may be used to rank arms; the billed basis answers what a "
+    "recorded run cost and never ranks"
+)
+
 
 # --------------------------------------------------------------------------- usage
 
