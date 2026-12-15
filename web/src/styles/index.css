@@ -30,6 +30,8 @@
     --safe-left: env(safe-area-inset-left, 0px);
     /* How tall the sticky header is, so an anchored heading can clear it. */
     --header-height: 3.75rem;
+    /* How tall the Playground tab bar is, so a pane scrolled into view can clear it. */
+    --tabbar-height: 3.25rem;
   }
 
   html {
@@ -115,6 +117,15 @@
     position: sticky;
     top: calc(var(--header-height) + var(--safe-top));
     z-index: 30;
+  }
+
+  /* The Playground panes are scrolled into view under a sticky tab bar. Without this
+     margin the bar covers the first lines of the pane it just scrolled to. */
+  #pane-input,
+  #pane-output {
+    scroll-margin-top: calc(
+      var(--header-height) + var(--safe-top) + var(--tabbar-height) + 0.5rem
+    );
   }
 
   /* A slider whose thumb is big enough to grab with a thumb, not a fingertip. */

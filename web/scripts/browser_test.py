@@ -374,6 +374,73 @@ def shot(cdp, name):
     return path
 
 
+def wait_for_scroll_settle(cdp, timeout: float = 4.0) -> None:
+    """Wait until the page has stopped scrolling.
+
+    The tab switch scrolls the result into view with a smooth animation, so a capture
+    taken straight afterwards can land mid-animation: the same run then produces two
+    different screenshots for the same state. Waiting for the scroll to come to rest
+    makes the evidence reproducible.
+    """
+    deadline = time.time() + timeout
+    last = None
+    stable = 0
+    while time.time() < deadline:
+        try:
+            y = cdp.evaluate("Math.round(window.scrollY)")
+        except RuntimeError:
+            return
+        if y == last:
+            stable += 1
+            if stable >= 3:
+                return
+        else:
+            stable = 0
+            last = y
+        time.sleep(0.1)
+
+
+def scroll_to(cdp, selector: str) -> None:
+    """Put an element at a known place in the viewport.
+
+    The layout checks scroll the page around to reach each control, so where the page
+    happens to rest when the capture is taken depends on the order they ran in. Asking
+    for a specific element to be at the top of the viewport makes the capture the same
+    every run. The element's own `scroll-margin-top` keeps the sticky header and the
+    tab bar from covering it.
+    """
+    sel = json.dumps(selector)
+    try:
+        cdp.evaluate(
+            f"(() => {{ const el = document.querySelector({sel});"
+            " if (el) el.scrollIntoView({block: 'start', behavior: 'instant'}); return true; })()"
+        )
+    except RuntimeError:
+        return
+    wait_for_scroll_settle(cdp)
+
+
+def scroll_to_top(cdp) -> None:
+    """Put the page back at the top, the way a reader first meets it.
+
+    The layout checks scroll the page around to reach each control, and the mobile-nav
+    check opens and closes the drawer, so the page does not stay where it started. A
+    capture of a page half-scrolled is not the evidence anybody wants.
+
+    Scroll anchoring is switched off for the move: with it on, content that settles
+    after the scroll nudges the page by a fraction of a pixel, and the text then renders
+    at a different sub-pixel offset from one run to the next.
+    """
+    try:
+        cdp.evaluate(
+            "(() => { document.documentElement.style.overflowAnchor = 'none';"
+            " window.scrollTo({top: 0, left: 0, behavior: 'instant'}); return true; })()"
+        )
+    except RuntimeError:
+        return
+    wait_for_scroll_settle(cdp)
+
+
 # --- layout assertions ------------------------------------------------------------------
 
 VISIBLE_JS = """
@@ -487,9 +554,13 @@ def switch_pane(cdp, pane: str) -> bool:
         cdp.click(tab)
     except RuntimeError:
         return False
-    return wait_for(
+    visible = wait_for(
         cdp, f"({VISIBLE_JS})('[data-testid=\"pane-{pane}\"]')", timeout=5
     )
+    # The tab scrolls its pane into view; let that finish before anything is measured
+    # or captured, or the position differs from run to run.
+    wait_for_scroll_settle(cdp)
+    return visible
 
 
 def drive_playground(cdp, vp_name, base, report, checks: CheckList):
@@ -540,6 +611,9 @@ def drive_playground(cdp, vp_name, base, report, checks: CheckList):
     # The layout rules, with the input pane on screen.
     run_layout_checks(cdp, vp_name, "playground", checks)
 
+    # The checks left the page wherever they last reached a control. Show the page as
+    # it opens, so the screenshot is the same on every run.
+    scroll_to_top(cdp)
     shot(cdp, f"{vp_name}-playground.png")
 
     # --- token panels show real counts, not "unavailable" ---
@@ -595,6 +669,9 @@ def drive_playground(cdp, vp_name, base, report, checks: CheckList):
     # The layout rules again, with the result pane on screen: a long payload must not
     # widen the page once it is rendered.
     run_layout_checks(cdp, vp_name, "playground", checks, controls=False)
+    # The layout checks leave the page wherever they last reached a control. Put the
+    # result pane back at a known place so the capture is the same on every run.
+    scroll_to(cdp, "[data-testid=\"pane-output\"]")
     cdp.drain(seconds=0.3)
     shot(cdp, f"{vp_name}-playground-output.png")
 
@@ -810,6 +887,9 @@ def main():
                 run_layout_checks(cdp, vp_name, page_name, checks)
                 if page_name == "home":
                     drive_mobile_nav(cdp, vp_name, checks)
+                # The checks and the drawer left the page scrolled; capture the page as
+                # it opens.
+                scroll_to_top(cdp)
                 shot_path = shot(cdp, f"{vp_name}-{page_name}.png")
                 report["screenshots"].append(str(shot_path.relative_to(WEB.parent)))
                 report["pages_checked"] += 1
