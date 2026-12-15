@@ -114,10 +114,10 @@ src/entropy42/
   cli.py           Command-line interface
   registry.py      Codec name-to-class mapping
   prompt.py        Shared prompt template for comprehension evaluation
-scripts/           Experiment runners, benchmark exporter
-tests/             Unit and property-based tests (450)
+scripts/           Experiment runners, benchmark exporter, offline analysis (scripts/analysis/)
+tests/             Unit and property-based tests (713)
 results/           Trial stores (JSONL), reconciled analyses
-reports/           Experiment reports (E20--E24)
+reports/           Experiment reports (E20--E24), economics and OOD re-analyses
 site/              Static website with benchmark explorer
 datasets/          Frozen case sets and protocol hashes
 docs/              Documentation pages
@@ -215,7 +215,7 @@ All benchmark numbers are traceable to the published trial stores under `results
 ```
 
 The test suite covers codec round-trips, property-based adversarial inputs, selector
-correctness, and benchmark integrity. Run with:
+correctness, benchmark integrity, and the export/analysis record they share. Run with:
 
 ```bash
 .venv/bin/python -m pytest -q
@@ -233,6 +233,8 @@ correctness, and benchmark integrity. Run with:
 - [Benchmarks](docs/benchmarks.md)
 - [Out-of-distribution evaluation (OOD-V1)](reports/OOD_V1.md) -- 1,356 pre-registered trials; under-powered at 120 cases, so no non-inferiority claim
 - [Reproducibility](docs/reproducibility.md)
+- [Research integrity](docs/RESEARCH_INTEGRITY.md) -- how null cells arise and why they are not repaired
+- [Economics analysis](reports/ECONOMICS_ANALYSIS.md) -- cost per correct answer under two pricing regimes
 - [FAQ](docs/faq.md)
 
 ## Contributing
