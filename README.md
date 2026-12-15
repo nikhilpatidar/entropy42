@@ -126,9 +126,10 @@ docs/              Documentation pages
 ## Benchmark summary
 
 Numbers are generated from `site/data/benchmark.json` by `scripts/export_benchmark.py`.
-They reflect **relative price units per million tokens**, not vendor prices. Absolute dollar
-equivalents are lower bounds because responses billed without captured usage are counted as
-failures with zero recorded tokens.
+They reflect **relative price units per million tokens**, not vendor prices. Costs are charged
+per trial at that trial's own request: they estimate what a fresh run of a configuration would
+cost, not what the recorded run spent. Unpriced cells are `null` and display as missing, never
+as zero.
 
 **E20** (1,680 trials, 120 cases x 7 representations x 2 models): At equal information,
 CIC is cheaper per completion than JSON but less accurate (paired -0.133 [-0.217, -0.058] on
@@ -186,12 +187,14 @@ The following were tested and **not supported**:
 - **Two relay endpoints** with unverified served identity (the relay could route to any
   backend; see `reports/RELAY_METADATA.md`).
 - **Missing usage.** 25 of the E24-B responses (and smaller counts elsewhere) were billed
-  without captured usage; every token total is a *lower* bound by at most those responses.
+  without captured usage; where a cost depends on them it is reported as a range, with the
+  upper end an assumption rather than a measurement.
 - **Relative prices.** Cost figures use relative units, not vendor prices. 15.9% of E24-B
-  input was reported as cached and is priced at the cached rate; wherever the remaining 84%
-  was cached unreported the cold price is an *upper* bound for those tokens. The two effects
-  point in opposite directions; absolute costs are approximations and only the rankings are
-  supported.
+  input was reported as cached and is priced at the cached rate; where the remaining 84% may
+  have been cached unreported, the cold price is an *upper* bound for those tokens. The two
+  effects point in opposite directions; absolute costs are approximations and the ranking uses
+  the every-trial-priced basis, where a qwen offu_v2/selector comparison flips sign between
+  bases (see `docs/RESEARCH_INTEGRITY.md`).
 
 ## Reproducibility
 
