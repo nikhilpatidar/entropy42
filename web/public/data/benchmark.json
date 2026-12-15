@@ -592,6 +592,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 346276,
+        "billed": 341329,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -730,6 +736,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 755894,
+        "billed": 755894,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -868,6 +880,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 1333458,
+        "billed": 1306850,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -1006,6 +1024,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 1028822,
+        "billed": 995357,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -1144,6 +1168,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 369459,
+        "billed": 369459,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -1282,6 +1312,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 805036,
+        "billed": 774369,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -1420,6 +1456,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 896748,
+        "billed": 896748,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -1560,6 +1602,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 326618,
+        "billed": 321677,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -1698,6 +1746,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 754459,
+        "billed": 744688,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -1835,6 +1889,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 1310605,
+        "billed": 1302619,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -1973,6 +2033,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 1049792,
+        "billed": 1017199,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -2110,6 +2176,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 397208,
+        "billed": 397208,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -2248,6 +2320,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 791500,
+        "billed": 791500,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -2386,6 +2464,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 889175,
+        "billed": 877427,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -2740,6 +2824,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 143655,
+        "billed": 140865,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -2877,6 +2967,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 537440,
+        "billed": 537440,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -3014,6 +3110,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 1045034,
+        "billed": 1045034,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -3151,6 +3253,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 595394,
+        "billed": 593993,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -3288,6 +3396,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 649044,
+        "billed": 649044,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -3612,6 +3726,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 214588,
+        "billed": 214588,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -3751,6 +3871,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 165933,
+        "billed": 165933,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -3892,6 +4018,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 210259,
+        "billed": 210259,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -4031,6 +4163,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 170741,
+        "billed": 170741,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -4683,6 +4821,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 125269,
+        "billed": 125269,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -4821,6 +4965,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 184489,
+        "billed": 184489,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -4959,6 +5109,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 245271,
+        "billed": 240784,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -5096,6 +5252,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 393433,
+        "billed": 393433,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -5234,6 +5396,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 131845,
+        "billed": 131845,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -5371,6 +5539,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 119941,
+        "billed": 119941,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -5509,6 +5683,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 272260,
+        "billed": 272260,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -5648,6 +5828,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 123203,
+        "billed": 123203,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -5786,6 +5972,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 147645,
+        "billed": 121024,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -5924,6 +6116,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 236432,
+        "billed": 232962,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -6061,6 +6259,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 402174,
+        "billed": 402174,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -6198,6 +6402,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 135868,
+        "billed": 135868,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -6335,6 +6545,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 136738,
+        "billed": 136738,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded",
@@ -6473,6 +6689,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "the cached share of the input was never measured, so the whole input is shown as input and the cost is the interval between pricing all of it at the cached rate and pricing all of it at the uncached rate; cached class not recorded.",
+       "input_tokens_total": {
+        "nominal": 264824,
+        "billed": 264824,
+        "split_known": false,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "cached_class_absent",
        "null_causes": [
         "Cached class not recorded"
@@ -7066,6 +7288,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 45442,
+        "billed": 45442,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "usage_discarded",
        "null_causes": [
         "Failed or retried usage discarded"
@@ -7204,6 +7432,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 44594,
+        "billed": 44594,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.008388499999999998,
@@ -7339,6 +7573,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 54348,
+        "billed": 54348,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0046083124999999996,
@@ -7474,6 +7714,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 57872,
+        "billed": 57872,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0050679374999999995,
@@ -7609,6 +7855,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 55944,
+        "billed": 55944,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0047480625000000005,
@@ -7744,6 +7996,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 55235,
+        "billed": 55235,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0048312500000000005,
@@ -7881,6 +8139,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 48562,
+        "billed": 48562,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.012554000000000001,
@@ -8016,6 +8280,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 46250,
+        "billed": 46250,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.00879607142857143,
@@ -8151,6 +8421,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 54255,
+        "billed": 54255,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.00468,
@@ -8286,6 +8562,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 58660,
+        "billed": 58660,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0051559375,
@@ -8421,6 +8703,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 54996,
+        "billed": 54996,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.004829125,
@@ -8556,6 +8844,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 56023,
+        "billed": 56023,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0050058125,
@@ -9666,6 +9960,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 65655,
+        "billed": 65655,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.007925100000000001,
@@ -9800,6 +10100,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 146810,
+        "billed": 136207,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "usage_discarded",
        "null_causes": [
         "Failed or retried usage discarded"
@@ -9937,6 +10243,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 127944,
+        "billed": 127944,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.005947183333333332,
@@ -10071,6 +10383,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 190956,
+        "billed": 190956,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.00852315,
@@ -10205,6 +10523,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 32604,
+        "billed": 32604,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.02798346666666667,
@@ -10339,6 +10663,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 58601,
+        "billed": 58601,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.007184375,
@@ -10473,6 +10803,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 72869,
+        "billed": 72869,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "usage_discarded",
        "null_causes": [
         "Failed or retried usage discarded"
@@ -10610,6 +10946,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 75796,
+        "billed": 75796,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.010072675,
@@ -10744,6 +11086,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 194256,
+        "billed": 194256,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.008485666666666667,
@@ -10878,6 +11226,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "no correct answer; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 30016,
+        "billed": 30016,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "no_correct_answer",
        "null_causes": [
         "No correct answer",
@@ -11016,6 +11370,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 103494,
+        "billed": 103494,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.004777325,
@@ -11150,6 +11510,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 77868,
+        "billed": 77868,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.014565457142857143,
@@ -11284,6 +11650,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 31425,
+        "billed": 31425,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0107759,
@@ -11418,6 +11790,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 81565,
+        "billed": 81565,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.01452925,
@@ -11554,6 +11932,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 64747,
+        "billed": 64747,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.008379925,
@@ -11688,6 +12072,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 160017,
+        "billed": 154131,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "usage_discarded",
        "null_causes": [
         "Failed or retried usage discarded"
@@ -11825,6 +12215,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 122603,
+        "billed": 122603,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0055260583333333335,
@@ -11959,6 +12355,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 192572,
+        "billed": 192572,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.008938908333333334,
@@ -12093,6 +12495,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 32543,
+        "billed": 32543,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "usage_discarded",
        "null_causes": [
         "Failed or retried usage discarded"
@@ -12230,6 +12638,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 58561,
+        "billed": 58561,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0070931250000000005,
@@ -12364,6 +12778,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 77916,
+        "billed": 77916,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "usage_discarded",
        "null_causes": [
         "Failed or retried usage discarded"
@@ -12501,6 +12921,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 74020,
+        "billed": 74020,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.010698,
@@ -12635,6 +13061,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 199463,
+        "billed": 199463,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.009072533333333334,
@@ -12769,6 +13201,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "no correct answer; failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 27460,
+        "billed": 27460,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "no_correct_answer",
        "null_causes": [
         "No correct answer",
@@ -12907,6 +13345,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 98758,
+        "billed": 98758,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.004499341666666667,
@@ -13041,6 +13485,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 75224,
+        "billed": 75224,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.013878675,
@@ -13175,6 +13625,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 31385,
+        "billed": 31385,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.006585425000000001,
@@ -13309,6 +13765,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 79789,
+        "billed": 79789,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.011597574999999999,
@@ -13904,6 +14366,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 112883,
+        "billed": 108567,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.003943041666666667,
@@ -14038,6 +14506,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 108828,
+        "billed": 108828,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.004315958333333334,
@@ -14172,6 +14646,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 167213,
+        "billed": 167213,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.006243641666666667,
@@ -14306,6 +14786,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 110353,
+        "billed": 110353,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0054808,
@@ -14440,6 +14926,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 92851,
+        "billed": 92851,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0037544,
@@ -14574,6 +15066,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 120134,
+        "billed": 117190,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.004241766666666667,
@@ -14710,6 +15208,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 120175,
+        "billed": 120175,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.004065166666666667,
@@ -14844,6 +15348,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 114384,
+        "billed": 114384,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.004337741666666666,
@@ -14978,6 +15488,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 171901,
+        "billed": 171901,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.006489533333333333,
@@ -15112,6 +15628,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 120249,
+        "billed": 120249,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.005917733333333334,
@@ -15246,6 +15768,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 97539,
+        "billed": 97539,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0038511652173913043,
@@ -15380,6 +15908,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 129149,
+        "billed": 125865,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.004198466666666667,
@@ -15975,6 +16509,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 111943,
+        "billed": 111943,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.004187058333333333,
@@ -16109,6 +16649,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 110492,
+        "billed": 110492,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0048228260869565215,
@@ -16243,6 +16789,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 168009,
+        "billed": 168009,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.006336625000000001,
@@ -16377,6 +16929,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 118093,
+        "billed": 118093,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.005029066666666666,
@@ -16511,6 +17069,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 91043,
+        "billed": 91043,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.003952183333333334,
@@ -16645,6 +17209,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 121798,
+        "billed": 121798,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0046656250000000005,
@@ -16781,6 +17351,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 121839,
+        "billed": 121839,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.004220308333333333,
@@ -16915,6 +17491,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 118652,
+        "billed": 118652,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0052556,
@@ -17049,6 +17631,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 177050,
+        "billed": 177050,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.006378641666666666,
@@ -17183,6 +17771,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 124517,
+        "billed": 124517,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0063445333333333334,
@@ -17317,6 +17911,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 100071,
+        "billed": 100071,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.004034233333333334,
@@ -17451,6 +18051,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 128209,
+        "billed": 128209,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.004282966666666666,
@@ -17916,6 +18522,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 112883,
+        "billed": 108567,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.003943041666666667,
@@ -18050,6 +18662,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 167213,
+        "billed": 167213,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.006243641666666667,
@@ -18184,6 +18802,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 92851,
+        "billed": 92851,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0037544,
@@ -18318,6 +18942,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 132525,
+        "billed": 132525,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.005407947826086956,
@@ -18454,6 +19084,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 120175,
+        "billed": 120175,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.004065166666666667,
@@ -18588,6 +19224,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 171901,
+        "billed": 171901,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.006489533333333333,
@@ -18722,6 +19364,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 97539,
+        "billed": 97539,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0038511652173913043,
@@ -18856,6 +19504,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 143289,
+        "billed": 143289,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.005138058333333333,
@@ -19450,6 +20104,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 534006,
+        "billed": 534006,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.005591779310344827,
@@ -19584,6 +20244,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 513984,
+        "billed": 501769,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "usage_discarded",
        "null_causes": [
         "Failed or retried usage discarded"
@@ -19721,6 +20387,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 793580,
+        "billed": 793580,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.007833736206896551,
@@ -19855,6 +20527,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 550800,
+        "billed": 550800,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "usage_discarded",
        "null_causes": [
         "Failed or retried usage discarded"
@@ -19992,6 +20670,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 460037,
+        "billed": 460037,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "usage_discarded",
        "null_causes": [
         "Failed or retried usage discarded"
@@ -20129,6 +20813,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 322523,
+        "billed": 319698,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.00523525641025641,
@@ -20265,6 +20955,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 566636,
+        "billed": 566636,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "usage_discarded",
        "null_causes": [
         "Failed or retried usage discarded"
@@ -20402,6 +21098,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 539521,
+        "billed": 533739,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "usage_discarded",
        "null_causes": [
         "Failed or retried usage discarded"
@@ -20539,6 +21241,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 851228,
+        "billed": 851228,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.007328526956521739,
@@ -20673,6 +21381,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "failed or retried usage discarded.",
+       "input_tokens_total": {
+        "nominal": 595381,
+        "billed": 595381,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": "usage_discarded",
        "null_causes": [
         "Failed or retried usage discarded"
@@ -20810,6 +21524,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 510571,
+        "billed": 510571,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.006696259649122807,
@@ -20944,6 +21664,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 359447,
+        "billed": 359447,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.005094974358974358,
@@ -21402,6 +22128,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 64528,
+        "billed": 59407,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.003618375,
@@ -21536,6 +22268,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 105279,
+        "billed": 105279,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0064062375,
@@ -21670,6 +22408,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 48354,
+        "billed": 32167,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.002266975,
@@ -21804,6 +22548,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 46526,
+        "billed": 21308,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0014006625000000002,
@@ -21940,6 +22690,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 65316,
+        "billed": 57495,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0034660375,
@@ -22074,6 +22830,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 102582,
+        "billed": 102582,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.0064004375,
@@ -22208,6 +22970,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 49997,
+        "billed": 34250,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.002314925,
@@ -22342,6 +23110,12 @@
         "upper_end_assumption": "the attempts whose usage was discarded each ran into the length cap the harness requested; the interval's upper end is that assumption, not a provider bill"
        },
        "basis": "every attempt in this cell reported all three token classes, so the figures are measurements rather than estimates.",
+       "input_tokens_total": {
+        "nominal": 49037,
+        "billed": 23568,
+        "split_known": true,
+        "note": "provider-reported input tokens (cached + uncached); when split_known is false the cached class was not recorded and the priced classes stay null, with bounds.cost_usd giving the interval across every split"
+       },
        "null_cause": null,
        "null_causes": [],
        "billed_cost_per_correct_answer": 0.001625825,

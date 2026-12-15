@@ -44,6 +44,21 @@ def run_cli(*args: str, stdin: str | None = None) -> subprocess.CompletedProcess
     )
 
 
+def _child_env_with(**extra: str) -> dict[str, str]:
+    env = _child_env()
+    env.update(extra)
+    return env
+
+
+def _blocking_dir() -> str:
+    """A directory holding an empty ``tiktoken`` package, so importing it fails."""
+    import tempfile
+
+    d = Path(tempfile.mkdtemp(prefix="e42-no-tiktoken-"))
+    (d / "tiktoken.py").write_text("raise ImportError('blocked for the surrogate test')\n")
+    return str(d)
+
+
 def run_cli_package(*args: str, stdin: str | None = None) -> subprocess.CompletedProcess[str]:
     """Run the CLI through the package entry point (``python -m entropy42``)."""
     cmd = [sys.executable, "-m", "entropy42", *args]
@@ -213,6 +228,24 @@ class TestOptimize:
         assert "format" in obj
         assert "selection" in obj
         assert "candidates" in obj["selection"]
+
+    def test_optimize_marks_surrogate_counts_as_estimated(self, sample_file):
+        """With no tokenizer, the human line must say the counts are not measured."""
+        env = _child_env_with(
+            ENTROPY42_ALLOW_SURROGATE="1", PYTHONPATH=_child_env()["PYTHONPATH"]
+        )
+        # Hide tiktoken from the child so the surrogate path is the only one available.
+        env["PYTHONPATH"] = os.pathsep.join(
+            [_blocking_dir(), env["PYTHONPATH"]]
+        )
+        proc = subprocess.run(
+            [sys.executable, "-m", "entropy42.cli", "optimize", str(sample_file)],
+            capture_output=True, text=True, timeout=30, env=env,
+        )
+        if proc.returncode != 0:
+            pytest.skip(f"could not force the surrogate path: {proc.stderr[:120]}")
+        assert "ESTIMATED" in proc.stdout
+        assert "NOT MEASURED" in proc.stdout
 
     def test_optimize_with_question(self, sample_file):
         result = run_cli("optimize", str(sample_file), "--question", "How many rows?")

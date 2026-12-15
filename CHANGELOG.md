@@ -6,6 +6,10 @@ No format changes: every 0.2.0 payload still decodes to the same table.
 
 ### Fixed
 
+- **Estimates are labelled on the CLI line.** With no tokenizer installed and
+  `ENTROPY42_ALLOW_SURROGATE=1`, `entropy42 optimize` now appends `ESTIMATED, NOT MEASURED`
+  to the one-line summary (the JSON output already carried `measured: false`). Without the
+  opt-in it still refuses rather than counting.
 - **Decoder resource exhaustion.** `OffuV2Strict.decode` (v2 strict) expanded exception
   ranges into sets before validating their bounds, so a small hostile payload could force a
   huge allocation. Ranges are now validated before expansion, overlaps are detected without
@@ -33,6 +37,11 @@ No format changes: every 0.2.0 payload still decodes to the same table.
   derived, so a reader never has to infer it from the numbers. There is still one
   definition of the price vector (`RELATIVE_PRICING`); the analysis module reads it from
   there.
+- **Known input volume beside an unknown split.** Each exported record carries
+  `input_tokens_total` (nominal and billed, plus `split_known`). When the cached class was
+  never recorded the priced classes stay `null` and the provider-reported input total is
+  kept as reported, so an unknown breakdown is labelled as unknown and never merged into
+  the uncached class.
 - **Offline analysis tooling** (`scripts/analysis/`) and its reports
   (`reports/ECONOMICS_ANALYSIS.md`, `reports/OOD_ANALYSIS.md`): cost economics under two
   pricing regimes with a ratio sweep, and the OOD-V1 re-analysis. The analysis is inert

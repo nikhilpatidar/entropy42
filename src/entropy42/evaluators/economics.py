@@ -219,6 +219,21 @@ class TokenClasses:
             out["estimated"] = True
         return out
 
+    def known_total_input(self, reported_input_tokens: int | None) -> int | None:
+        """The amount of input the provider reported, whether or not its split is known.
+
+        ``input_uncached`` is ``None`` when the cached class was never recorded. That is a
+        statement about the *split*, not about the volume: the provider still reported how
+        many input tokens it charged. Callers pass that reported total here and get it back
+        unchanged, so an unknown breakdown is labelled as unknown instead of being merged
+        into (or dropped from) the separately priced classes.
+        """
+        return reported_input_tokens
+
+    def split_known(self) -> bool:
+        """False when the input total is known but where it landed (cached or not) is not."""
+        return self.input_uncached is not None and self.input_cached is not None
+
 
 @dataclass
 class Attempt:

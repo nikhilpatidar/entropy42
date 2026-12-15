@@ -130,9 +130,23 @@ def _cmd_optimize(args: argparse.Namespace) -> int:
     sys.stdout.write(
         f"selected {result.format}  "
         f"(prompt {result.input_tokens} tok vs JSON baseline {result.source_tokens} tok, "
-        f"ratio {result.ratio:.2f}x)\n"
+        f"ratio {result.ratio:.2f}x){_estimate_note(result)}\n"
     )
     return 0
+
+
+def _estimate_note(result) -> str:
+    """Say so on the line itself when the counts are not a measurement.
+
+    A surrogate count must never be read as a measured token count, and the human-readable
+    line is the one most people actually read.
+    """
+    if getattr(result, "measured", True):
+        return ""
+    return (
+        "  [ESTIMATED, NOT MEASURED: no tokenizer is installed; counts come from the "
+        "~4-chars-per-token surrogate]"
+    )
 
 
 def _cmd_compare(args: argparse.Namespace) -> int:

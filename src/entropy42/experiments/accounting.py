@@ -318,6 +318,19 @@ class CellAccounting:
             },
         )
         record["basis"] = BASIS_NOTE
+        # The input volume is known even when its cached/uncached split is not. Report the
+        # total the provider charged and label the unknown split, so a null cached class is
+        # never read as "no uncached input" or folded into the uncached class.
+        record["input_tokens_total"] = {
+            "nominal": nominal_tokens.known_total_input(self.nominal_input_tokens),
+            "billed": billed_tokens.known_total_input(self.input_tokens),
+            "split_known": nominal_tokens.split_known() and billed_tokens.split_known(),
+            "note": (
+                "provider-reported input tokens (cached + uncached); when split_known is "
+                "false the cached class was not recorded and the priced classes stay null, "
+                "with bounds.cost_usd giving the interval across every split"
+            ),
+        }
         causes = self.null_causes()
         record["null_cause"] = causes[0] if causes else None
         record["null_causes"] = [NULL_CAUSE_LABELS[c] for c in causes]

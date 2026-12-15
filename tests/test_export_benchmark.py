@@ -156,6 +156,29 @@ def test_unknown_class_is_null_never_zero(cells: list[dict]):
             assert r["tokens"]["output"] == raw["output_tokens_measured"], cell
 
 
+def test_unknown_cache_split_keeps_the_known_input_total(cells: list[dict]):
+    """An unknown cached class hides the split, not the volume.
+
+    The provider reported the input tokens; only the cached/uncached split is missing.
+    The record must keep the total and say the split is unknown, and it must never put
+    that total into the separately priced uncached class.
+    """
+    saw_unknown = False
+    for cell in cells:
+        r = cell["record"]
+        raw = r["raw_usage"]["nominal"]
+        tot = r["input_tokens_total"]
+        assert tot["nominal"] == raw["input_tokens_total"], cell
+        if raw["cached_input_tokens"] is None:
+            saw_unknown = True
+            assert tot["split_known"] is False, cell
+            assert tot["nominal"] is not None, cell
+            assert r["tokens"]["input_uncached"] is None, cell
+        else:
+            assert tot["split_known"] is True, cell
+    assert saw_unknown, "no cell with an unknown cache split; the test proves nothing"
+
+
 def test_total_tokens_is_null_when_a_class_is_null(cells: list[dict]):
     for cell in cells:
         r = cell["record"]
