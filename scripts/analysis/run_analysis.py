@@ -698,4 +698,8 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except BrokenPipeError:
+        # The reader closed the pipe (``| head``); say nothing and exit quietly.
+        raise SystemExit(0) from None
