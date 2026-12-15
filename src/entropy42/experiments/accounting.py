@@ -38,6 +38,7 @@ from entropy42.evaluators.economics import (
     Pricing,
     TokenClasses,
     cost_per_correct_answer,
+    cost_usd,
     economics_record,
 )
 
@@ -125,6 +126,13 @@ class CellAccounting:
     # None means the harness never captured a provider cache breakdown for this store, so
     # the cached-input class is unknown rather than zero.
     cached_input_tokens: int | None = 0
+    # The same totals with the response-cache repeats included. A repeat was served from
+    # the harness's on-disk cache and was never billed, but it *was* a trial, and pricing
+    # it as if it had been requested is the "every trial priced as if freshly asked"
+    # convention the published tables use.
+    nominal_input_tokens: int = 0
+    nominal_output_tokens: int = 0
+    nominal_cached_input_tokens: int | None = 0
     # Failed attempts attributed to this cell whose usage was never captured. Their tokens
     # are a real cost that the archived rows do not show.
     attempts_without_usage: int = 0
@@ -142,28 +150,40 @@ class CellAccounting:
             return None
         return max(0, self.input_tokens - self.cached_input_tokens)
 
-    def token_classes(self, *, strict: bool = True) -> TokenClasses:
+    @property
+    def nominal_input_uncached(self) -> int | None:
+        if self.nominal_cached_input_tokens is None:
+            return None
+        return max(0, self.nominal_input_tokens - self.nominal_cached_input_tokens)
+
+    def token_classes(self, *, strict: bool = True, nominal: bool = False) -> TokenClasses:
         """The three token classes of the cell.
 
         ``strict=True`` (the schema default) reports a class as ``None`` when it is not
         fully known. ``strict=False`` reports the measured sum and marks the cell
         incomplete, which is what a *lower bound* on the spend is.
+
+        ``nominal=True`` switches to the "every trial priced as if freshly asked"
+        convention: the response-cache repeats are charged as if they had been requested.
         """
+        cached = self.nominal_cached_input_tokens if nominal else self.cached_input_tokens
+        uncached = self.nominal_input_uncached if nominal else self.input_uncached
+        output = self.nominal_output_tokens if nominal else self.output_tokens
         if strict:
             return TokenClasses(
-                input_uncached=self.input_uncached,
-                input_cached=self.cached_input_tokens,
-                output=self.output_tokens if self.attempts_without_usage == 0 else None,
+                input_uncached=uncached,
+                input_cached=cached,
+                output=output if self.attempts_without_usage == 0 else None,
                 complete=self.attempts_without_usage == 0,
             )
         return TokenClasses(
-            input_uncached=self.input_uncached,
-            input_cached=self.cached_input_tokens,
-            output=self.output_tokens,
+            input_uncached=uncached,
+            input_cached=cached,
+            output=output,
             complete=False,
         )
 
-    def cost_bounds(self, pricing: Pricing) -> tuple[float | None, float | None]:
+    def cost_bounds(self, pricing: Pricing, *, nominal: bool = False) -> tuple[float | None, float | None]:
         """(lower, upper) bounds on the cell's total spend, in USD.
 
         Two things widen the interval:
@@ -172,25 +192,31 @@ class CellAccounting:
           (lower bound) or none of it (upper bound);
         * attempts whose usage was never captured -- the measured output is a floor, and
           the length cap the harness asked for is the ceiling.
+
+        ``nominal=True`` prices the response-cache repeats as if they had been requested.
         """
         low = 0.0
         high = 0.0
-        cached = self.cached_input_tokens
+        total_input = self.nominal_input_tokens if nominal else self.input_tokens
+        total_output = self.nominal_output_tokens if nominal else self.output_tokens
+        cached = self.nominal_cached_input_tokens if nominal else self.cached_input_tokens
         if cached is None:
-            low += self.input_tokens * pricing.input_cached / 1e6
-            high += self.input_tokens * pricing.input_uncached / 1e6
+            low += total_input * pricing.input_cached / 1e6
+            high += total_input * pricing.input_uncached / 1e6
         else:
             low += cached * pricing.input_cached / 1e6
             high += cached * pricing.input_cached / 1e6
-            uncached = max(0, self.input_tokens - cached)
+            uncached = max(0, total_input - cached)
             low += uncached * pricing.input_uncached / 1e6
             high += uncached * pricing.input_uncached / 1e6
-        low += self.output_tokens * pricing.output / 1e6
-        high += (self.output_tokens + self.max_unrecorded_output_tokens) * pricing.output / 1e6
+        low += total_output * pricing.output / 1e6
+        high += (total_output + self.max_unrecorded_output_tokens) * pricing.output / 1e6
         return (low, high)
 
-    def cost_per_correct_bounds(self, pricing: Pricing) -> tuple[float | None, float | None]:
-        low, high = self.cost_bounds(pricing)
+    def cost_per_correct_bounds(
+        self, pricing: Pricing, *, nominal: bool = False
+    ) -> tuple[float | None, float | None]:
+        low, high = self.cost_bounds(pricing, nominal=nominal)
         return (
             cost_per_correct_answer(low, self.n_correct),
             cost_per_correct_answer(high, self.n_correct),
@@ -206,11 +232,20 @@ class CellAccounting:
 
         The upper end of the interval is an **assumption**, not a bill: it assumes every
         attempt whose usage was discarded ran into the length cap the harness requested.
+
+        The record's headline numbers are the **billed** basis: the spend of the requests
+        that were actually made. The ``nominal`` block carries the other convention --
+        every trial priced as if it had been freshly requested -- which is what the
+        published tables used, and which is the right figure when the question is what a
+        deployment of the representation would cost.
         """
         tokens = self.token_classes(strict=strict)
         low, high = self.cost_bounds(pricing)
         low_cpc, high_cpc = self.cost_per_correct_bounds(pricing)
-        return economics_record(
+        nominal_tokens = self.token_classes(strict=strict, nominal=True)
+        nominal_low, nominal_high = self.cost_bounds(pricing, nominal=True)
+        nominal_low_cpc, nominal_high_cpc = self.cost_per_correct_bounds(pricing, nominal=True)
+        record = economics_record(
             model=self.model,
             pricing=pricing,
             tokens=tokens,
@@ -229,6 +264,23 @@ class CellAccounting:
                 ),
             },
         )
+        record["nominal"] = {
+            "basis": (
+                "every trial priced at its own request, including the trials the harness "
+                "served from its on-disk response cache; this is the published "
+                "convention and the deployment-relevant cost"
+            ),
+            "tokens": nominal_tokens.to_dict(),
+            "cost_usd": cost_usd(nominal_tokens, pricing),
+            "cost_per_correct_answer": cost_per_correct_answer(
+                cost_usd(nominal_tokens, pricing)["total"], self.n_correct
+            ),
+            "bounds": {
+                "cost_usd": {"lower": nominal_low, "upper": nominal_high},
+                "cost_per_correct_answer": {"lower": nominal_low_cpc, "upper": nominal_high_cpc},
+            },
+        }
+        return record
 
 
 @dataclass
@@ -245,9 +297,15 @@ class StoreAccounting:
     billed_input_tokens: int = 0
     billed_output_tokens: int = 0
     billed_cached_input_tokens: int = 0
+    # The measured spend: the store's token totals with the cache-hit rows removed.
     store_input_tokens: int = 0
     store_output_tokens: int = 0
     store_cached_input_tokens: int | None = None
+    # The store's raw totals, cache-hit rows included. These are the figures the
+    # published tables were computed from, and they overstate the bill.
+    store_nominal_input_tokens: int = 0
+    store_nominal_output_tokens: int = 0
+    store_nominal_cached_input_tokens: int | None = None
     trials: int = 0
     unattributed_attempts: int = 0
     max_output_cap: int = 0
@@ -268,6 +326,11 @@ class StoreAccounting:
 
         The ``billed_*`` figures are ``None`` when the store has no attempt log: without
         one the bill cannot be reconstructed from disk, and a zero would be a lie.
+
+        ``store_*`` are the measured spend -- the store's totals with the cache-hit rows
+        removed. ``store_nominal_*`` are the store's raw totals, cache-hit rows included:
+        they are the figures the published tables were built from, and they overstate the
+        bill by exactly the cache-hit rows.
         """
         return {
             "store": self.name,
@@ -288,6 +351,9 @@ class StoreAccounting:
             "store_input_tokens": self.store_input_tokens,
             "store_output_tokens": self.store_output_tokens,
             "store_cached_input_tokens": self.store_cached_input_tokens,
+            "store_nominal_input_tokens": self.store_nominal_input_tokens,
+            "store_nominal_output_tokens": self.store_nominal_output_tokens,
+            "store_nominal_cached_input_tokens": self.store_nominal_cached_input_tokens,
             "cache_hit_input_tokens": self.cache_hit_input_tokens,
             "cache_hit_output_tokens": self.cache_hit_output_tokens,
             "cache_hit_cached_input_tokens": self.cache_hit_cached_input_tokens,
@@ -315,8 +381,27 @@ def account_store(
 
     acc = StoreAccounting(name=name)
     acc.store_cached_input_tokens = 0 if cache_breakdown_captured else None
+    acc.store_nominal_cached_input_tokens = 0 if cache_breakdown_captured else None
     cells: dict[tuple[str, str], CellAccounting] = {}
-    for rec in records:
+
+    # Trials whose response came from the on-disk response cache: their row repeats the
+    # usage of an earlier row for the same request, so the usage is nominal, not billed
+    # twice. The store's totals therefore overstate the bill by exactly these rows.
+    # They are found first, so that no cell ever counts a cached row's usage as spend.
+    seen_signatures: dict[tuple[Any, ...], Mapping[str, Any]] = {}
+    cache_hit_rows: set[int] = set()
+    for index, rec in enumerate(records):
+        signature = request_signature(rec)
+        if signature in seen_signatures:
+            cache_hit_rows.add(index)
+            acc.cache_hit_trials += 1
+            acc.cache_hit_input_tokens += int(rec.get("input_tokens") or 0)
+            acc.cache_hit_output_tokens += int(rec.get("output_tokens") or 0)
+            acc.cache_hit_cached_input_tokens += int(rec.get("cached_input_tokens") or 0)
+        else:
+            seen_signatures[signature] = rec
+
+    for index, rec in enumerate(records):
         model = str(rec.get("model", ""))
         arm = arm_of(rec)
         cell = cells.setdefault(
@@ -325,6 +410,7 @@ def account_store(
                 model=model,
                 arm=arm,
                 cached_input_tokens=0 if cache_breakdown_captured else None,
+                nominal_cached_input_tokens=0 if cache_breakdown_captured else None,
             ),
         )
         cell.n_trials += 1
@@ -337,12 +423,24 @@ def account_store(
             cell.n_correct += 1
         inp = int(rec.get("input_tokens") or 0)
         out = int(rec.get("output_tokens") or 0)
+        cached = int(rec.get("cached_input_tokens") or 0)
+        cell.nominal_input_tokens += inp
+        cell.nominal_output_tokens += out
+        if cell.nominal_cached_input_tokens is not None:
+            cell.nominal_cached_input_tokens += cached
+        acc.store_nominal_input_tokens += inp
+        acc.store_nominal_output_tokens += out
+        if acc.store_nominal_cached_input_tokens is not None:
+            acc.store_nominal_cached_input_tokens += cached
+        if index in cache_hit_rows:
+            # The usage in this row is nominal: the request was served from the cache and
+            # was not billed a second time.
+            continue
         cell.input_tokens += inp
         cell.output_tokens += out
         acc.store_input_tokens += inp
         acc.store_output_tokens += out
         if cache_breakdown_captured:
-            cached = int(rec.get("cached_input_tokens") or 0)
             if cell.cached_input_tokens is not None:
                 cell.cached_input_tokens += cached
             if acc.store_cached_input_tokens is not None:
@@ -388,20 +486,6 @@ def account_store(
     attributed = sum(c.attempts_without_usage for c in cells.values())
     acc.unattributed_attempts = max(0, (acc.failed_attempts + acc.crashed_attempts) - attributed)
 
-    # Trials whose response came from the on-disk response cache: their row repeats the
-    # usage of an earlier row for the same request, so the usage is nominal, not billed
-    # twice. The store's totals therefore overstate the bill by exactly these rows.
-    seen_signatures: dict[tuple[Any, ...], Mapping[str, Any]] = {}
-    for rec in records:
-        signature = request_signature(rec)
-        if signature in seen_signatures:
-            acc.cache_hit_trials += 1
-            acc.cache_hit_input_tokens += int(rec.get("input_tokens") or 0)
-            acc.cache_hit_output_tokens += int(rec.get("output_tokens") or 0)
-            acc.cache_hit_cached_input_tokens += int(rec.get("cached_input_tokens") or 0)
-        else:
-            seen_signatures[signature] = rec
-
     if acc.has_attempt_log:
         error_trials = sum(c.n_error for c in cells.values())
         # Rows the published attempt log does not cover at all: the log is partial, and
@@ -420,6 +504,7 @@ def account_store(
                 max_unrecorded_output_tokens=acc.max_output_cap * acc.unattributed_attempts,
                 unattributed_attempts=acc.unattributed_attempts,
                 cached_input_tokens=None if not cache_breakdown_captured else 0,
+                nominal_cached_input_tokens=None if not cache_breakdown_captured else 0,
             )
         )
     return acc
