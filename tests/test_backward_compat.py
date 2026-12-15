@@ -48,6 +48,7 @@ from entropy42.codecs.offu_v2 import OffuV2
 from entropy42.codecs.tabular_codecs import MinifiedJSON, TypedCSV
 from entropy42.errors import DecodeError
 from entropy42.exact import strict_equal
+from entropy42.optimize import decompress as sdk_decompress
 
 # --------------------------------------------------------------------------- fixtures
 
@@ -361,3 +362,29 @@ def test_a_payload_at_the_limit_is_not_refused():
 #
 #     >>> entropy42.compress([{"id": 1, "status": "ok"}], format="csv").format
 #     'csv'
+
+
+# --------------------------------------------------------------------------- explicit format
+#
+# A caller that knows the grammar passes ``format=``. That must still reach the historical
+# decoder for a payload of the *same* grammar -- otherwise the explicit argument regresses
+# every v0.1.0 file, and ``format=None`` alone would be the only working spelling. A wrong
+# claim stays an error rather than decoding garbage.
+
+
+def test_explicit_format_decodes_a_matching_v1_offu_payload():
+    payload = OffuV2().encode(REPETITIVE).payload
+    assert detect_format(payload) == OFFU_V2_V1
+    assert strict_equal(sdk_decompress(payload, format="offu_v2"), REPETITIVE)
+
+
+def test_explicit_format_decodes_a_matching_v1_csv_payload():
+    payload = TypedCSV().encode(SMALL).payload
+    assert detect_format(payload) == CSV_V1
+    assert strict_equal(sdk_decompress(payload, format="csv"), SMALL)
+
+
+def test_explicit_format_mismatch_is_still_an_error():
+    payload = OffuV2().encode(SMALL).payload
+    with pytest.raises(DecodeError, match="missing '@e42csv"):
+        sdk_decompress(payload, format="csv")

@@ -899,7 +899,8 @@ class RowTemplate(_Candidate):
         cols: list[str] = ctx["cols"]
         encoded: dict[str, list[str]] = ctx["encoded"]
         plain = self._render_plain(ctx)
-        best, best_cost, tpl_keys, tuples = plain, self._cost(plain), [], []
+        best, best_cost, tpl_keys = plain, self._cost(plain), []
+        best_tuples: list[tuple[str, ...]] = []
         for keys in self._template_candidates(ctx):
             tuples = self._tuples(ctx, keys)
             if len(tuples) > len(CODE_ALPHABET):
@@ -916,14 +917,16 @@ class RowTemplate(_Candidate):
             candidate = self._render(ctx, keys, tuples, codes)
             cost = self._cost(candidate)
             if cost < best_cost:
-                best, best_cost, tpl_keys = candidate, cost, keys
+                best, best_cost, tpl_keys, best_tuples = candidate, cost, keys, tuples
         self.limits.check_payload(best)
         used = bool(tpl_keys) and best_cost < self._cost(plain)
         return EncodeResult(
             payload=best,
             meta={
                 "template_keys": tpl_keys if used else [],
-                "n_templates": len(tuples) if used else 0,
+                # The templates actually written into the winning payload, never the count
+                # from whichever candidate happened to be evaluated last.
+                "n_templates": len(best_tuples) if used else 0,
                 "strategies": {c: (TEMPLATE if used and c in tpl_keys else EXPLICIT) for c in cols},
                 "n_rows": len(ctx["rows"]),
             },

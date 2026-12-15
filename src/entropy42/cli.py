@@ -92,13 +92,16 @@ def _cmd_decompress(args: argparse.Namespace) -> int:
     raw = _read_input(args.input)
     fmt = args.format
     # A leading `# entropy42 ...` header is metadata, not payload: strip it whether or not
-    # -f was given. -f overrides the format named in the header when both are present.
+    # -f was given. An explicit -f always wins; the header's format= is only a fallback.
     first, sep, rest = raw.partition("\n")
     if first.startswith("# entropy42 "):
+        header_fmt = None
         for field in first.lstrip("# ").split():
             if field.startswith("format="):
-                fmt = field.split("=", 1)[1]
+                header_fmt = field.split("=", 1)[1]
         raw = rest if sep else ""
+        if fmt is None:
+            fmt = header_fmt
         if fmt is None:
             raise Entropy42Error(
                 "the header does not name a format: pass -f <format> to override it"
