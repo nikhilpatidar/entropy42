@@ -64,6 +64,9 @@ class Pricing:
     source: str = ""
     currency: str = "USD"
     unit: str = "per_million_tokens"
+    #: How the vector was derived (ratios, a quote, an assumption), carried into the
+    #: record's pricing block so a reader never has to infer it from the numbers.
+    basis: str = ""
 
     def __post_init__(self) -> None:
         for name in TOKEN_CLASSES:
@@ -95,6 +98,7 @@ class Pricing:
             "input_uncached": float(self.input_uncached),
             "input_cached": float(self.input_cached),
             "output": float(self.output),
+            "basis": self.basis,
         }
 
 
@@ -112,6 +116,7 @@ RELATIVE_PRICING = Pricing(
         "project relative price vector (input=1, cached input=0.1x input, output=5x input, "
         "per million tokens); ratios for comparison only, no vendor price is claimed"
     ),
+    basis="ratios only; input_uncached = 1.0 by definition",
 )
 
 #: The basis marker for a record that carries one cost figure. No cost figure renders

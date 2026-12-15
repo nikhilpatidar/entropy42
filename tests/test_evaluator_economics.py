@@ -85,6 +85,7 @@ def test_pricing_dict_has_the_schema_shape():
         "input_uncached",
         "input_cached",
         "output",
+        "basis",
     }
     assert d["input_uncached"] == 3.0 and d["input_cached"] == 0.3 and d["output"] == 15.0
 

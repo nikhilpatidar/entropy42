@@ -240,6 +240,169 @@ function barMidX(gi, si, x, barW) {
 }
 
 /**
+ * Interval plot: one row per group and series, drawn as a range.
+ *
+ * A cost that is only known to lie between two bounds has no point to plot, so the range
+ * itself is the mark. When the value is exact the range collapses to a dot and is drawn
+ * as one. This is the honest way to show a cost per correct answer that the published
+ * accounting could only bound.
+ *
+ * @param {HTMLElement} container
+ * @param {object} opts
+ * @param {string} opts.title
+ * @param {string} opts.desc
+ * @param {string[]} opts.groups
+ * @param {string[]} opts.series
+ * @param {number[][]} opts.intervals - intervals[groupIndex][seriesIndex] = [lo, hi]
+ * @param {number[][]} opts.points - optional exact values to mark with a solid dot
+ * @param {string} opts.xLabel
+ * @param {Function} opts.xFmt
+ */
+export function intervalPlot(container, opts) {
+  const {
+    title = '', desc = '', groups = [], series = [],
+    intervals = [], points = [], xLabel = '', xFmt = fmt,
+  } = opts;
+
+  const W = container.clientWidth || 700;
+  const PAD = { top: 20, right: 90, bottom: 56, left: 120 };
+  const ROW_H = 26;
+  const CH = Math.max(groups.length * ROW_H * series.length, groups.length * ROW_H, 60);
+  const H = CH + PAD.top + PAD.bottom;
+  const CW = W - PAD.left - PAD.right;
+
+  let minVal = Infinity, maxVal = -Infinity;
+  intervals.forEach(row => row.forEach(range => {
+    if (!range) return;
+    minVal = Math.min(minVal, range[0]);
+    maxVal = Math.max(maxVal, range[1]);
+  }));
+  points.forEach(row => row.forEach(v => {
+    if (v === null || v === undefined) return;
+    minVal = Math.min(minVal, v);
+    maxVal = Math.max(maxVal, v);
+  }));
+  if (!isFinite(minVal)) { minVal = 0; maxVal = 1; }
+  if (minVal === maxVal) { maxVal = minVal + 1; }
+  const xScale = v => PAD.left + ((v - minVal) / (maxVal - minVal)) * CW;
+
+  const svg = svgEl('svg', {
+    width: '100%', viewBox: `0 0 ${W} ${H}`,
+    'aria-label': title || 'Chart', role: 'img',
+    style: 'display:block;overflow:visible',
+  });
+  const scroll = document.createElement('div');
+  scroll.className = 'chart-scroll';
+  scroll.appendChild(svg);
+  svg.appendChild(svgEl('title')).textContent = title;
+  if (desc) { const d = svgEl('desc'); d.textContent = desc; svg.appendChild(d); }
+
+  const nTicks = 5;
+  for (let i = 0; i <= nTicks; i++) {
+    const val = minVal + (i / nTicks) * (maxVal - minVal);
+    const x = xScale(val);
+    svg.appendChild(svgEl('line', {
+      x1: x, y1: PAD.top, x2: x, y2: PAD.top + CH,
+      stroke: GRID_COLOR, 'stroke-width': 1,
+    }));
+    const lbl = svgEl('text', {
+      x, y: PAD.top + CH + 16, 'text-anchor': 'middle',
+      fill: TEXT_COLOR, 'font-size': '11', 'font-family': MONO,
+    });
+    lbl.textContent = xFmt(val);
+    svg.appendChild(lbl);
+  }
+
+  groups.forEach((grp, gi) => {
+    const baseY = PAD.top + gi * series.length * ROW_H + ROW_H / 2;
+    series.forEach((sr, si) => {
+      const y = baseY + si * ROW_H;
+      const range = intervals[gi] && intervals[gi][si];
+      const exact = points[gi] ? points[gi][si] : null;
+      if (!range && (exact === null || exact === undefined)) return;
+      const color = COLORS[si % COLORS.length];
+
+      if (range) {
+        const xLo = xScale(range[0]);
+        const xHi = xScale(range[1]);
+        if (Math.abs(xHi - xLo) > 1) {
+          svg.appendChild(svgEl('line', {
+            x1: xLo, y1: y, x2: xHi, y2: y,
+            stroke: color, 'stroke-width': 3, opacity: 0.55, 'stroke-linecap': 'round',
+          }));
+          svg.appendChild(svgEl('line', {
+            x1: xLo, y1: y - 5, x2: xLo, y2: y + 5,
+            stroke: color, 'stroke-width': 1.5, opacity: 0.8,
+          }));
+          svg.appendChild(svgEl('line', {
+            x1: xHi, y1: y - 5, x2: xHi, y2: y + 5,
+            stroke: color, 'stroke-width': 1.5, opacity: 0.8,
+          }));
+        }
+      }
+      if (exact !== null && exact !== undefined) {
+        const x = xScale(exact);
+        svg.appendChild(svgEl('circle', {
+          cx: x, cy: y, r: 4.5, fill: color, opacity: 0.95,
+        }));
+      }
+
+      const valueText = range
+        ? (Math.abs(range[1] - range[0]) < 1e-12
+          ? xFmt(range[0])
+          : `${xFmt(range[0])} - ${xFmt(range[1])}`)
+        : xFmt(exact);
+      const vlbl = svgEl('text', {
+        x: PAD.left + CW + 8, y: y + 4, 'text-anchor': 'start',
+        fill: LABEL_COLOR, 'font-size': '10', 'font-family': MONO,
+      });
+      vlbl.textContent = valueText;
+      svg.appendChild(vlbl);
+
+      const tip = svgEl('title');
+      tip.textContent = `${grp} / ${sr}: ${valueText}`;
+      svg.appendChild(tip);
+    });
+
+    const lbl = svgEl('text', {
+      x: PAD.left - 8, y: baseY + 4, 'text-anchor': 'end',
+      fill: LABEL_COLOR, 'font-size': '11', 'font-family': FONT,
+    });
+    lbl.textContent = grp.length > 18 ? grp.slice(0, 17) + '...' : grp;
+    svg.appendChild(lbl);
+  });
+
+  if (xLabel) {
+    const xlbl = svgEl('text', {
+      x: PAD.left + CW / 2, y: H - 10, 'text-anchor': 'middle',
+      fill: TEXT_COLOR, 'font-size': '11', 'font-family': FONT,
+    });
+    xlbl.textContent = xLabel;
+    svg.appendChild(xlbl);
+  }
+
+  container.innerHTML = '';
+  container.appendChild(scroll);
+
+  const legend = document.createElement('div');
+  legend.className = 'chart-legend';
+  legend.setAttribute('aria-label', 'Legend');
+  series.forEach((s, i) => {
+    const item = document.createElement('div');
+    item.className = 'chart-legend-item';
+    const swatch = document.createElement('div');
+    swatch.className = 'chart-legend-swatch';
+    swatch.style.background = COLORS[i % COLORS.length];
+    const lbl = document.createElement('span');
+    lbl.textContent = s;
+    item.appendChild(swatch);
+    item.appendChild(lbl);
+    legend.appendChild(item);
+  });
+  container.appendChild(legend);
+}
+
+/**
  * Dot plot (useful for showing CI ranges).
  * @param {HTMLElement} container
  * @param {object} opts

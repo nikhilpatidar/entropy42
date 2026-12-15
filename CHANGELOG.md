@@ -23,9 +23,29 @@ No format changes: every 0.2.0 payload still decodes to the same table.
 
 ### Added
 
+- **One economics record for every export.** `scripts/export_benchmark.py` now emits each
+  cell through `CellAccounting.to_record`, the same record the offline analysis consumes:
+  separately priced uncached/cached/output tokens, a `null` for any genuinely unknown class
+  with a named cause (`cached_class_absent`, `usage_discarded`, `no_correct_answer`,
+  `attempt_not_in_store`), and a `billed` block beside the every-trial-priced `nominal` one.
+  Only the headline `cost_per_correct_answer` ranks; the billed figure never does.
+- **Pricing basis.** Every pricing block carries a `basis` line saying how the vector was
+  derived, so a reader never has to infer it from the numbers. There is still one
+  definition of the price vector (`RELATIVE_PRICING`); the analysis module reads it from
+  there.
+- **Offline analysis tooling** (`scripts/analysis/`) and its reports
+  (`reports/ECONOMICS_ANALYSIS.md`, `reports/OOD_ANALYSIS.md`): cost economics under two
+  pricing regimes with a ratio sweep, and the OOD-V1 re-analysis. The analysis is inert
+  to the scoring path.
+- **Economics-first benchmark explorer.** The site explorer ranks by cost per correct answer
+  at the selected output/input ratio, shows the interval plot and the billed basis beside
+  the headline, and renders cells with no computable cost as a named cause. The card layout
+  below 768px replaces the wide table, so a phone width scrolls vertically only.
 - `tests/test_historical_limits.py`: hostile declarations, the aggregate span budget, and a
   512 MiB address-space subprocess proving every refusal is bounded rather than an OOM kill.
 - `tests/test_row_template_meta.py`.
+- `tests/test_evaluator_economics.py`, `tests/test_export_benchmark.py`,
+  `tests/test_analysis_{economics,ood,records}.py`.
 
 ### CI
 
