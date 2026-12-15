@@ -35,6 +35,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+import math
 from typing import Any
 
 #: The three priced token classes, in the order they appear in every record.
@@ -317,7 +318,10 @@ def cost_usd(tokens: TokenClasses, pricing: Pricing) -> dict[str, float | None]:
     if any(v is None for v in per_class.values()):
         per_class["total"] = None
     else:
-        per_class["total"] = sum(v for v in per_class.values() if v is not None)
+        # fsum, not sum: the built-in is version-dependent on floats (3.12 made plain
+        # summation accurate), and the published export must be identical on every
+        # interpreter the CI matrix runs.
+        per_class["total"] = math.fsum(v for v in per_class.values() if v is not None)
     return per_class
 
 

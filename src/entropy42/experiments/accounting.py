@@ -28,6 +28,7 @@ module produces a *second, corrected* view of them.
 from __future__ import annotations
 
 import json
+import math
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field
@@ -215,20 +216,26 @@ class CellAccounting:
         """
         low = 0.0
         high = 0.0
+        low_terms: list[float] = []
+        high_terms: list[float] = []
         total_input = self.nominal_input_tokens if nominal else self.input_tokens
         total_output = self.nominal_output_tokens if nominal else self.output_tokens
         cached = self.nominal_cached_input_tokens if nominal else self.cached_input_tokens
         if cached is None:
-            low += total_input * pricing.input_cached / 1e6
-            high += total_input * pricing.input_uncached / 1e6
+            low_terms.append(total_input * pricing.input_cached / 1e6)
+            high_terms.append(total_input * pricing.input_uncached / 1e6)
         else:
-            low += cached * pricing.input_cached / 1e6
-            high += cached * pricing.input_cached / 1e6
+            low_terms.append(cached * pricing.input_cached / 1e6)
+            high_terms.append(cached * pricing.input_cached / 1e6)
             uncached = max(0, total_input - cached)
-            low += uncached * pricing.input_uncached / 1e6
-            high += uncached * pricing.input_uncached / 1e6
-        low += total_output * pricing.output / 1e6
-        high += (total_output + self.max_unrecorded_output_tokens) * pricing.output / 1e6
+            low_terms.append(uncached * pricing.input_uncached / 1e6)
+            high_terms.append(uncached * pricing.input_uncached / 1e6)
+        low_terms.append(total_output * pricing.output / 1e6)
+        high_terms.append((total_output + self.max_unrecorded_output_tokens) * pricing.output / 1e6)
+        # fsum for the same reason as in ``economics.cost_usd``: the export must not depend
+        # on which Python version ran it.
+        low = math.fsum(low_terms)
+        high = math.fsum(high_terms)
         return (low, high)
 
     def cost_per_correct_bounds(
